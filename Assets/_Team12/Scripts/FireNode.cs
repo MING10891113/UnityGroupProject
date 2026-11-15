@@ -1,0 +1,88 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>
+/// One fire "epicenter" in the restaurant (stove, a counter, a doorway...).
+/// Fire doesn't need to be simulated continuously across every surface —
+/// a small, pre-placed graph of nodes that ignite their neighbours after a
+/// delay reads as believable fire spread while staying O(number of nodes),
+/// which is what keeps this cheap.
+/// </summary>
+public class FireNode : MonoBehaviour
+{
+    public enum State { Unlit, Burning, Extinguished }
+
+    [Header("Spread")]
+    public List<FireNode> connectedNodes = new List<FireNode>();
+    public float spreadDelay = 15f;
+    [Range(0f, 1f)] public float spreadChance = 1f;
+
+    [Header("Health")]
+    public float maxHeat = 1f;
+    float heat;
+
+    [Header("Visual")]
+    public FireVisualEffect visualEffect;
+
+    [Header("Danger")]
+    public float dangerRadius = 1.5f;
+    public bool blocksPath = false; // true for nodes sitting on the route to an exit
+
+    public State CurrentState { get; private set; } = State.Unlit;
+
+    public System.Action<FireNode> OnIgnited;
+    public System.Action<FireNode> OnExtinguished;
+
+    void Awake()
+    {
+        if (visualEffect == null) visualEffect = GetComponentInChildren<FireVisualEffect>(true);
+        if (visualEffect != null) visualEffect.SetActive(false);
+    }
+
+    public void Ignite()
+    {
+        if (CurrentState != State.Unlit) return;
+
+        CurrentState = State.Burning;
+        heat = maxHeat;
+        if (visualEffect != null) visualEffect.SetActive(true);
+        OnIgnited?.Invoke(this);
+        StartCoroutine(SpreadRoutine());
+    }
+
+    IEnumerator SpreadRoutine()
+    {
+        yield return new WaitForSeconds(spreadDelay);
+        if (CurrentState != State.Burning) yield break;
+
+        foreach (var neighbour in connectedNodes)
+        {
+            if (neighbour != null && neighbour.CurrentState == State.Unlit && Random.value <= spreadChance)
+                neighbour.Ignite();
+        }
+    }
+
+    /// <summary>Called repeatedly (e.g. from a fire extinguisher) to put this node out.</summary>
+    public void Extinguish(float amount)
+    {
+        if (CurrentState != State.Burning) return;
+        heat -= amount;
+        if (heat <= 0f)
+        {
+            CurrentState = State.Extinguished;
+            if (visualEffect != null) visualEffect.SetActive(false);
+            StopAllCoroutines();
+            OnExtinguished?.Invoke(this);
+        }
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, dangerRadius);
+        Gizmos.color = Color.yellow;
+        foreach (var n in connectedNodes)
+            if (n != null) Gizmos.DrawLine(transform.position, n.transform.position);
+    }
+}
