@@ -96,6 +96,7 @@ Assets/
 4. 不要提交 `Library`、`Logs`、`UserSettings`、`Temp` 等自動產生的資料夾（已寫在 `.gitignore`）。
 5. 新增大型素材前先確認大小；單一檔案超過 100 MB 無法推送到 GitHub。
 6. 不要隨意升級 Unity 版本或更動 `Packages/manifest.json`，需要時先跟組員討論。
+7. 每次 Push 後，GitHub Actions 會自動新增一筆「docs: record team upload」提交，記錄上傳者與修改檔案（說明見 [docs/team-activity/GUIDE.md](docs/team-activity/GUIDE.md)）。因此下次開始工作前一定要先 Pull，不要使用強制推送。
 
 ## 已知事項
 
