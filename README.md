@@ -112,3 +112,15 @@ Assets/
 ## 素材授權
 
 本專案使用的第三方素材（Toon Shader、EEJANAI_Team、kitchen_creation_kit、TMI - Kitchen、Realistic Cat Demo、LeartesStudios、msVFX Free Smoke Effects Pack）版權屬於各自作者，僅供課程學習使用，請勿用於商業用途或另行散布。
+
+<!-- team-activity:start -->
+## 自動組員更新紀錄
+
+最近上傳者：ccalice07；時間：2026-11-23 15:41:51 +08:00。
+
+[每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
+
+| 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
+|---|---|---|
+| 2026-11-23 15:41:51 +08:00 | ccalice07 | [ci: add automatic team upload records](docs/team-activity/pushes/45132983501.md) |
+<!-- team-activity:end -->

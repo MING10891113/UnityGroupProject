@@ -1,0 +1,24 @@
+[
+  {
+    "id": "45132983501",
+    "branch": "ci/team-upload-records",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "0000000000000000000000000000000000000000",
+    "after": "0daa0b687f64cbbda1ad69c4ecf3807bf142f3ed",
+    "created": true,
+    "forced": false,
+    "scope": "建立新分支：收錄 push payload 提供的提交（無 before 可比較）；不補登既有歷史。",
+    "workflow_created_at_taipei": "2026-11-23 15:41:51 +08:00",
+    "recorded_at_taipei": "2026-11-23 15:42:10 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/45132983501",
+    "commits": [
+      {
+        "sha": "0daa0b687f64cbbda1ad69c4ecf3807bf142f3ed",
+        "message": "ci: add automatic team upload records",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/45132983501.md"
+  }
+]
