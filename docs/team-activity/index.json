@@ -1,5 +1,37 @@
 [
   {
+    "id": "45767791985",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "3366950327babae9bcd3db80be5f3b7b8df5a9f0",
+    "after": "e64f252a68a36759c3e79c6df1a585f83ee80aa3",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-11-26 14:22:53 +08:00",
+    "recorded_at_taipei": "2026-11-26 14:23:10 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/45767791985",
+    "commits": [
+      {
+        "sha": "0daa0b687f64cbbda1ad69c4ecf3807bf142f3ed",
+        "message": "ci: add automatic team upload records",
+        "author_login": "claude"
+      },
+      {
+        "sha": "28a6f05f2c8b8942526225d6b085fab4a9634998",
+        "message": "docs: record team upload 45132983501",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "e64f252a68a36759c3e79c6df1a585f83ee80aa3",
+        "message": "Merge pull request #2 from MING10891113/ci/team-upload-records",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/45767791985.md"
+  },
+  {
     "id": "45132983501",
     "branch": "ci/team-upload-records",
     "actor": "ccalice07",
