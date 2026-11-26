@@ -96,6 +96,7 @@ Assets/
 4. 不要提交 `Library`、`Logs`、`UserSettings`、`Temp` 等自動產生的資料夾（已寫在 `.gitignore`）。
 5. 新增大型素材前先確認大小；單一檔案超過 100 MB 無法推送到 GitHub。
 6. 不要隨意升級 Unity 版本或更動 `Packages/manifest.json`，需要時先跟組員討論。
+7. 每次 Push 後，GitHub Actions 會自動新增一筆「docs: record team upload」提交，記錄上傳者與修改檔案（說明見 [docs/team-activity/GUIDE.md](docs/team-activity/GUIDE.md)）。因此下次開始工作前一定要先 Pull，不要使用強制推送。
 
 ## 已知事項
 
@@ -111,3 +112,15 @@ Assets/
 ## 素材授權
 
 本專案使用的第三方素材（Toon Shader、EEJANAI_Team、kitchen_creation_kit、TMI - Kitchen、Realistic Cat Demo、LeartesStudios、msVFX Free Smoke Effects Pack）版權屬於各自作者，僅供課程學習使用，請勿用於商業用途或另行散布。
+
+<!-- team-activity:start -->
+## 自動組員更新紀錄
+
+最近上傳者：ccalice07；時間：2026-11-23 15:41:51 +08:00。
+
+[每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
+
+| 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
+|---|---|---|
+| 2026-11-23 15:41:51 +08:00 | ccalice07 | [ci: add automatic team upload records](docs/team-activity/pushes/45132983501.md) |
+<!-- team-activity:end -->
