@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-09 11:30:50 +08:00 | MING10891113 | feature/training-flow | 在 Unity 實際套用並擺好設備；修正場景比例、找路、互動射線 | [查看](pushes/48221444197.md) |
 | 2026-12-09 11:05:13 +08:00 | MING10891113 | feature/training-flow | 訓練流程：營業階段、警報、瓦斯、客人疏散、兩隻貓、濃煙蹲下、驚慌動作 | [查看](pushes/48218158773.md) |
 | 2026-11-26 14:22:53 +08:00 | ccalice07 | main | ci: add automatic team upload records；docs: record team upload 45132983501；Merge pull request #2 from MING10891113/ci/team-upload-records | [查看](pushes/45767791985.md) |
 | 2026-11-23 15:41:51 +08:00 | ccalice07 | ci/team-upload-records | ci: add automatic team upload records | [查看](pushes/45132983501.md) |

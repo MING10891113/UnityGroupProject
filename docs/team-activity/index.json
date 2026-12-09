@@ -1,5 +1,27 @@
 [
   {
+    "id": "48221444197",
+    "branch": "feature/training-flow",
+    "actor": "MING10891113",
+    "sender": "MING10891113",
+    "before": "d13b63c66e0e32e32b975703a464f811cbb0be18",
+    "after": "471a295aadfac1990a550f023191b0ead8dc044a",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-09 11:30:50 +08:00",
+    "recorded_at_taipei": "2026-12-09 11:31:06 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48221444197",
+    "commits": [
+      {
+        "sha": "471a295aadfac1990a550f023191b0ead8dc044a",
+        "message": "在 Unity 實際套用並擺好設備；修正場景比例、找路、互動射線",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/48221444197.md"
+  },
+  {
     "id": "48218158773",
     "branch": "feature/training-flow",
     "actor": "MING10891113",
