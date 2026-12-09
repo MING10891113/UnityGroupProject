@@ -83,7 +83,9 @@ public class GameUI : MonoBehaviour
         sb.Append(Mark(gm.AlarmRaised)).Append(" 按下火災警報\n");
         sb.Append(Mark(gm.GasClosed)).Append(" 關閉瓦斯總開關\n");
         sb.Append(Mark(gm.AlarmRaised && gm.PeopleRemaining == 0))
-          .Append(gm.PeopleRemaining > 0 ? $" 疏散客人（店內還有 {gm.PeopleRemaining} 人）\n" : " 疏散客人\n");
+          .Append(gm.PeopleRemaining > 0
+              ? $" 疏散人員（店內還有客人 {gm.CustomersRemaining} 位、員工 {gm.StaffRemaining} 位）\n"
+              : " 疏散客人與員工\n");
         sb.Append(Mark(gm.TotalCats > 0 && gm.CatsRescued >= gm.TotalCats))
           .Append($" 救出貓咪 {gm.CatsRescued}/{gm.TotalCats}");
         return sb.ToString();

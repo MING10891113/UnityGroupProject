@@ -1,0 +1,214 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>
+/// Pocket map of the restaurant.
+///   - Small map in the bottom-right corner; press M to open it large in the middle.
+///   - Shows the area names, where you are (yellow arrow = your facing), the exit, the
+///     fire alarm, gas valve and extinguisher, and fires as they start (red dots).
+/// The floor plan is photographed ONCE from above when the game starts, so it costs
+/// almost nothing per frame; only the markers move.
+/// Area names come from the children of `labelRoot` (MapLabels in the scene): each child's
+/// name is the text and its position is where it appears. Move or rename them freely.
+/// </summary>
+public class MiniMap : MonoBehaviour
+{
+    [Header("Area covered (set by the scene setup tool)")]
+    public Vector3 center;
+    [Tooltip("Width = height of the square area shown, in metres.")]
+    public float size = 80f;
+    public float floorY;
+
+    [Header("What to show")]
+    public Transform player;
+    public Transform labelRoot;
+    [Tooltip("Things with a fixed label on the map, e.g. 出口 / 警報器 / 瓦斯 / 滅火器.")]
+    public List<Transform> pointsOfInterest = new List<Transform>();
+    public List<string> pointLabels = new List<string>();
+
+    [Header("Look")]
+    public KeyCode toggleKey = KeyCode.M;
+    public float smallSize = 300f;
+    public float largeSize = 820f;
+    public int textureSize = 1024;
+
+    RectTransform panel, mapRect, arrow;
+    readonly List<(RectTransform rt, Transform target)> movers = new List<(RectTransform, Transform)>();
+    readonly List<(GameObject dot, FireNode node)> fireDots = new List<(GameObject, FireNode)>();
+    Text hint;
+    bool large;
+    Font font;
+
+    void Start()
+    {
+        font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        var tex = PhotographFloorPlan();
+        BuildUI(tex);
+        Layout();
+    }
+
+    Texture PhotographFloorPlan()
+    {
+        var rt = new RenderTexture(textureSize, textureSize, 16) { name = "MiniMapPlan" };
+        var go = new GameObject("MiniMapCamera");
+        var cam = go.AddComponent<Camera>();
+        cam.orthographic = true;
+        cam.orthographicSize = size * 0.5f;
+        cam.transform.SetPositionAndRotation(new Vector3(center.x, floorY + 60f, center.z), Quaternion.Euler(90f, 0f, 0f));
+        cam.nearClipPlane = 0.3f;
+        cam.farClipPlane = 120f;
+        cam.clearFlags = CameraClearFlags.SolidColor;
+        cam.backgroundColor = new Color(0.12f, 0.12f, 0.13f, 0.9f);
+        cam.cullingMask = ~(1 << 5); // everything except UI
+        cam.targetTexture = rt;
+        cam.enabled = false;
+
+        // Leave the player's own body and the cats out of the photo (the cats move later).
+        var hidden = new List<Renderer>();
+        var hideRoots = new List<Transform>();
+        if (player != null) hideRoots.Add(player);
+        foreach (var cat in FindObjectsByType<CatAI>(FindObjectsSortMode.None)) hideRoots.Add(cat.transform);
+        foreach (var root in hideRoots)
+            foreach (var r in root.GetComponentsInChildren<Renderer>())
+                if (r.enabled) { r.enabled = false; hidden.Add(r); }
+
+        cam.Render();
+
+        foreach (var r in hidden) r.enabled = true;
+        cam.targetTexture = null;
+        Destroy(go);
+        return rt;
+    }
+
+    void BuildUI(Texture tex)
+    {
+        panel = NewRect("MiniMap", transform);
+        var bg = panel.gameObject.AddComponent<Image>();
+        bg.color = new Color(0f, 0f, 0f, 0.55f);
+
+        mapRect = NewRect("Plan", panel);
+        mapRect.anchorMin = Vector2.zero; mapRect.anchorMax = Vector2.one;
+        mapRect.offsetMin = new Vector2(6f, 6f); mapRect.offsetMax = new Vector2(-6f, -6f);
+        var raw = mapRect.gameObject.AddComponent<RawImage>();
+        raw.texture = tex;
+
+        // Area names
+        if (labelRoot != null)
+            foreach (Transform t in labelRoot)
+                AddLabel(t, t.name, new Color(1f, 1f, 1f), 30, true);
+
+        // Points of interest
+        for (int i = 0; i < pointsOfInterest.Count; i++)
+            if (pointsOfInterest[i] != null)
+                AddLabel(pointsOfInterest[i], i < pointLabels.Count ? pointLabels[i] : pointsOfInterest[i].name,
+                         new Color(0.55f, 1f, 0.6f), 22, false);
+
+        // Fires (shown once burning)
+        foreach (var node in FindObjectsByType<FireNode>(FindObjectsSortMode.None))
+        {
+            var dot = NewRect("Fire", mapRect);
+            dot.sizeDelta = new Vector2(18f, 18f);
+            var img = dot.gameObject.AddComponent<Image>();
+            img.color = new Color(1f, 0.25f, 0.1f, 0.95f);
+            dot.gameObject.SetActive(false);
+            movers.Add((dot, node.transform));
+            fireDots.Add((dot.gameObject, node));
+        }
+
+        // You are here
+        arrow = NewRect("Player", mapRect);
+        arrow.sizeDelta = new Vector2(40f, 40f);
+        var at = arrow.gameObject.AddComponent<Text>();
+        at.font = font; at.fontSize = 34; at.alignment = TextAnchor.MiddleCenter;
+        at.color = new Color(1f, 0.85f, 0.1f); at.text = "▲";
+        arrow.gameObject.AddComponent<Outline>().effectColor = Color.black;
+
+        hint = NewText("Hint", panel, "M 放大地圖", 20, TextAnchor.LowerCenter);
+        var hr = hint.rectTransform;
+        hr.anchorMin = new Vector2(0f, 0f); hr.anchorMax = new Vector2(1f, 0f);
+        hr.pivot = new Vector2(0.5f, 1f); hr.anchoredPosition = new Vector2(0f, -4f); hr.sizeDelta = new Vector2(0f, 26f);
+    }
+
+    void AddLabel(Transform target, string text, Color color, int fontSize, bool bold)
+    {
+        var t = NewText("Label_" + text, mapRect, text, fontSize, TextAnchor.MiddleCenter);
+        t.color = color;
+        if (bold) t.fontStyle = FontStyle.Bold;
+        t.rectTransform.sizeDelta = new Vector2(220f, 40f);
+        movers.Add((t.rectTransform, target));
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(toggleKey)) { large = !large; Layout(); }
+
+        foreach (var m in movers)
+            if (m.target != null) m.rt.anchoredPosition = ToMap(m.target.position);
+        foreach (var f in fireDots)
+        {
+            bool on = f.node != null && f.node.CurrentState == FireNode.State.Burning;
+            if (f.dot.activeSelf != on) f.dot.SetActive(on);
+        }
+        if (player != null && arrow != null)
+        {
+            arrow.anchoredPosition = ToMap(player.position);
+            Vector3 f = player.forward;
+            var cam = player.GetComponentInChildren<Camera>();
+            if (cam != null) f = cam.transform.forward;
+            float yaw = Mathf.Atan2(f.x, f.z) * Mathf.Rad2Deg;
+            arrow.localRotation = Quaternion.Euler(0f, 0f, -yaw);
+        }
+    }
+
+    /// <summary>World position -> position inside the map image (anchored at its centre).</summary>
+    Vector2 ToMap(Vector3 world)
+    {
+        float w = mapRect.rect.width, h = mapRect.rect.height;
+        float u = (world.x - center.x) / size;
+        float v = (world.z - center.z) / size;
+        return new Vector2(Mathf.Clamp(u, -0.5f, 0.5f) * w, Mathf.Clamp(v, -0.5f, 0.5f) * h);
+    }
+
+    void Layout()
+    {
+        if (panel == null) return;
+        if (large)
+        {
+            panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(0.5f, 0.5f);
+            panel.anchoredPosition = Vector2.zero;
+            panel.sizeDelta = new Vector2(largeSize, largeSize);
+            hint.text = "M 關閉地圖";
+        }
+        else
+        {
+            panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1f, 0f);
+            panel.anchoredPosition = new Vector2(-30f, 50f);
+            panel.sizeDelta = new Vector2(smallSize, smallSize);
+            hint.text = "M 放大地圖";
+        }
+        // Text scales with the map so names stay readable in both sizes.
+        float s = large ? 1f : 0.6f;
+        foreach (var m in movers) m.rt.localScale = Vector3.one * s;
+        if (arrow != null) arrow.localScale = Vector3.one * (large ? 1f : 0.75f);
+    }
+
+    static RectTransform NewRect(string name, Transform parent)
+    {
+        var go = new GameObject(name, typeof(RectTransform));
+        go.transform.SetParent(parent, false);
+        return (RectTransform)go.transform;
+    }
+
+    Text NewText(string name, Transform parent, string text, int fontSize, TextAnchor align)
+    {
+        var rt = NewRect(name, parent);
+        var t = rt.gameObject.AddComponent<Text>();
+        t.font = font; t.fontSize = fontSize; t.alignment = align; t.text = text;
+        t.horizontalOverflow = HorizontalWrapMode.Overflow;
+        t.verticalOverflow = VerticalWrapMode.Overflow;
+        t.raycastTarget = false;
+        rt.gameObject.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.9f);
+        return t;
+    }
+}

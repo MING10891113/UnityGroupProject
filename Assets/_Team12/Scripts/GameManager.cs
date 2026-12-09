@@ -54,7 +54,9 @@ public class GameManager : MonoBehaviour
     public bool GasClosed { get; private set; }
     public int TotalCats { get; private set; }
     public int CatsRescued { get; private set; }
-    public int PeopleRemaining { get; private set; }
+    public int PeopleRemaining => CustomersRemaining + StaffRemaining;
+    public int CustomersRemaining { get; private set; }
+    public int StaffRemaining { get; private set; }
     public bool FireTooBig => fireManager != null && fireManager.BurningCount >= bigFireNodeCount;
     public bool CarryingCat => interaction != null && interaction.CarriedCat != null;
 
@@ -140,7 +142,7 @@ public class GameManager : MonoBehaviour
             interaction.ReleaseCarriedCat();
             cat.Rescue(exitPoint.position + Random.insideUnitSphere.WithY(0f) * 1.2f);
             CatsRescued++;
-            if (PeopleRemaining > 0) ShowNotice("貓咪安全了！但還有客人在店裡");
+            if (PeopleRemaining > 0) ShowNotice("貓咪安全了！但店裡還有人");
             else if (CatsRescued < TotalCats) ShowNotice($"救出 {CatsRescued} 隻貓咪，還有 {TotalCats - CatsRescued} 隻");
         }
 
@@ -150,7 +152,7 @@ public class GameManager : MonoBehaviour
             return;
         }
         if (atExit && CatsRescued >= TotalCats && PeopleRemaining > 0)
-            ShowNotice(AlarmRaised ? "還有客人在店裡，等他們離開" : "還有客人在店裡！先按下火災警報");
+            ShowNotice(AlarmRaised ? "店裡還有人，等他們離開" : "店裡還有人！先按下火災警報");
 
         UpdateObjective();
     }
@@ -190,8 +192,12 @@ public class GameManager : MonoBehaviour
 
         foreach (var cat in FindObjectsByType<CatAI>(FindObjectsSortMode.None)) cat.OnFireStarted();
         var npcs = FindObjectsByType<NPCEvacuate>(FindObjectsSortMode.None);
-        PeopleRemaining = npcs.Length;
-        foreach (var npc in npcs) npc.OnFireStarted();
+        CustomersRemaining = 0; StaffRemaining = 0;
+        foreach (var npc in npcs)
+        {
+            if (npc.isStaff) StaffRemaining++; else CustomersRemaining++;
+            npc.OnFireStarted();
+        }
         if (smokeLayer != null) smokeLayer.Begin();
         ShowNotice("失火了！");
         UpdateObjective();
@@ -221,10 +227,11 @@ public class GameManager : MonoBehaviour
         ShowNotice("已關閉瓦斯總開關");
     }
 
-    public void OnPersonEscaped()
+    public void OnPersonEscaped(bool isStaff = false)
     {
-        PeopleRemaining = Mathf.Max(0, PeopleRemaining - 1);
-        if (PeopleRemaining == 0) ShowNotice("所有客人都已離開");
+        if (isStaff) StaffRemaining = Mathf.Max(0, StaffRemaining - 1);
+        else CustomersRemaining = Mathf.Max(0, CustomersRemaining - 1);
+        if (PeopleRemaining == 0) ShowNotice("所有客人和員工都已離開");
     }
 
     /// <summary>Kept for older scene setups; picking up a cat is now tracked by InteractionController.</summary>
@@ -249,7 +256,7 @@ public class GameManager : MonoBehaviour
         if (!AlarmRaised) Objective = "失火了！先到櫃檯按下火災警報（E）";
         else if (CarryingCat) Objective = "抱著貓咪，從大門逃生";
         else if (CatsRescued < TotalCats) Objective = "找到躲起來的貓咪，一次抱一隻到大門";
-        else if (PeopleRemaining > 0) Objective = "等客人全部離開，再從大門逃生";
+        else if (PeopleRemaining > 0) Objective = "等客人和員工全部離開，再從大門逃生";
         else Objective = "從大門逃生！";
     }
 
