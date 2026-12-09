@@ -1,5 +1,27 @@
 [
   {
+    "id": "48218158773",
+    "branch": "feature/training-flow",
+    "actor": "MING10891113",
+    "sender": "MING10891113",
+    "before": "0000000000000000000000000000000000000000",
+    "after": "07fe4243c9d6c538307927016092347c56193471",
+    "created": true,
+    "forced": false,
+    "scope": "建立新分支：收錄 push payload 提供的提交（無 before 可比較）；不補登既有歷史。",
+    "workflow_created_at_taipei": "2026-12-09 11:05:13 +08:00",
+    "recorded_at_taipei": "2026-12-09 11:05:31 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48218158773",
+    "commits": [
+      {
+        "sha": "07fe4243c9d6c538307927016092347c56193471",
+        "message": "訓練流程：營業階段、警報、瓦斯、客人疏散、兩隻貓、濃煙蹲下、驚慌動作",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/48218158773.md"
+  },
+  {
     "id": "45767791985",
     "branch": "main",
     "actor": "ccalice07",
