@@ -34,6 +34,22 @@ public class EvacNavMesh : MonoBehaviour
         // Ignore anything that moves (player, NPCs, carried items): only the room itself matters.
         sources.RemoveAll(s => s.component != null && s.component.GetComponentInParent<Rigidbody>() != null);
 
+        // Furniture meshes that aren't marked Read/Write can't be read outside the editor (and
+        // log an error each time). Use their bounding box instead: good enough to walk around.
+        for (int i = 0; i < sources.Count; i++)
+        {
+            var s = sources[i];
+            if (s.shape == NavMeshBuildSourceShape.Mesh && s.sourceObject is Mesh mesh && !mesh.isReadable)
+            {
+                var b = mesh.bounds;
+                s.shape = NavMeshBuildSourceShape.Box;
+                s.size = b.size;
+                s.transform = s.transform * Matrix4x4.Translate(b.center);
+                s.sourceObject = null;
+                sources[i] = s;
+            }
+        }
+
         var settings = NavMesh.GetSettingsByID(0);
         settings.agentRadius = agentRadius;
         settings.agentHeight = agentHeight;
