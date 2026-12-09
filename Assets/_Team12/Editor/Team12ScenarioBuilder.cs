@@ -599,11 +599,16 @@ public static class Team12ScenarioBuilder
         var rs = counter.GetComponentsInChildren<Renderer>();
         Bounds b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
         Vector3 right = chefRot * Vector3.right;
-        Vector3 top = new Vector3(chefFeet.x, b.max.y, chefFeet.z) + fwd * 0.55f * k;
+        // Keep every prop inside the counter's top surface.
+        Vector3 top = new Vector3(b.center.x, b.max.y, b.center.z);
+        float halfW = Mathf.Abs(right.x) * b.extents.x + Mathf.Abs(right.z) * b.extents.z;
+        float halfD = Mathf.Abs(fwd.x) * b.extents.x + Mathf.Abs(fwd.z) * b.extents.z;
+        float size = Mathf.Min(halfW, halfD) * 2f;
 
-        Prop(counter.transform, PanPrefab, "FryingPan", top - right * 0.05f * k, chefRot, 0.32f * k);
-        Prop(counter.transform, PotPrefab, "CookingPot", top + right * 0.45f * k, chefRot, 0.28f * k);
-        Prop(counter.transform, KnifePrefab, "Knife", top - right * 0.45f * k, chefRot * Quaternion.Euler(0f, 90f, 0f), 0.25f * k);
+        Prop(counter.transform, PanPrefab, "FryingPan", top - fwd * halfD * 0.35f, chefRot, Mathf.Min(0.32f * k, size * 0.55f));
+        Prop(counter.transform, PotPrefab, "CookingPot", top + fwd * halfD * 0.35f + right * halfW * 0.4f, chefRot, Mathf.Min(0.28f * k, size * 0.45f));
+        Prop(counter.transform, KnifePrefab, "Knife", top + fwd * halfD * 0.3f - right * halfW * 0.5f,
+             chefRot * Quaternion.Euler(0f, 90f, 0f), Mathf.Min(0.25f * k, size * 0.45f));
     }
 
     static void Prop(Transform parent, string path, string name, Vector3 bottomCenter, Quaternion rot, float width)
