@@ -14,6 +14,9 @@ public class NPCEvacuate : MonoBehaviour
 {
     public enum NPCState { Normal, Panicking, Evacuating, Escaped }
 
+    [Tooltip("Restaurant staff (cook, coworker) rather than a customer. Only changes how the HUD counts them.")]
+    public bool isStaff;
+
     [Tooltip("Points to walk through, in order. The last one should be at the exit.")]
     public Transform[] route;
     public float walkSpeed = 2.2f;
@@ -95,7 +98,7 @@ public class NPCEvacuate : MonoBehaviour
     {
         State = NPCState.Escaped;
         MoveAmount = 0f;
-        if (GameManager.Instance != null) GameManager.Instance.OnPersonEscaped();
+        if (GameManager.Instance != null) GameManager.Instance.OnPersonEscaped(isStaff);
         gameObject.SetActive(false);
     }
 }

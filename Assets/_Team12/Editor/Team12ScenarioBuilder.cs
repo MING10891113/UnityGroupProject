@@ -25,6 +25,9 @@ public static class Team12ScenarioBuilder
     const string OvenPrefab = "Assets/TMI - Kitchen/Prefabs/oven_1.prefab";
     const string BotModel = "Assets/EEJANAI_Team/Commons/Model/EEJANAIbot.fbx";
     const string StandPrefab = "Assets/TMI - Kitchen/Prefabs/kitchen_stand.prefab";
+    const string PanPrefab = "Assets/TMI - Kitchen/Prefabs/frying_pan.prefab";
+    const string PotPrefab = "Assets/TMI - Kitchen/Prefabs/cooking_pot.prefab";
+    const string KnifePrefab = "Assets/TMI - Kitchen/Prefabs/knife.prefab";
     const string PlatePrefab = "Assets/TMI - Kitchen/Prefabs/plate.prefab";
     const string AnimDir = "Assets/EEJANAI_Team/CookingAnimations/Animations/Animator/";
 
@@ -32,7 +35,7 @@ public static class Team12ScenarioBuilder
     static readonly string[] PreservedGroups =
     {
         "FireNodes", "CatHideSpots", "NPCs", "Interactables", "ShiftTasks", "EvacRoute",
-        "ExitPoint", "FireExtinguisher", "Kitchen_Oven_FireOrigin", "Kitchen_ServingCounter",
+        "ExitPoint", "FireExtinguisher", "Kitchen_Oven_FireOrigin", "Kitchen_ServingCounter", "Kitchen_CookingCounter", "MapLabels",
     };
 
     [MenuItem("Tools/Team12/Setup Fire Scenario (current scene)")]
@@ -181,8 +184,24 @@ public static class Team12ScenarioBuilder
         // ---------- NPCs ----------
         var npcRoot = Child(root.transform, "NPCs");
         var npcs = new List<NPCEvacuate>();
-        npcs.Add(MakeNPC(npcRoot, "NPC_Coworker_Cooking", new Vector3(kitchen.max.x - 3f, kitchen.max.y, kitchen.center.z + 3f), "cook using pan.controller", -90f, k, log));
-        npcs.Add(MakeNPC(npcRoot, "NPC_Customer_Eating", new Vector3(seat.center.x - 4f, seat.max.y, seat.center.z), "eating food.controller", 0f, k, log));
+        // The cook, at a counter with a pan and a pot.
+        var chefPos = new Vector3(kitchen.max.x - 3f, floorY, kitchen.center.z + 3f);
+        var chef = MakeNPC(npcRoot, "NPC_Staff_Cook", chefPos, "cook using pan.controller", -90f, k, log);
+        if (chef != null) { chef.isStaff = true; npcs.Add(chef); }
+        MakeCookingCounter(root.transform, chefPos, Quaternion.Euler(0f, -90f, 0f), floorY, k);
+
+        // Five customers sitting in booths at different tables, eating / drinking.
+        string[] customerAnims = { "eating food.controller", "drinking.controller", "stir.controller", "eating food.controller", "drinking.controller" };
+        var seats = FindCustomerSeats(5, Top(seat), floorY, k);
+        if (seats.Count < 5) log.Add($"只找到 {seats.Count} 個適合的座位，客人人數 {seats.Count} 位");
+        for (int i = 0; i < seats.Count; i++)
+        {
+            var c = MakeNPC(npcRoot, $"NPC_Customer_{i + 1}", seats[i].position, customerAnims[i % customerAnims.Length],
+                            seats[i].rotation.eulerAngles.y, k, log);
+            if (c == null) continue;
+            c.gameObject.AddComponent<SitPose>();
+            npcs.Add(c);
+        }
 
         // ---------- Fire extinguisher (E pick up / Q drop / hold left click) ----------
         MakeExtinguisher(root.transform, new Vector3(pay.center.x, floorY + 0.35f * k, pay.center.z), k);
@@ -283,6 +302,39 @@ public static class Team12ScenarioBuilder
 
         // ---------- HUD ----------
         BuildHUD(root.transform, gm, interaction);
+
+        // ---------- Pocket map (M) ----------
+        var labels = Child(root.transform, "MapLabels");
+        Child(labels, "廚房").position = Top(kitchen);
+        Child(labels, "用餐區").position = Top(seat);
+        Child(labels, "VIP 區").position = new Vector3(vip.center.x, floorY, Mathf.Min(vip.center.z + 4f, kitchen.min.z - 2f));
+        Child(labels, "倉庫").position = Top(storage);
+        Child(labels, "廁所").position = Top(bath);
+        Child(labels, "櫃檯").position = Top(pay);
+        var hud = root.transform.Find("HUD");
+        if (hud != null)
+        {
+            var mapGO = new GameObject("MiniMap", typeof(RectTransform));
+            mapGO.transform.SetParent(hud, false);
+            var mrt = (RectTransform)mapGO.transform;
+            mrt.anchorMin = Vector2.zero; mrt.anchorMax = Vector2.one; mrt.offsetMin = mrt.offsetMax = Vector2.zero;
+            var map = mapGO.AddComponent<MiniMap>();
+            map.center = new Vector3(building.center.x, floorY, building.center.z);
+            map.size = Mathf.Max(building.size.x, building.size.z) + 6f;
+            map.floorY = floorY;
+            map.player = staff != null ? staff.transform : null;
+            map.labelRoot = labels;
+            string[,] pois =
+            {
+                { "ExitPoint", "出口" }, { "Interactables/FireAlarm", "警報器" }, { "Interactables/GasValve", "瓦斯開關" },
+                { "FireExtinguisher", "滅火器" }, { "Kitchen_ServingCounter", "出餐台" },
+            };
+            for (int i = 0; i < pois.GetLength(0); i++)
+            {
+                var t = root.transform.Find(pois[i, 0]);
+                if (t != null) { map.pointsOfInterest.Add(t); map.pointLabels.Add(pois[i, 1]); }
+            }
+        }
 
         int restored = RestorePoses(root.transform, saved);
         if (restored > 0) log.Add($"保留了 {restored} 個手動調整過的位置");
@@ -457,6 +509,119 @@ public static class Team12ScenarioBuilder
         node.visualEffect = vfx;
         fx.SetActive(false);
         return node;
+    }
+
+
+    // ---------- customers & cook ----------
+
+    /// <summary>Booth seats at different tables, spread over the dining areas. Returns where the
+    /// customer's feet go (just in front of the seat) and the rotation facing the table.</summary>
+    static List<Pose> FindCustomerSeats(int count, Vector3 diningCenter, float floorY, float k)
+    {
+        var booths = new List<Renderer>();
+        var tables = new List<Renderer>();
+        foreach (var go in SceneManagerRoots())
+            foreach (var r in go.GetComponentsInChildren<Renderer>())
+            {
+                string n = r.name.StartsWith("BoothsChairsTables_") ? r.name : NamedAncestor(r.transform);
+                if (n.StartsWith("BoothsChairsTables_SM_Booth")) booths.Add(r);
+                else if (n.StartsWith("BoothsChairsTables_SM_Table")) tables.Add(r);
+            }
+
+        // One candidate per table: the booth nearest to it.
+        var candidates = new List<(Pose pose, Renderer table)>();
+        var usedTables = new HashSet<Renderer>();
+        foreach (var b in booths)
+        {
+            Vector3 bc = b.bounds.center;
+            Renderer near = null; float nd = 2.6f * k;
+            foreach (var t in tables)
+            {
+                float d = Vector2.Distance(new Vector2(bc.x, bc.z), new Vector2(t.bounds.center.x, t.bounds.center.z));
+                if (d < nd) { nd = d; near = t; }
+            }
+            if (near == null) continue;
+            Vector3 dir = near.bounds.center - bc; dir.y = 0f;
+            if (dir.sqrMagnitude < 0.01f) continue;
+            dir.Normalize();
+            Vector3 ext = b.bounds.extents;
+            float halfDepth = Mathf.Abs(dir.x) * ext.x + Mathf.Abs(dir.z) * ext.z;
+            Vector3 feet = bc + dir * (halfDepth + 0.15f * k);
+            feet.y = floorY;
+            candidates.Add((new Pose(feet, Quaternion.LookRotation(dir)), near));
+        }
+
+        // Spread them out: start nearest the dining centre, then always take the one farthest
+        // from those already chosen, one customer per table.
+        var chosen = new List<Pose>();
+        candidates.Sort((a, c) => (a.pose.position - diningCenter).sqrMagnitude.CompareTo((c.pose.position - diningCenter).sqrMagnitude));
+        while (chosen.Count < count && candidates.Count > 0)
+        {
+            int pick = 0;
+            if (chosen.Count > 0)
+            {
+                float bestMin = -1f;
+                for (int i = 0; i < candidates.Count; i++)
+                {
+                    if (usedTables.Contains(candidates[i].table)) continue;
+                    float m = float.MaxValue;
+                    foreach (var p in chosen) m = Mathf.Min(m, (candidates[i].pose.position - p.position).sqrMagnitude);
+                    if (m > bestMin) { bestMin = m; pick = i; }
+                }
+                if (bestMin < 0f) break;
+            }
+            usedTables.Add(candidates[pick].table);
+            chosen.Add(candidates[pick].pose);
+            candidates.RemoveAt(pick);
+        }
+        return chosen;
+    }
+
+    /// <summary>Name of the top object of a prefab instance (e.g. "BoothsChairsTables_SM_Table (3)").</summary>
+    static string NamedAncestor(Transform t)
+    {
+        var root = PrefabUtility.GetNearestPrefabInstanceRoot(t.gameObject);
+        return root != null ? root.name : t.name;
+    }
+
+    /// <summary>A counter in front of the cook with a frying pan and a pot on it.</summary>
+    static void MakeCookingCounter(Transform root, Vector3 chefFeet, Quaternion chefRot, float floorY, float k)
+    {
+        var standAsset = AssetDatabase.LoadAssetAtPath<GameObject>(StandPrefab);
+        if (standAsset == null) return;
+        var counter = (GameObject)PrefabUtility.InstantiatePrefab(standAsset, root);
+        counter.name = "Kitchen_CookingCounter";
+        Vector3 fwd = chefRot * Vector3.forward;
+        counter.transform.SetPositionAndRotation(chefFeet + fwd * 0.75f * k, chefRot);
+        FitHeightOnFloor(counter, 0.9f * k, floorY);
+        Physics.SyncTransforms();
+
+        var rs = counter.GetComponentsInChildren<Renderer>();
+        Bounds b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
+        Vector3 right = chefRot * Vector3.right;
+        Vector3 top = new Vector3(chefFeet.x, b.max.y, chefFeet.z) + fwd * 0.55f * k;
+
+        Prop(counter.transform, PanPrefab, "FryingPan", top - right * 0.05f * k, chefRot, 0.32f * k);
+        Prop(counter.transform, PotPrefab, "CookingPot", top + right * 0.45f * k, chefRot, 0.28f * k);
+        Prop(counter.transform, KnifePrefab, "Knife", top - right * 0.45f * k, chefRot * Quaternion.Euler(0f, 90f, 0f), 0.25f * k);
+    }
+
+    static void Prop(Transform parent, string path, string name, Vector3 bottomCenter, Quaternion rot, float width)
+    {
+        var asset = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        if (asset == null) return;
+        var go = (GameObject)PrefabUtility.InstantiatePrefab(asset);
+        go.name = name;
+        go.transform.SetPositionAndRotation(bottomCenter, rot);
+        FitWidth(go, width);
+        var rs = go.GetComponentsInChildren<Renderer>();
+        if (rs.Length > 0)
+        {
+            Bounds b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
+            go.transform.position += Vector3.up * (bottomCenter.y - b.min.y);
+        }
+        foreach (var rb in go.GetComponentsInChildren<Rigidbody>()) Object.DestroyImmediate(rb);
+        go.transform.SetParent(parent, true);
     }
 
     static NPCEvacuate MakeNPC(Transform parent, string name, Vector3 pos, string controllerFile, float yaw, float npcScale, List<string> log)
