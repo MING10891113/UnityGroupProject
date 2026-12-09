@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -6,8 +7,8 @@ using UnityEngine;
 ///   Panicking: the fire has started; it freezes in place (PanicMotion adds the shaking).
 ///   Evacuating: the fire alarm was pressed; it walks along the evacuation route to the exit,
 ///               then leaves the scene and tells GameManager.
-/// No NavMesh needed: the route is a list of points (EvacRoute in the scene) that the
-/// layout team can move or add to so customers don't walk through walls.
+/// Path: EvacNavMesh (built automatically at start) finds a way around the walls to the exit.
+/// If that isn't available, it walks the hand-placed EvacRoute points instead.
 /// </summary>
 public class NPCEvacuate : MonoBehaviour
 {
@@ -47,17 +48,28 @@ public class NPCEvacuate : MonoBehaviour
 
     void BuildPath()
     {
+        routeIndex = 0;
+        var exit = GameManager.Instance != null ? GameManager.Instance.exitPoint : null;
+        Vector3? goal = exit != null ? exit.position
+                      : (route != null && route.Length > 0 && route[route.Length - 1] != null ? route[route.Length - 1].position : (Vector3?)null);
+
+        // 1) NavMesh path around the walls.
+        var nav = EvacNavMesh.Instance;
+        var corners = new List<Vector3>();
+        if (goal.HasValue && nav != null && nav.TryGetPath(transform.position, goal.Value, corners))
+        {
+            points = corners.ToArray();
+            return;
+        }
+
+        // 2) Hand-placed route.
         if (route != null && route.Length > 0)
         {
-            points = new Vector3[route.Length];
-            for (int i = 0; i < route.Length; i++)
-                points[i] = route[i] != null ? route[i].position : transform.position;
+            var list = new List<Vector3>();
+            foreach (var t in route) if (t != null) list.Add(t.position);
+            points = list.ToArray();
         }
-        else if (GameManager.Instance != null && GameManager.Instance.exitPoint != null)
-            points = new[] { GameManager.Instance.exitPoint.position };
-        else
-            points = new Vector3[0];
-        routeIndex = 0;
+        else points = goal.HasValue ? new[] { goal.Value } : new Vector3[0];
     }
 
     void Update()

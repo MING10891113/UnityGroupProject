@@ -58,7 +58,7 @@ public class SmokeLayer : MonoBehaviour
     {
         if (!Active) return;
         float t = Mathf.Clamp01((Time.time - startTime) / Mathf.Max(1f, sinkDuration));
-        CurrentY = Mathf.Lerp(ceilingY, lowestY, t * (2f - t)); // fast at first, then slows down
+        CurrentY = Mathf.Lerp(ceilingY, lowestY, t); // sinks at a steady rate
         if (sheet != null)
         {
             var p = sheet.transform.position; p.y = CurrentY; sheet.transform.position = p;

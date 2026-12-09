@@ -49,10 +49,19 @@ public class InteractionController : MonoBehaviour
         focused = null;
         if (eye == null) return;
 
-        if (Physics.Raycast(eye.transform.position, eye.transform.forward, out RaycastHit hit,
-                interactRange, interactMask, QueryTriggerInteraction.Collide))
+        // Nearest hit that isn't the player's own body (the camera sits above its collider).
+        var hits = Physics.RaycastAll(eye.transform.position, eye.transform.forward,
+                                      interactRange, interactMask, QueryTriggerInteraction.Collide);
+        float best = float.MaxValue;
+        Collider nearest = null;
+        foreach (var h in hits)
         {
-            var interactable = hit.collider.GetComponentInParent<IInteractable>();
+            if (h.collider.transform.IsChildOf(transform)) continue;
+            if (h.distance < best) { best = h.distance; nearest = h.collider; }
+        }
+        if (nearest != null)
+        {
+            var interactable = nearest.GetComponentInParent<IInteractable>();
             if (interactable != null && interactable.CanInteract(this))
                 focused = interactable;
         }
