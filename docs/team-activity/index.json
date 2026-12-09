@@ -1,5 +1,27 @@
 [
   {
+    "id": "48323417617",
+    "branch": "training-flow-v2",
+    "actor": "MING10891113",
+    "sender": "MING10891113",
+    "before": "0000000000000000000000000000000000000000",
+    "after": "59b62743f9e8a8dd57d8505504a08718a4210e37",
+    "created": true,
+    "forced": false,
+    "scope": "建立新分支：收錄 push payload 提供的提交（無 before 可比較）；不補登既有歷史。",
+    "workflow_created_at_taipei": "2026-12-09 22:24:19 +08:00",
+    "recorded_at_taipei": "2026-12-09 22:24:35 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48323417617",
+    "commits": [
+      {
+        "sha": "59b62743f9e8a8dd57d8505504a08718a4210e37",
+        "message": "docs: record team upload 48321443639",
+        "author_login": "github-actions[bot]"
+      }
+    ],
+    "detail": "pushes/48323417617.md"
+  },
+  {
     "id": "48321443639",
     "branch": "feature/training-flow",
     "actor": "MING10891113",
