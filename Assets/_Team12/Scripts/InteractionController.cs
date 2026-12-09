@@ -2,8 +2,10 @@ using UnityEngine;
 
 /// <summary>
 /// Matches the control scheme from the team's slide:
-/// E = pick up / interact, Q = drop held item, Left/Right click = use held item.
-/// Put this on the Player alongside FirstPersonController.
+/// E = pick up / interact, Q = drop held item (or put the cat down),
+/// Left/Right click = use held item.
+/// A cat needs both hands: picking one up drops whatever you were holding,
+/// and you carry one cat at a time.
 /// </summary>
 public class InteractionController : MonoBehaviour
 {
@@ -16,9 +18,10 @@ public class InteractionController : MonoBehaviour
     public LayerMask interactMask = ~0;
 
     public HoldableItem HeldItem { get; private set; }
+    public CatAI CarriedCat { get; private set; }
     IInteractable focused;
 
-    /// <summary>Current prompt text for UI (e.g. "Press E to pick up Fire Extinguisher"), or null.</summary>
+    /// <summary>Current prompt text for UI (e.g. "按 E 拾取 滅火器"), or null.</summary>
     public string CurrentPrompt => focused?.InteractionPrompt;
 
     void Update()
@@ -26,7 +29,11 @@ public class InteractionController : MonoBehaviour
         UpdateFocus();
 
         if (Input.GetKeyDown(KeyCode.E)) TryInteract();
-        if (Input.GetKeyDown(KeyCode.Q)) DropHeldItem();
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            if (CarriedCat != null) PutDownCat();
+            else DropHeldItem();
+        }
 
         if (HeldItem != null)
         {
@@ -54,12 +61,8 @@ public class InteractionController : MonoBehaviour
     void TryInteract()
     {
         if (focused == null) return;
-
-        // Allow finding the cat even while already holding an item.
-        if (HeldItem == null || focused is CatAI)
-        {
-            focused.Interact(this);
-        }
+        // Each IInteractable decides in CanInteract whether it needs free hands.
+        focused.Interact(this);
     }
 
     public void PickUp(HoldableItem item)
@@ -72,7 +75,33 @@ public class InteractionController : MonoBehaviour
     public void DropHeldItem()
     {
         if (HeldItem == null) return;
+        HeldItem.OnUseUp(this); // e.g. stop the extinguisher spray
         HeldItem.OnDropped();
         HeldItem = null;
+    }
+
+    /// <summary>Called by CatAI when the player picks it up.</summary>
+    public void BeginCarry(CatAI cat)
+    {
+        DropHeldItem(); // a scared cat needs both hands
+        CarriedCat = cat;
+    }
+
+    /// <summary>Called by GameManager when the cat is delivered to the exit.</summary>
+    public void ReleaseCarriedCat() => CarriedCat = null;
+
+    void PutDownCat()
+    {
+        var cat = CarriedCat;
+        CarriedCat = null;
+
+        Vector3 fwd = transform.forward; fwd.y = 0f;
+        if (fwd.sqrMagnitude < 0.001f) fwd = Vector3.forward;
+        Vector3 spot = transform.position + fwd.normalized * 0.8f;
+        // Find the floor under that spot.
+        if (Physics.Raycast(spot + Vector3.up * 1.5f, Vector3.down, out RaycastHit hit, 4f,
+                ~0, QueryTriggerInteraction.Ignore))
+            spot = hit.point;
+        cat.PutDown(spot);
     }
 }

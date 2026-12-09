@@ -1,103 +1,256 @@
 using UnityEngine;
 
 /// <summary>
-/// Scenario flow: work normally -> fire starts -> find the hidden cat -> reach the exit.
-/// Lose if the timer runs out or you stand in fire for too long.
+/// Scenario flow:
+///   Shift (normal work: 2 tasks or 60 s) -> Fire (alarm, gas, extinguisher, evacuation,
+///   find both cats) -> Won / Lost.
+/// Win: every cat has been carried to the exit, every customer has left, and the player
+/// is standing at the exit. Lose: the timer runs out, or heat / smoke exposure fills up.
 /// </summary>
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
     public enum GameState { Playing, Won, Lost }
+    public enum Phase { Shift, Fire }
+
     public GameState State { get; private set; } = GameState.Playing;
+    public Phase CurrentPhase { get; private set; } = Phase.Shift;
 
     [Header("Refs")]
     public FireManager fireManager;
     public Transform player;
     public Transform exitPoint;
     public float exitRadius = 2.5f;
+    public SmokeLayer smokeLayer;
+
+    [Header("Shift (before the fire)")]
+    public bool useShiftPhase = true;
+    public int shiftTasksRequired = 2;
+    public float shiftMaxDuration = 60f; // the fire starts after this even if tasks aren't done
 
     [Header("Rules")]
-    public float timeLimit = 150f;     // seconds after the fire starts
-    public float maxHeatExposure = 3f; // seconds you can stand inside a fire's danger radius
+    public float timeLimit = 150f;       // seconds after the fire starts
+    public float maxHeatExposure = 3f;   // seconds you can stand inside a fire's danger radius
+    public float smokeHeatRate = 0.35f;  // heat per second while your head is inside the smoke layer
+    public int bigFireNodeCount = 3;     // from this many burning nodes on, tell the player to stop fighting the fire
     public bool lockCursor = true;
 
-    public bool FireStarted { get; private set; }
-    public bool CatFound { get; private set; }
+    [Header("Performance")]
+    public int targetFrameRate = 60;     // caps FPS: less GPU load, heat and coil whine
+
+    // ---- state read by the HUD ----
+    public bool FireStarted => CurrentPhase == Phase.Fire;
     public float TimeRemaining => Mathf.Max(0f, timeLimit - timer);
     public float HeatExposure01 => Mathf.Clamp01(heat / maxHeatExposure);
+    public bool InSmoke { get; private set; }
+    public bool InFireRadius { get; private set; }
     public string Objective { get; private set; } = "";
     public string EndMessage { get; private set; } = "";
 
+    public int ShiftTasksDone { get; private set; }
+    public float ShiftTimeRemaining => Mathf.Max(0f, shiftMaxDuration - shiftTimer);
+    public bool AlarmRaised { get; private set; }
+    public bool GasClosed { get; private set; }
+    public int TotalCats { get; private set; }
+    public int CatsRescued { get; private set; }
+    public int PeopleRemaining { get; private set; }
+    public bool FireTooBig => fireManager != null && fireManager.BurningCount >= bigFireNodeCount;
+    public bool CarryingCat => interaction != null && interaction.CarriedCat != null;
+
+    /// <summary>Short HUD message (e.g. "還有客人在店裡"), cleared after a few seconds.</summary>
+    public string Notice => Time.time < noticeUntil ? notice : "";
+
     float timer;
+    float shiftTimer;
     float heat;
     FireNode[] nodes;
-
-    [Header("Performance")]
-    public int targetFrameRate = 60; // caps FPS: less GPU load, heat and coil whine
+    InteractionController interaction;
+    Transform eye;
+    string notice;
+    float noticeUntil;
 
     void Awake()
     {
         Instance = this;
         QualitySettings.vSyncCount = 0;          // targetFrameRate only applies with VSync off
         Application.targetFrameRate = targetFrameRate;
+
+        // The shift phase decides when the fire starts, not FireManager's own timer.
+        if (useShiftPhase && fireManager != null) fireManager.autoStart = false;
     }
 
     void Start()
     {
         nodes = FindObjectsByType<FireNode>(FindObjectsSortMode.None);
+        TotalCats = FindObjectsByType<CatAI>(FindObjectsSortMode.None).Length;
 
-        // Smooth camera: physics runs at 50 Hz, rendering at 60 FPS -> without
-        // interpolation the Rigidbody-driven player visibly stutters.
-        if (player != null && player.TryGetComponent<Rigidbody>(out var rb))
-            rb.interpolation = RigidbodyInterpolation.Interpolate;
+        if (player != null)
+        {
+            interaction = player.GetComponentInChildren<InteractionController>();
+            // Smooth camera: physics runs at 50 Hz, rendering at 60 FPS -> without
+            // interpolation the Rigidbody-driven player visibly stutters.
+            if (player.TryGetComponent<Rigidbody>(out var rb))
+                rb.interpolation = RigidbodyInterpolation.Interpolate;
+        }
+        if (interaction != null && interaction.eye != null) eye = interaction.eye.transform;
+        else if (player != null)
+        {
+            var cam = player.GetComponentInChildren<Camera>();
+            if (cam != null) eye = cam.transform;
+        }
+
         if (fireManager != null) fireManager.OnFireStarted += HandleFireStarted;
-        Objective = "營業中：熟悉餐廳環境";
         if (lockCursor) { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
+        UpdateObjective();
     }
 
     void Update()
     {
-        if (State != GameState.Playing || !FireStarted) return;
+        if (State != GameState.Playing) return;
+
+        if (CurrentPhase == Phase.Shift)
+        {
+            if (useShiftPhase)
+            {
+                shiftTimer += Time.deltaTime;
+                if (ShiftTasksDone >= shiftTasksRequired || shiftTimer >= shiftMaxDuration)
+                    StartFireNow();
+            }
+            UpdateObjective();
+            return;
+        }
 
         timer += Time.deltaTime;
         if (timer >= timeLimit) { End(false, "時間到，火勢已無法控制"); return; }
 
-        // Heat damage when standing too close to burning fire.
-        bool inFire = false;
+        UpdateHeat();
+        if (heat >= maxHeatExposure)
+        {
+            End(false, InSmoke && !InFireRadius ? "吸入過多濃煙，訓練失敗" : "被火焰灼傷，訓練失敗");
+            return;
+        }
+
+        bool atExit = player != null && exitPoint != null &&
+                      Vector3.Distance(Flat(player.position), Flat(exitPoint.position)) <= exitRadius;
+
+        if (atExit && interaction != null && interaction.CarriedCat != null)
+        {
+            var cat = interaction.CarriedCat;
+            interaction.ReleaseCarriedCat();
+            cat.Rescue(exitPoint.position + Random.insideUnitSphere.WithY(0f) * 1.2f);
+            CatsRescued++;
+            if (PeopleRemaining > 0) ShowNotice("貓咪安全了！但還有客人在店裡");
+            else if (CatsRescued < TotalCats) ShowNotice($"救出 {CatsRescued} 隻貓咪，還有 {TotalCats - CatsRescued} 隻");
+        }
+
+        if (atExit && CatsRescued >= TotalCats && PeopleRemaining <= 0)
+        {
+            End(true, TotalCats > 1 ? $"成功帶著 {TotalCats} 隻貓咪逃出！" : "成功帶著貓咪逃出！");
+            return;
+        }
+        if (atExit && CatsRescued >= TotalCats && PeopleRemaining > 0)
+            ShowNotice(AlarmRaised ? "還有客人在店裡，等他們離開" : "還有客人在店裡！先按下火災警報");
+
+        UpdateObjective();
+    }
+
+    void UpdateHeat()
+    {
+        InFireRadius = false;
         if (player != null)
         {
             foreach (var n in nodes)
             {
                 if (n.CurrentState == FireNode.State.Burning &&
                     Vector3.Distance(Flat(player.position), Flat(n.transform.position)) < n.dangerRadius)
-                { inFire = true; break; }
+                { InFireRadius = true; break; }
             }
         }
-        heat = Mathf.Max(0f, heat + (inFire ? Time.deltaTime : -Time.deltaTime * 0.5f));
-        if (heat >= maxHeatExposure) { End(false, "被火焰灼傷，訓練失敗"); return; }
+        InSmoke = smokeLayer != null && eye != null && smokeLayer.IsInSmoke(eye.position.y);
 
-        if (CatFound && player != null && exitPoint != null &&
-            Vector3.Distance(Flat(player.position), Flat(exitPoint.position)) <= exitRadius)
-        {
-            End(true, "成功帶著貓咪逃出！");
-        }
+        float rate = 0f;
+        if (InFireRadius) rate += 1f;
+        if (InSmoke) rate += smokeHeatRate;
+        heat = rate > 0f ? heat + rate * Time.deltaTime : Mathf.Max(0f, heat - Time.deltaTime * 0.5f);
     }
 
     static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0f, v.z);
 
-    void HandleFireStarted()
+    void StartFireNow()
     {
-        FireStarted = true;
-        Objective = "失火了！貓咪不見了，找到牠再從大門逃生";
-        foreach (var cat in FindObjectsByType<CatAI>(FindObjectsSortMode.None)) cat.OnFireStarted();
-        foreach (var npc in FindObjectsByType<NPCEvacuate>(FindObjectsSortMode.None)) npc.OnFireStarted();
+        if (fireManager != null) fireManager.StartFire(); // raises OnFireStarted -> HandleFireStarted
+        else HandleFireStarted();
     }
 
-    public void OnCatFound()
+    void HandleFireStarted()
     {
-        CatFound = true;
-        Objective = "已抱起貓咪！快從大門逃生";
+        if (CurrentPhase == Phase.Fire) return;
+        CurrentPhase = Phase.Fire;
+
+        foreach (var cat in FindObjectsByType<CatAI>(FindObjectsSortMode.None)) cat.OnFireStarted();
+        var npcs = FindObjectsByType<NPCEvacuate>(FindObjectsSortMode.None);
+        PeopleRemaining = npcs.Length;
+        foreach (var npc in npcs) npc.OnFireStarted();
+        if (smokeLayer != null) smokeLayer.Begin();
+        ShowNotice("失火了！");
+        UpdateObjective();
+    }
+
+    // ---------------- called by scene objects ----------------
+
+    public void OnShiftTaskDone()
+    {
+        if (CurrentPhase != Phase.Shift) return;
+        ShiftTasksDone++;
+        ShowNotice($"完成工作 {ShiftTasksDone}/{shiftTasksRequired}");
+    }
+
+    public void OnAlarmRaised()
+    {
+        if (AlarmRaised) return;
+        AlarmRaised = true;
+        foreach (var npc in FindObjectsByType<NPCEvacuate>(FindObjectsSortMode.None)) npc.OnAlarm();
+        ShowNotice("已按下火災警報，客人開始疏散");
+    }
+
+    public void OnGasClosed()
+    {
+        if (GasClosed) return;
+        GasClosed = true;
+        ShowNotice("已關閉瓦斯總開關");
+    }
+
+    public void OnPersonEscaped()
+    {
+        PeopleRemaining = Mathf.Max(0, PeopleRemaining - 1);
+        if (PeopleRemaining == 0) ShowNotice("所有客人都已離開");
+    }
+
+    /// <summary>Kept for older scene setups; picking up a cat is now tracked by InteractionController.</summary>
+    public void OnCatFound() { }
+
+    public void ShowNotice(string msg, float seconds = 3f)
+    {
+        notice = msg;
+        noticeUntil = Time.time + seconds;
+    }
+
+    void UpdateObjective()
+    {
+        if (CurrentPhase == Phase.Shift)
+        {
+            Objective = useShiftPhase
+                ? "營業中：把廚房的餐點送到用餐區、把 VIP 區的空盤收回廚房（綠色標記）"
+                : "營業中：熟悉餐廳環境";
+            return;
+        }
+
+        if (!AlarmRaised) Objective = "失火了！先到櫃檯按下火災警報（E）";
+        else if (CarryingCat) Objective = "抱著貓咪，從大門逃生";
+        else if (CatsRescued < TotalCats) Objective = "找到躲起來的貓咪，一次抱一隻到大門";
+        else if (PeopleRemaining > 0) Objective = "等客人全部離開，再從大門逃生";
+        else Objective = "從大門逃生！";
     }
 
     void End(bool won, string msg)
@@ -106,4 +259,9 @@ public class GameManager : MonoBehaviour
         EndMessage = msg;
         if (lockCursor) { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
     }
+}
+
+static class Team12VectorExt
+{
+    public static Vector3 WithY(this Vector3 v, float y) => new Vector3(v.x, y, v.z);
 }
