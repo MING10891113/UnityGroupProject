@@ -1,5 +1,27 @@
 [
   {
+    "id": "48222440947",
+    "branch": "feature/training-flow",
+    "actor": "MING10891113",
+    "sender": "MING10891113",
+    "before": "c1e4f43ee3e36491e379f66a75390c0be9556fc9",
+    "after": "fbe64c0aa575a766abe40d23c1146b6b7571cf9f",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-09 11:38:44 +08:00",
+    "recorded_at_taipei": "2026-12-09 11:39:02 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48222440947",
+    "commits": [
+      {
+        "sha": "fbe64c0aa575a766abe40d23c1146b6b7571cf9f",
+        "message": "修正轉動視角抖動：PlayerMovement 改用不衝突的轉向方式",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/48222440947.md"
+  },
+  {
     "id": "48221444197",
     "branch": "feature/training-flow",
     "actor": "MING10891113",
