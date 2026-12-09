@@ -20,12 +20,17 @@ public class HoldableItem : MonoBehaviour, IInteractable
 
     public string InteractionPrompt => $"按 E 拾取 {itemName}";
 
-    public bool CanInteract(InteractionController interactor) => interactor.HeldItem == null;
+    /// <summary>True while it is in the player's hand.</summary>
+    public bool IsHeld { get; private set; }
+
+    public bool CanInteract(InteractionController interactor) =>
+        interactor.HeldItem == null && interactor.CarriedCat == null;
 
     public void Interact(InteractionController interactor) => interactor.PickUp(this);
 
     public void OnPickedUp(Transform holdPoint)
     {
+        IsHeld = true;
         transform.SetParent(holdPoint, false);
         transform.localPosition = Vector3.zero;
         transform.localRotation = Quaternion.identity;
@@ -35,6 +40,7 @@ public class HoldableItem : MonoBehaviour, IInteractable
 
     public void OnDropped()
     {
+        IsHeld = false;
         transform.SetParent(null);
         if (rb != null) rb.isKinematic = false;
         if (col != null) col.enabled = true;
