@@ -24,6 +24,7 @@ public static class Team12ScenarioBuilder
     const string SmokePrefab = "Assets/msVFX_Free Smoke Effects Pack/Prefabs/msVFX_Stylized Smoke 1.prefab";
     const string OvenPrefab = "Assets/TMI - Kitchen/Prefabs/oven_1.prefab";
     const string BotModel = "Assets/EEJANAI_Team/Commons/Model/EEJANAIbot.fbx";
+    const string StandPrefab = "Assets/TMI - Kitchen/Prefabs/kitchen_stand.prefab";
     const string PlatePrefab = "Assets/TMI - Kitchen/Prefabs/plate.prefab";
     const string AnimDir = "Assets/EEJANAI_Team/CookingAnimations/Animations/Animator/";
 
@@ -31,7 +32,7 @@ public static class Team12ScenarioBuilder
     static readonly string[] PreservedGroups =
     {
         "FireNodes", "CatHideSpots", "NPCs", "Interactables", "ShiftTasks", "EvacRoute",
-        "ExitPoint", "FireExtinguisher", "Kitchen_Oven_FireOrigin",
+        "ExitPoint", "FireExtinguisher", "Kitchen_Oven_FireOrigin", "Kitchen_ServingCounter",
     };
 
     [MenuItem("Tools/Team12/Setup Fire Scenario (current scene)")]
@@ -95,15 +96,39 @@ public static class Team12ScenarioBuilder
             EditorUtility.SetDirty(interaction);
         }
 
+        // ---------- Scale of the scene ----------
+        // The restaurant isn't built at real-world size, so measure the player's eye height and
+        // size everything (equipment height, zones, smoke, crouch) relative to it.
+        float floorY = pay.max.y;
+        float eyeH = 1.6f;
+        Camera playerCam = staff != null ? staff.GetComponentInChildren<Camera>() : null;
+        Physics.SyncTransforms();
+        if (playerCam != null)
+        {
+            eyeH = playerCam.transform.position.y - floorY;
+            float nearest = float.MaxValue;
+            foreach (var h in Physics.RaycastAll(playerCam.transform.position, Vector3.down, 10f, ~0, QueryTriggerInteraction.Ignore))
+                if (!h.transform.IsChildOf(staff.transform) && h.distance < nearest)
+                { nearest = h.distance; eyeH = h.distance; floorY = h.point.y; }
+            // In edit mode the player may be floating above the floor (it drops when Play starts),
+            // so measure the eye from the bottom of the player's collider instead.
+            var staffCol = staff.GetComponent<Collider>();
+            if (staffCol != null) eyeH = playerCam.transform.position.y - staffCol.bounds.min.y;
+            eyeH = Mathf.Clamp(eyeH, 1f, 5f);
+        }
+        float k = eyeH / 1.6f; // 1 = real-world size
+        log.Add($"玩家眼睛高度 {eyeH:0.00} m（場景比例約 {k:0.0} 倍）");
+        if (interaction != null) { interaction.interactRange = 2.2f * k; EditorUtility.SetDirty(interaction); }
+
         // ---------- Fire ----------
         var flameMat = GetFlameMaterial();
         var fireRoot = Child(root.transform, "FireNodes");
 
         Vector3 kc = Top(kitchen);
-        var n1 = MakeFireNode(fireRoot, "Fire_1_KitchenStove", kc, flameMat);
-        var n2 = MakeFireNode(fireRoot, "Fire_2_KitchenWest", new Vector3(kitchen.min.x + 2.5f, kc.y, kitchen.center.z), flameMat);
-        var n3 = MakeFireNode(fireRoot, "Fire_3_SeatCorner", new Vector3(seat.max.x - 3f, Top(seat).y, seat.max.z - 3f), flameMat);
-        var n4 = MakeFireNode(fireRoot, "Fire_4_VIPNorth", new Vector3(vip.center.x, Top(vip).y, vip.max.z - 3f), flameMat);
+        var n1 = MakeFireNode(fireRoot, "Fire_1_KitchenStove", kc, flameMat, k);
+        var n2 = MakeFireNode(fireRoot, "Fire_2_KitchenWest", new Vector3(kitchen.min.x + 2.5f, kc.y, kitchen.center.z), flameMat, k);
+        var n3 = MakeFireNode(fireRoot, "Fire_3_SeatCorner", new Vector3(seat.max.x - 3f, Top(seat).y, seat.max.z - 3f), flameMat, k);
+        var n4 = MakeFireNode(fireRoot, "Fire_4_VIPNorth", new Vector3(vip.center.x, Top(vip).y, vip.max.z - 3f), flameMat, k);
         n1.connectedNodes.Add(n2); n1.connectedNodes.Add(n4);
         n2.connectedNodes.Add(n3);
         n2.spreadDelay = 20f;
@@ -116,7 +141,7 @@ public static class Team12ScenarioBuilder
             var oven = (GameObject)PrefabUtility.InstantiatePrefab(ovenAsset, root.transform);
             oven.name = "Kitchen_Oven_FireOrigin";
             oven.transform.position = kc + Vector3.back * 1.2f;
-            FitHeightOnFloor(oven, 0.95f, kc.y);
+            FitHeightOnFloor(oven, 0.95f * k, kc.y);
         }
 
         var fireManagerGO = Child(root.transform, "FireManager").gameObject;
@@ -130,12 +155,15 @@ public static class Team12ScenarioBuilder
 
         // ---------- Cats (two of them; each hides in a different spot) ----------
         var hideRoot = Child(root.transform, "CatHideSpots");
+        // Preferred corners (from the current restaurant layout); the search moves each one to the
+        // nearest open bit of floor big enough for a cat. Drag them in the scene to change.
+        float catH = 1.4f * k * 0.6f, catR = 0.35f * k;
         var hideSpots = new[]
         {
-            HideSpot(hideRoot, "HideSpot_Bathroom", new Vector3(bath.center.x + 2f, bath.max.y, bath.center.z + 2f)),
-            HideSpot(hideRoot, "HideSpot_Storage",  new Vector3(storage.center.x, storage.max.y, storage.center.z)),
-            HideSpot(hideRoot, "HideSpot_VIPCorner", new Vector3(vip.min.x + 2f, vip.max.y, vip.min.z + 2f)),
-            HideSpot(hideRoot, "HideSpot_SeatCorner", new Vector3(seat.min.x + 2f, seat.max.y, seat.min.z + 2f)),
+            HideSpot(hideRoot, "HideSpot_Bathroom",   FindFreeFloor(bath,    new Vector3(-16.5f, 0f, -33.5f), floorY, catR, catH, root.transform)),
+            HideSpot(hideRoot, "HideSpot_Storage",    FindFreeFloor(storage, new Vector3(-24.5f, 0f, 23f),    floorY, catR, catH, root.transform)),
+            HideSpot(hideRoot, "HideSpot_VIPCorner",  FindFreeFloor(vip,     new Vector3(35f, 0f, -9f),       floorY, catR, catH, root.transform)),
+            HideSpot(hideRoot, "HideSpot_SeatCorner", FindFreeFloor(seat,    new Vector3(-17f, 0f, -10.5f),   floorY, catR, catH, root.transform)),
         };
         var cats = FindCats();
         if (cats.Count == 0) log.Add("找不到貓咪（cat_5 / cat_5 (1)）");
@@ -153,11 +181,11 @@ public static class Team12ScenarioBuilder
         // ---------- NPCs ----------
         var npcRoot = Child(root.transform, "NPCs");
         var npcs = new List<NPCEvacuate>();
-        npcs.Add(MakeNPC(npcRoot, "NPC_Coworker_Cooking", new Vector3(kitchen.max.x - 3f, kitchen.max.y, kitchen.center.z + 3f), "cook using pan.controller", -90f, log));
-        npcs.Add(MakeNPC(npcRoot, "NPC_Customer_Eating", new Vector3(seat.center.x - 4f, seat.max.y, seat.center.z), "eating food.controller", 0f, log));
+        npcs.Add(MakeNPC(npcRoot, "NPC_Coworker_Cooking", new Vector3(kitchen.max.x - 3f, kitchen.max.y, kitchen.center.z + 3f), "cook using pan.controller", -90f, k, log));
+        npcs.Add(MakeNPC(npcRoot, "NPC_Customer_Eating", new Vector3(seat.center.x - 4f, seat.max.y, seat.center.z), "eating food.controller", 0f, k, log));
 
         // ---------- Fire extinguisher (E pick up / Q drop / hold left click) ----------
-        MakeExtinguisher(root.transform, new Vector3(pay.center.x, pay.max.y + 0.35f, pay.center.z));
+        MakeExtinguisher(root.transform, new Vector3(pay.center.x, floorY + 0.35f * k, pay.center.z), k);
 
         // ---------- Exit ----------
         var exit = Child(root.transform, "ExitPoint");
@@ -187,34 +215,52 @@ public static class Team12ScenarioBuilder
         // ---------- Alarm (counter wall) + gas valve (kitchen wall) ----------
         Physics.SyncTransforms();
         var interRoot = Child(root.transform, "Interactables");
-        MakeFireAlarm(interRoot, root.transform, Top(pay), pay.max.y, log);
-        MakeGasValve(interRoot, root.transform, kc + Vector3.right * 1.5f, kitchen.max.y, log);
+        MakeFireAlarm(interRoot, root.transform, Top(pay), floorY, eyeH * 0.85f, k, log);
+        MakeGasValve(interRoot, root.transform, kc + Vector3.right * 1.5f, floorY, eyeH * 0.75f, k, log);
 
         // ---------- Shift tasks: serve food, clear a table ----------
         var taskRoot = Child(root.transform, "ShiftTasks");
-        var food = MakePlate(taskRoot, "FoodPlate", kc + Vector3.right * 2.5f + Vector3.up * 1.2f, "餐點", true);
-        var dirty = MakePlate(taskRoot, "DirtyPlate", Top(vip) + Vector3.up * 1.2f, "空盤", false);
-        MakeTaskZone(taskRoot, "Task_ServeFood", Top(seat), "端菜", food);
-        MakeTaskZone(taskRoot, "Task_ClearTable", kc + new Vector3(2.5f, 0f, -2f), "收桌", dirty);
+        // The kitchen has no counter yet: add a serving counter (出餐台) near the kitchen's dining side.
+        Vector3 counterPos = new Vector3(26f, floorY, 15f);
+        var standAsset = AssetDatabase.LoadAssetAtPath<GameObject>(StandPrefab);
+        if (standAsset != null)
+        {
+            var stand = (GameObject)PrefabUtility.InstantiatePrefab(standAsset, root.transform);
+            stand.name = "Kitchen_ServingCounter";
+            stand.transform.position = counterPos;
+            FitHeightOnFloor(stand, 0.9f * k, floorY);
+            var saved0 = saved.TryGetValue("Kitchen_ServingCounter", out var sp) ? sp : (Pose?)null;
+            if (saved0.HasValue) stand.transform.SetPositionAndRotation(saved0.Value.position, saved0.Value.rotation);
+            Physics.SyncTransforms();
+            counterPos = stand.transform.position;
+        }
+        Vector3 foodSpot = FindTableTop(kitchen, counterPos, floorY, k, root.transform, log, "廚房出餐台", true);
+        Vector3 dirtySpot = FindTableTop(vip, new Vector3(31.5f, 0f, -1f), floorY, k, root.transform, log, "VIP 區桌子");
+        Vector3 serveSpot = FindTableTop(seat, Top(seat), floorY, k, root.transform, log, "用餐區桌子");
+        var food = MakePlate(taskRoot, "FoodPlate", foodSpot + Vector3.up * 0.05f, "餐點", true, k);
+        var dirty = MakePlate(taskRoot, "DirtyPlate", dirtySpot + Vector3.up * 0.05f, "空盤", false, k);
+        MakeTaskZone(taskRoot, "Task_ServeFood", new Vector3(serveSpot.x, floorY, serveSpot.z), "端菜", food, k);
+        MakeTaskZone(taskRoot, "Task_ClearTable", new Vector3(foodSpot.x, floorY, foodSpot.z), "收桌", dirty, k);
 
         // ---------- Smoke layer ----------
-        float floorY = pay.max.y;
-        float eyeH = 1.6f;
-        Camera playerCam = staff != null ? staff.GetComponentInChildren<Camera>() : null;
-        if (playerCam != null && Physics.Raycast(playerCam.transform.position, Vector3.down, out RaycastHit floorHit, 5f,
-                ~0, QueryTriggerInteraction.Ignore) && !floorHit.transform.IsChildOf(staff.transform))
-            eyeH = Mathf.Clamp(playerCam.transform.position.y - floorHit.point.y, 1f, 2.2f);
-        else if (playerCam != null)
-            eyeH = Mathf.Clamp(playerCam.transform.position.y - floorY, 1f, 2.2f);
-
-        float ceilingY = floorY + 3f;
-        Vector3 probe = Top(seat) + Vector3.up * 0.5f;
-        if (Physics.Raycast(probe, Vector3.up, out RaycastHit ceilHit, 10f, ~0, QueryTriggerInteraction.Ignore))
-            ceilingY = ceilHit.point.y;
+        float ceilingY = floorY + eyeH * 1.4f; // no ceiling in the scene: start a bit above head height
 
         Bounds building = kitchen;
         foreach (var z in new[] { seat, vip, storage, bath, pay }) building.Encapsulate(z);
         var smoke = MakeSmokeLayer(root.transform, building, ceilingY - 0.15f, floorY + eyeH * 0.8f, playerCam);
+        smoke.sinkDuration = 140f;
+
+        // ---------- Walkable map for evacuating customers ----------
+        var navGO = Child(root.transform, "EvacNavMesh").gameObject;
+        var nav = navGO.AddComponent<EvacNavMesh>();
+        var navArea = building;
+        navArea.SetMinMax(new Vector3(building.min.x - 3f, floorY - 1f, building.min.z - 3f),
+                          new Vector3(building.max.x + 3f, floorY + eyeH * 1.5f, building.max.z + 3f));
+        nav.area = navArea;
+        nav.agentRadius = 0.3f * k;
+        nav.agentHeight = 1.7f * k;
+        nav.agentClimb = 0.3f * k;
+        foreach (var npc in npcs) if (npc != null) npc.walkSpeed = 1.6f * k;
 
         // ---------- Crouch (C) ----------
         if (staff != null)
@@ -222,7 +268,7 @@ public static class Team12ScenarioBuilder
             var crouch = staff.GetComponent<PlayerCrouch>();
             if (crouch == null) crouch = Undo.AddComponent<PlayerCrouch>(staff);
             crouch.cameraTransform = playerCam != null ? playerCam.transform : null;
-            crouch.cameraDrop = Mathf.Clamp(eyeH * 0.45f, 0.4f, 0.9f);
+            crouch.cameraDrop = Mathf.Clamp(eyeH * 0.45f, 0.4f, 2.5f);
             EditorUtility.SetDirty(crouch);
         }
 
@@ -231,6 +277,7 @@ public static class Team12ScenarioBuilder
         gm.fireManager = fm;
         gm.player = staff != null ? staff.transform : null;
         gm.exitPoint = exit;
+        gm.exitRadius = 2.5f * k;
         gm.smokeLayer = smoke;
         gm.useShiftPhase = true;
 
@@ -272,6 +319,17 @@ public static class Team12ScenarioBuilder
         go.transform.position += Vector3.up * (floorY - b.min.y);
     }
 
+    /// <summary>Uniformly rescales an object so its widest horizontal size is `width` metres.</summary>
+    static void FitWidth(GameObject go, float width)
+    {
+        var rs = go.GetComponentsInChildren<Renderer>();
+        if (rs.Length == 0) return;
+        Bounds b = rs[0].bounds;
+        foreach (var r in rs) b.Encapsulate(r.bounds);
+        float w = Mathf.Max(b.size.x, b.size.z);
+        if (w > 0.0001f) go.transform.localScale *= width / w;
+    }
+
     static Vector3 Top(Bounds b) => new Vector3(b.center.x, b.max.y, b.center.z);
 
     static Transform Child(Transform parent, string name)
@@ -306,16 +364,17 @@ public static class Team12ScenarioBuilder
         return mat;
     }
 
-    static FireNode MakeFireNode(Transform parent, string name, Vector3 pos, Material flameMat)
+    static FireNode MakeFireNode(Transform parent, string name, Vector3 pos, Material flameMat, float k)
     {
         var go = Child(parent, name).gameObject;
         go.transform.position = pos;
         var node = go.AddComponent<FireNode>();
         node.spreadDelay = 25f;
-        node.dangerRadius = 1.8f;
+        node.dangerRadius = 1.8f * k;
         node.maxHeat = 1f;
 
         var fx = Child(go.transform, "VisualEffect").gameObject;
+        fx.transform.localScale = Vector3.one * k; // the restaurant is bigger than real size
 
         // --- flame (Shuriken, small budget) ---
         var flameGO = Child(fx.transform, "Flame").gameObject;
@@ -332,6 +391,7 @@ public static class Team12ScenarioBuilder
         main.startColor = new ParticleSystem.MinMaxGradient(new Color(1f, 0.85f, 0.4f), new Color(1f, 0.45f, 0.1f));
         main.maxParticles = 40;
         main.simulationSpace = ParticleSystemSimulationSpace.World;
+        main.scalingMode = ParticleSystemScalingMode.Hierarchy;
         main.playOnAwake = true;
 
         var em = ps.emission; em.rateOverTime = 35f;
@@ -368,6 +428,7 @@ public static class Team12ScenarioBuilder
                 sm.loop = true;
                 sm.duration = 1.5f;
                 sm.maxParticles = 15;
+                sm.scalingMode = ParticleSystemScalingMode.Hierarchy;
                 sm.playOnAwake = true;
                 sm.startSizeMultiplier *= 0.45f;                       // the pack's clouds are huge
                 sm.startColor = new Color(0.22f, 0.21f, 0.2f, 0.55f);  // dark, semi-transparent smoke
@@ -382,7 +443,7 @@ public static class Team12ScenarioBuilder
         var light = lightGO.AddComponent<Light>();
         light.type = LightType.Point;
         light.color = new Color(1f, 0.55f, 0.2f);
-        light.range = 7f;
+        light.range = 7f * k;
         light.intensity = 1.5f;
         light.shadows = LightShadows.None;
 
@@ -390,7 +451,7 @@ public static class Team12ScenarioBuilder
         vfx.flame = ps;
         vfx.smoke = smoke;
         vfx.flickerLight = light;
-        vfx.lightOnDistance = 14f;
+        vfx.lightOnDistance = 14f * k;
         vfx.baseIntensity = 1.5f;
 
         node.visualEffect = vfx;
@@ -398,7 +459,7 @@ public static class Team12ScenarioBuilder
         return node;
     }
 
-    static NPCEvacuate MakeNPC(Transform parent, string name, Vector3 pos, string controllerFile, float yaw, List<string> log)
+    static NPCEvacuate MakeNPC(Transform parent, string name, Vector3 pos, string controllerFile, float yaw, float npcScale, List<string> log)
     {
         var model = AssetDatabase.LoadAssetAtPath<GameObject>(BotModel);
         if (model == null) { log.Add("找不到 NPC 模型 EEJANAIbot.fbx，略過 " + name); return null; }
@@ -406,7 +467,7 @@ public static class Team12ScenarioBuilder
         npc.name = name;
         npc.transform.position = pos;
         npc.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
-        FitHeightOnFloor(npc, 1.75f, pos.y);
+        FitHeightOnFloor(npc, 1.75f * npcScale, pos.y);
 
         var anim = npc.GetComponent<Animator>();
         if (anim == null) anim = npc.AddComponent<Animator>();
@@ -422,13 +483,13 @@ public static class Team12ScenarioBuilder
         return evac;
     }
 
-    static void MakeExtinguisher(Transform parent, Vector3 pos)
+    static void MakeExtinguisher(Transform parent, Vector3 pos, float k)
     {
         var ext = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
         ext.name = "FireExtinguisher";
         ext.transform.SetParent(parent, false);
         ext.transform.position = pos;
-        ext.transform.localScale = new Vector3(0.25f, 0.3f, 0.25f);
+        ext.transform.localScale = new Vector3(0.25f, 0.3f, 0.25f) * k;
 
         string path = MatDir + "/Extinguisher_Red.mat";
         var red = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -516,6 +577,71 @@ public static class Team12ScenarioBuilder
         box.size = new Vector3(b.size.x / Mathf.Max(0.0001f, s.x), b.size.y / Mathf.Max(0.0001f, s.y), b.size.z / Mathf.Max(0.0001f, s.z));
     }
 
+    // ---------- surface search ----------
+
+    static bool Ours(Transform t, Transform root) => (root != null && t.IsChildOf(root)) || t.GetComponentInParent<Rigidbody>() != null;
+
+    /// <summary>A flat surface at table/counter height inside `zone`, as close to `prefer` as possible.</summary>
+    static Vector3 FindTableTop(Bounds zone, Vector3 prefer, float floorY, float k, Transform root, List<string> log, string what, bool allowOurs = false)
+    {
+        var ignore = allowOurs ? null : root;
+        float minH = 0.55f * k, maxH = 1.1f * k;
+        float best = float.MaxValue; Vector3 found = Vector3.zero; bool ok = false;
+        for (float x = zone.min.x + 0.5f; x <= zone.max.x - 0.5f; x += 0.5f)
+        for (float z = zone.min.z + 0.5f; z <= zone.max.z - 0.5f; z += 0.5f)
+        {
+            float d = (new Vector2(x, z) - new Vector2(prefer.x, prefer.z)).sqrMagnitude;
+            if (d >= best) continue;
+            if (!TopAt(x, z, floorY, maxH, ignore, out float y) || y < floorY + minH) continue;
+            // flat and at least ~30 cm (scaled) across, so it's a table and not a chair back
+            float e = 0.15f * k; bool flat = true;
+            foreach (var o in new[] { new Vector2(e, 0), new Vector2(-e, 0), new Vector2(0, e), new Vector2(0, -e) })
+                if (!TopAt(x + o.x, z + o.y, floorY, maxH, ignore, out float y2) || Mathf.Abs(y2 - y) > 0.03f) { flat = false; break; }
+            if (!flat) continue;
+            best = d; found = new Vector3(x, y, z); ok = true;
+        }
+        if (!ok)
+        {
+            log.Add($"找不到{what}，物品先放在地上，請手動移到桌上");
+            return new Vector3(prefer.x, floorY, prefer.z);
+        }
+        return found;
+    }
+
+    static bool TopAt(float x, float z, float floorY, float maxH, Transform root, out float y)
+    {
+        y = 0f;
+        var origin = new Vector3(x, floorY + maxH + 0.5f, z);
+        float nearest = float.MaxValue; bool hitAny = false;
+        foreach (var h in Physics.RaycastAll(origin, Vector3.down, maxH + 1f, ~0, QueryTriggerInteraction.Ignore))
+        {
+            if (Ours(h.transform, root) || h.normal.y < 0.9f) continue;
+            if (h.distance < nearest) { nearest = h.distance; y = h.point.y; hitAny = true; }
+        }
+        return hitAny;
+    }
+
+    /// <summary>Open floor inside `zone` near `prefer` with room for a cat (nothing above it up to clearH).</summary>
+    static Vector3 FindFreeFloor(Bounds zone, Vector3 prefer, float floorY, float radius, float clearH, Transform root)
+    {
+        float best = float.MaxValue; Vector3 found = new Vector3(zone.center.x, floorY, zone.center.z);
+        for (float x = zone.min.x + 0.5f; x <= zone.max.x - 0.5f; x += 0.5f)
+        for (float z = zone.min.z + 0.5f; z <= zone.max.z - 0.5f; z += 0.5f)
+        {
+            float d = (new Vector2(x, z) - new Vector2(prefer.x, prefer.z)).sqrMagnitude;
+            if (d >= best) continue;
+            if (!TopAt(x, z, floorY, clearH + 0.5f, root, out float y) || Mathf.Abs(y - floorY) > 0.1f) continue;
+            var p = new Vector3(x, floorY, z);
+            bool blocked = false;
+            foreach (var c in Physics.OverlapCapsule(p + Vector3.up * (radius + 0.05f), p + Vector3.up * Mathf.Max(radius + 0.06f, clearH - radius),
+                                                     radius, ~0, QueryTriggerInteraction.Ignore))
+                if (!Ours(c.transform, root)) { blocked = true; break; }
+            if (blocked) continue;
+            best = d; found = p;
+        }
+        return found;
+    }
+
     // ---------- wall-mounted things ----------
 
     /// <summary>Nearest wall around `from` (ignoring our own objects): point on it and its normal.</summary>
@@ -569,10 +695,10 @@ public static class Team12ScenarioBuilder
         return go;
     }
 
-    static void MakeFireAlarm(Transform parent, Transform root, Vector3 zoneTop, float floorY, List<string> log)
+    static void MakeFireAlarm(Transform parent, Transform root, Vector3 zoneTop, float floorY, float height, float k, List<string> log)
     {
         var go = Child(parent, "FireAlarm").gameObject;
-        Vector3 probe = new Vector3(zoneTop.x, floorY + 1.4f, zoneTop.z);
+        Vector3 probe = new Vector3(zoneTop.x, floorY + height, zoneTop.z);
         if (NearestWall(probe, root, out var p, out var nrm))
             go.transform.SetPositionAndRotation(p + nrm * 0.05f, Quaternion.LookRotation(nrm));
         else { go.transform.position = probe; log.Add("櫃檯附近找不到牆面，火災警報器先放在櫃檯中央，請手動移到牆上"); }
@@ -587,14 +713,16 @@ public static class Team12ScenarioBuilder
         var l = lightGO.AddComponent<Light>();
         l.type = LightType.Point; l.color = new Color(1f, 0.1f, 0.05f); l.range = 6f; l.shadows = LightShadows.None;
 
+        go.transform.localScale = Vector3.one * k;
+        l.range = 6f * k;
         var alarm = go.AddComponent<FireAlarm>();
         alarm.flashLight = l;
     }
 
-    static void MakeGasValve(Transform parent, Transform root, Vector3 kitchenTop, float floorY, List<string> log)
+    static void MakeGasValve(Transform parent, Transform root, Vector3 kitchenTop, float floorY, float height, float k, List<string> log)
     {
         var go = Child(parent, "GasValve").gameObject;
-        Vector3 probe = new Vector3(kitchenTop.x, floorY + 1.2f, kitchenTop.z);
+        Vector3 probe = new Vector3(kitchenTop.x, floorY + height, kitchenTop.z);
         if (NearestWall(probe, root, out var p, out var nrm))
             go.transform.SetPositionAndRotation(p + nrm * 0.12f, Quaternion.LookRotation(nrm));
         else { go.transform.position = probe; log.Add("廚房找不到牆面，瓦斯開關先放在廚房中央，請手動移到牆上"); }
@@ -609,13 +737,14 @@ public static class Team12ScenarioBuilder
         Prim(PrimitiveType.Cylinder, "Wheel", handle, Vector3.zero, new Vector3(0.3f, 0.02f, 0.3f), red, true);
         Prim(PrimitiveType.Cube, "Lever", handle, new Vector3(0f, 0.03f, 0f), new Vector3(0.34f, 0.03f, 0.05f), red, false);
 
+        go.transform.localScale = Vector3.one * k;
         var valve = go.AddComponent<GasValve>();
         valve.handle = handle;
     }
 
     // ---------- shift tasks ----------
 
-    static HoldableItem MakePlate(Transform parent, string name, Vector3 pos, string label, bool withFood)
+    static HoldableItem MakePlate(Transform parent, string name, Vector3 pos, string label, bool withFood, float k)
     {
         GameObject go;
         var asset = AssetDatabase.LoadAssetAtPath<GameObject>(PlatePrefab);
@@ -633,6 +762,7 @@ public static class Team12ScenarioBuilder
         }
         go.name = name;
         go.transform.position = pos;
+        FitWidth(go, 0.26f * k); // a dinner plate is about 26 cm across (scaled like the scene)
 
         // HoldableItem switches the ROOT collider off while carried, so use a single box
         // collider on the root (a dynamic Rigidbody can't use a concave MeshCollider anyway).
@@ -666,16 +796,16 @@ public static class Team12ScenarioBuilder
         return item;
     }
 
-    static void MakeTaskZone(Transform parent, string name, Vector3 floorPoint, string task, HoldableItem item)
+    static void MakeTaskZone(Transform parent, string name, Vector3 floorPoint, string task, HoldableItem item, float k)
     {
         var go = Child(parent, name).gameObject;
         go.transform.position = floorPoint;
         var zone = go.AddComponent<TaskDropZone>();
         zone.taskName = task;
         zone.requiredItem = item;
-        zone.size = new Vector3(3f, 2.5f, 3f);
+        zone.size = new Vector3(3f * k, 2.5f * k, 3f * k);
         zone.marker = Prim(PrimitiveType.Cylinder, "Marker", go.transform, new Vector3(0f, 0.02f, 0f),
-                           new Vector3(2.4f, 0.01f, 2.4f), Glow("Marker_Green.mat", new Color(0.2f, 1f, 0.35f, 0.35f)), false);
+                           new Vector3(2.4f * k, 0.01f, 2.4f * k), Glow("Marker_Green.mat", new Color(0.2f, 1f, 0.35f, 0.35f)), false);
         zone.marker.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
     }
 
@@ -700,6 +830,7 @@ public static class Team12ScenarioBuilder
         r.sharedMaterial = Glow("Smoke_Sheet.mat", new Color(0.12f, 0.11f, 0.11f, 0.85f));
         r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         r.receiveShadows = false;
+        r.enabled = false; // hidden in the editor; SmokeLayer shows it when the fire starts
         layer.sheet = r;
         return layer;
     }

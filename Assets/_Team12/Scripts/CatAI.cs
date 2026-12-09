@@ -72,6 +72,12 @@ public class CatAI : MonoBehaviour, IInteractable
             if (Time.time < pauseUntil) return;
             Vector2 r = Random.insideUnitCircle * wanderRadius;
             wanderTarget = new Vector3(home.x + r.x, transform.position.y, home.z + r.y);
+            if (!HasGroundAt(wanderTarget))
+            {
+                // e.g. the cat is on a table: don't walk off the edge, try again later
+                pauseUntil = Time.time + 1f;
+                return;
+            }
             walking = true;
             PlayAnim(WalkHash);
         }
@@ -88,6 +94,15 @@ public class CatAI : MonoBehaviour, IInteractable
         }
         transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(to), Time.deltaTime * 4f);
         transform.position += to.normalized * Mathf.Min(walkSpeed * Time.deltaTime, to.magnitude);
+    }
+
+    /// <summary>Is there a surface at the cat's current feet height under `pivotPos`?</summary>
+    bool HasGroundAt(Vector3 pivotPos)
+    {
+        float feetY = transform.position.y - feetOffset;
+        Vector3 origin = new Vector3(pivotPos.x, feetY + 0.3f, pivotPos.z);
+        return Physics.Raycast(origin, Vector3.down, out RaycastHit hit, 0.6f, ~0, QueryTriggerInteraction.Ignore)
+               && Mathf.Abs(hit.point.y - feetY) < 0.25f;
     }
 
     public void OnFireStarted()

@@ -81,6 +81,7 @@ Assets/
 | `FireAlarm.cs` / `GasValve.cs` | 火災警報器（程式產生警報聲、紅燈閃爍）／瓦斯總開關 |
 | `TaskDropZone.cs` | 營業工作：把指定物品放進區域就算完成 |
 | `SmokeLayer.cs` | 下降的濃煙層與霧效 |
+| `EvacNavMesh.cs` | 遊戲開始時自動建立可行走地圖，讓客人繞過牆壁走到出口（不需手動烘焙） |
 | `PlayerCrouch.cs` | 按住 C 蹲下 |
 | `InteractionController.cs` | 處理 E / Q / 左鍵 / 右鍵互動，以及抱貓 |
 | `HoldableItem.cs`、`IInteractable.cs` | 可手持物品與可互動物件的介面 |
@@ -93,7 +94,9 @@ Assets/
 - **可以重複執行。** 在場景裡手動移動過的物件（起火點、藏身處、NPC、警報器、瓦斯開關、工作物品與區域、疏散路線、出口、滅火器）重跑時會保留位置。
 - **Setup Fire Scenario (reset positions)** 會讓所有物件回到預設位置。
 - 警報器和瓦斯開關會自動貼到最近的牆面，位置不理想時直接在 Scene 視窗拖動即可。
-- 客人沿 `EvacRoute` 底下的點依序走到出口。如果客人穿牆，在 `EvacRoute` 加點（命名 `Route_2_...` 等）並排在出口之前，再把點拖到走廊上。
+- 客人會自動找路繞過牆壁走到出口（`EvacNavMesh`）。若自動找路失敗，才改走 `EvacRoute` 底下的點；可在那裡加點（命名 `Route_2_...` 等）。
+- 場景比實際尺寸大約 1.4 倍，設定工具會量玩家眼睛高度，自動調整設備高度、區域大小、濃煙高度與蹲下高度。
+- 廚房原本沒有檯面，設定工具會加一個出餐台（`Kitchen_ServingCounter`）放餐點。
 
 ## 效能設計
 
