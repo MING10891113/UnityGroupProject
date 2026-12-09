@@ -1,5 +1,27 @@
 [
   {
+    "id": "48223077356",
+    "branch": "feature/training-flow",
+    "actor": "MING10891113",
+    "sender": "MING10891113",
+    "before": "71a2630f3e1ee867c79f046d180173d3b94a9050",
+    "after": "2efa18792680a9ea0f7e2cf7fbdc83cfb8b9a84c",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-09 11:43:50 +08:00",
+    "recorded_at_taipei": "2026-12-09 11:44:06 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48223077356",
+    "commits": [
+      {
+        "sha": "2efa18792680a9ea0f7e2cf7fbdc83cfb8b9a84c",
+        "message": "修正拿起的物品會越飄越遠、放下後消失",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/48223077356.md"
+  },
+  {
     "id": "48222440947",
     "branch": "feature/training-flow",
     "actor": "MING10891113",
