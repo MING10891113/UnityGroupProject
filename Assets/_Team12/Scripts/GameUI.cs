@@ -4,7 +4,8 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Polls GameManager / InteractionController each frame and updates the HUD:
-/// objective, checklist of training steps, timer, interaction prompt, warnings, end panel.
+/// objective, checklist of training steps, timer, interaction prompt, warnings, end panel,
+/// the H help overlay and the fade used when leaving the briefing room.
 /// </summary>
 public class GameUI : MonoBehaviour
 {
@@ -20,12 +21,26 @@ public class GameUI : MonoBehaviour
     public GameObject endPanel;
     public Text endText;
 
+    [Header("Added by the briefing-room tool")]
+    [Tooltip("Full-screen black image used for the fade into the restaurant.")]
+    public Image fadeImage;
+    [Tooltip("Controls / rules overlay, toggled with helpKey.")]
+    public GameObject helpPanel;
+    public KeyCode helpKey = KeyCode.H;
+
     readonly StringBuilder sb = new StringBuilder();
 
     void Update()
     {
         var gm = gameManager != null ? gameManager : GameManager.Instance;
         if (gm == null) return;
+
+        if (fadeImage)
+        {
+            var c = fadeImage.color; c.a = gm.FadeAlpha; fadeImage.color = c;
+            fadeImage.enabled = gm.FadeAlpha > 0.001f;
+        }
+        if (helpPanel && Input.GetKeyDown(helpKey)) helpPanel.SetActive(!helpPanel.activeSelf);
 
         if (objectiveText) objectiveText.text = gm.Objective;
         if (checklistText) checklistText.text = BuildChecklist(gm);
@@ -35,7 +50,7 @@ public class GameUI : MonoBehaviour
         {
             float t = gm.FireStarted ? gm.TimeRemaining : gm.ShiftTimeRemaining;
             string label = gm.FireStarted ? "" : "營業 ";
-            timerText.text = gm.FireStarted || gm.useShiftPhase
+            timerText.text = gm.InBriefing ? "" : gm.FireStarted || gm.useShiftPhase
                 ? $"{label}{Mathf.FloorToInt(t / 60f):00}:{Mathf.FloorToInt(t % 60f):00}"
                 : "";
         }
@@ -68,12 +83,14 @@ public class GameUI : MonoBehaviour
         bool ended = gm.State != GameManager.GameState.Playing;
         if (endPanel && endPanel.activeSelf != ended) endPanel.SetActive(ended);
         if (ended && endText)
-            endText.text = (gm.State == GameManager.GameState.Won ? "任務成功\n" : "任務失敗\n") + gm.EndMessage;
+            endText.text = (gm.State == GameManager.GameState.Won ? "任務成功\n" : "任務失敗\n") + gm.EndMessage
+                         + $"\n\n<size=36>按 {gm.restartKey} 重新開始</size>";
     }
 
     string BuildChecklist(GameManager gm)
     {
         sb.Clear();
+        if (gm.InBriefing) return "";
         if (!gm.FireStarted)
         {
             if (gm.useShiftPhase) sb.Append(Mark(gm.ShiftTasksDone >= gm.shiftTasksRequired))

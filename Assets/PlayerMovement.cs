@@ -74,6 +74,25 @@ public class PlayerMovement : MonoBehaviour
             cam.transform.rotation = Quaternion.Euler(pitch, yaw, 0f);
     }
 
+    /// <summary>
+    /// Move the player somewhere else instantly (e.g. from the briefing room into the restaurant)
+    /// and face the given direction, looking straight ahead.
+    /// </summary>
+    public void TeleportTo(Vector3 position, float yawDegrees)
+    {
+        if (body == null) body = GetComponent<Rigidbody>();
+        yaw = yawDegrees;
+        pitch = 0f;
+        moveInput = Vector3.zero;
+        transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
+        if (body != null)
+        {
+            body.velocity = Vector3.zero;
+            body.position = position;
+            body.rotation = transform.rotation;
+        }
+    }
+
     void OnCollisionEnter(Collision collision)
     {
         isGrounded = true;
