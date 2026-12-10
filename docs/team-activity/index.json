@@ -1,0 +1,617 @@
+[
+  {
+    "id": "48644046142",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "0ef7e312eb79b057ecee8aa339e414cb7a47937d",
+    "after": "fe57f2e73b8947b7f495b13f5a2c39ba85b27a5b",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 04:47:51 +08:00",
+    "recorded_at_taipei": "2026-12-11 04:48:07 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48644046142",
+    "commits": [
+      {
+        "sha": "77d49f1602e8db4d6219433f780c8075de5c7943",
+        "message": "Merge pull request #5 from MING10891113/claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "fe57f2e73b8947b7f495b13f5a2c39ba85b27a5b",
+        "message": "docs: record team upload 48643583774",
+        "author_login": "github-actions[bot]"
+      }
+    ],
+    "detail": "pushes/48644046142.md"
+  },
+  {
+    "id": "48643583774",
+    "branch": "main",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "cd607c0f217e2d60bebf8f8f8f9bcf310d63832a",
+    "after": "77d49f1602e8db4d6219433f780c8075de5c7943",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 04:45:25 +08:00",
+    "recorded_at_taipei": "2026-12-11 04:45:47 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48643583774",
+    "commits": [
+      {
+        "sha": "0a24fc3a4eb0545b40fb5fe9e96342c602f74a2d",
+        "message": "docs: record team upload 48629747904",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "db26a465e574b10e7091318bdf8e76548f329cf5",
+        "message": "準備室前方吊燈改成左右兩盞、M 地圖移到右下角並縮小一半",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "a75ca8d8939b4e1751c84faa098411f7e3d2e637",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "08101d786bcbcd47b2742f831d7dd0995a91b508",
+        "message": "docs: record team upload 48641069427",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "5827072ad6ad5a6698b2eaa93d0de08b4ee9627d",
+        "message": "修正準備室貓咪浮在坐墊上方：坐好後依骨頭位置貼齊坐墊",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "7d9228d5f0d5468652c0af791d1e09277004eca2",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "c8a64036c7ae1d96d7a2b4dcdced5a3024fdd877",
+        "message": "docs: record team upload 48642213813",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "e59b28b96bbc18ddda95e2fdc593258fe6e5e361",
+        "message": "更新準備室場景：吊燈左右兩盞、貓咪貼齊坐墊",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "0ef7e312eb79b057ecee8aa339e414cb7a47937d",
+        "message": "docs: record team upload 48643313642",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "77d49f1602e8db4d6219433f780c8075de5c7943",
+        "message": "Merge pull request #5 from MING10891113/claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48643583774.md"
+  },
+  {
+    "id": "48643313642",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "c8a64036c7ae1d96d7a2b4dcdced5a3024fdd877",
+    "after": "e59b28b96bbc18ddda95e2fdc593258fe6e5e361",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 04:44:01 +08:00",
+    "recorded_at_taipei": "2026-12-11 04:44:22 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48643313642",
+    "commits": [
+      {
+        "sha": "e59b28b96bbc18ddda95e2fdc593258fe6e5e361",
+        "message": "更新準備室場景：吊燈左右兩盞、貓咪貼齊坐墊",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48643313642.md"
+  },
+  {
+    "id": "48642213813",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "08101d786bcbcd47b2742f831d7dd0995a91b508",
+    "after": "7d9228d5f0d5468652c0af791d1e09277004eca2",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 04:38:09 +08:00",
+    "recorded_at_taipei": "2026-12-11 04:38:28 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48642213813",
+    "commits": [
+      {
+        "sha": "5827072ad6ad5a6698b2eaa93d0de08b4ee9627d",
+        "message": "修正準備室貓咪浮在坐墊上方：坐好後依骨頭位置貼齊坐墊",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "7d9228d5f0d5468652c0af791d1e09277004eca2",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48642213813.md"
+  },
+  {
+    "id": "48641069427",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "0a24fc3a4eb0545b40fb5fe9e96342c602f74a2d",
+    "after": "a75ca8d8939b4e1751c84faa098411f7e3d2e637",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 04:32:06 +08:00",
+    "recorded_at_taipei": "2026-12-11 04:32:24 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48641069427",
+    "commits": [
+      {
+        "sha": "db26a465e574b10e7091318bdf8e76548f329cf5",
+        "message": "準備室前方吊燈改成左右兩盞、M 地圖移到右下角並縮小一半",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "a75ca8d8939b4e1751c84faa098411f7e3d2e637",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48641069427.md"
+  },
+  {
+    "id": "48629747904",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "e6b33d1b15a34c7bf600b9457eb8c7bf37c21d8e",
+    "after": "cd607c0f217e2d60bebf8f8f8f9bcf310d63832a",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 03:34:32 +08:00",
+    "recorded_at_taipei": "2026-12-11 03:34:50 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48629747904",
+    "commits": [
+      {
+        "sha": "bc80fe61a45e6b8c233dfe2d45eae0198621cf0e",
+        "message": "Merge pull request #4 from MING10891113/claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "cd607c0f217e2d60bebf8f8f8f9bcf310d63832a",
+        "message": "docs: record team upload 48629572622",
+        "author_login": "github-actions[bot]"
+      }
+    ],
+    "detail": "pushes/48629747904.md"
+  },
+  {
+    "id": "48629572622",
+    "branch": "main",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "a630eaa002531e04c0cbbb9ed781be0a5122d6e1",
+    "after": "bc80fe61a45e6b8c233dfe2d45eae0198621cf0e",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 03:33:40 +08:00",
+    "recorded_at_taipei": "2026-12-11 03:34:09 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48629572622",
+    "commits": [
+      {
+        "sha": "e73cd309b4db4aa81d93047f6919242424c3b2b7",
+        "message": "新增開場訓練準備室：任務簡報、遊戲流程、操作按鍵、注意事項看板與開始訓練門",
+        "author_login": "claude"
+      },
+      {
+        "sha": "652ccc8d85b465c3c05c416c6748293b5536a807",
+        "message": "docs: record team upload 48616817983",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "4b3c4e8d90ace38c276b7a76b478449b11cc694d",
+        "message": "準備室改成貓咪主題的高級風格：貓耳金框門、守門貓咪、發光貓掌步道",
+        "author_login": "claude"
+      },
+      {
+        "sha": "0fc696422bf3d7c080009d3343b11d7f9631744c",
+        "message": "docs: record team upload 48621946572",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "a3b39fd4eafa2a6caa4221dfbf1813e18897b051",
+        "message": "準備室大改版：黃銅吊燈、貓耳吊燈、羅馬柱、天鵝絨圍繩、放大的守門貓咪",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "7563d3f01ced2c56d3797ffb8034e4cd696353ae",
+        "message": "docs: record team upload 48625370022",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "f1172ce49c4ccefbb015ce9a69f6aca755bb2067",
+        "message": "建立開場準備室（場景與模型）",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "e6b33d1b15a34c7bf600b9457eb8c7bf37c21d8e",
+        "message": "docs: record team upload 48628736076",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "bc80fe61a45e6b8c233dfe2d45eae0198621cf0e",
+        "message": "Merge pull request #4 from MING10891113/claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48629572622.md"
+  },
+  {
+    "id": "48628736076",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "7563d3f01ced2c56d3797ffb8034e4cd696353ae",
+    "after": "f1172ce49c4ccefbb015ce9a69f6aca755bb2067",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 03:29:30 +08:00",
+    "recorded_at_taipei": "2026-12-11 03:29:48 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48628736076",
+    "commits": [
+      {
+        "sha": "f1172ce49c4ccefbb015ce9a69f6aca755bb2067",
+        "message": "建立開場準備室（場景與模型）",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48628736076.md"
+  },
+  {
+    "id": "48625370022",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "0fc696422bf3d7c080009d3343b11d7f9631744c",
+    "after": "a3b39fd4eafa2a6caa4221dfbf1813e18897b051",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 03:12:32 +08:00",
+    "recorded_at_taipei": "2026-12-11 03:12:48 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48625370022",
+    "commits": [
+      {
+        "sha": "a3b39fd4eafa2a6caa4221dfbf1813e18897b051",
+        "message": "準備室大改版：黃銅吊燈、貓耳吊燈、羅馬柱、天鵝絨圍繩、放大的守門貓咪",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48625370022.md"
+  },
+  {
+    "id": "48621946572",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "652ccc8d85b465c3c05c416c6748293b5536a807",
+    "after": "4b3c4e8d90ace38c276b7a76b478449b11cc694d",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 02:55:18 +08:00",
+    "recorded_at_taipei": "2026-12-11 02:55:36 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48621946572",
+    "commits": [
+      {
+        "sha": "4b3c4e8d90ace38c276b7a76b478449b11cc694d",
+        "message": "準備室改成貓咪主題的高級風格：貓耳金框門、守門貓咪、發光貓掌步道",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/48621946572.md"
+  },
+  {
+    "id": "48616817983",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "0000000000000000000000000000000000000000",
+    "after": "e73cd309b4db4aa81d93047f6919242424c3b2b7",
+    "created": true,
+    "forced": false,
+    "scope": "建立新分支：收錄 push payload 提供的提交（無 before 可比較）；不補登既有歷史。",
+    "workflow_created_at_taipei": "2026-12-11 02:29:36 +08:00",
+    "recorded_at_taipei": "2026-12-11 02:29:55 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48616817983",
+    "commits": [
+      {
+        "sha": "e73cd309b4db4aa81d93047f6919242424c3b2b7",
+        "message": "新增開場訓練準備室：任務簡報、遊戲流程、操作按鍵、注意事項看板與開始訓練門",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/48616817983.md"
+  },
+  {
+    "id": "48475087286",
+    "branch": "main",
+    "actor": "sesfinalend",
+    "sender": "sesfinalend",
+    "before": "2ccd088907526cf6fa48794b299fd0059d9b9ddf",
+    "after": "12f8b3d772e38ec8517cbd61227364572bb0818f",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-10 12:51:17 +08:00",
+    "recorded_at_taipei": "2026-12-10 12:51:43 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48475087286",
+    "commits": [
+      {
+        "sha": "07fe4243c9d6c538307927016092347c56193471",
+        "message": "訓練流程：營業階段、警報、瓦斯、客人疏散、兩隻貓、濃煙蹲下、驚慌動作",
+        "author_login": "claude"
+      },
+      {
+        "sha": "d13b63c66e0e32e32b975703a464f811cbb0be18",
+        "message": "docs: record team upload 48218158773",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "471a295aadfac1990a550f023191b0ead8dc044a",
+        "message": "在 Unity 實際套用並擺好設備；修正場景比例、找路、互動射線",
+        "author_login": "claude"
+      },
+      {
+        "sha": "c1e4f43ee3e36491e379f66a75390c0be9556fc9",
+        "message": "docs: record team upload 48221444197",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "fbe64c0aa575a766abe40d23c1146b6b7571cf9f",
+        "message": "修正轉動視角抖動：PlayerMovement 改用不衝突的轉向方式",
+        "author_login": "claude"
+      },
+      {
+        "sha": "71a2630f3e1ee867c79f046d180173d3b94a9050",
+        "message": "docs: record team upload 48222440947",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "2efa18792680a9ea0f7e2cf7fbdc83cfb8b9a84c",
+        "message": "修正拿起的物品會越飄越遠、放下後消失",
+        "author_login": "claude"
+      },
+      {
+        "sha": "c870e671a3c5873e142fe454d577fb34324184c0",
+        "message": "docs: record team upload 48223077356",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "4f17ef65f9d2e271324a85b562bf3eb99f9df12f",
+        "message": "5 位坐著的客人、隨身地圖、廚師檯面道具、客人與員工分開計算",
+        "author_login": "claude"
+      },
+      {
+        "sha": "50ac6fcc3eb3f184599242eb9e23d272059d0839",
+        "message": "docs: record team upload 48318886882",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "6897a88e0b1bcbcc255c9a31f24a543525394d34",
+        "message": "在 Unity 套用：5 位坐著的客人、M 鍵地圖、廚師檯面；修正找路錯誤訊息",
+        "author_login": "claude"
+      },
+      {
+        "sha": "59b62743f9e8a8dd57d8505504a08718a4210e37",
+        "message": "docs: record team upload 48321443639",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "12f8b3d772e38ec8517cbd61227364572bb0818f",
+        "message": "Merge pull request #3 from MING10891113/feature/training-flow",
+        "author_login": "sesfinalend"
+      }
+    ],
+    "detail": "pushes/48475087286.md"
+  },
+  {
+    "id": "48321443639",
+    "branch": "feature/training-flow",
+    "actor": "MING10891113",
+    "sender": "MING10891113",
+    "before": "50ac6fcc3eb3f184599242eb9e23d272059d0839",
+    "after": "6897a88e0b1bcbcc255c9a31f24a543525394d34",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-09 22:14:30 +08:00",
+    "recorded_at_taipei": "2026-12-09 22:14:47 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48321443639",
+    "commits": [
+      {
+        "sha": "6897a88e0b1bcbcc255c9a31f24a543525394d34",
+        "message": "在 Unity 套用：5 位坐著的客人、M 鍵地圖、廚師檯面；修正找路錯誤訊息",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/48321443639.md"
+  },
+  {
+    "id": "48318886882",
+    "branch": "feature/training-flow",
+    "actor": "MING10891113",
+    "sender": "MING10891113",
+    "before": "c870e671a3c5873e142fe454d577fb34324184c0",
+    "after": "4f17ef65f9d2e271324a85b562bf3eb99f9df12f",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-09 22:01:31 +08:00",
+    "recorded_at_taipei": "2026-12-09 22:01:49 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48318886882",
+    "commits": [
+      {
+        "sha": "4f17ef65f9d2e271324a85b562bf3eb99f9df12f",
+        "message": "5 位坐著的客人、隨身地圖、廚師檯面道具、客人與員工分開計算",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/48318886882.md"
+  },
+  {
+    "id": "48223077356",
+    "branch": "feature/training-flow",
+    "actor": "MING10891113",
+    "sender": "MING10891113",
+    "before": "71a2630f3e1ee867c79f046d180173d3b94a9050",
+    "after": "2efa18792680a9ea0f7e2cf7fbdc83cfb8b9a84c",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-09 11:43:50 +08:00",
+    "recorded_at_taipei": "2026-12-09 11:44:06 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48223077356",
+    "commits": [
+      {
+        "sha": "2efa18792680a9ea0f7e2cf7fbdc83cfb8b9a84c",
+        "message": "修正拿起的物品會越飄越遠、放下後消失",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/48223077356.md"
+  },
+  {
+    "id": "48222440947",
+    "branch": "feature/training-flow",
+    "actor": "MING10891113",
+    "sender": "MING10891113",
+    "before": "c1e4f43ee3e36491e379f66a75390c0be9556fc9",
+    "after": "fbe64c0aa575a766abe40d23c1146b6b7571cf9f",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-09 11:38:44 +08:00",
+    "recorded_at_taipei": "2026-12-09 11:39:02 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48222440947",
+    "commits": [
+      {
+        "sha": "fbe64c0aa575a766abe40d23c1146b6b7571cf9f",
+        "message": "修正轉動視角抖動：PlayerMovement 改用不衝突的轉向方式",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/48222440947.md"
+  },
+  {
+    "id": "48221444197",
+    "branch": "feature/training-flow",
+    "actor": "MING10891113",
+    "sender": "MING10891113",
+    "before": "d13b63c66e0e32e32b975703a464f811cbb0be18",
+    "after": "471a295aadfac1990a550f023191b0ead8dc044a",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-09 11:30:50 +08:00",
+    "recorded_at_taipei": "2026-12-09 11:31:06 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48221444197",
+    "commits": [
+      {
+        "sha": "471a295aadfac1990a550f023191b0ead8dc044a",
+        "message": "在 Unity 實際套用並擺好設備；修正場景比例、找路、互動射線",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/48221444197.md"
+  },
+  {
+    "id": "48218158773",
+    "branch": "feature/training-flow",
+    "actor": "MING10891113",
+    "sender": "MING10891113",
+    "before": "0000000000000000000000000000000000000000",
+    "after": "07fe4243c9d6c538307927016092347c56193471",
+    "created": true,
+    "forced": false,
+    "scope": "建立新分支：收錄 push payload 提供的提交（無 before 可比較）；不補登既有歷史。",
+    "workflow_created_at_taipei": "2026-12-09 11:05:13 +08:00",
+    "recorded_at_taipei": "2026-12-09 11:05:31 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48218158773",
+    "commits": [
+      {
+        "sha": "07fe4243c9d6c538307927016092347c56193471",
+        "message": "訓練流程：營業階段、警報、瓦斯、客人疏散、兩隻貓、濃煙蹲下、驚慌動作",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/48218158773.md"
+  },
+  {
+    "id": "45767791985",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "3366950327babae9bcd3db80be5f3b7b8df5a9f0",
+    "after": "e64f252a68a36759c3e79c6df1a585f83ee80aa3",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-11-26 14:22:53 +08:00",
+    "recorded_at_taipei": "2026-11-26 14:23:10 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/45767791985",
+    "commits": [
+      {
+        "sha": "0daa0b687f64cbbda1ad69c4ecf3807bf142f3ed",
+        "message": "ci: add automatic team upload records",
+        "author_login": "claude"
+      },
+      {
+        "sha": "28a6f05f2c8b8942526225d6b085fab4a9634998",
+        "message": "docs: record team upload 45132983501",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "e64f252a68a36759c3e79c6df1a585f83ee80aa3",
+        "message": "Merge pull request #2 from MING10891113/ci/team-upload-records",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/45767791985.md"
+  },
+  {
+    "id": "45132983501",
+    "branch": "ci/team-upload-records",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "0000000000000000000000000000000000000000",
+    "after": "0daa0b687f64cbbda1ad69c4ecf3807bf142f3ed",
+    "created": true,
+    "forced": false,
+    "scope": "建立新分支：收錄 push payload 提供的提交（無 before 可比較）；不補登既有歷史。",
+    "workflow_created_at_taipei": "2026-11-23 15:41:51 +08:00",
+    "recorded_at_taipei": "2026-11-23 15:42:10 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/45132983501",
+    "commits": [
+      {
+        "sha": "0daa0b687f64cbbda1ad69c4ecf3807bf142f3ed",
+        "message": "ci: add automatic team upload records",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/45132983501.md"
+  }
+]

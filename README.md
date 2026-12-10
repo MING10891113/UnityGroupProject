@@ -1,0 +1,173 @@
+# VR Team12：餐廳火災逃生與尋找走失貓咪
+
+**Find the Grumpy Cat in the Restaurant Fire**
+
+Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳員工，先完成營業工作，餐廳起火後依序做出正確的應變動作：按警報、關瓦斯、初期滅火、疏散客人，最後找到兩隻躲起來的貓咪，帶牠們離開現場。
+
+目前為**桌面鍵盤／滑鼠測試版**，之後再移植到 VR 裝置。
+
+## 環境需求
+
+| 項目 | 版本／設定 |
+| --- | --- |
+| Unity | **2023.2.22f1**（請用同一版本，避免專案升級造成大量檔案變動） |
+| 渲染管線 | Built-in Render Pipeline |
+| 輸入系統 | 舊版 Input Manager |
+| 作業系統 | Windows（開發環境） |
+
+## 如何開啟專案
+
+1. 安裝 [Git](https://git-scm.com/) 與 [GitHub Desktop](https://desktop.github.com/)。
+2. 在 GitHub Desktop 選 **File → Clone repository**，複製本倉庫。
+3. 開啟 Unity Hub，選 **Add → Add project from disk**，指向複製下來的資料夾。
+4. 確認使用 Unity **2023.2.22f1** 開啟。
+5. 第一次開啟會重新匯入全部素材（`Library` 資料夾不在版本控制內），需要等一段時間。
+6. 開啟場景 `Assets/group.unity`，按 Play 即可測試。
+
+## 操作方式（桌面測試版）
+
+| 按鍵 | 功能 |
+| --- | --- |
+| W / A / S / D | 移動 |
+| Space | 跳躍 |
+| E | 撿起物品／互動（抱起貓咪、按火災警報、關瓦斯） |
+| Q | 放下手上的物品／把貓咪放下 |
+| C（按住） | 蹲下：在濃煙下方前進，移動速度減半 |
+| M | 開關隨身地圖：顯示目前位置與面向、各區域名稱（進入餐廳後才能用） |
+| H | 開關操作說明（遊戲中隨時可看） |
+| R | 過關或失敗後重新開始 |
+| 滑鼠左鍵 | 使用手上的物品（滅火器：按住噴射） |
+| 滑鼠右鍵 | 使用物品（次要動作） |
+
+## 遊戲流程
+
+0. **開場準備室**：按 Play 後先出現在「訓練準備室」。牆上有任務簡報、遊戲流程、操作按鍵、注意事項四塊看板，看完後走到綠色的「開始訓練」門前按 E，畫面淡出後進入餐廳。
+1. **營業階段**：把廚房出餐台的餐點送到用餐區、把 VIP 區的空盤收回廚房（地上有綠色標記，按 E 拿起、Q 放下）。完成兩項工作，或營業 60 秒後**起火**。
+2. **起火**：火勢沿起火點（FireNode）蔓延，天花板下的濃煙層會逐漸下降。5 位客人坐在座位上驚慌，廚師在廚房檯面前停下手邊工作。
+3. **應變步驟**（畫面左上角有檢查清單）：
+   - 到櫃檯按下**火災警報**（E）：警報響起，客人自己走向出口。
+   - 到廚房關閉**瓦斯總開關**（E）：這版不影響火勢，是訓練中的正確動作。
+   - 火還小時可以用**滅火器**撲滅；燃燒點達 3 個時，畫面會提示放棄滅火、立即疏散。
+4. **找貓**：兩隻貓咪起火後各自躲到不同的藏身處。按 E 抱起，一次只能抱一隻（抱貓時雙手會放下其他物品），走到大門就算救出一隻。
+5. **過關**：兩隻貓咪都救出、客人全部離開，而且玩家站在大門。
+6. **失敗**：
+   - 起火後超過 150 秒仍未完成。
+   - 熱度累積滿了：站在火焰旁邊，或站著時頭部在濃煙裡（蹲下就不會吸入濃煙）。
+## 專案結構
+
+```
+Assets/
+├─ group.unity                 主場景
+├─ PlayerMovement.cs           玩家移動
+├─ _Team12/
+│  ├─ Scripts/                 本組撰寫的遊戲腳本
+│  ├─ Editor/                  場景自動設定工具
+│  └─ Materials/               火焰、滅火器等材質
+├─ EEJANAI_Team/               機器人 NPC 素材
+├─ kitchen_creation_kit/       廚房素材
+├─ TMI - Kitchen/              廚房道具（烤箱等）
+├─ Realistic Cat Demo/         貓咪模型
+├─ LeartesStudios/             餐廳場景素材
+└─ msVFX_Free Smoke Effects Pack/  煙霧特效
+```
+
+### 主要腳本（`Assets/_Team12/Scripts`）
+
+| 腳本 | 說明 |
+| --- | --- |
+| `GameManager.cs` | 營業／起火兩個階段、倒數計時、熱度與濃煙傷害、過關條件；設定目標幀率 |
+| `FireManager.cs` / `FireNode.cs` | 起火點節點圖與火勢蔓延；可關閉蔓延、限制同時燃燒數量 |
+| `FireVisualEffect.cs` | 火焰、煙霧與閃爍光源；僅在玩家附近啟用光源以節省效能 |
+| `FireExtinguisher.cs` | 滅火器，按住左鍵朝前方錐形範圍內的起火點滅火 |
+| `CatAI.cs` | 貓咪營業時在附近走動，起火後各自躲到不同藏身處；可抱起、放下、救出 |
+| `NPCEvacuate.cs` | 客人起火後原地驚慌，按下警報後沿疏散路線走到出口 |
+| `PanicMotion.cs` | 用程式做的驚慌動作：張望、發抖、雙手舉起、走路擺動（不需要動畫檔） |
+| `FireAlarm.cs` / `GasValve.cs` | 火災警報器（程式產生警報聲、紅燈閃爍）／瓦斯總開關 |
+| `TaskDropZone.cs` | 營業工作：把指定物品放進區域就算完成 |
+| `SmokeLayer.cs` | 下降的濃煙層與霧效 |
+| `EvacNavMesh.cs` | 遊戲開始時自動建立可行走地圖，讓客人繞過牆壁走到出口（不需手動烘焙） |
+| `PlayerCrouch.cs` | 按住 C 蹲下 |
+| `SitPose.cs` | 讓客人坐在座位上（程式調整下半身），上半身繼續吃東西、喝飲料 |
+| `MiniMap.cs` | 隨身地圖：區域名稱、目前位置與面向、出口、警報器、瓦斯開關、滅火器、起火點 |
+| `InteractionController.cs` | 處理 E / Q / 左鍵 / 右鍵互動，以及抱貓 |
+| `HoldableItem.cs`、`IInteractable.cs` | 可手持物品與可互動物件的介面 |
+| `GameUI.cs` | 畫面上的提示與狀態顯示、H 操作說明、進入餐廳的淡出 |
+| `BriefingStartDoor.cs` | 開場準備室的「開始訓練」門：按 E 進入餐廳 |
+
+### 場景快速設定工具
+
+**開場準備室**：選單 **Tools → Team12 → Build Briefing Room (開場準備室)**，要先執行過下面的 Setup Fire Scenario。準備室蓋在餐廳旁 200 m 處，可以重複執行；進入餐廳時出現的位置是 `Team12_BriefingRoom/RestaurantSpawn`，在 Scene 視窗拖動後，重建時會保留位置。之後重跑 Setup Fire Scenario 也會自動重新連上準備室。不想要準備室時，在 `GameManager` 取消勾選 **Start In Briefing**。
+
+選單 **Tools → Team12 → Setup Fire Scenario (current scene)** 會依照物件名稱，自動在目前場景建立整個情境：起火點、兩隻貓的藏身處、NPC、火災警報器、瓦斯開關、營業工作物品與區域、疏散路線、濃煙層、滅火器、出口、管理器與 HUD，並在玩家身上加上蹲下功能。
+
+- **可以重複執行。** 在場景裡手動移動過的物件（起火點、藏身處、NPC、警報器、瓦斯開關、工作物品與區域、疏散路線、出口、滅火器）重跑時會保留位置。
+- **Setup Fire Scenario (reset positions)** 會讓所有物件回到預設位置。
+- 警報器和瓦斯開關會自動貼到最近的牆面，位置不理想時直接在 Scene 視窗拖動即可。
+- 客人會自動找路繞過牆壁走到出口（`EvacNavMesh`）。若自動找路失敗，才改走 `EvacRoute` 底下的點；可在那裡加點（命名 `Route_2_...` 等）。
+- 場景比實際尺寸大約 1.4 倍，設定工具會量玩家眼睛高度，自動調整設備高度、區域大小、濃煙高度與蹲下高度。
+- 廚房原本沒有檯面，設定工具會加一個出餐台（`Kitchen_ServingCounter`）放餐點。
+
+## 效能設計
+
+- 火焰使用 Shuriken 粒子系統加 Additive 材質，粒子數量控制得很低。
+- 閃爍光源不投射陰影，且只在玩家靠近時啟用。
+- 遊戲啟動時關閉垂直同步並固定目標幀率（預設 60，可在 `GameManager` 的 Inspector 調整）。
+- 玩家的 Rigidbody 啟用 Interpolate，讓移動畫面更平順。
+- 濃煙只用一片半透明平面加內建霧效，幾乎不耗效能。
+- **電腦太卡時**：選 `Team12_FireScenario/FireManager`，取消勾選 **Allow Spread**，火只會停在起始的起火點，不再蔓延（可在 **Extra Start Nodes** 加入其他固定起火點）。**Max Burning** 限制同時燃燒的數量（預設 4）。
+
+## 團隊協作規範
+
+1. **開始工作前先 Fetch／Pull，做完立刻 Commit 並 Push。**
+2. **不要兩個人同時修改 `group.unity`。** 場景檔很容易合併衝突，修改前請先在群組說一聲，或改在各自的 Prefab／獨立場景裡做。
+3. Commit 訊息請寫清楚做了什麼，例如「新增廚房起火點」。
+4. 不要提交 `Library`、`Logs`、`UserSettings`、`Temp` 等自動產生的資料夾（已寫在 `.gitignore`）。
+5. 新增大型素材前先確認大小；單一檔案超過 100 MB 無法推送到 GitHub。
+6. 不要隨意升級 Unity 版本或更動 `Packages/manifest.json`，需要時先跟組員討論。
+7. 每次 Push 後，GitHub Actions 會自動新增一筆「docs: record team upload」提交，記錄上傳者與修改檔案（說明見 [docs/team-activity/GUIDE.md](docs/team-activity/GUIDE.md)）。因此下次開始工作前一定要先 Pull，不要使用強制推送。
+
+## 已知事項
+
+- 目前為桌面測試版，VR 輸入（手把、抓取）尚未實作。
+- 場景中有一個既有物件使用負縮放的 BoxCollider，Console 會出現相關警告，不影響遊戲。
+
+## 組員
+
+| 姓名 | 負責項目 |
+| --- | --- |
+| （請填寫） | （請填寫） |
+
+## 素材授權
+
+本專案使用的第三方素材（Toon Shader、EEJANAI_Team、kitchen_creation_kit、TMI - Kitchen、Realistic Cat Demo、LeartesStudios、msVFX Free Smoke Effects Pack）版權屬於各自作者，僅供課程學習使用，請勿用於商業用途或另行散布。
+
+<!-- team-activity:start -->
+## 自動組員更新紀錄
+
+最近上傳者：xym0116；時間：2026-12-11 04:47:51 +08:00。
+
+[每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
+
+| 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
+|---|---|---|
+| 2026-12-11 04:47:51 +08:00 | xym0116 | [Merge pull request #5 from MING10891113/claude/dreamy-feynman-ubd950；docs: record team upload 48643583774](docs/team-activity/pushes/48644046142.md) |
+| 2026-12-11 04:45:25 +08:00 | xym0116 | [docs: record team upload 48629747904；準備室前方吊燈改成左右兩盞、M 地圖移到右下角並縮小一半；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48641069427；修正準備室貓咪浮在坐墊上方：坐好後依骨頭位置貼齊坐墊；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48642213813；更新準備室場景：吊燈左右兩盞、貓咪貼齊坐墊；docs: record team upload 48643313642；Merge pull request #5 from MING10891113/claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48643583774.md) |
+| 2026-12-11 04:44:01 +08:00 | xym0116 | [更新準備室場景：吊燈左右兩盞、貓咪貼齊坐墊](docs/team-activity/pushes/48643313642.md) |
+| 2026-12-11 04:38:09 +08:00 | xym0116 | [修正準備室貓咪浮在坐墊上方：坐好後依骨頭位置貼齊坐墊；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48642213813.md) |
+| 2026-12-11 04:32:06 +08:00 | xym0116 | [準備室前方吊燈改成左右兩盞、M 地圖移到右下角並縮小一半；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48641069427.md) |
+| 2026-12-11 03:34:32 +08:00 | xym0116 | [Merge pull request #4 from MING10891113/claude/dreamy-feynman-ubd950；docs: record team upload 48629572622](docs/team-activity/pushes/48629747904.md) |
+| 2026-12-11 03:33:40 +08:00 | xym0116 | [新增開場訓練準備室：任務簡報、遊戲流程、操作按鍵、注意事項看板與開始訓練門；docs: record team upload 48616817983；準備室改成貓咪主題的高級風格：貓耳金框門、守門貓咪、發光貓掌步道；docs: record team upload 48621946572；準備室大改版：黃銅吊燈、貓耳吊燈、羅馬柱、天鵝絨圍繩、放大的守門貓咪；docs: record team upload 48625370022；建立開場準備室（場景與模型）；docs: record team upload 48628736076；Merge pull request #4 from MING10891113/claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48629572622.md) |
+| 2026-12-11 03:29:30 +08:00 | xym0116 | [建立開場準備室（場景與模型）](docs/team-activity/pushes/48628736076.md) |
+| 2026-12-11 03:12:32 +08:00 | xym0116 | [準備室大改版：黃銅吊燈、貓耳吊燈、羅馬柱、天鵝絨圍繩、放大的守門貓咪](docs/team-activity/pushes/48625370022.md) |
+| 2026-12-11 02:55:18 +08:00 | xym0116 | [準備室改成貓咪主題的高級風格：貓耳金框門、守門貓咪、發光貓掌步道](docs/team-activity/pushes/48621946572.md) |
+| 2026-12-11 02:29:36 +08:00 | xym0116 | [新增開場訓練準備室：任務簡報、遊戲流程、操作按鍵、注意事項看板與開始訓練門](docs/team-activity/pushes/48616817983.md) |
+| 2026-12-10 12:51:17 +08:00 | sesfinalend | [訓練流程：營業階段、警報、瓦斯、客人疏散、兩隻貓、濃煙蹲下、驚慌動作；docs: record team upload 48218158773；在 Unity 實際套用並擺好設備；修正場景比例、找路、互動射線；docs: record team upload 48221444197；修正轉動視角抖動：PlayerMovement 改用不衝突的轉向方式；docs: record team upload 48222440947；修正拿起的物品會越飄越遠、放下後消失；docs: record team upload 48223077356；5 位坐著的客人、隨身地圖、廚師檯面道具、客人與員工分開計算；docs: record team upload 48318886882；在 Unity 套用：5 位坐著的客人、M 鍵地圖、廚師檯面；修正找路錯誤訊息；docs: record team upload 48321443639；Merge pull request #3 from MING10891113/feature/training-flow](docs/team-activity/pushes/48475087286.md) |
+| 2026-12-09 22:14:30 +08:00 | MING10891113 | [在 Unity 套用：5 位坐著的客人、M 鍵地圖、廚師檯面；修正找路錯誤訊息](docs/team-activity/pushes/48321443639.md) |
+| 2026-12-09 22:01:31 +08:00 | MING10891113 | [5 位坐著的客人、隨身地圖、廚師檯面道具、客人與員工分開計算](docs/team-activity/pushes/48318886882.md) |
+| 2026-12-09 11:43:50 +08:00 | MING10891113 | [修正拿起的物品會越飄越遠、放下後消失](docs/team-activity/pushes/48223077356.md) |
+| 2026-12-09 11:38:44 +08:00 | MING10891113 | [修正轉動視角抖動：PlayerMovement 改用不衝突的轉向方式](docs/team-activity/pushes/48222440947.md) |
+| 2026-12-09 11:30:50 +08:00 | MING10891113 | [在 Unity 實際套用並擺好設備；修正場景比例、找路、互動射線](docs/team-activity/pushes/48221444197.md) |
+| 2026-12-09 11:05:13 +08:00 | MING10891113 | [訓練流程：營業階段、警報、瓦斯、客人疏散、兩隻貓、濃煙蹲下、驚慌動作](docs/team-activity/pushes/48218158773.md) |
+| 2026-11-26 14:22:53 +08:00 | ccalice07 | [ci: add automatic team upload records；docs: record team upload 45132983501；Merge pull request #2 from MING10891113/ci/team-upload-records](docs/team-activity/pushes/45767791985.md) |
+| 2026-11-23 15:41:51 +08:00 | ccalice07 | [ci: add automatic team upload records](docs/team-activity/pushes/45132983501.md) |
+<!-- team-activity:end -->
