@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Pocket map of the restaurant.
-///   - Hidden while playing; press M to open it in the middle of the screen, M again to close.
+///   - Hidden while playing; press M to open it in the bottom-right corner, M again to close.
 ///   - Shows the area names, where you are (yellow arrow = your facing), the exit, the
 ///     fire alarm, gas valve and extinguisher, and fires as they start (red dots).
 /// The floor plan is photographed ONCE from above when the game starts, so it costs
@@ -32,7 +32,9 @@ public class MiniMap : MonoBehaviour
     [Tooltip("Show a small map in the corner while the big one is closed.")]
     public bool showCornerMap = false;
     public float smallSize = 300f;
-    public float largeSize = 820f;
+    public float largeSize = 820f; // kept for older scenes; the open map uses openSize
+    [Tooltip("Size of the map when opened with M, in the bottom-right corner.")]
+    public float openSize = 410f;
     public int textureSize = 1024;
 
     RectTransform panel, mapRect, arrow;
@@ -188,9 +190,10 @@ public class MiniMap : MonoBehaviour
         if (!visible) return;
         if (large)
         {
-            panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(0.5f, 0.5f);
-            panel.anchoredPosition = Vector2.zero;
-            panel.sizeDelta = new Vector2(largeSize, largeSize);
+            // Bottom-right corner, so it doesn't cover the middle of the screen.
+            panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1f, 0f);
+            panel.anchoredPosition = new Vector2(-30f, 60f);
+            panel.sizeDelta = new Vector2(openSize, openSize);
             hint.text = "▲ 你的位置與面向　｜　按 M 關閉地圖";
         }
         else
@@ -201,9 +204,9 @@ public class MiniMap : MonoBehaviour
             hint.text = "按 M 放大地圖";
         }
         // Text scales with the map so names stay readable in both sizes.
-        float s = large ? 1f : 0.6f;
+        float s = large ? Mathf.Clamp(openSize / largeSize * 1.25f, 0.55f, 1f) : 0.6f;
         foreach (var m in movers) m.rt.localScale = Vector3.one * s;
-        if (arrow != null) arrow.localScale = Vector3.one * (large ? 1f : 0.75f);
+        if (arrow != null) arrow.localScale = Vector3.one * (large ? Mathf.Max(0.75f, s) : 0.75f);
     }
 
     static RectTransform NewRect(string name, Transform parent)
