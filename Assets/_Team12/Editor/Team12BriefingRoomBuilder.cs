@@ -493,7 +493,7 @@ public static class Team12BriefingRoomBuilder
             FitWidth(cat, 1.9f * k);
             FitHeightOnFloor(cat, -1f, root.position.y + cushionTop - 0.03f * k);
             foreach (var c in cat.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
-            cat.AddComponent<BriefingCat>();
+            cat.AddComponent<BriefingCat>().seatY = root.position.y + cushionTop - 0.01f * k;
         }
 
         // ---- title above the door ----
