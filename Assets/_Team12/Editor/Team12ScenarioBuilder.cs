@@ -339,6 +339,10 @@ public static class Team12ScenarioBuilder
         int restored = RestorePoses(root.transform, saved);
         if (restored > 0) log.Add($"保留了 {restored} 個手動調整過的位置");
 
+        // The briefing room lives outside this root: re-link it to the new GameManager and HUD.
+        var briefing = GameObject.Find(Team12BriefingRoomBuilder.RootName);
+        if (briefing != null) Team12BriefingRoomBuilder.Link(briefing.transform, log);
+
         EditorSceneManager.MarkSceneDirty(root.scene);
         Selection.activeGameObject = root;
 
