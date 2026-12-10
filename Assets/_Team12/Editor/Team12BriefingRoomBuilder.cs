@@ -317,11 +317,18 @@ public static class Team12BriefingRoomBuilder
         }
         AddLight(chand, "ChandelierLight", new Vector3(0f, -1.05f * k, 0f), 9.5f * k, 1.45f, new Color(1f, 0.84f, 0.62f));
 
-        // ---- two "cat" pendant lamps: brass domes with ears, in the end coffers ----
-        foreach (float pz in new[] { -3.65f * k, 3.65f * k })
+        // ---- "cat" pendant lamps: brass domes with ears. One at the back; at the front one each
+        //      side (above the cats), so nothing hangs in front of the door and the title. ----
+        var pendants = new[]
         {
-            var pend = Child(shell, pz < 0 ? "CatPendant_Back" : "CatPendant_Front");
-            pend.localPosition = new Vector3(0f, H, pz);
+            ("CatPendant_Back", new Vector3(0f, H, -3.65f * k)),
+            ("CatPendant_FrontL", new Vector3(-3.0f * k, H, 3.65f * k)),
+            ("CatPendant_FrontR", new Vector3(3.0f * k, H, 3.65f * k)),
+        };
+        foreach (var (pendName, pendPos) in pendants)
+        {
+            var pend = Child(shell, pendName);
+            pend.localPosition = pendPos;
             Team12MeshKit.Place("Canopy", pend, mColCap, brassMat, Vector3.zero, k * 0.5f, Quaternion.Euler(180f, 0f, 0f));
             Prim(PrimitiveType.Cylinder, "Rod", pend, new Vector3(0f, -0.35f * k, 0f), new Vector3(0.02f * k, 0.35f * k, 0.02f * k), brassMat, false);
             var dome = Child(pend, "Dome");
