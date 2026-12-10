@@ -1,5 +1,32 @@
 [
   {
+    "id": "48641069427",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "0a24fc3a4eb0545b40fb5fe9e96342c602f74a2d",
+    "after": "a75ca8d8939b4e1751c84faa098411f7e3d2e637",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 04:32:06 +08:00",
+    "recorded_at_taipei": "2026-12-11 04:32:24 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48641069427",
+    "commits": [
+      {
+        "sha": "db26a465e574b10e7091318bdf8e76548f329cf5",
+        "message": "準備室前方吊燈改成左右兩盞、M 地圖移到右下角並縮小一半",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "a75ca8d8939b4e1751c84faa098411f7e3d2e637",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48641069427.md"
+  },
+  {
     "id": "48629747904",
     "branch": "claude/dreamy-feynman-ubd950",
     "actor": "xym0116",
