@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-11 03:33:40 +08:00 | xym0116 | main | 新增開場訓練準備室：任務簡報、遊戲流程、操作按鍵、注意事項看板與開始訓練門；docs: record team upload 48616817983；準備室改成貓咪主題的高級風格：貓耳金框門、守門貓咪、發光貓掌步道；docs: record team upload 48621946572；準備室大改版：黃銅吊燈、貓耳吊燈、羅馬柱、天鵝絨圍繩、放大的守門貓咪；docs: record team upload 48625370022；建立開場準備室（場景與模型）；docs: record team upload 48628736076；Merge pull request #4 from MING10891113/claude/dreamy-feynman-ubd950 | [查看](pushes/48629572622.md) |
 | 2026-12-11 03:29:30 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 建立開場準備室（場景與模型） | [查看](pushes/48628736076.md) |
 | 2026-12-11 03:12:32 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 準備室大改版：黃銅吊燈、貓耳吊燈、羅馬柱、天鵝絨圍繩、放大的守門貓咪 | [查看](pushes/48625370022.md) |
 | 2026-12-11 02:55:18 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 準備室改成貓咪主題的高級風格：貓耳金框門、守門貓咪、發光貓掌步道 | [查看](pushes/48621946572.md) |
