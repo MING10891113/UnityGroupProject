@@ -143,7 +143,15 @@ public class MiniMap : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(toggleKey)) { large = !large; Layout(); }
+        // The map shows the restaurant, so it only opens once the player is in there.
+        var gm = GameManager.Instance;
+        bool inBriefing = gm != null && gm.InBriefing;
+        if (inBriefing && large) { large = false; Layout(); }
+        if (Input.GetKeyDown(toggleKey))
+        {
+            if (inBriefing) gm.ShowNotice("進入餐廳後才能使用地圖");
+            else { large = !large; Layout(); }
+        }
 
         foreach (var m in movers)
             if (m.target != null) m.rt.anchoredPosition = ToMap(m.target.position);

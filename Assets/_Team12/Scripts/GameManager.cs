@@ -1,8 +1,10 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Scenario flow:
-///   Shift (normal work: 2 tasks or 60 s) -> Fire (alarm, gas, extinguisher, evacuation,
+///   Briefing room (read the rules, press E at the start door) -> Shift (normal work: 2 tasks or 60 s) -> Fire (alarm, gas, extinguisher, evacuation,
 ///   find both cats) -> Won / Lost.
 /// Win: every cat has been carried to the exit, every customer has left, and the player
 /// is standing at the exit. Lose: the timer runs out, or heat / smoke exposure fills up.
@@ -36,11 +38,26 @@ public class GameManager : MonoBehaviour
     public int bigFireNodeCount = 3;     // from this many burning nodes on, tell the player to stop fighting the fire
     public bool lockCursor = true;
 
+    [Header("Briefing room (開場準備室)")]
+    [Tooltip("Start the game in the briefing room; the shift begins when the player uses the start door.")]
+    public bool startInBriefing = true;
+    public Transform briefingSpawn;
+    [Tooltip("Where the player appears in the restaurant when training starts.")]
+    public Transform restaurantSpawn;
+    [Tooltip("Hide the player's own white sphere so it isn't in view when looking down.")]
+    public bool hidePlayerBody = true;
+    public KeyCode restartKey = KeyCode.R;
+
     [Header("Performance")]
     public int targetFrameRate = 60;     // caps FPS: less GPU load, heat and coil whine
 
     // ---- state read by the HUD ----
     public bool FireStarted => CurrentPhase == Phase.Fire;
+    /// <summary>True while the player is still in the briefing room (nothing in the restaurant runs yet).</summary>
+    public bool InBriefing { get; private set; }
+    /// <summary>0 = clear, 1 = black. Used for the fade when leaving the briefing room.</summary>
+    public float FadeAlpha { get; private set; }
+    bool transitioning;
     public float TimeRemaining => Mathf.Max(0f, timeLimit - timer);
     public float HeatExposure01 => Mathf.Clamp01(heat / maxHeatExposure);
     public bool InSmoke { get; private set; }
@@ -102,6 +119,15 @@ public class GameManager : MonoBehaviour
             if (cam != null) eye = cam.transform;
         }
 
+        if (hidePlayerBody && player != null && player.TryGetComponent<Renderer>(out var body))
+            body.enabled = false;
+
+        if (startInBriefing && briefingSpawn != null && restaurantSpawn != null)
+        {
+            InBriefing = true;
+            TeleportPlayer(briefingSpawn);
+        }
+
         if (fireManager != null) fireManager.OnFireStarted += HandleFireStarted;
         if (lockCursor) { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
         UpdateObjective();
@@ -109,7 +135,12 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        if (State != GameState.Playing) return;
+        if (State != GameState.Playing)
+        {
+            if (Input.GetKeyDown(restartKey)) Restart();
+            return;
+        }
+        if (InBriefing) { UpdateObjective(); return; }
 
         if (CurrentPhase == Phase.Shift)
         {
@@ -203,6 +234,48 @@ public class GameManager : MonoBehaviour
         UpdateObjective();
     }
 
+    // ---------------- briefing room ----------------
+
+    /// <summary>Called by the start door in the briefing room: fade out, move to the restaurant, start the shift.</summary>
+    public void BeginTraining()
+    {
+        if (!InBriefing || transitioning) return;
+        StartCoroutine(EnterRestaurant());
+    }
+
+    IEnumerator EnterRestaurant()
+    {
+        transitioning = true;
+        for (float t = 0f; t < 1f; t += Time.deltaTime / 0.4f) { FadeAlpha = t; yield return null; }
+        FadeAlpha = 1f;
+        TeleportPlayer(restaurantSpawn);
+        InBriefing = false;
+        ShowNotice("開始營業！先完成兩項營業工作", 4f);
+        UpdateObjective();
+        yield return new WaitForSeconds(0.15f);
+        for (float t = 1f; t > 0f; t -= Time.deltaTime / 0.6f) { FadeAlpha = t; yield return null; }
+        FadeAlpha = 0f;
+        transitioning = false;
+    }
+
+    void TeleportPlayer(Transform spot)
+    {
+        if (player == null || spot == null) return;
+        if (player.TryGetComponent<PlayerMovement>(out var move)) move.TeleportTo(spot.position, spot.eulerAngles.y);
+        else player.SetPositionAndRotation(spot.position, Quaternion.Euler(0f, spot.eulerAngles.y, 0f));
+    }
+
+    /// <summary>Reload the scene (after winning or losing). Works even if the scene isn't in Build Settings.</summary>
+    public void Restart()
+    {
+        var scene = SceneManager.GetActiveScene();
+        if (scene.buildIndex >= 0) { SceneManager.LoadScene(scene.buildIndex); return; }
+#if UNITY_EDITOR
+        UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(
+            scene.path, new LoadSceneParameters(LoadSceneMode.Single));
+#endif
+    }
+
     // ---------------- called by scene objects ----------------
 
     public void OnShiftTaskDone()
@@ -245,6 +318,11 @@ public class GameManager : MonoBehaviour
 
     void UpdateObjective()
     {
+        if (InBriefing)
+        {
+            Objective = "準備室：看完牆上的說明，走到綠色的「開始訓練」門前按 E";
+            return;
+        }
         if (CurrentPhase == Phase.Shift)
         {
             Objective = useShiftPhase
