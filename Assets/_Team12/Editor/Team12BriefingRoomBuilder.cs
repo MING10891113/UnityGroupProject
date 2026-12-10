@@ -25,7 +25,10 @@ public static class Team12BriefingRoomBuilder
     const float CanvasUnit = 0.002f; // metres (real-world size) per canvas unit on the wall boards
 
     // Room size in real-world metres (multiplied by the scene scale k).
-    const float RoomW = 10f, RoomD = 11f, RoomH = 3.8f;
+    const float RoomW = 10f, RoomD = 11f, RoomH = 4.2f;
+    const string LampPrefab = "Assets/LeartesStudios/CoffeeShopInterior/HDRP/Prefabs/SM_CeilingLamp_14.prefab";
+    const string PlantPrefab = "Assets/LeartesStudios/CoffeeShopInterior/HDRP/Prefabs/SM_PlantPot_74.prefab";
+    const string CatPrefab = "Assets/Realistic Cat Demo/Prefabs/Built-in/HD/Cat_05.prefab";
 
     static readonly Color Ink = new Color(0.08f, 0.1f, 0.14f, 0.96f);
     static readonly Color FireRed = new Color(0.82f, 0.16f, 0.1f);
@@ -95,13 +98,20 @@ public static class Team12BriefingRoomBuilder
 
         float W = RoomW * k, D = RoomD * k, H = RoomH * k, t = 0.2f * k;
 
-        var wallMat = Solid("Briefing_Wall.mat", new Color(0.86f, 0.85f, 0.82f));
-        var floorMat = Solid("Briefing_Floor.mat", new Color(0.33f, 0.35f, 0.38f));
-        var ceilMat = Solid("Briefing_Ceiling.mat", new Color(0.93f, 0.93f, 0.93f));
-        var redMat = Solid("Briefing_Red.mat", FireRed);
-        var greenMat = Solid("Briefing_Green.mat", SafeGreen);
-        var darkMat = Solid("Briefing_Dark.mat", new Color(0.14f, 0.15f, 0.17f));
-        var lampMat = Unlit("Briefing_Lamp.mat", new Color(1f, 0.97f, 0.9f));
+        // ---- materials: warm cat-café palette (cream walls, walnut, brass, emerald, burgundy velvet) ----
+        var wallMat   = Solid("Briefing_Wall.mat",    new Color(0.93f, 0.89f, 0.80f), 0f, 0.12f);
+        var floorMat  = Solid("Briefing_Floor.mat",   new Color(0.45f, 0.29f, 0.18f), 0f, 0.38f);
+        var ceilMat   = Solid("Briefing_Ceiling.mat", new Color(0.13f, 0.14f, 0.18f), 0f, 0.1f);
+        var walnutMat = Solid("Briefing_Walnut.mat",  new Color(0.21f, 0.12f, 0.07f), 0f, 0.45f);
+        var brassMat  = Solid("Briefing_Brass.mat",   new Color(0.86f, 0.66f, 0.32f), 0.75f, 0.72f);
+        var emeraldMat= Solid("Briefing_Green.mat",   new Color(0.04f, 0.30f, 0.21f), 0.1f, 0.78f);
+        var emerald2  = Solid("Briefing_Green2.mat",  new Color(0.03f, 0.23f, 0.16f), 0.1f, 0.7f);
+        var velvetMat = Solid("Briefing_Velvet.mat",  new Color(0.42f, 0.06f, 0.11f), 0f, 0.08f);
+        var pinkMat   = Solid("Briefing_EarPink.mat", new Color(0.86f, 0.55f, 0.58f), 0f, 0.2f);
+        var redMat    = Solid("Briefing_Red.mat",     FireRed, 0f, 0.5f);
+        var darkMat   = Solid("Briefing_Dark.mat",    new Color(0.14f, 0.15f, 0.17f), 0.3f, 0.5f);
+        var coveMat   = Glowing("Briefing_Cove.mat",  new Color(1f, 0.78f, 0.52f), 1.6f);
+        var pawMat    = Glowing("Briefing_Paw.mat",   new Color(0.95f, 0.68f, 0.3f), 0.9f);
 
         // ---- shell ----
         var shell = Child(root, "Room");
@@ -112,73 +122,183 @@ public static class Team12BriefingRoomBuilder
         Prim(PrimitiveType.Cube, "Wall_East", shell, new Vector3(W * 0.5f + t * 0.5f, H * 0.5f, 0f), new Vector3(t, H, D), wallMat, true);
 
         // North wall with an opening for the start door.
-        float doorW = 1.6f * k, doorH = 2.5f * k;
+        float doorW = 1.8f * k, doorH = 2.7f * k;
         float sideW = (W - doorW) * 0.5f;
         float nz = D * 0.5f + t * 0.5f;
         Prim(PrimitiveType.Cube, "Wall_North_L", shell, new Vector3(-(doorW + sideW) * 0.5f, H * 0.5f, nz), new Vector3(sideW + t, H, t), wallMat, true);
         Prim(PrimitiveType.Cube, "Wall_North_R", shell, new Vector3((doorW + sideW) * 0.5f, H * 0.5f, nz), new Vector3(sideW + t, H, t), wallMat, true);
         Prim(PrimitiveType.Cube, "Wall_North_Top", shell, new Vector3(0f, (H + doorH) * 0.5f, nz), new Vector3(doorW, H - doorH, t), wallMat, true);
 
-        // Red safety stripe along the bottom of the walls.
-        float sh = 0.14f * k, so = 0.01f * k;
-        Prim(PrimitiveType.Cube, "Stripe_South", shell, new Vector3(0f, sh * 0.5f, -D * 0.5f + so), new Vector3(W, sh, so * 2), redMat, false);
-        Prim(PrimitiveType.Cube, "Stripe_West", shell, new Vector3(-W * 0.5f + so, sh * 0.5f, 0f), new Vector3(so * 2, sh, D), redMat, false);
-        Prim(PrimitiveType.Cube, "Stripe_East", shell, new Vector3(W * 0.5f - so, sh * 0.5f, 0f), new Vector3(so * 2, sh, D), redMat, false);
-        Prim(PrimitiveType.Cube, "Stripe_North_L", shell, new Vector3(-(doorW + sideW) * 0.5f, sh * 0.5f, D * 0.5f - so), new Vector3(sideW, sh, so * 2), redMat, false);
-        Prim(PrimitiveType.Cube, "Stripe_North_R", shell, new Vector3((doorW + sideW) * 0.5f, sh * 0.5f, D * 0.5f - so), new Vector3(sideW, sh, so * 2), redMat, false);
-
-        // Green walkway from the spawn point to the door.
-        float spawnZ = -D * 0.5f + 1.8f * k;
-        float pathLen = D * 0.5f - spawnZ;
-        Prim(PrimitiveType.Cube, "Walkway", shell, new Vector3(0f, 0.004f * k, spawnZ + pathLen * 0.5f), new Vector3(0.7f * k, 0.006f * k, pathLen), greenMat, false);
-
-        // Ceiling lamps (two lights, no shadows: cheap).
-        for (int i = 0; i < 2; i++)
+        // Walnut wainscoting with a brass rail, all round the room (north wall: either side of the door).
+        float wh = 1.15f * k, wd = 0.04f * k, rh = 0.05f * k, rd = 0.06f * k;
+        void Wainscot(string n, Vector3 center, Vector3 along, float len)
         {
-            float z = (i == 0 ? -0.22f : 0.22f) * D;
-            Prim(PrimitiveType.Cube, $"Lamp_{i + 1}", shell, new Vector3(0f, H - 0.03f * k, z), new Vector3(2.4f * k, 0.05f * k, 0.5f * k), lampMat, false);
+            bool alongX = Mathf.Abs(along.x) > 0.5f;
+            Vector3 size = alongX ? new Vector3(len, wh, wd) : new Vector3(wd, wh, len);
+            Vector3 rail = alongX ? new Vector3(len, rh, rd) : new Vector3(rd, rh, len);
+            Prim(PrimitiveType.Cube, "Wainscot_" + n, shell, center + Vector3.up * (wh * 0.5f), size, walnutMat, false);
+            Prim(PrimitiveType.Cube, "Rail_" + n, shell, center + Vector3.up * (wh + rh * 0.5f), rail, brassMat, false);
+        }
+        Wainscot("South", new Vector3(0f, 0f, -D * 0.5f + wd * 0.5f), Vector3.right, W);
+        Wainscot("West", new Vector3(-W * 0.5f + wd * 0.5f, 0f, 0f), Vector3.forward, D);
+        Wainscot("East", new Vector3(W * 0.5f - wd * 0.5f, 0f, 0f), Vector3.forward, D);
+        Wainscot("North_L", new Vector3(-(doorW + sideW) * 0.5f, 0f, D * 0.5f - wd * 0.5f), Vector3.right, sideW);
+        Wainscot("North_R", new Vector3((doorW + sideW) * 0.5f, 0f, D * 0.5f - wd * 0.5f), Vector3.right, sideW);
+
+        // Glowing cove strips along the ceiling edges + a brass crown line.
+        float ci = 0.1f * k, cs = 0.05f * k;
+        Prim(PrimitiveType.Cube, "Cove_S", shell, new Vector3(0f, H - cs, -D * 0.5f + ci), new Vector3(W - 2 * ci, cs, cs), coveMat, false);
+        Prim(PrimitiveType.Cube, "Cove_N", shell, new Vector3(0f, H - cs, D * 0.5f - ci), new Vector3(W - 2 * ci, cs, cs), coveMat, false);
+        Prim(PrimitiveType.Cube, "Cove_W", shell, new Vector3(-W * 0.5f + ci, H - cs, 0f), new Vector3(cs, cs, D - 2 * ci), coveMat, false);
+        Prim(PrimitiveType.Cube, "Cove_E", shell, new Vector3(W * 0.5f - ci, H - cs, 0f), new Vector3(cs, cs, D - 2 * ci), coveMat, false);
+
+        // Round burgundy rug with a brass rim in front of the door.
+        float rugR = 2.1f * k, rugZ = D * 0.5f - 2.3f * k;
+        Prim(PrimitiveType.Cylinder, "Rug_Rim", shell, new Vector3(0f, 0.003f * k, rugZ), new Vector3(rugR * 2f + 0.16f * k, 0.003f * k, rugR * 2f + 0.16f * k), brassMat, false);
+        Prim(PrimitiveType.Cylinder, "Rug", shell, new Vector3(0f, 0.007f * k, rugZ), new Vector3(rugR * 2f, 0.004f * k, rugR * 2f), velvetMat, false);
+        Paw(shell, "Rug_Paw", new Vector3(0f, 0.016f * k, rugZ), Quaternion.identity, 1.6f * k, pawMat);
+
+        // Glowing paw prints leading from the spawn point to the door.
+        float spawnZ = -D * 0.5f + 1.8f * k;
+        var steps = Child(shell, "PawTrail");
+        int stepCount = 0;
+        for (float z = spawnZ + 0.9f * k; z < rugZ - rugR - 0.2f * k; z += 0.7f * k, stepCount++)
+        {
+            float x = (stepCount % 2 == 0 ? -0.16f : 0.16f) * k;
+            Paw(steps, $"Paw_{stepCount + 1}", new Vector3(x, 0.006f * k, z), Quaternion.Euler(0f, stepCount % 2 == 0 ? -8f : 8f, 0f), 0.32f * k, pawMat);
+        }
+
+        // Pendant lamps (from the restaurant asset pack) with warm light, no shadows.
+        var lampAsset = AssetDatabase.LoadAssetAtPath<GameObject>(LampPrefab);
+        float[] lampZ = { -0.3f * D, 0f, 0.28f * D };
+        for (int i = 0; i < lampZ.Length; i++)
+        {
+            float lampBottom = H - 0.9f * k;
+            if (lampAsset != null)
+            {
+                var lamp = (GameObject)PrefabUtility.InstantiatePrefab(lampAsset, shell);
+                lamp.name = $"Pendant_{i + 1}";
+                lamp.transform.localPosition = new Vector3(0f, 0f, lampZ[i]);
+                lamp.transform.localRotation = Quaternion.identity;
+                lampBottom = HangFromCeiling(lamp, 0.9f * k, root.position.y + H) - root.position.y;
+                foreach (var c in lamp.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
+            }
+            else Prim(PrimitiveType.Sphere, $"Pendant_{i + 1}", shell, new Vector3(0f, lampBottom, lampZ[i]), Vector3.one * 0.3f * k, coveMat, false);
             var l = Child(shell, $"Light_{i + 1}").gameObject.AddComponent<Light>();
-            l.transform.localPosition = new Vector3(0f, H - 0.4f * k, z);
+            l.transform.localPosition = new Vector3(0f, lampBottom - 0.15f * k, lampZ[i]);
             l.type = LightType.Point;
-            l.range = 9f * k;
-            l.intensity = 1.3f;
-            l.color = new Color(1f, 0.96f, 0.9f);
+            l.range = 7.5f * k;
+            l.intensity = 1.25f;
+            l.color = new Color(1f, 0.84f, 0.64f);
             l.shadows = LightShadows.None;
         }
 
-        // ---- start door ----
+        // Plants in the corners.
+        var plantAsset = AssetDatabase.LoadAssetAtPath<GameObject>(PlantPrefab);
+        if (plantAsset != null)
+        {
+            Vector3[] corners = { new Vector3(-W * 0.5f + 0.5f * k, 0f, -D * 0.5f + 0.5f * k), new Vector3(W * 0.5f - 0.5f * k, 0f, -D * 0.5f + 0.5f * k) };
+            for (int i = 0; i < corners.Length; i++)
+            {
+                var plant = (GameObject)PrefabUtility.InstantiatePrefab(plantAsset, shell);
+                plant.name = $"Plant_{i + 1}";
+                plant.transform.localPosition = corners[i];
+                plant.transform.localRotation = Quaternion.Euler(0f, i * 70f, 0f);
+                FitHeightOnFloor(plant, 1.3f * k, root.position.y);
+            }
+        }
+
+        // A large brass paw emblem with two warm sconces on the back wall.
+        Paw(shell, "Wall_Paw", new Vector3(0f, 2.3f * k, -D * 0.5f + 0.03f * k), Quaternion.Euler(-90f, 0f, 0f), 1.5f * k, brassMat);
+        foreach (float sx in new[] { -1.6f * k, 1.6f * k })
+        {
+            Prim(PrimitiveType.Cube, "Sconce_Plate", shell, new Vector3(sx, 2.3f * k, -D * 0.5f + 0.02f * k), new Vector3(0.14f * k, 0.32f * k, 0.03f * k), brassMat, false);
+            Prim(PrimitiveType.Cylinder, "Sconce_Glow", shell, new Vector3(sx, 2.42f * k, -D * 0.5f + 0.1f * k), new Vector3(0.12f * k, 0.09f * k, 0.12f * k), coveMat, false);
+        }
+
+        // Real-time reflections once at start so the brass and lacquer look shiny.
+        var probe = Child(shell, "ReflectionProbe").gameObject.AddComponent<ReflectionProbe>();
+        probe.transform.localPosition = new Vector3(0f, H * 0.5f, 0f);
+        probe.mode = UnityEngine.Rendering.ReflectionProbeMode.Realtime;
+        probe.refreshMode = UnityEngine.Rendering.ReflectionProbeRefreshMode.OnAwake;
+        probe.size = new Vector3(W, H, D);
+        probe.boxProjection = true;
+        probe.resolution = 128;
+
+        // ---- start door: emerald lacquer, brass frame, cat ears on top ----
         var door = Child(root, "StartDoor");
         door.localPosition = new Vector3(0f, 0f, D * 0.5f);
-        float ft = 0.12f * k;
-        Prim(PrimitiveType.Cube, "Frame_L", door, new Vector3(-doorW * 0.5f + ft * 0.5f, doorH * 0.5f, -0.02f * k), new Vector3(ft, doorH, t + 0.06f * k), darkMat, true);
-        Prim(PrimitiveType.Cube, "Frame_R", door, new Vector3(doorW * 0.5f - ft * 0.5f, doorH * 0.5f, -0.02f * k), new Vector3(ft, doorH, t + 0.06f * k), darkMat, true);
-        Prim(PrimitiveType.Cube, "Frame_Top", door, new Vector3(0f, doorH - ft * 0.5f, -0.02f * k), new Vector3(doorW, ft, t + 0.06f * k), darkMat, true);
-        var panel = Prim(PrimitiveType.Cube, "DoorPanel", door, new Vector3(0f, doorH * 0.5f, 0f), new Vector3(doorW - 2 * ft, doorH - ft, 0.08f * k), greenMat, true);
+        float ft = 0.14f * k, fd = t + 0.08f * k, fz = -0.03f * k;
+        Prim(PrimitiveType.Cube, "Frame_L", door, new Vector3(-doorW * 0.5f + ft * 0.5f, doorH * 0.5f, fz), new Vector3(ft, doorH, fd), brassMat, true);
+        Prim(PrimitiveType.Cube, "Frame_R", door, new Vector3(doorW * 0.5f - ft * 0.5f, doorH * 0.5f, fz), new Vector3(ft, doorH, fd), brassMat, true);
+        Prim(PrimitiveType.Cube, "Frame_Top", door, new Vector3(0f, doorH - ft * 0.5f, fz), new Vector3(doorW, ft, fd), brassMat, true);
+        // Cat ears: squares turned 45 degrees, their lower half hidden in the top of the frame.
+        float earS = 0.4f * k, earX = doorW * 0.5f - 0.32f * k, earY = doorH + 0.16f * k, earZ = -0.09f * k;
+        foreach (float sx in new[] { -1f, 1f })
+        {
+            var ear = Prim(PrimitiveType.Cube, "Ear", door, new Vector3(sx * earX, earY, earZ), new Vector3(earS, earS, 0.12f * k), brassMat, false);
+            ear.transform.localRotation = Quaternion.Euler(0f, 0f, 45f);
+            var inner = Prim(PrimitiveType.Cube, "EarInner", door, new Vector3(sx * earX, earY - 0.03f * k, earZ - 0.065f * k), new Vector3(earS * 0.55f, earS * 0.55f, 0.01f * k), pinkMat, false);
+            inner.transform.localRotation = Quaternion.Euler(0f, 0f, 45f);
+        }
+
+        float pw = doorW - 2 * ft, ph = doorH - ft;
+        var panel = Prim(PrimitiveType.Cube, "DoorPanel", door, new Vector3(0f, ph * 0.5f, 0f), new Vector3(pw, ph, 0.08f * k), emeraldMat, true);
         var startDoor = panel.AddComponent<BriefingStartDoor>();
+        // Raised inset panels, brass paw emblem and handle.
+        Prim(PrimitiveType.Cube, "Inset_Top", door, new Vector3(0f, ph * 0.72f, -0.045f * k), new Vector3(pw * 0.74f, ph * 0.38f, 0.01f * k), emerald2, false);
+        Prim(PrimitiveType.Cube, "Inset_Bottom", door, new Vector3(0f, ph * 0.24f, -0.045f * k), new Vector3(pw * 0.74f, ph * 0.3f, 0.01f * k), emerald2, false);
+        Paw(door, "Door_Paw", new Vector3(0f, ph * 0.74f, -0.055f * k), Quaternion.Euler(-90f, 0f, 0f), 0.55f * k, brassMat);
+        Prim(PrimitiveType.Cylinder, "Handle", door, new Vector3(pw * 0.38f, ph * 0.47f, -0.07f * k), new Vector3(0.045f * k, 0.09f * k, 0.045f * k), brassMat, false)
+            .transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+
         var glow = Child(door, "DoorGlow").gameObject.AddComponent<Light>();
-        glow.transform.localPosition = new Vector3(0f, doorH * 0.8f, -0.8f * k);
+        glow.transform.localPosition = new Vector3(0f, doorH * 0.85f, -1.0f * k);
         glow.type = LightType.Point;
-        glow.range = 3.5f * k;
-        glow.intensity = 1.6f;
-        glow.color = new Color(0.4f, 1f, 0.55f);
+        glow.range = 4f * k;
+        glow.intensity = 1.4f;
+        glow.color = new Color(1f, 0.85f, 0.55f);
         glow.shadows = LightShadows.None;
         startDoor.glow = glow;
 
-        var doorSign = Canvas3D(door, "DoorSign", new Vector3(0f, doorH * 0.62f, -0.05f * k), 0f, doorW - 2 * ft, 1.1f * k, k);
-        Label(doorSign, "開始訓練", 92, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter, new Vector2(0f, 0.55f), new Vector2(1f, 1f));
-        Label(doorSign, "走到門前\n按 E 進入餐廳", 46, FontStyle.Normal, new Color(0.88f, 1f, 0.9f), TextAnchor.MiddleCenter, new Vector2(0f, 0f), new Vector2(1f, 0.55f));
+        var doorSign = Canvas3D(door, "DoorSign", new Vector3(0f, ph * 0.43f, -0.06f * k), 0f, pw * 0.74f, 0.55f * k, k);
+        Label(doorSign, "開始訓練", 96, FontStyle.Bold, new Color(1f, 0.85f, 0.5f), TextAnchor.MiddleCenter, new Vector2(0f, 0.4f), new Vector2(1f, 1f));
+        Label(doorSign, "按 E 進入餐廳", 44, FontStyle.Normal, new Color(0.85f, 0.95f, 0.88f), TextAnchor.MiddleCenter, new Vector2(0f, 0f), new Vector2(1f, 0.4f));
+
+        // ---- the two cats you'll rescue, sitting on velvet cushions either side of the door ----
+        var catAsset = AssetDatabase.LoadAssetAtPath<GameObject>(CatPrefab);
+        float plinthH = 0.55f * k, plinthW = 0.6f * k;
+        foreach (float sx in new[] { -1f, 1f })
+        {
+            var p = Child(root, sx < 0 ? "CatPlinth_L" : "CatPlinth_R");
+            p.localPosition = new Vector3(sx * (doorW * 0.5f + 0.55f * k), 0f, D * 0.5f - 0.65f * k);
+            Prim(PrimitiveType.Cube, "Plinth", p, new Vector3(0f, plinthH * 0.5f, 0f), new Vector3(plinthW, plinthH, plinthW), walnutMat, true);
+            Prim(PrimitiveType.Cube, "Trim", p, new Vector3(0f, plinthH - 0.02f * k, 0f), new Vector3(plinthW + 0.04f * k, 0.04f * k, plinthW + 0.04f * k), brassMat, false);
+            Prim(PrimitiveType.Cylinder, "Cushion", p, new Vector3(0f, plinthH + 0.05f * k, 0f), new Vector3(plinthW * 0.92f, 0.05f * k, plinthW * 0.92f), velvetMat, false);
+            if (catAsset == null) continue;
+            var cat = (GameObject)PrefabUtility.InstantiatePrefab(catAsset, p);
+            cat.name = "DisplayCat";
+            cat.transform.localPosition = Vector3.zero;
+            // Face the player's start point, turned slightly towards the walkway.
+            Vector3 toSpawn = new Vector3(0f, 0f, spawnZ) - p.localPosition; toSpawn.y = 0f;
+            cat.transform.localRotation = Quaternion.LookRotation(toSpawn.normalized);
+            FitWidth(cat, 0.62f * k);
+            FitHeightOnFloor(cat, -1f, root.position.y + plinthH + 0.1f * k);
+            foreach (var c in cat.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
+            cat.AddComponent<BriefingCat>();
+        }
 
         // ---- title above the door ----
-        var title = Canvas3D(root, "Title", new Vector3(0f, H - 0.62f * k, D * 0.5f - 0.03f * k), 0f, W - 0.6f * k, 1.0f * k, k);
-        Label(title, "餐廳火災應變訓練", 130, FontStyle.Bold, FireRed, TextAnchor.MiddleCenter, new Vector2(0f, 0.38f), new Vector2(1f, 1f));
-        Label(title, "Find the Grumpy Cat in the Restaurant Fire", 54, FontStyle.Italic, new Color(0.25f, 0.27f, 0.3f), TextAnchor.MiddleCenter, new Vector2(0f, 0f), new Vector2(1f, 0.38f));
+        var title = Canvas3D(root, "Title", new Vector3(0f, H - 0.55f * k, D * 0.5f - 0.03f * k), 0f, W - 0.6f * k, 0.8f * k, k);
+        Label(title, "餐廳火災應變訓練", 120, FontStyle.Bold, new Color(0.62f, 0.13f, 0.1f), TextAnchor.MiddleCenter, new Vector2(0f, 0.36f), new Vector2(1f, 1f));
+        Label(title, "Find the Grumpy Cat in the Restaurant Fire", 50, FontStyle.Italic, new Color(0.45f, 0.33f, 0.18f), TextAnchor.MiddleCenter, new Vector2(0f, 0f), new Vector2(1f, 0.36f));
 
         // ---- boards ----
-        float boardY = 1.5f * k;
-        float sideX = (doorW * 0.5f + sideW * 0.5f);
-        float frontW = Mathf.Min(3.4f * k, sideW - 0.4f * k);
+        float boardY = 1.8f * k, boardOff = 0.07f * k;
+        float frontW = 3.0f * k;
+        float sideX = W * 0.5f - 0.3f * k - frontW * 0.5f;
 
-        Board(root, "Board_Briefing", new Vector3(-sideX, boardY, D * 0.5f - 0.03f * k), 0f, frontW, 2.3f * k, k,
+        Board(root, "Board_Briefing", new Vector3(-sideX, boardY, D * 0.5f - boardOff), 0f, frontW, 2.1f * k, k,
               FireRed, "任務簡報", 46,
               "你是這間餐廳的員工。今天照常營業，\n" +
               "店裡有客人在用餐，店長養的兩隻貓\n" +
@@ -189,7 +309,7 @@ public static class Team12BriefingRoomBuilder
               "<color=#FFD36B><b>兩隻貓咪</b></color>救出餐廳。\n\n" +
               "起火後限時 <b>150 秒</b>，冷靜行動！");
 
-        Board(root, "Board_Tips", new Vector3(sideX, boardY, D * 0.5f - 0.03f * k), 0f, frontW, 2.3f * k, k,
+        Board(root, "Board_Tips", new Vector3(sideX, boardY, D * 0.5f - boardOff), 0f, frontW, 2.1f * k, k,
               Amber, "注意事項", 46,
               "• 準心（畫面中央的 +）對準物品，\n   靠近一點才會出現按鍵提示\n" +
               "• 濃煙會從天花板慢慢往下降，\n   <b>頭在煙裡會受傷 → 按住 C 蹲低</b>\n" +
@@ -198,7 +318,7 @@ public static class Team12BriefingRoomBuilder
               "• 迷路時按 M 看地圖\n" +
               "• <color=#FF7A5C>失敗：超過時限，或熱度累積滿</color>");
 
-        Board(root, "Board_Flow", new Vector3(-W * 0.5f + 0.03f * k, 1.85f * k, 0.6f * k), -90f, 6.2f * k, 3.1f * k, k,
+        Board(root, "Board_Flow", new Vector3(-W * 0.5f + boardOff, 2.0f * k, 0.4f * k), -90f, 6.2f * k, 3.1f * k, k,
               SkyBlue, "遊戲流程", 50,
               "<color=#7FB8FF><b>第一階段　營業（60 秒）</b></color>\n" +
               "   1. 廚房出餐台的<b>餐點</b> → 送到<b>用餐區</b>的桌上\n" +
@@ -212,11 +332,11 @@ public static class Team12BriefingRoomBuilder
               "<color=#6BE38C><b>過關條件</b></color>　貓咪全部救出 ＋ 客人全部離開 ＋ 你站在大門\n" +
               "畫面左上角會有檢查清單，隨時告訴你還差哪一步。");
 
-        ControlsBoard(root, new Vector3(W * 0.5f - 0.03f * k, 1.85f * k, 0.6f * k), 90f, 5.2f * k, 3.1f * k, k);
+        ControlsBoard(root, new Vector3(W * 0.5f - boardOff, 2.0f * k, 0.4f * k), 90f, 5.2f * k, 3.1f * k, k);
 
         // A display extinguisher next to the tips board (decoration only).
         var ext = Child(root, "Display_Extinguisher");
-        ext.localPosition = new Vector3(W * 0.5f - 0.45f * k, 0f, D * 0.5f - 0.45f * k);
+        ext.localPosition = new Vector3(W * 0.5f - 0.4f * k, 0f, D * 0.5f - 0.4f * k);
         Prim(PrimitiveType.Cylinder, "Body", ext, new Vector3(0f, 0.3f * k, 0f), new Vector3(0.22f * k, 0.3f * k, 0.22f * k), redMat, true);
         Prim(PrimitiveType.Cylinder, "Head", ext, new Vector3(0f, 0.65f * k, 0f), new Vector3(0.08f * k, 0.05f * k, 0.08f * k), darkMat, false);
         Prim(PrimitiveType.Cube, "Handle", ext, new Vector3(0.06f * k, 0.71f * k, 0f), new Vector3(0.16f * k, 0.03f * k, 0.04f * k), darkMat, false);
@@ -270,6 +390,17 @@ public static class Team12BriefingRoomBuilder
     static RectTransform Board(Transform parent, string name, Vector3 localPos, float yaw, float w, float h, float k,
                                Color accent, string title, int bodySize, string body)
     {
+        // Brass frame just behind the board (the board faces along +z of its rotation).
+        var rot = Quaternion.Euler(0f, yaw, 0f);
+        var frame = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        frame.name = name + "_Frame";
+        frame.transform.SetParent(parent, false);
+        frame.transform.localPosition = localPos + rot * Vector3.forward * (0.015f * k);
+        frame.transform.localRotation = rot;
+        frame.transform.localScale = new Vector3(w + 0.12f * k, h + 0.12f * k, 0.02f * k);
+        frame.GetComponent<Renderer>().sharedMaterial = Solid("Briefing_Brass.mat", new Color(0.86f, 0.66f, 0.32f), 0.75f, 0.72f);
+        Object.DestroyImmediate(frame.GetComponent<Collider>());
+
         var canvas = Canvas3D(parent, name, localPos, yaw, w, h, k);
         var bg = canvas.gameObject.AddComponent<Image>();
         bg.color = Ink;
@@ -485,10 +616,81 @@ public static class Team12BriefingRoomBuilder
         return m;
     }
 
-    static Material Solid(string file, Color c) =>
-        GetMat(file, () => new Material(Shader.Find("Standard")) { color = c });
+    /// <summary>Standard material; its colour and finish are refreshed on every rebuild.</summary>
+    static Material Solid(string file, Color c, float metallic = 0f, float smoothness = 0.3f)
+    {
+        var m = GetMat(file, () => new Material(Shader.Find("Standard")));
+        m.color = c;
+        m.SetFloat("_Metallic", metallic);
+        m.SetFloat("_Glossiness", smoothness);
+        EditorUtility.SetDirty(m);
+        return m;
+    }
 
-    static Material Unlit(string file, Color c) =>
-        GetMat(file, () => new Material(Shader.Find("Unlit/Color")) { color = c });
+    /// <summary>Standard material that glows (no real light: looks lit, costs nothing).</summary>
+    static Material Glowing(string file, Color c, float intensity)
+    {
+        var m = Solid(file, c, 0f, 0.3f);
+        m.EnableKeyword("_EMISSION");
+        m.SetColor("_EmissionColor", c * intensity);
+        m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+        EditorUtility.SetDirty(m);
+        return m;
+    }
+
+    /// <summary>A cat paw print lying flat (XZ plane, toes towards +z), made of flattened spheres.</summary>
+    static void Paw(Transform parent, string name, Vector3 localPos, Quaternion rot, float size, Material mat)
+    {
+        var p = new GameObject(name).transform;
+        p.SetParent(parent, false);
+        p.localPosition = localPos;
+        p.localRotation = rot;
+        float th = 0.02f * size;
+        Prim(PrimitiveType.Sphere, "Pad", p, new Vector3(0f, 0f, -0.12f * size), new Vector3(0.5f * size, th, 0.42f * size), mat, false);
+        Vector2[] toes = { new Vector2(-0.33f, 0.16f), new Vector2(-0.12f, 0.31f), new Vector2(0.12f, 0.31f), new Vector2(0.33f, 0.16f) };
+        foreach (var toe in toes)
+            Prim(PrimitiveType.Sphere, "Toe", p, new Vector3(toe.x * size, 0f, toe.y * size), new Vector3(0.18f * size, th, 0.22f * size), mat, false);
+    }
+
+    /// <summary>Uniformly rescales an object so its renderer height is targetHeight (skipped if negative), then sets its bottom on floorY.</summary>
+    static void FitHeightOnFloor(GameObject go, float targetHeight, float floorY)
+    {
+        var rs = go.GetComponentsInChildren<Renderer>();
+        if (rs.Length == 0) return;
+        Bounds b = Encapsulate(rs);
+        if (targetHeight > 0f && b.size.y > 0.0001f) go.transform.localScale *= targetHeight / b.size.y;
+        b = Encapsulate(rs);
+        go.transform.position += Vector3.up * (floorY - b.min.y);
+    }
+
+    /// <summary>Scales a hanging lamp to `height` and hangs its top from ceilingY. Returns the world y of its bottom.</summary>
+    static float HangFromCeiling(GameObject go, float height, float ceilingY)
+    {
+        var rs = go.GetComponentsInChildren<Renderer>();
+        if (rs.Length == 0) return ceilingY - height;
+        Bounds b = Encapsulate(rs);
+        if (b.size.y > 0.0001f) go.transform.localScale *= height / b.size.y;
+        b = Encapsulate(rs);
+        go.transform.position += Vector3.up * (ceilingY - b.max.y);
+        return Encapsulate(rs).min.y;
+    }
+
+    /// <summary>Uniformly rescales an object so its widest horizontal size is `width`.</summary>
+    static void FitWidth(GameObject go, float width)
+    {
+        var rs = go.GetComponentsInChildren<Renderer>();
+        if (rs.Length == 0) return;
+        Bounds b = Encapsulate(rs);
+        float wMax = Mathf.Max(b.size.x, b.size.z);
+        if (wMax > 0.0001f) go.transform.localScale *= width / wMax;
+    }
+
+    static Bounds Encapsulate(Renderer[] rs)
+    {
+        Bounds b = rs[0].bounds;
+        foreach (var r in rs) b.Encapsulate(r.bounds);
+        return b;
+    }
+
 }
 #endif
