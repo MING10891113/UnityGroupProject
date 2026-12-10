@@ -1,5 +1,72 @@
 [
   {
+    "id": "48643583774",
+    "branch": "main",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "cd607c0f217e2d60bebf8f8f8f9bcf310d63832a",
+    "after": "77d49f1602e8db4d6219433f780c8075de5c7943",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 04:45:25 +08:00",
+    "recorded_at_taipei": "2026-12-11 04:45:47 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48643583774",
+    "commits": [
+      {
+        "sha": "0a24fc3a4eb0545b40fb5fe9e96342c602f74a2d",
+        "message": "docs: record team upload 48629747904",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "db26a465e574b10e7091318bdf8e76548f329cf5",
+        "message": "準備室前方吊燈改成左右兩盞、M 地圖移到右下角並縮小一半",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "a75ca8d8939b4e1751c84faa098411f7e3d2e637",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "08101d786bcbcd47b2742f831d7dd0995a91b508",
+        "message": "docs: record team upload 48641069427",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "5827072ad6ad5a6698b2eaa93d0de08b4ee9627d",
+        "message": "修正準備室貓咪浮在坐墊上方：坐好後依骨頭位置貼齊坐墊",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "7d9228d5f0d5468652c0af791d1e09277004eca2",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "c8a64036c7ae1d96d7a2b4dcdced5a3024fdd877",
+        "message": "docs: record team upload 48642213813",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "e59b28b96bbc18ddda95e2fdc593258fe6e5e361",
+        "message": "更新準備室場景：吊燈左右兩盞、貓咪貼齊坐墊",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "0ef7e312eb79b057ecee8aa339e414cb7a47937d",
+        "message": "docs: record team upload 48643313642",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "77d49f1602e8db4d6219433f780c8075de5c7943",
+        "message": "Merge pull request #5 from MING10891113/claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48643583774.md"
+  },
+  {
     "id": "48643313642",
     "branch": "claude/dreamy-feynman-ubd950",
     "actor": "xym0116",
