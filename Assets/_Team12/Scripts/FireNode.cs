@@ -54,12 +54,23 @@ public class FireNode : MonoBehaviour
     IEnumerator SpreadRoutine()
     {
         yield return new WaitForSeconds(spreadDelay);
-        if (CurrentState != State.Burning) yield break;
 
-        foreach (var neighbour in connectedNodes)
+        // Keep trying while burning: FireManager may hold spreading back
+        // (spreading turned off, or too many nodes burning at once).
+        while (CurrentState == State.Burning)
         {
-            if (neighbour != null && neighbour.CurrentState == State.Unlit && Random.value <= spreadChance)
-                neighbour.Ignite();
+            var fm = FireManager.Instance;
+            if (fm == null || fm.CanSpread())
+            {
+                foreach (var neighbour in connectedNodes)
+                {
+                    if (fm != null && !fm.CanSpread()) break;
+                    if (neighbour != null && neighbour.CurrentState == State.Unlit && Random.value <= spreadChance)
+                        neighbour.Ignite();
+                }
+                yield break;
+            }
+            yield return new WaitForSeconds(2f);
         }
     }
 

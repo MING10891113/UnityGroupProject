@@ -11,33 +11,66 @@ public class HoldableItem : MonoBehaviour, IInteractable
 
     Rigidbody rb;
     Collider col;
+    RigidbodyInterpolation savedInterpolation;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
         col = GetComponent<Collider>();
+
+        // Very thin items (plates) can slip through the floor when dropped: keep the box at least 6 cm thick.
+        if (col is BoxCollider box)
+        {
+            float sy = Mathf.Max(0.0001f, Mathf.Abs(transform.lossyScale.y));
+            if (box.size.y * sy < 0.06f) box.size = new Vector3(box.size.x, 0.06f / sy, box.size.z);
+        }
     }
 
     public string InteractionPrompt => $"按 E 拾取 {itemName}";
 
-    public bool CanInteract(InteractionController interactor) => interactor.HeldItem == null;
+    /// <summary>True while it is in the player's hand.</summary>
+    public bool IsHeld { get; private set; }
+
+    public bool CanInteract(InteractionController interactor) =>
+        interactor.HeldItem == null && interactor.CarriedCat == null;
 
     public void Interact(InteractionController interactor) => interactor.PickUp(this);
 
     public void OnPickedUp(Transform holdPoint)
     {
+        IsHeld = true;
+        if (rb != null)
+        {
+            // An interpolated Rigidbody keeps drawing itself at its own physics pose, so as a
+            // child of the camera it would lag further and further behind. Switch it off while held.
+            savedInterpolation = rb.interpolation;
+            rb.interpolation = RigidbodyInterpolation.None;
+            rb.velocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            rb.isKinematic = true;
+        }
+        if (col != null) col.enabled = false;
         transform.SetParent(holdPoint, false);
         transform.localPosition = Vector3.zero;
         transform.localRotation = Quaternion.identity;
-        if (rb != null) rb.isKinematic = true;
-        if (col != null) col.enabled = false;
     }
 
     public void OnDropped()
     {
-        transform.SetParent(null);
-        if (rb != null) rb.isKinematic = false;
+        IsHeld = false;
+        transform.SetParent(null, true);
+        // Level it so a plate lands flat.
+        transform.rotation = Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
         if (col != null) col.enabled = true;
+        if (rb != null)
+        {
+            rb.position = transform.position; // start the physics exactly where it is drawn
+            rb.rotation = transform.rotation;
+            rb.isKinematic = false;
+            rb.velocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            rb.interpolation = savedInterpolation;
+        }
     }
 
     // Override whichever of these make sense for the item.
