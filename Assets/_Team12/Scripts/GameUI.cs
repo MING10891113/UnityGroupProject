@@ -1,8 +1,10 @@
+using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Polls GameManager / InteractionController each frame and updates the HUD.
+/// Polls GameManager / InteractionController each frame and updates the HUD:
+/// objective, checklist of training steps, timer, interaction prompt, warnings, end panel.
 /// </summary>
 public class GameUI : MonoBehaviour
 {
@@ -10,11 +12,15 @@ public class GameUI : MonoBehaviour
     public InteractionController interaction;
 
     public Text objectiveText;
+    public Text checklistText;
     public Text timerText;
     public Text promptText;
     public Text warningText;
+    public Text noticeText;
     public GameObject endPanel;
     public Text endText;
+
+    readonly StringBuilder sb = new StringBuilder();
 
     void Update()
     {
@@ -22,30 +28,68 @@ public class GameUI : MonoBehaviour
         if (gm == null) return;
 
         if (objectiveText) objectiveText.text = gm.Objective;
+        if (checklistText) checklistText.text = BuildChecklist(gm);
+        if (noticeText) noticeText.text = gm.Notice;
 
         if (timerText)
         {
-            if (gm.FireStarted)
-            {
-                float t = gm.TimeRemaining;
-                timerText.text = $"{Mathf.FloorToInt(t / 60f):00}:{Mathf.FloorToInt(t % 60f):00}";
-            }
-            else timerText.text = "";
+            float t = gm.FireStarted ? gm.TimeRemaining : gm.ShiftTimeRemaining;
+            string label = gm.FireStarted ? "" : "營業 ";
+            timerText.text = gm.FireStarted || gm.useShiftPhase
+                ? $"{label}{Mathf.FloorToInt(t / 60f):00}:{Mathf.FloorToInt(t % 60f):00}"
+                : "";
         }
 
         if (promptText)
         {
             string p = interaction != null ? interaction.CurrentPrompt : null;
-            if (string.IsNullOrEmpty(p) && interaction != null && interaction.HeldItem != null)
-                p = $"手持：{interaction.HeldItem.itemName}（左鍵使用 / Q 放下）";
+            if (string.IsNullOrEmpty(p) && interaction != null)
+            {
+                if (interaction.CarriedCat != null) p = "抱著貓咪（走到大門 / Q 放下）";
+                else if (interaction.HeldItem != null)
+                    p = $"手持：{interaction.HeldItem.itemName}（左鍵使用 / Q 放下）";
+            }
             promptText.text = p ?? "";
         }
 
-        if (warningText) warningText.text = gm.HeatExposure01 > 0.05f ? "太燙了！快離開火源" : "";
+        if (warningText)
+        {
+            string w = "";
+            if (gm.FireStarted && gm.State == GameManager.GameState.Playing)
+            {
+                if (gm.InFireRadius) w = "太燙了！快離開火源";
+                else if (gm.InSmoke) w = "吸入濃煙！按住 C 蹲低前進";
+                else if (gm.FireTooBig && interaction != null && interaction.HeldItem is FireExtinguisher)
+                    w = "火勢太大，請放棄滅火、立即疏散";
+            }
+            warningText.text = w;
+        }
 
         bool ended = gm.State != GameManager.GameState.Playing;
         if (endPanel && endPanel.activeSelf != ended) endPanel.SetActive(ended);
         if (ended && endText)
             endText.text = (gm.State == GameManager.GameState.Won ? "任務成功\n" : "任務失敗\n") + gm.EndMessage;
     }
+
+    string BuildChecklist(GameManager gm)
+    {
+        sb.Clear();
+        if (!gm.FireStarted)
+        {
+            if (gm.useShiftPhase) sb.Append(Mark(gm.ShiftTasksDone >= gm.shiftTasksRequired))
+                                    .Append($" 營業工作 {gm.ShiftTasksDone}/{gm.shiftTasksRequired}");
+            return sb.ToString();
+        }
+        sb.Append(Mark(gm.AlarmRaised)).Append(" 按下火災警報\n");
+        sb.Append(Mark(gm.GasClosed)).Append(" 關閉瓦斯總開關\n");
+        sb.Append(Mark(gm.AlarmRaised && gm.PeopleRemaining == 0))
+          .Append(gm.PeopleRemaining > 0
+              ? $" 疏散人員（店內還有客人 {gm.CustomersRemaining} 位、員工 {gm.StaffRemaining} 位）\n"
+              : " 疏散客人與員工\n");
+        sb.Append(Mark(gm.TotalCats > 0 && gm.CatsRescued >= gm.TotalCats))
+          .Append($" 救出貓咪 {gm.CatsRescued}/{gm.TotalCats}");
+        return sb.ToString();
+    }
+
+    static string Mark(bool done) => done ? "●" : "○";
 }
