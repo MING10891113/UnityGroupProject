@@ -26,7 +26,6 @@ public static class Team12BriefingRoomBuilder
 
     // Room size in real-world metres (multiplied by the scene scale k).
     const float RoomW = 10f, RoomD = 11f, RoomH = 4.2f;
-    const string LampPrefab = "Assets/LeartesStudios/CoffeeShopInterior/HDRP/Prefabs/SM_CeilingLamp_14.prefab";
     const string PlantPrefab = "Assets/LeartesStudios/CoffeeShopInterior/HDRP/Prefabs/SM_PlantPot_74.prefab";
     const string CatPrefab = "Assets/Realistic Cat Demo/Prefabs/Built-in/HD/Cat_05.prefab";
 
@@ -98,19 +97,25 @@ public static class Team12BriefingRoomBuilder
 
         float W = RoomW * k, D = RoomD * k, H = RoomH * k, t = 0.2f * k;
 
-        // ---- materials: warm cat-café palette (cream walls, walnut, brass, emerald, burgundy velvet) ----
+        // ---- materials: warm cat-café / hotel-lobby palette ----
         var wallMat   = Solid("Briefing_Wall.mat",    new Color(0.93f, 0.89f, 0.80f), 0f, 0.12f);
-        var floorMat  = Solid("Briefing_Floor.mat",   new Color(0.45f, 0.29f, 0.18f), 0f, 0.38f);
+        var floorMat  = Solid("Briefing_Floor.mat",   new Color(0.40f, 0.26f, 0.16f), 0f, 0.4f);
+        var plankA    = Solid("Briefing_PlankA.mat",  new Color(0.47f, 0.30f, 0.18f), 0f, 0.45f);
+        var plankB    = Solid("Briefing_PlankB.mat",  new Color(0.41f, 0.26f, 0.15f), 0f, 0.45f);
+        var plankC    = Solid("Briefing_PlankC.mat",  new Color(0.52f, 0.34f, 0.21f), 0f, 0.45f);
         var ceilMat   = Solid("Briefing_Ceiling.mat", new Color(0.13f, 0.14f, 0.18f), 0f, 0.1f);
-        var walnutMat = Solid("Briefing_Walnut.mat",  new Color(0.21f, 0.12f, 0.07f), 0f, 0.45f);
-        var brassMat  = Solid("Briefing_Brass.mat",   new Color(0.86f, 0.66f, 0.32f), 0.75f, 0.72f);
-        var emeraldMat= Solid("Briefing_Green.mat",   new Color(0.04f, 0.30f, 0.21f), 0.1f, 0.78f);
+        var walnutMat = Solid("Briefing_Walnut.mat",  new Color(0.21f, 0.12f, 0.07f), 0f, 0.5f);
+        var walnut2   = Solid("Briefing_Walnut2.mat", new Color(0.27f, 0.16f, 0.09f), 0f, 0.55f);
+        var brassMat  = Solid("Briefing_Brass.mat",   new Color(0.86f, 0.66f, 0.32f), 0.8f, 0.75f);
+        var emeraldMat= Solid("Briefing_Green.mat",   new Color(0.04f, 0.30f, 0.21f), 0.1f, 0.8f);
         var emerald2  = Solid("Briefing_Green2.mat",  new Color(0.03f, 0.23f, 0.16f), 0.1f, 0.7f);
-        var velvetMat = Solid("Briefing_Velvet.mat",  new Color(0.42f, 0.06f, 0.11f), 0f, 0.08f);
+        var velvetMat = Solid("Briefing_Velvet.mat",  new Color(0.42f, 0.06f, 0.11f), 0f, 0.12f);
         var pinkMat   = Solid("Briefing_EarPink.mat", new Color(0.86f, 0.55f, 0.58f), 0f, 0.2f);
         var redMat    = Solid("Briefing_Red.mat",     FireRed, 0f, 0.5f);
         var darkMat   = Solid("Briefing_Dark.mat",    new Color(0.14f, 0.15f, 0.17f), 0.3f, 0.5f);
         var coveMat   = Glowing("Briefing_Cove.mat",  new Color(1f, 0.78f, 0.52f), 1.6f);
+        var bulbMat   = Glowing("Briefing_Bulb.mat",  new Color(1f, 0.86f, 0.62f), 2.2f);
+        var shadeIn   = Glowing("Briefing_ShadeIn.mat", new Color(1f, 0.9f, 0.72f), 1.1f);
         var pawMat    = Glowing("Briefing_Paw.mat",   new Color(0.95f, 0.68f, 0.3f), 0.9f);
 
         // ---- shell ----
@@ -129,71 +134,250 @@ public static class Team12BriefingRoomBuilder
         Prim(PrimitiveType.Cube, "Wall_North_R", shell, new Vector3((doorW + sideW) * 0.5f, H * 0.5f, nz), new Vector3(sideW + t, H, t), wallMat, true);
         Prim(PrimitiveType.Cube, "Wall_North_Top", shell, new Vector3(0f, (H + doorH) * 0.5f, nz), new Vector3(doorW, H - doorH, t), wallMat, true);
 
-        // Walnut wainscoting with a brass rail, all round the room (north wall: either side of the door).
-        float wh = 1.15f * k, wd = 0.04f * k, rh = 0.05f * k, rd = 0.06f * k;
-        void Wainscot(string n, Vector3 center, Vector3 along, float len)
+        // Wood plank floor in three tones.
+        var planks = Child(shell, "FloorPlanks");
+        Material[] plankMats = { plankA, plankB, plankC, plankB, plankA, plankC };
+        float plankW = 0.3f * k;
+        int plankN = Mathf.CeilToInt(W / plankW);
+        for (int i = 0; i < plankN; i++)
         {
-            bool alongX = Mathf.Abs(along.x) > 0.5f;
+            float x = -W * 0.5f + plankW * (i + 0.5f);
+            // Planks are split in two at a staggered point so the joints don't line up.
+            float split = -D * 0.5f + D * (0.3f + 0.4f * ((i * 37) % 10) / 10f);
+            float gap = 0.006f * k;
+            Prim(PrimitiveType.Cube, $"Plank_{i}a", planks, new Vector3(x, 0.005f * k, (-D * 0.5f + split) * 0.5f),
+                 new Vector3(plankW - gap, 0.01f * k, split + D * 0.5f - gap), plankMats[i % plankMats.Length], false);
+            Prim(PrimitiveType.Cube, $"Plank_{i}b", planks, new Vector3(x, 0.005f * k, (split + D * 0.5f) * 0.5f),
+                 new Vector3(plankW - gap, 0.01f * k, D * 0.5f - split - gap), plankMats[(i + 3) % plankMats.Length], false);
+        }
+
+        // Walnut wainscoting with raised panels and a brass rail, all round the room.
+        float wh = 1.15f * k, wd = 0.04f * k, rh = 0.05f * k, rd = 0.06f * k;
+        void Wainscot(string n, Vector3 center, bool alongX, float len)
+        {
             Vector3 size = alongX ? new Vector3(len, wh, wd) : new Vector3(wd, wh, len);
             Vector3 rail = alongX ? new Vector3(len, rh, rd) : new Vector3(rd, rh, len);
             Prim(PrimitiveType.Cube, "Wainscot_" + n, shell, center + Vector3.up * (wh * 0.5f), size, walnutMat, false);
             Prim(PrimitiveType.Cube, "Rail_" + n, shell, center + Vector3.up * (wh + rh * 0.5f), rail, brassMat, false);
+            // Raised panels, about 1 m wide each, standing slightly proud of the wainscot.
+            int count = Mathf.Max(1, Mathf.RoundToInt(len / (1.1f * k)));
+            float step = len / count;
+            Vector3 dir = alongX ? Vector3.right : Vector3.forward;
+            Vector3 outward = alongX ? new Vector3(0f, 0f, -Mathf.Sign(center.z)) : new Vector3(-Mathf.Sign(center.x), 0f, 0f);
+            for (int i = 0; i < count; i++)
+            {
+                Vector3 c = center + dir * (-len * 0.5f + step * (i + 0.5f)) + Vector3.up * (wh * 0.5f) + outward * (wd * 0.5f + 0.008f * k);
+                Vector3 ps = alongX ? new Vector3(step - 0.18f * k, wh - 0.3f * k, 0.016f * k) : new Vector3(0.016f * k, wh - 0.3f * k, step - 0.18f * k);
+                Prim(PrimitiveType.Cube, $"Panel_{n}_{i}", shell, c, ps, walnut2, false);
+            }
         }
-        Wainscot("South", new Vector3(0f, 0f, -D * 0.5f + wd * 0.5f), Vector3.right, W);
-        Wainscot("West", new Vector3(-W * 0.5f + wd * 0.5f, 0f, 0f), Vector3.forward, D);
-        Wainscot("East", new Vector3(W * 0.5f - wd * 0.5f, 0f, 0f), Vector3.forward, D);
-        Wainscot("North_L", new Vector3(-(doorW + sideW) * 0.5f, 0f, D * 0.5f - wd * 0.5f), Vector3.right, sideW);
-        Wainscot("North_R", new Vector3((doorW + sideW) * 0.5f, 0f, D * 0.5f - wd * 0.5f), Vector3.right, sideW);
+        Wainscot("South", new Vector3(0f, 0f, -D * 0.5f + wd * 0.5f), true, W);
+        Wainscot("West", new Vector3(-W * 0.5f + wd * 0.5f, 0f, 0f), false, D);
+        Wainscot("East", new Vector3(W * 0.5f - wd * 0.5f, 0f, 0f), false, D);
+        Wainscot("North_L", new Vector3(-(doorW + sideW) * 0.5f, 0f, D * 0.5f - wd * 0.5f), true, sideW);
+        Wainscot("North_R", new Vector3((doorW + sideW) * 0.5f, 0f, D * 0.5f - wd * 0.5f), true, sideW);
 
-        // Glowing cove strips along the ceiling edges + a brass crown line.
+        // Glowing cove strips along the ceiling edges.
         float ci = 0.1f * k, cs = 0.05f * k;
         Prim(PrimitiveType.Cube, "Cove_S", shell, new Vector3(0f, H - cs, -D * 0.5f + ci), new Vector3(W - 2 * ci, cs, cs), coveMat, false);
         Prim(PrimitiveType.Cube, "Cove_N", shell, new Vector3(0f, H - cs, D * 0.5f - ci), new Vector3(W - 2 * ci, cs, cs), coveMat, false);
         Prim(PrimitiveType.Cube, "Cove_W", shell, new Vector3(-W * 0.5f + ci, H - cs, 0f), new Vector3(cs, cs, D - 2 * ci), coveMat, false);
         Prim(PrimitiveType.Cube, "Cove_E", shell, new Vector3(W * 0.5f - ci, H - cs, 0f), new Vector3(cs, cs, D - 2 * ci), coveMat, false);
 
-        // Round burgundy rug with a brass rim in front of the door.
-        float rugR = 2.1f * k, rugZ = D * 0.5f - 2.3f * k;
-        Prim(PrimitiveType.Cylinder, "Rug_Rim", shell, new Vector3(0f, 0.003f * k, rugZ), new Vector3(rugR * 2f + 0.16f * k, 0.003f * k, rugR * 2f + 0.16f * k), brassMat, false);
-        Prim(PrimitiveType.Cylinder, "Rug", shell, new Vector3(0f, 0.007f * k, rugZ), new Vector3(rugR * 2f, 0.004f * k, rugR * 2f), velvetMat, false);
-        Paw(shell, "Rug_Paw", new Vector3(0f, 0.016f * k, rugZ), Quaternion.identity, 1.6f * k, pawMat);
+        // Coffered ceiling: walnut beams with a brass edge.
+        float beamW = 0.22f * k, beamD = 0.16f * k;
+        float[] beamX = { -1.7f * k, 1.7f * k };
+        float[] beamZ = { -1.8f * k, 1.8f * k };
+        foreach (float bx in beamX)
+        {
+            Prim(PrimitiveType.Cube, "Beam_Z", shell, new Vector3(bx, H - beamD * 0.5f, 0f), new Vector3(beamW, beamD, D), walnutMat, false);
+            Prim(PrimitiveType.Cube, "BeamEdge_Z", shell, new Vector3(bx, H - beamD - 0.006f * k, 0f), new Vector3(beamW * 0.4f, 0.012f * k, D), brassMat, false);
+        }
+        foreach (float bz in beamZ)
+        {
+            Prim(PrimitiveType.Cube, "Beam_X", shell, new Vector3(0f, H - beamD * 0.5f, bz), new Vector3(W, beamD, beamW), walnutMat, false);
+            Prim(PrimitiveType.Cube, "BeamEdge_X", shell, new Vector3(0f, H - beamD - 0.006f * k, bz), new Vector3(W, 0.012f * k, beamW * 0.4f), brassMat, false);
+        }
 
-        // Glowing paw prints leading from the spawn point to the door.
+        // ---- lathed shapes (real-world metres; placed with scale k) ----
+        var mMedallion = Team12MeshKit.Lathe("Briefing_Medallion", Profile(p =>
+        {
+            p.Add(new Vector2(0.62f, 0f)); p.Add(new Vector2(0.62f, -0.02f));
+            Team12MeshKit.Arc(p, 0.5f, -0.02f, 0.12f, 0f, -90f, 6);
+            p.Add(new Vector2(0.3f, -0.14f)); Team12MeshKit.Arc(p, 0.3f, -0.1f, 0.04f, -90f, -180f, 4);
+            p.Add(new Vector2(0.16f, -0.1f)); p.Add(new Vector2(0.12f, -0.16f)); p.Add(new Vector2(0f, -0.16f));
+        }, true));
+        var mRingBig = Team12MeshKit.Torus("Briefing_RingBig", 0.78f, 0.035f);
+        var mRingSmall = Team12MeshKit.Torus("Briefing_RingSmall", 0.46f, 0.028f);
+        var mChandBody = Team12MeshKit.Lathe("Briefing_ChandBody", Profile(p =>
+        {
+            p.Add(new Vector2(0f, -0.62f)); p.Add(new Vector2(0.03f, -0.6f));
+            Team12MeshKit.Arc(p, 0f, -0.42f, 0.16f, -80f, 0f, 8);   // teardrop bottom
+            p.Add(new Vector2(0.12f, -0.3f)); p.Add(new Vector2(0.06f, -0.2f)); p.Add(new Vector2(0.09f, -0.12f));
+            p.Add(new Vector2(0.09f, -0.08f)); p.Add(new Vector2(0.04f, 0f)); p.Add(new Vector2(0f, 0f));
+        }));
+        var mCup = Team12MeshKit.Lathe("Briefing_CandleCup", Profile(p =>
+        {
+            p.Add(new Vector2(0f, 0f)); p.Add(new Vector2(0.02f, 0f)); p.Add(new Vector2(0.05f, 0.04f)); p.Add(new Vector2(0.055f, 0.05f));
+            p.Add(new Vector2(0.03f, 0.05f)); p.Add(new Vector2(0.03f, 0.14f)); p.Add(new Vector2(0f, 0.14f));
+        }), 24);
+        var mFlame = Team12MeshKit.Lathe("Briefing_Flame", Profile(p =>
+        {
+            p.Add(new Vector2(0f, 0f)); Team12MeshKit.Arc(p, 0f, 0.035f, 0.035f, -90f, 0f, 5);
+            p.Add(new Vector2(0.025f, 0.075f)); p.Add(new Vector2(0f, 0.12f));
+        }), 20);
+        var mDomeOut = Team12MeshKit.Lathe("Briefing_DomeOut", Profile(p =>
+        {
+            p.Add(new Vector2(0.34f, 0f)); p.Add(new Vector2(0.36f, 0.015f));
+            Team12MeshKit.Arc(p, 0f, 0.015f, 0.36f, 0f, 78f, 12);
+            p.Add(new Vector2(0.05f, 0.4f)); p.Add(new Vector2(0.02f, 0.46f)); p.Add(new Vector2(0f, 0.46f));
+        }));
+        var mDomeIn = Team12MeshKit.Lathe("Briefing_DomeIn", Profile(p =>
+        {
+            p.Add(new Vector2(0f, 0.345f));
+            Team12MeshKit.Arc(p, 0f, 0.015f, 0.335f, 80f, 0f, 12);
+            p.Add(new Vector2(0.34f, 0f));
+        }));
+        var mEar = Team12MeshKit.Lathe("Briefing_LampEar", Profile(p =>
+        {
+            p.Add(new Vector2(0f, 0f)); p.Add(new Vector2(0.1f, 0f)); p.Add(new Vector2(0f, 0.16f));
+        }), 3);
+        var mColBase = Team12MeshKit.Lathe("Briefing_ColumnBase", Profile(p =>
+        {
+            p.Add(new Vector2(0f, 0f)); p.Add(new Vector2(0.24f, 0f)); p.Add(new Vector2(0.24f, 0.08f));
+            Team12MeshKit.Arc(p, 0.2f, 0.12f, 0.04f, -90f, 90f, 6);
+            p.Add(new Vector2(0.17f, 0.17f)); p.Add(new Vector2(0.17f, 0.2f)); p.Add(new Vector2(0f, 0.2f));
+        }));
+        var mColShaft = Team12MeshKit.Lathe("Briefing_ColumnShaft", Profile(p =>
+        {
+            p.Add(new Vector2(0f, 0f)); p.Add(new Vector2(0.15f, 0f)); p.Add(new Vector2(0.13f, 1f)); p.Add(new Vector2(0f, 1f));
+        }));
+        var mColCap = Team12MeshKit.Lathe("Briefing_ColumnCap", Profile(p =>
+        {
+            p.Add(new Vector2(0f, 0f)); p.Add(new Vector2(0.15f, 0f));
+            Team12MeshKit.Arc(p, 0.15f, 0.05f, 0.05f, -90f, 90f, 6);
+            p.Add(new Vector2(0.15f, 0.1f)); p.Add(new Vector2(0.25f, 0.18f)); p.Add(new Vector2(0.25f, 0.24f)); p.Add(new Vector2(0f, 0.24f));
+        }));
+        var mPedestal = Team12MeshKit.Lathe("Briefing_Pedestal", Profile(p =>
+        {
+            p.Add(new Vector2(0f, 0f)); p.Add(new Vector2(0.8f, 0f)); p.Add(new Vector2(0.8f, 0.05f));
+            Team12MeshKit.Arc(p, 0.74f, 0.07f, 0.04f, -20f, 90f, 5);
+            p.Add(new Vector2(0.66f, 0.12f)); p.Add(new Vector2(0.64f, 0.36f));
+            Team12MeshKit.Arc(p, 0.72f, 0.4f, 0.04f, -90f, 20f, 5);
+            p.Add(new Vector2(0.78f, 0.43f)); p.Add(new Vector2(0.78f, 0.46f)); p.Add(new Vector2(0f, 0.46f));
+        }));
+        var mPedRing = Team12MeshKit.Torus("Briefing_PedestalRing", 0.66f, 0.022f);
+        var mCushion = Team12MeshKit.Lathe("Briefing_Cushion", Profile(p =>
+        {
+            p.Add(new Vector2(0f, 0f)); p.Add(new Vector2(0.6f, 0f));
+            Team12MeshKit.Arc(p, 0.6f, 0.08f, 0.08f, -90f, 90f, 10);
+            p.Add(new Vector2(0.45f, 0.17f)); p.Add(new Vector2(0f, 0.18f));
+        }));
+        var mCushionRim = Team12MeshKit.Torus("Briefing_CushionRim", 0.67f, 0.018f);
+        var mRug = Team12MeshKit.Lathe("Briefing_Rug", Profile(p =>
+        {
+            p.Add(new Vector2(0f, 0f)); p.Add(new Vector2(1.8f, 0f)); p.Add(new Vector2(1.8f, 0.012f)); p.Add(new Vector2(0f, 0.012f));
+        }), 72);
+        var mRugRim = Team12MeshKit.Torus("Briefing_RugRim", 1.8f, 0.022f, 96, 10);
+        var mPost = Team12MeshKit.Lathe("Briefing_Post", Profile(p =>
+        {
+            p.Add(new Vector2(0f, 0f)); p.Add(new Vector2(0.16f, 0f)); p.Add(new Vector2(0.16f, 0.02f));
+            Team12MeshKit.Arc(p, 0.1f, 0.02f, 0.06f, 0f, 90f, 5);
+            p.Add(new Vector2(0.025f, 0.1f)); p.Add(new Vector2(0.022f, 0.88f)); p.Add(new Vector2(0.04f, 0.9f));
+            Team12MeshKit.Arc(p, 0f, 0.95f, 0.055f, -60f, 90f, 8);
+        }), 32);
+
+        // ---- grand brass chandelier in the centre coffer ----
+        var chand = Child(shell, "Chandelier");
+        chand.localPosition = new Vector3(0f, H, 0f);
+        Team12MeshKit.Place("Medallion", chand, mMedallion, brassMat, Vector3.zero, k);
+        Prim(PrimitiveType.Cylinder, "Rod", chand, new Vector3(0f, -0.45f * k, 0f), new Vector3(0.03f * k, 0.3f * k, 0.03f * k), brassMat, false);
+        Team12MeshKit.Place("Body", chand, mChandBody, brassMat, new Vector3(0f, -0.75f * k, 0f), k);
+        Team12MeshKit.Place("RingUpper", chand, mRingSmall, brassMat, new Vector3(0f, -0.95f * k, 0f), k);
+        Team12MeshKit.Place("RingLower", chand, mRingBig, brassMat, new Vector3(0f, -1.15f * k, 0f), k);
+        for (int i = 0; i < 8; i++)
+        {
+            float a = i * Mathf.PI * 2f / 8f;
+            var dir = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+            // Arm from the body out to the lower ring.
+            var arm = Prim(PrimitiveType.Cylinder, $"Arm_{i}", chand, new Vector3(0f, -1.13f * k, 0f) + dir * 0.39f * k,
+                           new Vector3(0.018f * k, 0.39f * k, 0.018f * k), brassMat, false);
+            arm.transform.localRotation = Quaternion.FromToRotation(Vector3.up, dir);
+            Vector3 cupPos = new Vector3(0f, -1.15f * k, 0f) + dir * 0.78f * k;
+            Team12MeshKit.Place($"Cup_{i}", chand, mCup, brassMat, cupPos, k);
+            Team12MeshKit.Place($"Flame_{i}", chand, mFlame, bulbMat, cupPos + Vector3.up * 0.14f * k, k);
+        }
+        for (int i = 0; i < 6; i++)
+        {
+            float a = (i + 0.5f) * Mathf.PI * 2f / 6f;
+            var dir = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+            Vector3 cupPos = new Vector3(0f, -0.95f * k, 0f) + dir * 0.46f * k;
+            Team12MeshKit.Place($"UpperCup_{i}", chand, mCup, brassMat, cupPos, k * 0.8f);
+            Team12MeshKit.Place($"UpperFlame_{i}", chand, mFlame, bulbMat, cupPos + Vector3.up * 0.11f * k, k * 0.8f);
+        }
+        AddLight(chand, "ChandelierLight", new Vector3(0f, -1.05f * k, 0f), 9.5f * k, 1.45f, new Color(1f, 0.84f, 0.62f));
+
+        // ---- two "cat" pendant lamps: brass domes with ears, in the end coffers ----
+        foreach (float pz in new[] { -3.65f * k, 3.65f * k })
+        {
+            var pend = Child(shell, pz < 0 ? "CatPendant_Back" : "CatPendant_Front");
+            pend.localPosition = new Vector3(0f, H, pz);
+            Team12MeshKit.Place("Canopy", pend, mColCap, brassMat, Vector3.zero, k * 0.5f, Quaternion.Euler(180f, 0f, 0f));
+            Prim(PrimitiveType.Cylinder, "Rod", pend, new Vector3(0f, -0.35f * k, 0f), new Vector3(0.02f * k, 0.35f * k, 0.02f * k), brassMat, false);
+            var dome = Child(pend, "Dome");
+            dome.localPosition = new Vector3(0f, -1.16f * k, 0f);
+            Team12MeshKit.Place("Outer", dome, mDomeOut, brassMat, Vector3.zero, k);
+            Team12MeshKit.Place("Inner", dome, mDomeIn, shadeIn, Vector3.zero, k);
+            Team12MeshKit.Place("Bulb", dome, mFlame, bulbMat, new Vector3(0f, 0.02f * k, 0f), k * 1.3f, Quaternion.Euler(180f, 0f, 0f));
+            foreach (float ex in new[] { -1f, 1f })
+                Team12MeshKit.Place("Ear", dome, mEar, brassMat, new Vector3(ex * 0.17f * k, 0.31f * k, 0f), k,
+                                    Quaternion.Euler(0f, 0f, -ex * 28f) * Quaternion.Euler(0f, 90f, 0f));
+            AddLight(pend, "PendantLight", new Vector3(0f, -1.3f * k, 0f), 6.5f * k, 1.05f, new Color(1f, 0.82f, 0.6f));
+        }
+
+        // ---- rug in front of the door, with a big glowing paw ----
+        float rugZ = D * 0.5f - 2.4f * k;
+        Team12MeshKit.Place("Rug", shell, mRug, velvetMat, new Vector3(0f, 0.01f * k, rugZ), k);
+        Team12MeshKit.Place("RugRim", shell, mRugRim, brassMat, new Vector3(0f, 0.02f * k, rugZ), k);
+        Paw(shell, "Rug_Paw", new Vector3(0f, 0.028f * k, rugZ), Quaternion.identity, 1.5f * k, pawMat);
+
+        // Glowing paw prints leading from the spawn point to the rug.
         float spawnZ = -D * 0.5f + 1.8f * k;
         var steps = Child(shell, "PawTrail");
         int stepCount = 0;
-        for (float z = spawnZ + 0.9f * k; z < rugZ - rugR - 0.2f * k; z += 0.7f * k, stepCount++)
+        for (float z = spawnZ + 0.9f * k; z < rugZ - 1.8f * k - 0.2f * k; z += 0.7f * k, stepCount++)
         {
             float x = (stepCount % 2 == 0 ? -0.16f : 0.16f) * k;
-            Paw(steps, $"Paw_{stepCount + 1}", new Vector3(x, 0.006f * k, z), Quaternion.Euler(0f, stepCount % 2 == 0 ? -8f : 8f, 0f), 0.32f * k, pawMat);
+            Paw(steps, $"Paw_{stepCount + 1}", new Vector3(x, 0.014f * k, z), Quaternion.Euler(0f, stepCount % 2 == 0 ? -8f : 8f, 0f), 0.32f * k, pawMat);
         }
 
-        // Pendant lamps (from the restaurant asset pack) with warm light, no shadows.
-        var lampAsset = AssetDatabase.LoadAssetAtPath<GameObject>(LampPrefab);
-        float[] lampZ = { -0.3f * D, 0f, 0.28f * D };
-        for (int i = 0; i < lampZ.Length; i++)
+        // Brass stanchions with red velvet ropes lining the walkway.
+        var ropes = Child(shell, "VelvetRopes");
+        float[] postZ = { spawnZ + 1.0f * k, (spawnZ + rugZ - 1.8f * k) * 0.5f, rugZ - 1.9f * k };
+        foreach (float sx in new[] { -0.95f * k, 0.95f * k })
         {
-            float lampBottom = H - 0.9f * k;
-            if (lampAsset != null)
+            for (int i = 0; i < postZ.Length; i++)
             {
-                var lamp = (GameObject)PrefabUtility.InstantiatePrefab(lampAsset, shell);
-                lamp.name = $"Pendant_{i + 1}";
-                lamp.transform.localPosition = new Vector3(0f, 0f, lampZ[i]);
-                lamp.transform.localRotation = Quaternion.identity;
-                lampBottom = HangFromCeiling(lamp, 0.9f * k, root.position.y + H) - root.position.y;
-                foreach (var c in lamp.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
+                Team12MeshKit.Place($"Post_{i}", ropes, mPost, brassMat, new Vector3(sx, 0.01f * k, postZ[i]), k);
+                if (i == 0) continue;
+                // Rope sagging between two posts, as a chain of short cylinders.
+                Vector3 a = new Vector3(sx, 0.86f * k, postZ[i - 1]), b = new Vector3(sx, 0.86f * k, postZ[i]);
+                const int pieces = 10;
+                Vector3 prev = a;
+                for (int s = 1; s <= pieces; s++)
+                {
+                    float u = (float)s / pieces;
+                    Vector3 pt = Vector3.Lerp(a, b, u) + Vector3.down * (0.16f * k * 4f * u * (1f - u));
+                    Vector3 seg = pt - prev;
+                    var piece = Prim(PrimitiveType.Cylinder, "Rope", ropes, (prev + pt) * 0.5f,
+                                     new Vector3(0.035f * k, seg.magnitude * 0.5f + 0.004f * k, 0.035f * k), velvetMat, false);
+                    piece.transform.localRotation = Quaternion.FromToRotation(Vector3.up, seg.normalized);
+                    prev = pt;
+                }
             }
-            else Prim(PrimitiveType.Sphere, $"Pendant_{i + 1}", shell, new Vector3(0f, lampBottom, lampZ[i]), Vector3.one * 0.3f * k, coveMat, false);
-            var l = Child(shell, $"Light_{i + 1}").gameObject.AddComponent<Light>();
-            l.transform.localPosition = new Vector3(0f, lampBottom - 0.15f * k, lampZ[i]);
-            l.type = LightType.Point;
-            l.range = 7.5f * k;
-            l.intensity = 1.25f;
-            l.color = new Color(1f, 0.84f, 0.64f);
-            l.shadows = LightShadows.None;
         }
 
-        // Plants in the corners.
+        // Plants in the back corners.
         var plantAsset = AssetDatabase.LoadAssetAtPath<GameObject>(PlantPrefab);
         if (plantAsset != null)
         {
@@ -204,16 +388,17 @@ public static class Team12BriefingRoomBuilder
                 plant.name = $"Plant_{i + 1}";
                 plant.transform.localPosition = corners[i];
                 plant.transform.localRotation = Quaternion.Euler(0f, i * 70f, 0f);
-                FitHeightOnFloor(plant, 1.3f * k, root.position.y);
+                FitHeightOnFloor(plant, 1.4f * k, root.position.y + 0.01f * k);
             }
         }
 
         // A large brass paw emblem with two warm sconces on the back wall.
-        Paw(shell, "Wall_Paw", new Vector3(0f, 2.3f * k, -D * 0.5f + 0.03f * k), Quaternion.Euler(-90f, 0f, 0f), 1.5f * k, brassMat);
+        Paw(shell, "Wall_Paw", new Vector3(0f, 2.4f * k, -D * 0.5f + 0.03f * k), Quaternion.Euler(-90f, 0f, 0f), 1.5f * k, brassMat);
         foreach (float sx in new[] { -1.6f * k, 1.6f * k })
         {
-            Prim(PrimitiveType.Cube, "Sconce_Plate", shell, new Vector3(sx, 2.3f * k, -D * 0.5f + 0.02f * k), new Vector3(0.14f * k, 0.32f * k, 0.03f * k), brassMat, false);
-            Prim(PrimitiveType.Cylinder, "Sconce_Glow", shell, new Vector3(sx, 2.42f * k, -D * 0.5f + 0.1f * k), new Vector3(0.12f * k, 0.09f * k, 0.12f * k), coveMat, false);
+            Prim(PrimitiveType.Cube, "Sconce_Plate", shell, new Vector3(sx, 2.4f * k, -D * 0.5f + 0.02f * k), new Vector3(0.14f * k, 0.32f * k, 0.03f * k), brassMat, false);
+            Team12MeshKit.Place("Sconce_Cup", shell, mCup, brassMat, new Vector3(sx, 2.42f * k, -D * 0.5f + 0.1f * k), k * 1.4f);
+            Team12MeshKit.Place("Sconce_Flame", shell, mFlame, bulbMat, new Vector3(sx, 2.42f * k + 0.2f * k, -D * 0.5f + 0.1f * k), k * 1.4f);
         }
 
         // Real-time reflections once at start so the brass and lacquer look shiny.
@@ -225,7 +410,7 @@ public static class Team12BriefingRoomBuilder
         probe.boxProjection = true;
         probe.resolution = 128;
 
-        // ---- start door: emerald lacquer, brass frame, cat ears on top ----
+        // ---- start door: emerald lacquer, brass frame, cat ears, columns either side ----
         var door = Child(root, "StartDoor");
         door.localPosition = new Vector3(0f, 0f, D * 0.5f);
         float ft = 0.14f * k, fd = t + 0.08f * k, fz = -0.03f * k;
@@ -233,7 +418,7 @@ public static class Team12BriefingRoomBuilder
         Prim(PrimitiveType.Cube, "Frame_R", door, new Vector3(doorW * 0.5f - ft * 0.5f, doorH * 0.5f, fz), new Vector3(ft, doorH, fd), brassMat, true);
         Prim(PrimitiveType.Cube, "Frame_Top", door, new Vector3(0f, doorH - ft * 0.5f, fz), new Vector3(doorW, ft, fd), brassMat, true);
         // Cat ears: squares turned 45 degrees, their lower half hidden in the top of the frame.
-        float earS = 0.4f * k, earX = doorW * 0.5f - 0.32f * k, earY = doorH + 0.16f * k, earZ = -0.09f * k;
+        float earS = 0.42f * k, earX = doorW * 0.5f - 0.33f * k, earY = doorH + 0.17f * k, earZ = -0.09f * k;
         foreach (float sx in new[] { -1f, 1f })
         {
             var ear = Prim(PrimitiveType.Cube, "Ear", door, new Vector3(sx * earX, earY, earZ), new Vector3(earS, earS, 0.12f * k), brassMat, false);
@@ -241,49 +426,65 @@ public static class Team12BriefingRoomBuilder
             var inner = Prim(PrimitiveType.Cube, "EarInner", door, new Vector3(sx * earX, earY - 0.03f * k, earZ - 0.065f * k), new Vector3(earS * 0.55f, earS * 0.55f, 0.01f * k), pinkMat, false);
             inner.transform.localRotation = Quaternion.Euler(0f, 0f, 45f);
         }
+        // Columns: brass base and capital, walnut shaft.
+        float colH = doorH + 0.35f * k;
+        foreach (float sx in new[] { -1f, 1f })
+        {
+            var column = Child(door, sx < 0 ? "Column_L" : "Column_R");
+            column.localPosition = new Vector3(sx * (doorW * 0.5f + 0.3f * k), 0f, -0.2f * k);
+            Team12MeshKit.Place("Base", column, mColBase, brassMat, Vector3.zero, k, null, true);
+            var shaft = Team12MeshKit.Place("Shaft", column, mColShaft, walnutMat, new Vector3(0f, 0.2f * k, 0f), k, null, true);
+            shaft.transform.localScale = new Vector3(k, colH - 0.44f * k, k);
+            Team12MeshKit.Place("Capital", column, mColCap, brassMat, new Vector3(0f, colH - 0.24f * k, 0f), k);
+            // Flute rings on the shaft.
+            foreach (float fy in new[] { 0.35f, 0.65f })
+                Team12MeshKit.Place("Band", column, mPedRing, brassMat, new Vector3(0f, 0.2f * k + (colH - 0.44f * k) * fy, 0f), k * 0.21f);
+        }
 
         float pw = doorW - 2 * ft, ph = doorH - ft;
         var panel = Prim(PrimitiveType.Cube, "DoorPanel", door, new Vector3(0f, ph * 0.5f, 0f), new Vector3(pw, ph, 0.08f * k), emeraldMat, true);
         var startDoor = panel.AddComponent<BriefingStartDoor>();
-        // Raised inset panels, brass paw emblem and handle.
-        Prim(PrimitiveType.Cube, "Inset_Top", door, new Vector3(0f, ph * 0.72f, -0.045f * k), new Vector3(pw * 0.74f, ph * 0.38f, 0.01f * k), emerald2, false);
-        Prim(PrimitiveType.Cube, "Inset_Bottom", door, new Vector3(0f, ph * 0.24f, -0.045f * k), new Vector3(pw * 0.74f, ph * 0.3f, 0.01f * k), emerald2, false);
-        Paw(door, "Door_Paw", new Vector3(0f, ph * 0.74f, -0.055f * k), Quaternion.Euler(-90f, 0f, 0f), 0.55f * k, brassMat);
-        Prim(PrimitiveType.Cylinder, "Handle", door, new Vector3(pw * 0.38f, ph * 0.47f, -0.07f * k), new Vector3(0.045f * k, 0.09f * k, 0.045f * k), brassMat, false)
+        // Raised inset panels with brass edges, paw emblem and handle.
+        foreach (var (cy, hgt) in new[] { (0.72f, 0.38f), (0.24f, 0.3f) })
+        {
+            Prim(PrimitiveType.Cube, "Inset", door, new Vector3(0f, ph * cy, -0.045f * k), new Vector3(pw * 0.74f, ph * hgt, 0.01f * k), emerald2, false);
+            Prim(PrimitiveType.Cube, "InsetEdge_T", door, new Vector3(0f, ph * (cy + hgt * 0.5f), -0.05f * k), new Vector3(pw * 0.76f, 0.02f * k, 0.012f * k), brassMat, false);
+            Prim(PrimitiveType.Cube, "InsetEdge_B", door, new Vector3(0f, ph * (cy - hgt * 0.5f), -0.05f * k), new Vector3(pw * 0.76f, 0.02f * k, 0.012f * k), brassMat, false);
+            Prim(PrimitiveType.Cube, "InsetEdge_L", door, new Vector3(-pw * 0.375f, ph * cy, -0.05f * k), new Vector3(0.02f * k, ph * hgt, 0.012f * k), brassMat, false);
+            Prim(PrimitiveType.Cube, "InsetEdge_R", door, new Vector3(pw * 0.375f, ph * cy, -0.05f * k), new Vector3(0.02f * k, ph * hgt, 0.012f * k), brassMat, false);
+        }
+        Paw(door, "Door_Paw", new Vector3(0f, ph * 0.74f, -0.058f * k), Quaternion.Euler(-90f, 0f, 0f), 0.55f * k, brassMat);
+        Prim(PrimitiveType.Cylinder, "Handle", door, new Vector3(pw * 0.4f, ph * 0.47f, -0.07f * k), new Vector3(0.05f * k, 0.09f * k, 0.05f * k), brassMat, false)
             .transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
 
-        var glow = Child(door, "DoorGlow").gameObject.AddComponent<Light>();
-        glow.transform.localPosition = new Vector3(0f, doorH * 0.85f, -1.0f * k);
-        glow.type = LightType.Point;
-        glow.range = 4f * k;
-        glow.intensity = 1.4f;
-        glow.color = new Color(1f, 0.85f, 0.55f);
-        glow.shadows = LightShadows.None;
+        var glow = AddLight(door, "DoorGlow", new Vector3(0f, doorH * 0.85f, -1.0f * k), 4f * k, 1.4f, new Color(1f, 0.85f, 0.55f));
         startDoor.glow = glow;
 
-        var doorSign = Canvas3D(door, "DoorSign", new Vector3(0f, ph * 0.43f, -0.06f * k), 0f, pw * 0.74f, 0.55f * k, k);
+        var doorSign = Canvas3D(door, "DoorSign", new Vector3(0f, ph * 0.45f, -0.06f * k), 0f, pw * 0.74f, 0.5f * k, k);
         Label(doorSign, "開始訓練", 96, FontStyle.Bold, new Color(1f, 0.85f, 0.5f), TextAnchor.MiddleCenter, new Vector2(0f, 0.4f), new Vector2(1f, 1f));
         Label(doorSign, "按 E 進入餐廳", 44, FontStyle.Normal, new Color(0.85f, 0.95f, 0.88f), TextAnchor.MiddleCenter, new Vector2(0f, 0f), new Vector2(1f, 0.4f));
 
-        // ---- the two cats you'll rescue, sitting on velvet cushions either side of the door ----
+        // ---- the two cats you'll rescue, large, sitting on velvet cushions beside the rug ----
         var catAsset = AssetDatabase.LoadAssetAtPath<GameObject>(CatPrefab);
-        float plinthH = 0.55f * k, plinthW = 0.6f * k;
+        float pedTop = 0.46f * k, cushionTop = pedTop + 0.18f * k;
         foreach (float sx in new[] { -1f, 1f })
         {
             var p = Child(root, sx < 0 ? "CatPlinth_L" : "CatPlinth_R");
-            p.localPosition = new Vector3(sx * (doorW * 0.5f + 0.55f * k), 0f, D * 0.5f - 0.65f * k);
-            Prim(PrimitiveType.Cube, "Plinth", p, new Vector3(0f, plinthH * 0.5f, 0f), new Vector3(plinthW, plinthH, plinthW), walnutMat, true);
-            Prim(PrimitiveType.Cube, "Trim", p, new Vector3(0f, plinthH - 0.02f * k, 0f), new Vector3(plinthW + 0.04f * k, 0.04f * k, plinthW + 0.04f * k), brassMat, false);
-            Prim(PrimitiveType.Cylinder, "Cushion", p, new Vector3(0f, plinthH + 0.05f * k, 0f), new Vector3(plinthW * 0.92f, 0.05f * k, plinthW * 0.92f), velvetMat, false);
+            p.localPosition = new Vector3(sx * 2.7f * k, 0f, rugZ + 0.2f * k);
+            Team12MeshKit.Place("Pedestal", p, mPedestal, walnutMat, new Vector3(0f, 0.01f * k, 0f), k, null, true);
+            Team12MeshKit.Place("RingLow", p, mPedRing, brassMat, new Vector3(0f, 0.13f * k, 0f), k);
+            Team12MeshKit.Place("RingHigh", p, mPedRing, brassMat, new Vector3(0f, 0.36f * k, 0f), k);
+            Team12MeshKit.Place("Cushion", p, mCushion, velvetMat, new Vector3(0f, pedTop, 0f), k, null, true);
+            Team12MeshKit.Place("CushionRim", p, mCushionRim, brassMat, new Vector3(0f, pedTop + 0.07f * k, 0f), k);
             if (catAsset == null) continue;
             var cat = (GameObject)PrefabUtility.InstantiatePrefab(catAsset, p);
             cat.name = "DisplayCat";
             cat.transform.localPosition = Vector3.zero;
-            // Face the player's start point, turned slightly towards the walkway.
+            // Face the player's start point.
             Vector3 toSpawn = new Vector3(0f, 0f, spawnZ) - p.localPosition; toSpawn.y = 0f;
             cat.transform.localRotation = Quaternion.LookRotation(toSpawn.normalized);
-            FitWidth(cat, 0.62f * k);
-            FitHeightOnFloor(cat, -1f, root.position.y + plinthH + 0.1f * k);
+            FitWidth(cat, 1.9f * k);
+            FitHeightOnFloor(cat, -1f, root.position.y + cushionTop - 0.03f * k);
             foreach (var c in cat.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
             cat.AddComponent<BriefingCat>();
         }
@@ -294,7 +495,7 @@ public static class Team12BriefingRoomBuilder
         Label(title, "Find the Grumpy Cat in the Restaurant Fire", 50, FontStyle.Italic, new Color(0.45f, 0.33f, 0.18f), TextAnchor.MiddleCenter, new Vector2(0f, 0f), new Vector2(1f, 0.36f));
 
         // ---- boards ----
-        float boardY = 1.8f * k, boardOff = 0.07f * k;
+        float boardY = 2.05f * k, boardOff = 0.07f * k;
         float frontW = 3.0f * k;
         float sideX = W * 0.5f - 0.3f * k - frontW * 0.5f;
 
@@ -398,7 +599,7 @@ public static class Team12BriefingRoomBuilder
         frame.transform.localPosition = localPos + rot * Vector3.forward * (0.015f * k);
         frame.transform.localRotation = rot;
         frame.transform.localScale = new Vector3(w + 0.12f * k, h + 0.12f * k, 0.02f * k);
-        frame.GetComponent<Renderer>().sharedMaterial = Solid("Briefing_Brass.mat", new Color(0.86f, 0.66f, 0.32f), 0.75f, 0.72f);
+        frame.GetComponent<Renderer>().sharedMaterial = Solid("Briefing_Brass.mat", new Color(0.86f, 0.66f, 0.32f), 0.8f, 0.75f);
         Object.DestroyImmediate(frame.GetComponent<Collider>());
 
         var canvas = Canvas3D(parent, name, localPos, yaw, w, h, k);
@@ -638,6 +839,27 @@ public static class Team12BriefingRoomBuilder
         return m;
     }
 
+    /// <summary>Builds a lathe profile; with closeTop the profile is reversed (for shapes hanging from the ceiling).</summary>
+    static List<Vector2> Profile(System.Action<List<Vector2>> build, bool hanging = false)
+    {
+        var p = new List<Vector2>();
+        build(p);
+        if (hanging) p.Reverse();
+        return p;
+    }
+
+    static Light AddLight(Transform parent, string name, Vector3 localPos, float range, float intensity, Color color)
+    {
+        var l = Child(parent, name).gameObject.AddComponent<Light>();
+        l.transform.localPosition = localPos;
+        l.type = LightType.Point;
+        l.range = range;
+        l.intensity = intensity;
+        l.color = color;
+        l.shadows = LightShadows.None;
+        return l;
+    }
+
     /// <summary>A cat paw print lying flat (XZ plane, toes towards +z), made of flattened spheres.</summary>
     static void Paw(Transform parent, string name, Vector3 localPos, Quaternion rot, float size, Material mat)
     {
@@ -661,18 +883,6 @@ public static class Team12BriefingRoomBuilder
         if (targetHeight > 0f && b.size.y > 0.0001f) go.transform.localScale *= targetHeight / b.size.y;
         b = Encapsulate(rs);
         go.transform.position += Vector3.up * (floorY - b.min.y);
-    }
-
-    /// <summary>Scales a hanging lamp to `height` and hangs its top from ceilingY. Returns the world y of its bottom.</summary>
-    static float HangFromCeiling(GameObject go, float height, float ceilingY)
-    {
-        var rs = go.GetComponentsInChildren<Renderer>();
-        if (rs.Length == 0) return ceilingY - height;
-        Bounds b = Encapsulate(rs);
-        if (b.size.y > 0.0001f) go.transform.localScale *= height / b.size.y;
-        b = Encapsulate(rs);
-        go.transform.position += Vector3.up * (ceilingY - b.max.y);
-        return Encapsulate(rs).min.y;
     }
 
     /// <summary>Uniformly rescales an object so its widest horizontal size is `width`.</summary>
