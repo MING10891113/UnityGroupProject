@@ -153,12 +153,13 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-11 15:21:43 +08:00。
+最近上傳者：xym0116；時間：2026-12-11 15:38:24 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-11 15:38:24 +08:00 | xym0116 | [大門改為落地黑鐵玻璃門面、吧台升級為收銀檯、工業風廚房與蟑螂、修正無法跳躍；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48737979622.md) |
 | 2026-12-11 15:21:43 +08:00 | xym0116 | [工業風家具：黑大理石吧台、黑鐵書架、卡座與桌子重新上色；修正大門與倒下的雕像，移除鐵窗；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48735685870.md) |
 | 2026-12-11 15:10:12 +08:00 | xym0116 | [裝潢改為工業風 Loft 咖啡廳：清水模牆、水泥地板、外露橫樑與管線、愛迪生燈泡、工業鐵窗；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48734110513.md) |
 | 2026-12-11 14:58:06 +08:00 | xym0116 | [裝潢配色改為拿鐵 × 焦糖胡桃 × 黃銅，整體調亮；鏡子與海報移到金色線上方；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48732457046.md) |
