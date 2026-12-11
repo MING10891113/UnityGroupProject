@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-11 12:20:51 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 延長測試時間、進場改在櫃檯、規則說明自動同步；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/48712535458.md) |
 | 2026-12-11 04:47:51 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | Merge pull request #5 from MING10891113/claude/dreamy-feynman-ubd950；docs: record team upload 48643583774 | [查看](pushes/48644046142.md) |
 | 2026-12-11 04:45:25 +08:00 | xym0116 | main | docs: record team upload 48629747904；準備室前方吊燈改成左右兩盞、M 地圖移到右下角並縮小一半；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48641069427；修正準備室貓咪浮在坐墊上方：坐好後依骨頭位置貼齊坐墊；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48642213813；更新準備室場景：吊燈左右兩盞、貓咪貼齊坐墊；docs: record team upload 48643313642；Merge pull request #5 from MING10891113/claude/dreamy-feynman-ubd950 | [查看](pushes/48643583774.md) |
 | 2026-12-11 04:44:01 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 更新準備室場景：吊燈左右兩盞、貓咪貼齊坐墊 | [查看](pushes/48643313642.md) |
