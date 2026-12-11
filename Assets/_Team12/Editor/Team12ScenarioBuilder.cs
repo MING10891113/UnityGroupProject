@@ -267,7 +267,6 @@ public static class Team12ScenarioBuilder
         Bounds building = kitchen;
         foreach (var z in new[] { seat, vip, storage, bath, pay }) building.Encapsulate(z);
         var smoke = MakeSmokeLayer(root.transform, building, ceilingY - 0.15f, floorY + eyeH * 0.8f, playerCam);
-        smoke.sinkDuration = 140f;
 
         // ---------- Walkable map for evacuating customers ----------
         var navGO = Child(root.transform, "EvacNavMesh").gameObject;
@@ -298,6 +297,7 @@ public static class Team12ScenarioBuilder
         gm.exitPoint = exit;
         gm.exitRadius = 2.5f * k;
         gm.smokeLayer = smoke;
+        smoke.sinkDuration = gm.timeLimit - 20f; // smoke reaches its lowest shortly before time runs out
         gm.useShiftPhase = true;
 
         // ---------- HUD ----------

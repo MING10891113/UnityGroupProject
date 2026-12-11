@@ -41,8 +41,8 @@ Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳
 
 ## 遊戲流程
 
-0. **開場準備室**：按 Play 後先出現在「訓練準備室」。牆上有任務簡報、遊戲流程、操作按鍵、注意事項四塊看板，看完後走到綠色的「開始訓練」門前按 E，畫面淡出後進入餐廳。
-1. **營業階段**：把廚房出餐台的餐點送到用餐區、把 VIP 區的空盤收回廚房（地上有綠色標記，按 E 拿起、Q 放下）。完成兩項工作，或營業 60 秒後**起火**。
+0. **開場準備室**：按 Play 後先出現在「訓練準備室」。牆上有任務簡報、遊戲流程、操作按鍵、注意事項四塊看板，看完後走到綠色的「開始訓練」門前按 E，畫面淡出後進入餐廳。進入餐廳時站在櫃檯，面向吧台（執行裝潢工具後；沒有吧台時面向用餐區）。
+1. **營業階段**：把廚房出餐台的餐點送到用餐區、把 VIP 區的空盤收回廚房（地上有綠色標記，按 E 拿起、Q 放下）。完成兩項工作，或營業 180 秒後**起火**。
 2. **起火**：火勢沿起火點（FireNode）蔓延，天花板下的濃煙層會逐漸下降。5 位客人坐在座位上驚慌，廚師在廚房檯面前停下手邊工作。
 3. **應變步驟**（畫面左上角有檢查清單）：
    - 到櫃檯按下**火災警報**（E）：警報響起，客人自己走向出口。
@@ -51,7 +51,7 @@ Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳
 4. **找貓**：兩隻貓咪起火後各自躲到不同的藏身處。按 E 抱起，一次只能抱一隻（抱貓時雙手會放下其他物品），走到大門就算救出一隻。
 5. **過關**：兩隻貓咪都救出、客人全部離開，而且玩家站在大門。
 6. **失敗**：
-   - 起火後超過 150 秒仍未完成。
+   - 起火後超過 300 秒仍未完成。
    - 熱度累積滿了：站在火焰旁邊，或站著時頭部在濃煙裡（蹲下就不會吸入濃煙）。
 ## 專案結構
 
@@ -96,7 +96,16 @@ Assets/
 
 ### 場景快速設定工具
 
+**餐廳裝潢（第一階段）**：選單 **Tools → Team12 → Decorate Restaurant (Phase 1…)**。工業風 Loft 貓咪咖啡廳：清水模混凝土牆配黑鐵踢腳板、磨石水泥地板（廁所大理石）、天花板加高 1.5 倍並外露水泥橫樑、通風管與水管；每張桌子上方一組琥珀色愛迪生燈泡、VIP 區一大群燈泡、櫃檯上方一排；卡座與桌子重新上色為橡木桌面、黑鐵桌腳、黑皮革坐墊；櫃檯區有黑大理石吧台兼收銀檯（收銀機、甜點玻璃櫃、招財貓、小費罐、後方黑鐵酒架、咖啡機、磨豆機、咖啡豆、黑板菜單、粉紅霓虹招牌、高腳椅、檯面下暖光燈條）；廚房依出餐動線分區：離出餐台最近是回收與洗碗（收碗盆、洗碗機、雙槽水槽、濕滑警示牌），接著是烹飪線（爐台、油炸機、煎台，上方整排抽油煙機），再來是備料（砧板、蔬果、刀架、香料架、水槽），最遠是冷藏與倉儲（冰箱、烤盤推車、乾貨架），出餐台上有保溫燈與出單夾，白磁磚牆、吊鍋架，地上有會躲玩家的蟑螂；櫃檯區靠牆有貓咪休息區（貓跳台、牆面攀爬跳板、牆上招牌、貓床、碗、玩具、客人軟墊）；用餐區與 VIP 有黑鐵書架；大門改成落地黑鐵玻璃門面並加上綠色出口標示；加上貓咪海報、大面鏡子、貓咪雕像與盆栽。可以重複執行；**Tools → Team12 → Remove Restaurant Decoration** 會移除裝潢並還原牆面與地板的材質。裝潢物件沒有碰撞體，不會擋到玩家和客人。
+
+- 模型與材質來自 [Poly Haven](https://polyhaven.com)（CC0，可自由使用），放在 `Assets/_Team12/PolyHaven/`，用 `Tools/polyhaven_fetch.py` 下載與轉檔。
+- 貓咪海報由 `Tools/make_cat_posters.py` 產生，放在 `Assets/_Team12/Textures/Posters/`；黑大理石與卡座重新上色的貼圖由 `Tools/make_industrial_textures.py` 產生，放在 `Assets/_Team12/Textures/Decor/`。
+- 牆面與地板使用 `Team12/WorldTriplanar` shader：依世界座標貼材質，拉長的牆面方塊也不會變形。
+- 燈很多，所以玩家攝影機改用 Deferred（延遲渲染）；內建霧在 Deferred 下不會顯示，由 `DeferredFog` 補上濃煙的霧。天花板會擋住陽光，室內完全由燈具照亮。
+
 **開場準備室**：選單 **Tools → Team12 → Build Briefing Room (開場準備室)**，要先執行過下面的 Setup Fire Scenario。準備室蓋在餐廳旁 200 m 處，可以重複執行；進入餐廳時出現的位置是 `Team12_BriefingRoom/RestaurantSpawn`，在 Scene 視窗拖動後，重建時會保留位置。之後重跑 Setup Fire Scenario 也會自動重新連上準備室。不想要準備室時，在 `GameManager` 取消勾選 **Start In Briefing**。
+
+**規則數字會自動同步**：準備室看板與 H 操作說明裡的秒數、工作數量、放棄滅火的燃燒點數，是遊戲開始時從 `GameManager` 讀出來的（`RuleText.cs`）。在 Inspector 改 `Shift Max Duration`、`Time Limit` 等數值，看板會跟著變，不用重建準備室。改了玩法本身（步驟、按鍵、過關條件）時，請同步更新 `Team12BriefingRoomBuilder.cs` 裡的看板文字、H 說明和本 README。
 
 選單 **Tools → Team12 → Setup Fire Scenario (current scene)** 會依照物件名稱，自動在目前場景建立整個情境：起火點、兩隻貓的藏身處、NPC、火災警報器、瓦斯開關、營業工作物品與區域、疏散路線、濃煙層、滅火器、出口、管理器與 HUD，並在玩家身上加上蹲下功能。
 
@@ -126,6 +135,10 @@ Assets/
 6. 不要隨意升級 Unity 版本或更動 `Packages/manifest.json`，需要時先跟組員討論。
 7. 每次 Push 後，GitHub Actions 會自動新增一筆「docs: record team upload」提交，記錄上傳者與修改檔案（說明見 [docs/team-activity/GUIDE.md](docs/team-activity/GUIDE.md)）。因此下次開始工作前一定要先 Pull，不要使用強制推送。
 
+## 交接紀錄
+
+最近一次交接（做了什麼、要注意什麼、接下來要做什麼）：[docs/HANDOFF.md](docs/HANDOFF.md)
+
 ## 已知事項
 
 - 目前為桌面測試版，VR 輸入（手把、抓取）尚未實作。
@@ -144,12 +157,31 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-11 04:45:25 +08:00。
+最近上傳者：xym0116；時間：2026-12-11 17:27:23 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-11 17:27:23 +08:00 | xym0116 | [新增交接紀錄 docs/HANDOFF.md（做了什麼、注意事項、後續規劃）](docs/team-activity/pushes/48754236786.md) |
+| 2026-12-11 16:47:38 +08:00 | xym0116 | [更新場景：廚房動線分區、貓咪休息區、收銀機方向](docs/team-activity/pushes/48748042398.md) |
+| 2026-12-11 16:24:09 +08:00 | xym0116 | [廚房依出餐動線重新分區、貓咪休息區靠牆重新設計、收銀機改朝店員；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48744495653.md) |
+| 2026-12-11 16:13:24 +08:00 | xym0116 | [進入餐廳時面向吧台；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48742907876.md) |
+| 2026-12-11 16:11:20 +08:00 | xym0116 | [更新場景：吧台加長、貓咪休息區、廚房、大門](docs/team-activity/pushes/48742603395.md) |
+| 2026-12-11 16:07:52 +08:00 | xym0116 | [修正地圖紅點的變數名稱與既有變數重複造成的編譯錯誤；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48742098010.md) |
+| 2026-12-11 16:04:41 +08:00 | xym0116 | [地圖上的玩家三角形尖端加紅點，標示面向；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48741624988.md) |
+| 2026-12-11 16:00:24 +08:00 | xym0116 | [吧台加長加寬、走道可進入、燈泡改沿吧台排列、收銀機轉向；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48740993811.md) |
+| 2026-12-11 15:55:27 +08:00 | xym0116 | [更新餐廳裝潢場景（工業風、吧台、廚房）](docs/team-activity/pushes/48740323271.md) |
+| 2026-12-11 15:50:10 +08:00 | xym0116 | [修正變數名稱重複造成的編譯錯誤](docs/team-activity/pushes/48739599270.md) |
+| 2026-12-11 15:49:59 +08:00 | xym0116 | [大門補滿右側空隙、收銀機轉向、櫃檯旁加貓咪休息區、蟑螂改放在廚房空地、吊鍋架換成鍋具；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48739575057.md) |
+| 2026-12-11 15:38:24 +08:00 | xym0116 | [大門改為落地黑鐵玻璃門面、吧台升級為收銀檯、工業風廚房與蟑螂、修正無法跳躍；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48737979622.md) |
+| 2026-12-11 15:21:43 +08:00 | xym0116 | [工業風家具：黑大理石吧台、黑鐵書架、卡座與桌子重新上色；修正大門與倒下的雕像，移除鐵窗；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48735685870.md) |
+| 2026-12-11 15:10:12 +08:00 | xym0116 | [裝潢改為工業風 Loft 咖啡廳：清水模牆、水泥地板、外露橫樑與管線、愛迪生燈泡、工業鐵窗；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48734110513.md) |
+| 2026-12-11 14:58:06 +08:00 | xym0116 | [裝潢配色改為拿鐵 × 焦糖胡桃 × 黃銅，整體調亮；鏡子與海報移到金色線上方；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48732457046.md) |
+| 2026-12-11 13:16:26 +08:00 | xym0116 | [裝潢調整：深色溫暖色系、天花板加高 1.5 倍、天花板擋光去除牆影、每盞吊燈有光源、地圖預設開啟；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48719427090.md) |
+| 2026-12-11 12:55:38 +08:00 | xym0116 | [餐廳裝潢第一階段：現代奢華貓咪咖啡廳的牆面、地板、天花板、燈具與壁畫；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48716853179.md) |
+| 2026-12-11 12:20:51 +08:00 | xym0116 | [延長測試時間、進場改在櫃檯、規則說明自動同步；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48712535458.md) |
+| 2026-12-11 04:47:51 +08:00 | xym0116 | [Merge pull request #5 from MING10891113/claude/dreamy-feynman-ubd950；docs: record team upload 48643583774](docs/team-activity/pushes/48644046142.md) |
 | 2026-12-11 04:45:25 +08:00 | xym0116 | [docs: record team upload 48629747904；準備室前方吊燈改成左右兩盞、M 地圖移到右下角並縮小一半；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48641069427；修正準備室貓咪浮在坐墊上方：坐好後依骨頭位置貼齊坐墊；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48642213813；更新準備室場景：吊燈左右兩盞、貓咪貼齊坐墊；docs: record team upload 48643313642；Merge pull request #5 from MING10891113/claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48643583774.md) |
 | 2026-12-11 04:44:01 +08:00 | xym0116 | [更新準備室場景：吊燈左右兩盞、貓咪貼齊坐墊](docs/team-activity/pushes/48643313642.md) |
 | 2026-12-11 04:38:09 +08:00 | xym0116 | [修正準備室貓咪浮在坐墊上方：坐好後依骨頭位置貼齊坐墊；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48642213813.md) |
@@ -161,12 +193,4 @@ Assets/
 | 2026-12-11 02:55:18 +08:00 | xym0116 | [準備室改成貓咪主題的高級風格：貓耳金框門、守門貓咪、發光貓掌步道](docs/team-activity/pushes/48621946572.md) |
 | 2026-12-11 02:29:36 +08:00 | xym0116 | [新增開場訓練準備室：任務簡報、遊戲流程、操作按鍵、注意事項看板與開始訓練門](docs/team-activity/pushes/48616817983.md) |
 | 2026-12-10 12:51:17 +08:00 | sesfinalend | [訓練流程：營業階段、警報、瓦斯、客人疏散、兩隻貓、濃煙蹲下、驚慌動作；docs: record team upload 48218158773；在 Unity 實際套用並擺好設備；修正場景比例、找路、互動射線；docs: record team upload 48221444197；修正轉動視角抖動：PlayerMovement 改用不衝突的轉向方式；docs: record team upload 48222440947；修正拿起的物品會越飄越遠、放下後消失；docs: record team upload 48223077356；5 位坐著的客人、隨身地圖、廚師檯面道具、客人與員工分開計算；docs: record team upload 48318886882；在 Unity 套用：5 位坐著的客人、M 鍵地圖、廚師檯面；修正找路錯誤訊息；docs: record team upload 48321443639；Merge pull request #3 from MING10891113/feature/training-flow](docs/team-activity/pushes/48475087286.md) |
-| 2026-12-09 22:14:30 +08:00 | MING10891113 | [在 Unity 套用：5 位坐著的客人、M 鍵地圖、廚師檯面；修正找路錯誤訊息](docs/team-activity/pushes/48321443639.md) |
-| 2026-12-09 22:01:31 +08:00 | MING10891113 | [5 位坐著的客人、隨身地圖、廚師檯面道具、客人與員工分開計算](docs/team-activity/pushes/48318886882.md) |
-| 2026-12-09 11:43:50 +08:00 | MING10891113 | [修正拿起的物品會越飄越遠、放下後消失](docs/team-activity/pushes/48223077356.md) |
-| 2026-12-09 11:38:44 +08:00 | MING10891113 | [修正轉動視角抖動：PlayerMovement 改用不衝突的轉向方式](docs/team-activity/pushes/48222440947.md) |
-| 2026-12-09 11:30:50 +08:00 | MING10891113 | [在 Unity 實際套用並擺好設備；修正場景比例、找路、互動射線](docs/team-activity/pushes/48221444197.md) |
-| 2026-12-09 11:05:13 +08:00 | MING10891113 | [訓練流程：營業階段、警報、瓦斯、客人疏散、兩隻貓、濃煙蹲下、驚慌動作](docs/team-activity/pushes/48218158773.md) |
-| 2026-11-26 14:22:53 +08:00 | ccalice07 | [ci: add automatic team upload records；docs: record team upload 45132983501；Merge pull request #2 from MING10891113/ci/team-upload-records](docs/team-activity/pushes/45767791985.md) |
-| 2026-11-23 15:41:51 +08:00 | ccalice07 | [ci: add automatic team upload records](docs/team-activity/pushes/45132983501.md) |
 <!-- team-activity:end -->

@@ -35,6 +35,8 @@ public class MiniMap : MonoBehaviour
     public float largeSize = 820f; // kept for older scenes; the open map uses openSize
     [Tooltip("Size of the map when opened with M, in the bottom-right corner.")]
     public float openSize = 410f;
+    [Tooltip("Show the map as soon as the player enters the restaurant (M still hides / shows it).")]
+    public bool openOnEnter = true;
     public int textureSize = 1024;
 
     RectTransform panel, mapRect, arrow;
@@ -42,6 +44,7 @@ public class MiniMap : MonoBehaviour
     readonly List<(GameObject dot, FireNode node)> fireDots = new List<(GameObject, FireNode)>();
     Text hint;
     bool large;
+    bool wasInBriefing = true;
     Font font;
 
     void Start()
@@ -73,6 +76,7 @@ public class MiniMap : MonoBehaviour
         var hideRoots = new List<Transform>();
         if (player != null) hideRoots.Add(player);
         foreach (var cat in FindObjectsByType<CatAI>(FindObjectsSortMode.None)) hideRoots.Add(cat.transform);
+        foreach (var h in FindObjectsByType<HideFromMiniMap>(FindObjectsSortMode.None)) hideRoots.Add(h.transform); // ceiling, lamps
         foreach (var root in hideRoots)
             foreach (var r in root.GetComponentsInChildren<Renderer>())
                 if (r.enabled) { r.enabled = false; hidden.Add(r); }
@@ -127,6 +131,14 @@ public class MiniMap : MonoBehaviour
         at.font = font; at.fontSize = 34; at.alignment = TextAnchor.MiddleCenter;
         at.color = new Color(1f, 0.85f, 0.1f); at.text = "▲";
         arrow.gameObject.AddComponent<Outline>().effectColor = Color.black;
+        // Red dot on the tip of the triangle: the way you are facing.
+        var tip = NewRect("FacingDot", arrow);
+        tip.anchoredPosition = new Vector2(0f, 17f);
+        tip.sizeDelta = new Vector2(22f, 22f);
+        var tipText = tip.gameObject.AddComponent<Text>();
+        tipText.font = font; tipText.fontSize = 18; tipText.alignment = TextAnchor.MiddleCenter;
+        tipText.color = new Color(1f, 0.15f, 0.12f); tipText.text = "●";
+        tip.gameObject.AddComponent<Outline>().effectColor = Color.black;
 
         hint = NewText("Hint", panel, "M 放大地圖", 20, TextAnchor.LowerCenter);
         var hr = hint.rectTransform;
@@ -149,6 +161,8 @@ public class MiniMap : MonoBehaviour
         var gm = GameManager.Instance;
         bool inBriefing = gm != null && gm.InBriefing;
         if (inBriefing && large) { large = false; Layout(); }
+        if (wasInBriefing && !inBriefing && openOnEnter) { large = true; Layout(); } // just entered the restaurant
+        wasInBriefing = inBriefing;
         if (Input.GetKeyDown(toggleKey))
         {
             if (inBriefing) gm.ShowNotice("進入餐廳後才能使用地圖");
@@ -194,7 +208,7 @@ public class MiniMap : MonoBehaviour
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1f, 0f);
             panel.anchoredPosition = new Vector2(-30f, 60f);
             panel.sizeDelta = new Vector2(openSize, openSize);
-            hint.text = "▲ 你的位置與面向　｜　按 M 關閉地圖";
+            hint.text = "▲ 你的位置（<color=#FF3A2E>●</color> 面向）　｜　按 M 關閉地圖";
         }
         else
         {
