@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-11 16:13:24 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 進入餐廳時面向吧台；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/48742907876.md) |
 | 2026-12-11 16:11:20 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 更新場景：吧台加長、貓咪休息區、廚房、大門 | [查看](pushes/48742603395.md) |
 | 2026-12-11 16:07:52 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 修正地圖紅點的變數名稱與既有變數重複造成的編譯錯誤；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/48742098010.md) |
 | 2026-12-11 16:04:41 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 地圖上的玩家三角形尖端加紅點，標示面向；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/48741624988.md) |
