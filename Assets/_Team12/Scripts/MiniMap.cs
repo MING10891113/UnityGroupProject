@@ -35,6 +35,8 @@ public class MiniMap : MonoBehaviour
     public float largeSize = 820f; // kept for older scenes; the open map uses openSize
     [Tooltip("Size of the map when opened with M, in the bottom-right corner.")]
     public float openSize = 410f;
+    [Tooltip("Show the map as soon as the player enters the restaurant (M still hides / shows it).")]
+    public bool openOnEnter = true;
     public int textureSize = 1024;
 
     RectTransform panel, mapRect, arrow;
@@ -42,6 +44,7 @@ public class MiniMap : MonoBehaviour
     readonly List<(GameObject dot, FireNode node)> fireDots = new List<(GameObject, FireNode)>();
     Text hint;
     bool large;
+    bool wasInBriefing = true;
     Font font;
 
     void Start()
@@ -150,6 +153,8 @@ public class MiniMap : MonoBehaviour
         var gm = GameManager.Instance;
         bool inBriefing = gm != null && gm.InBriefing;
         if (inBriefing && large) { large = false; Layout(); }
+        if (wasInBriefing && !inBriefing && openOnEnter) { large = true; Layout(); } // just entered the restaurant
+        wasInBriefing = inBriefing;
         if (Input.GetKeyDown(toggleKey))
         {
             if (inBriefing) gm.ShowNotice("進入餐廳後才能使用地圖");

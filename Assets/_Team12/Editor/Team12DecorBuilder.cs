@@ -30,6 +30,16 @@ public static class Team12DecorBuilder
     const string MatDir = "Assets/_Team12/Materials/Decor";
     const string PosterDir = "Assets/_Team12/Textures/Posters";
 
+    const float CeilingRaise = 1.5f; // ceiling height = original wall height x this
+
+    // Warm, dark palette: surfaces stay dark and the lamps make the room bright.
+    static readonly Color WallTint = new Color(0.36f, 0.25f, 0.19f);    // deep mocha plaster
+    static readonly Color PanelTint = new Color(0.30f, 0.20f, 0.15f);   // dark walnut panelling
+    static readonly Color FloorTint = new Color(0.50f, 0.36f, 0.27f);   // smoked-oak herringbone
+    static readonly Color MarbleTint = new Color(0.62f, 0.54f, 0.47f);  // warm stone (toilets)
+    static readonly Color CeilingTint = new Color(0.17f, 0.14f, 0.12f); // charcoal brown
+    static readonly Color LampColor = new Color(1f, 0.78f, 0.55f);      // ~2700 K
+
     static readonly string[] Zones = { "Kichen", "SeatArea", "VIPArea", "StorageArea", "BathroomArea", "PayArea" };
 
     [MenuItem("Tools/Team12/Decorate Restaurant (Phase 1: walls, floors, ceiling, lights, art)")]
@@ -59,6 +69,9 @@ public static class Team12DecorBuilder
         {
             foreach (var r in backup.renderers) if (r != null) Undo.RecordObject(r, "Restore materials");
             backup.RestoreAll();
+            if (backup.playerCamera != null) { Undo.RecordObject(backup.playerCamera, "Restore camera"); backup.playerCamera.renderingPath = (RenderingPath)backup.cameraPath; }
+            if (backup.addedFog != null) Undo.DestroyObjectImmediate(backup.addedFog);
+            if (backup.ambientIntensity >= 0f) RenderSettings.ambientIntensity = backup.ambientIntensity;
         }
         Undo.DestroyObjectImmediate(old);
     }
@@ -93,9 +106,11 @@ public static class Team12DecorBuilder
         if (env != null)
             foreach (var r in env.GetComponentsInChildren<Renderer>())
                 if (r.name.StartsWith("Cube")) walls.Add(r);
-        float wallTop = floorY + 2.8f * k;
-        if (walls.Count > 0) { wallTop = float.MinValue; foreach (var w in walls) wallTop = Mathf.Max(wallTop, w.bounds.max.y); }
-        log.Add($"牆面 {walls.Count} 片，天花板高度：地板上 {(wallTop - floorY) / k:0.0} m（比例 {k:0.0} 倍）");
+        float origTop = floorY + 2.8f * k;
+        if (walls.Count > 0) { origTop = float.MinValue; foreach (var w in walls) origTop = Mathf.Max(origTop, w.bounds.max.y); }
+        // The ceiling goes half as high again as the original walls; the walls are extended up to meet it.
+        float wallTop = floorY + (origTop - floorY) * CeilingRaise;
+        log.Add($"牆面 {walls.Count} 片，天花板高度：地板上 {(wallTop - floorY) / k:0.0} m（原本 {(origTop - floorY) / k:0.0} m，比例 {k:0.0} 倍）");
 
         var root = new GameObject(RootName);
         Undo.RegisterCreatedObjectUndo(root, "Team12 Decor");
@@ -105,16 +120,16 @@ public static class Team12DecorBuilder
         var manifest = LoadManifest();
         Texture2D Surf(string id) => AssetDatabase.LoadAssetAtPath<Texture2D>($"{PH}/Surfaces/{id}_albedo.jpg");
 
-        var wallMat = Tri("Decor_Wall", Surf("plastered_wall_02"), new Color(1f, 0.97f, 0.92f), 2.6f * k, 0.15f);
+        var wallMat = Tri("Decor_Wall", Surf("plastered_wall_02"), WallTint, 2.6f * k, 0.2f);
         wallMat.SetTexture("_LowerTex", Surf("smoked_walnut_veneer"));
-        wallMat.SetColor("_LowerColor", new Color(0.62f, 0.5f, 0.42f));
+        wallMat.SetColor("_LowerColor", PanelTint);
         wallMat.SetFloat("_LowerTile", 1.8f * k);
         wallMat.SetFloat("_LowerGloss", 0.5f);
         wallMat.SetFloat("_SplitY", floorY + 1.05f * k);
         wallMat.SetFloat("_BandWidth", 0.035f * k);
-        var parquetMat = Tri("Decor_FloorParquet", Surf("herringbone_parquet"), new Color(0.95f, 0.9f, 0.85f), 2.2f * k, 0.45f);
-        var marbleMat = Tri("Decor_FloorMarble", Surf("marble_01"), new Color(1f, 0.98f, 0.95f), 3.2f * k, 0.6f);
-        var ceilingMat = Tri("Decor_Ceiling", Surf("painted_plaster_wall"), new Color(1f, 0.99f, 0.97f), 3.5f * k, 0.05f);
+        var parquetMat = Tri("Decor_FloorParquet", Surf("herringbone_parquet"), FloorTint, 2.2f * k, 0.5f);
+        var marbleMat = Tri("Decor_FloorMarble", Surf("marble_01"), MarbleTint, 3.2f * k, 0.65f);
+        var ceilingMat = Tri("Decor_Ceiling", Surf("painted_plaster_wall"), CeilingTint, 3.5f * k, 0.08f);
 
         var brass = Solid("Decor_Brass", new Color(0.83f, 0.65f, 0.36f), 0.85f, 0.75f);
         var black = Solid("Decor_MatteBlack", new Color(0.08f, 0.08f, 0.09f), 0.2f, 0.45f);
@@ -122,6 +137,26 @@ public static class Team12DecorBuilder
         var stripGlow = Glow("Decor_LightStrip", new Color(1f, 0.9f, 0.76f), 1.8f);
         var bulbGlow = Glow("Decor_Bulb", new Color(1f, 0.85f, 0.62f), 2.4f);
         var haloGlow = Glow("Decor_Halo", new Color(1f, 0.88f, 0.7f), 2.6f);
+
+        // ---------- lighting setup: many lamps -> deferred rendering; a little less sky light inside ----------
+        var playerCam = staff != null ? staff.GetComponentInChildren<Camera>() : null;
+        if (playerCam != null)
+        {
+            backup.cameraPath = (int)playerCam.renderingPath;
+            backup.playerCamera = playerCam;
+            Undo.RecordObject(playerCam, "Decor");
+            playerCam.renderingPath = RenderingPath.DeferredShading;
+            playerCam.allowMSAA = false;
+            // Built-in fog isn't drawn in deferred; this keeps the smoke fog visible.
+            if (playerCam.GetComponent<DeferredFog>() == null)
+            {
+                var fog = Undo.AddComponent<DeferredFog>(playerCam.gameObject);
+                fog.fogShader = Shader.Find("Hidden/Team12/DeferredFog");
+                backup.addedFog = fog;
+            }
+        }
+        backup.ambientIntensity = RenderSettings.ambientIntensity;
+        RenderSettings.ambientIntensity = 0.6f;
 
         // ---------- re-skin walls and floors ----------
         foreach (var w in walls) { backup.Record(w); Undo.RecordObject(w, "Decor"); w.sharedMaterials = Fill(w.sharedMaterials.Length, wallMat); }
@@ -134,14 +169,28 @@ public static class Team12DecorBuilder
         FloorMat("SeatArea", parquetMat); FloorMat("VIPArea", parquetMat); FloorMat("PayArea", parquetMat);
         FloorMat("BathroomArea", marbleMat);
 
-        // ---------- ceiling (hidden from the pocket map; casts no shadow so daylight still reaches inside) ----------
+        // ---------- walls extended up to the raised ceiling ----------
+        var raise = Child(root.transform, "WallExtensions");
+        var tops = new List<Bounds>();
+        foreach (var w in walls) tops.Add(w.bounds);
+        var door = GameObject.Find("WallsAndFloors_SM_Wall_Windows_3m_Door_11");   // the entrance wall piece
+        if (door != null) { var drs = door.GetComponentsInChildren<Renderer>(); if (drs.Length > 0) tops.Add(Encapsulate(drs)); }
+        foreach (var b in tops)
+        {
+            if (b.max.y >= wallTop - 0.01f) continue;
+            float h = wallTop - b.max.y + 0.05f * k;
+            Prim(PrimitiveType.Cube, "Extension", raise, new Vector3(b.center.x, b.max.y - 0.05f * k + h * 0.5f, b.center.z),
+                 new Vector3(Mathf.Max(b.size.x, 0.05f * k), h, Mathf.Max(b.size.z, 0.05f * k)), wallMat);
+        }
+
+        // ---------- ceiling (hidden from the pocket map). It blocks the sun, so the inside is lit by the lamps. ----------
         var ceiling = Child(root.transform, "Ceiling");
         ceiling.gameObject.AddComponent<HideFromMiniMap>();
         float ct = 0.15f * k;
         var slab = Prim(PrimitiveType.Cube, "CeilingSlab", ceiling,
             new Vector3(building.center.x, wallTop + ct * 0.5f, building.center.z),
             new Vector3(building.size.x + 1f * k, ct, building.size.z + 1f * k), ceilingMat);
-        slab.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
+        slab.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.TwoSided;
 
         // Linear light strips across every area (emissive only: they look lit and cost nothing).
         int strips = 0;
@@ -174,7 +223,7 @@ public static class Team12DecorBuilder
         foreach (var tb in tables)
         {
             float lampH = 0.42f * k;
-            float bottom = Mathf.Min(tb.max.y + 1.25f * k, wallTop - 0.6f * k);
+            float bottom = Mathf.Min(tb.max.y + 1.75f * k, wallTop - 0.8f * k);
             var hang = Child(ceiling, $"Pendant_{pendants + 1}");
             hang.position = new Vector3(tb.center.x, bottom, tb.center.z);
             if (lampModel != null)
@@ -186,6 +235,7 @@ public static class Team12DecorBuilder
             }
             else Prim(PrimitiveType.Sphere, "Shade", hang, hang.position + Vector3.up * lampH * 0.5f, Vector3.one * 0.35f * k, black);
             Prim(PrimitiveType.Sphere, "Bulb", hang, hang.position + Vector3.up * 0.06f * k, Vector3.one * 0.09f * k, bulbGlow);
+            AddPoint(hang, "Light", hang.position - Vector3.up * 0.1f * k, 4.2f * k, 1.6f, LampColor);
             var cord = Prim(PrimitiveType.Cylinder, "Cord", hang, new Vector3(hang.position.x, (bottom + lampH + wallTop) * 0.5f, hang.position.z),
                             new Vector3(0.012f * k, (wallTop - bottom - lampH) * 0.5f, 0.012f * k), black);
             cord.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
@@ -195,10 +245,12 @@ public static class Team12DecorBuilder
         // ---------- LED halo rings: VIP (large, double) and counter ----------
         var mRing = Team12MeshKit.Torus("Decor_HaloBrass", 1f, 0.035f, 96, 12);
         var mGlow = Team12MeshKit.Torus("Decor_HaloGlow", 1f, 0.018f, 96, 8);
-        void Halo(string name, Vector3 center, float radius, float dropBelowCeiling)
+        void Halo(string name, Vector3 center, float radius, float heightAboveFloor)
         {
+            float dropBelowCeiling = wallTop - (floorY + heightAboveFloor);
             var h = Child(ceiling, name);
-            h.position = new Vector3(center.x, wallTop - dropBelowCeiling, center.z);
+            h.position = new Vector3(center.x, floorY + heightAboveFloor, center.z);
+            AddPoint(h, "Light", h.position - Vector3.up * 0.2f * k, radius * 3.2f, 1.5f, LampColor);
             Team12MeshKit.Place("Ring", h, mRing, brass, Vector3.zero, radius);
             Team12MeshKit.Place("Glow", h, mGlow, haloGlow, new Vector3(0f, -0.03f * k, 0f), radius * 0.985f);
             for (int i = 0; i < 3; i++)
@@ -211,10 +263,10 @@ public static class Team12DecorBuilder
         }
         if (zones.TryGetValue("VIPArea", out var vip))
         {
-            Halo("Halo_VIP_Outer", vip.center, 1.25f * k, 0.95f * k);
-            Halo("Halo_VIP_Inner", vip.center, 0.75f * k, 1.25f * k);
+            Halo("Halo_VIP_Outer", vip.center, 1.25f * k, 3.15f * k);
+            Halo("Halo_VIP_Inner", vip.center, 0.75f * k, 2.75f * k);
         }
-        Halo("Halo_Counter", zones["PayArea"].center, 0.7f * k, 0.9f * k);
+        Halo("Halo_Counter", zones["PayArea"].center, 0.7f * k, 3.0f * k);
 
         // ---------- soft fill lights + reflection probes, one per area ----------
         var lights = Child(root.transform, "Lighting");
@@ -225,8 +277,8 @@ public static class Team12DecorBuilder
             l.transform.position = new Vector3(b.center.x, wallTop - 0.5f * k, b.center.z);
             l.type = LightType.Point;
             l.range = Mathf.Max(b.size.x, b.size.z) * 0.85f + 2f * k;
-            l.intensity = 0.85f;
-            l.color = new Color(1f, 0.88f, 0.72f);
+            l.intensity = 0.55f;
+            l.color = LampColor;
             l.shadows = LightShadows.None;
 
             var probe = Child(lights, "Reflections_" + kv.Key).gameObject.AddComponent<ReflectionProbe>();
@@ -353,6 +405,18 @@ public static class Team12DecorBuilder
 
         EditorSceneManager.MarkSceneDirty(root.scene);
         Selection.activeGameObject = root;
+    }
+
+    static Light AddPoint(Transform parent, string name, Vector3 worldPos, float range, float intensity, Color color)
+    {
+        var l = Child(parent, name).gameObject.AddComponent<Light>();
+        l.transform.position = worldPos;
+        l.type = LightType.Point;
+        l.range = range;
+        l.intensity = intensity;
+        l.color = color;
+        l.shadows = LightShadows.None;
+        return l;
     }
 
     // ============================== walls ==============================
