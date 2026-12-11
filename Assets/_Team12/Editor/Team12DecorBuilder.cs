@@ -32,12 +32,12 @@ public static class Team12DecorBuilder
 
     const float CeilingRaise = 1.5f; // ceiling height = original wall height x this
 
-    // Warm, dark palette: surfaces stay dark and the lamps make the room bright.
-    static readonly Color WallTint = new Color(0.36f, 0.25f, 0.19f);    // deep mocha plaster
-    static readonly Color PanelTint = new Color(0.30f, 0.20f, 0.15f);   // dark walnut panelling
-    static readonly Color FloorTint = new Color(0.50f, 0.36f, 0.27f);   // smoked-oak herringbone
-    static readonly Color MarbleTint = new Color(0.62f, 0.54f, 0.47f);  // warm stone (toilets)
-    static readonly Color CeilingTint = new Color(0.17f, 0.14f, 0.12f); // charcoal brown
+    // "Latte x caramel walnut x brass": warm mid tones, with the lamps adding the glow.
+    static readonly Color WallTint = new Color(0.80f, 0.68f, 0.56f);    // latte plaster
+    static readonly Color PanelTint = new Color(0.58f, 0.42f, 0.31f);   // caramel walnut panelling
+    static readonly Color FloorTint = new Color(0.86f, 0.72f, 0.58f);   // honey oak herringbone
+    static readonly Color MarbleTint = new Color(0.90f, 0.84f, 0.76f);  // warm stone (toilets)
+    static readonly Color CeilingTint = new Color(0.72f, 0.66f, 0.58f); // warm oat
     static readonly Color LampColor = new Color(1f, 0.78f, 0.55f);      // ~2700 K
 
     static readonly string[] Zones = { "Kichen", "SeatArea", "VIPArea", "StorageArea", "BathroomArea", "PayArea" };
@@ -156,7 +156,7 @@ public static class Team12DecorBuilder
             }
         }
         backup.ambientIntensity = RenderSettings.ambientIntensity;
-        RenderSettings.ambientIntensity = 0.6f;
+        RenderSettings.ambientIntensity = 1f;
 
         // ---------- re-skin walls and floors ----------
         foreach (var w in walls) { backup.Record(w); Undo.RecordObject(w, "Decor"); w.sharedMaterials = Fill(w.sharedMaterials.Length, wallMat); }
@@ -235,7 +235,7 @@ public static class Team12DecorBuilder
             }
             else Prim(PrimitiveType.Sphere, "Shade", hang, hang.position + Vector3.up * lampH * 0.5f, Vector3.one * 0.35f * k, black);
             Prim(PrimitiveType.Sphere, "Bulb", hang, hang.position + Vector3.up * 0.06f * k, Vector3.one * 0.09f * k, bulbGlow);
-            AddPoint(hang, "Light", hang.position - Vector3.up * 0.1f * k, 4.2f * k, 1.6f, LampColor);
+            AddPoint(hang, "Light", hang.position - Vector3.up * 0.1f * k, 4.5f * k, 1.9f, LampColor);
             var cord = Prim(PrimitiveType.Cylinder, "Cord", hang, new Vector3(hang.position.x, (bottom + lampH + wallTop) * 0.5f, hang.position.z),
                             new Vector3(0.012f * k, (wallTop - bottom - lampH) * 0.5f, 0.012f * k), black);
             cord.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
@@ -277,7 +277,7 @@ public static class Team12DecorBuilder
             l.transform.position = new Vector3(b.center.x, wallTop - 0.5f * k, b.center.z);
             l.type = LightType.Point;
             l.range = Mathf.Max(b.size.x, b.size.z) * 0.85f + 2f * k;
-            l.intensity = 0.55f;
+            l.intensity = 0.9f;
             l.color = LampColor;
             l.shadows = LightShadows.None;
 
@@ -297,13 +297,15 @@ public static class Team12DecorBuilder
         var used = new List<(WallFace face, float along)>();
         int mirrors = 0, posters = 0;
 
+        float panelTop = floorY + 1.05f * k;   // the brass line between plaster and panelling
         foreach (var want in new[] { ("SeatArea", 4f, 1.9f, 2.0f), ("BathroomArea", 2f, 1.3f, 1.6f), ("VIPArea", 4f, 1.9f, 2.0f) })
         {
             foreach (var f in faces)
             {
                 if (f.zone != want.Item1 || f.length < want.Item2 * k) continue;
-                if (!FreeSpot(f, 0f, want.Item3 * k, want.Item4 * k, floorY + 1.95f * k, f.wall)) continue;
-                Framed(art, $"Mirror_{want.Item1}", f, 0f, want.Item3 * k, want.Item4 * k, floorY + 1.95f * k, mirror, brass, k);
+                float my = panelTop + 0.35f * k + want.Item4 * k * 0.5f;   // bottom edge 0.35 m above the line
+                if (!FreeSpot(f, 0f, want.Item3 * k, want.Item4 * k, my, f.wall)) continue;
+                Framed(art, $"Mirror_{want.Item1}", f, 0f, want.Item3 * k, want.Item4 * k, my, mirror, brass, k);
                 used.Add((f, 0f)); mirrors++;
                 break;
             }
@@ -317,7 +319,7 @@ public static class Team12DecorBuilder
         }
         if (posterTex.Count > 0)
         {
-            float pw = 0.9f * k, ph = 1.2f * k, py = floorY + 2.0f * k;
+            float pw = 0.9f * k, ph = 1.2f * k, py = panelTop + 0.35f * k + ph * 0.5f;
             foreach (var f in faces)
             {
                 if (posters >= 16) break;
