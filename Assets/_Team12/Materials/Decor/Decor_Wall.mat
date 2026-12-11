@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Decor_Wall
+  m_Shader: {fileID: 4800000, guid: d83e7db1231d408cb84583cd602a2871, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _LowerTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 1533e114e0250d84db35fb7fff84d3ff, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BandMetal: 0.9
+    - _BandWidth: 0
+    - _Glossiness: 0.18
+    - _LowerGloss: 0.45
+    - _LowerTile: 1
+    - _Metallic: 0
+    - _SplitY: 1.765
+    - _Tile: 4.3999996
+    m_Colors:
+    - _BandColor: {r: 0.86, g: 0.66, b: 0.32, a: 1}
+    - _Color: {r: 1, g: 0.98, b: 0.95, a: 1}
+    - _LowerColor: {r: 0.07, g: 0.07, b: 0.075, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
