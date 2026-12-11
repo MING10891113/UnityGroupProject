@@ -135,9 +135,9 @@ public class MiniMap : MonoBehaviour
         var tip = NewRect("FacingDot", arrow);
         tip.anchoredPosition = new Vector2(0f, 17f);
         tip.sizeDelta = new Vector2(22f, 22f);
-        var dot = tip.gameObject.AddComponent<Text>();
-        dot.font = font; dot.fontSize = 18; dot.alignment = TextAnchor.MiddleCenter;
-        dot.color = new Color(1f, 0.15f, 0.12f); dot.text = "●";
+        var tipText = tip.gameObject.AddComponent<Text>();
+        tipText.font = font; tipText.fontSize = 18; tipText.alignment = TextAnchor.MiddleCenter;
+        tipText.color = new Color(1f, 0.15f, 0.12f); tipText.text = "●";
         tip.gameObject.AddComponent<Outline>().effectColor = Color.black;
 
         hint = NewText("Hint", panel, "M 放大地圖", 20, TextAnchor.LowerCenter);
