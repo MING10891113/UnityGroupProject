@@ -96,7 +96,7 @@ Assets/
 
 ### 場景快速設定工具
 
-**餐廳裝潢（第一階段）**：選單 **Tools → Team12 → Decorate Restaurant (Phase 1…)**。現代奢華的貓咪咖啡廳風格，「拿鐵 × 焦糖胡桃 × 黃銅」的溫暖中間色調，燈光增加層次：牆面上半部拿鐵色灰泥、下半部焦糖胡桃木、中間金色細線；用餐區、VIP、櫃檯鋪蜂蜜色橡木人字拼，廁所鋪大理石；天花板加高為原本的 1.5 倍（牆面跟著加高），有燈帶、每張桌子上方的現代吊燈（各自有光源）、VIP 與櫃檯的 LED 光環吊燈、貓咪海報、大面鏡子、貓咪雕像與盆栽。可以重複執行；**Tools → Team12 → Remove Restaurant Decoration** 會移除裝潢並還原牆面與地板的材質。裝潢物件沒有碰撞體，不會擋到玩家和客人。
+**餐廳裝潢（第一階段）**：選單 **Tools → Team12 → Decorate Restaurant (Phase 1…)**。工業風 Loft 貓咪咖啡廳：清水模混凝土牆配黑鐵踢腳板、磨石水泥地板（廁所大理石）、天花板加高 1.5 倍並外露水泥橫樑、通風管與水管；每張桌子上方一組琥珀色愛迪生燈泡、VIP 區一大群燈泡、櫃檯上方一排；外牆有黑鐵框工業窗（發光的日光玻璃），加上貓咪海報、大面鏡子、貓咪雕像與盆栽。可以重複執行；**Tools → Team12 → Remove Restaurant Decoration** 會移除裝潢並還原牆面與地板的材質。裝潢物件沒有碰撞體，不會擋到玩家和客人。
 
 - 模型與材質來自 [Poly Haven](https://polyhaven.com)（CC0，可自由使用），放在 `Assets/_Team12/PolyHaven/`，用 `Tools/polyhaven_fetch.py` 下載與轉檔。
 - 貓咪海報由 `Tools/make_cat_posters.py` 產生，放在 `Assets/_Team12/Textures/Posters/`。

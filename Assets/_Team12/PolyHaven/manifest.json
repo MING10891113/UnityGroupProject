@@ -1,18 +1,5 @@
 {
   "models": {
-    "modern_ceiling_lamp_01": {
-      "fbx": "modern_ceiling_lamp_01.fbx",
-      "materials": [
-        {
-          "name": "modern_ceiling_lamp_01",
-          "match": "",
-          "cutout": false,
-          "albedo": "modern_ceiling_lamp_01_albedo.jpg",
-          "normal": "modern_ceiling_lamp_01_normal.jpg",
-          "ms": "modern_ceiling_lamp_01_ms.png"
-        }
-      ]
-    },
     "concrete_cat_statue": {
       "fbx": "concrete_cat_statue.fbx",
       "materials": [
@@ -62,25 +49,25 @@
     }
   },
   "textures": {
-    "herringbone_parquet": {
-      "albedo": "herringbone_parquet_albedo.jpg",
-      "smoothness": 0.9
+    "concrete_wall_008": {
+      "albedo": "concrete_wall_008_albedo.jpg",
+      "smoothness": 0.26
     },
-    "plastered_wall_02": {
-      "albedo": "plastered_wall_02_albedo.jpg",
-      "smoothness": 0.09
+    "brushed_concrete": {
+      "albedo": "brushed_concrete_albedo.jpg",
+      "smoothness": 0.22
     },
-    "smoked_walnut_veneer": {
-      "albedo": "smoked_walnut_veneer_albedo.jpg",
-      "smoothness": 0.29
+    "concrete": {
+      "albedo": "concrete_albedo.jpg",
+      "smoothness": 0.49
+    },
+    "concrete_wall_006": {
+      "albedo": "concrete_wall_006_albedo.jpg",
+      "smoothness": 0.23
     },
     "marble_01": {
       "albedo": "marble_01_albedo.jpg",
       "smoothness": 0.49
-    },
-    "painted_plaster_wall": {
-      "albedo": "painted_plaster_wall_albedo.jpg",
-      "smoothness": 0.08
     }
   }
 }

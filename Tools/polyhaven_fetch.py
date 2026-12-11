@@ -18,13 +18,12 @@ RES = "1k"
 
 # Models: material prefixes as Poly Haven names them ("" = single material).
 MODELS = {
-    "modern_ceiling_lamp_01": [""],
     "concrete_cat_statue": [""],
     "potted_plant_04": [""],
     "potted_plant_02": ["pot_", "leaves_"],
 }
 # Surface textures (albedo only + roughness for smoothness): used by the world-space wall/floor shader.
-TEXTURES = ["herringbone_parquet", "plastered_wall_02", "smoked_walnut_veneer", "marble_01", "painted_plaster_wall"]
+TEXTURES = ["concrete_wall_008", "brushed_concrete", "concrete", "concrete_wall_006", "marble_01"]
 
 
 def get(url):
