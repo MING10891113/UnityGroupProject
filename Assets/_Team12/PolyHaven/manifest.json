@@ -192,6 +192,84 @@
           "ms": "metal_trash_can_ms.png"
         }
       ]
+    },
+    "lemon": {
+      "fbx": "lemon.fbx",
+      "materials": [
+        {
+          "name": "lemon",
+          "match": "",
+          "cutout": false,
+          "albedo": "lemon_albedo.jpg",
+          "normal": "lemon_normal.jpg",
+          "ms": "lemon_ms.png"
+        }
+      ]
+    },
+    "yellow_onion": {
+      "fbx": "yellow_onion.fbx",
+      "materials": [
+        {
+          "name": "yellow_onion",
+          "match": "",
+          "cutout": false,
+          "albedo": "yellow_onion_albedo.jpg",
+          "normal": "yellow_onion_normal.jpg",
+          "ms": "yellow_onion_ms.png"
+        }
+      ]
+    },
+    "food_apple_01": {
+      "fbx": "food_apple_01.fbx",
+      "materials": [
+        {
+          "name": "food_apple_01",
+          "match": "",
+          "cutout": false,
+          "albedo": "food_apple_01_albedo.jpg",
+          "normal": "food_apple_01_normal.jpg",
+          "ms": "food_apple_01_ms.png"
+        }
+      ]
+    },
+    "food_avocado_01": {
+      "fbx": "food_avocado_01.fbx",
+      "materials": [
+        {
+          "name": "food_avocado_01",
+          "match": "",
+          "cutout": false,
+          "albedo": "food_avocado_01_albedo.jpg",
+          "normal": "food_avocado_01_normal.jpg",
+          "ms": "food_avocado_01_ms.png"
+        }
+      ]
+    },
+    "wooden_cutting_board": {
+      "fbx": "wooden_cutting_board.fbx",
+      "materials": [
+        {
+          "name": "wooden_cutting_board",
+          "match": "",
+          "cutout": false,
+          "albedo": "wooden_cutting_board_albedo.jpg",
+          "normal": "wooden_cutting_board_normal.jpg",
+          "ms": "wooden_cutting_board_ms.png"
+        }
+      ]
+    },
+    "hamburger_buns": {
+      "fbx": "hamburger_buns.fbx",
+      "materials": [
+        {
+          "name": "hamburger_buns",
+          "match": "",
+          "cutout": false,
+          "albedo": "hamburger_buns_albedo.jpg",
+          "normal": "hamburger_buns_normal.jpg",
+          "ms": "hamburger_buns_ms.png"
+        }
+      ]
     }
   },
   "textures": {
