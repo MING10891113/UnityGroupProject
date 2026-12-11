@@ -1,5 +1,32 @@
 [
   {
+    "id": "48741624988",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "a67e0bcb0742cf1dae2d796ea2090fd62f044c04",
+    "after": "3d9e953668961512065874e781062ae2dff7c27d",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 16:04:41 +08:00",
+    "recorded_at_taipei": "2026-12-11 16:05:03 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48741624988",
+    "commits": [
+      {
+        "sha": "3c19e1f8cd75d752dfd4e75dd5ae8f23575c2376",
+        "message": "地圖上的玩家三角形尖端加紅點，標示面向",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "3d9e953668961512065874e781062ae2dff7c27d",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48741624988.md"
+  },
+  {
     "id": "48740993811",
     "branch": "claude/dreamy-feynman-ubd950",
     "actor": "xym0116",
