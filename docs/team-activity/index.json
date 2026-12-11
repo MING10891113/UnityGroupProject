@@ -1,5 +1,32 @@
 [
   {
+    "id": "48742098010",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "4e1882e7ae3d481db64543f2ed828af47be76d60",
+    "after": "eaac95535c57e67a6f10a82e1f9036caf03f1eb6",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 16:07:52 +08:00",
+    "recorded_at_taipei": "2026-12-11 16:08:10 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48742098010",
+    "commits": [
+      {
+        "sha": "929556a364a77aea690b21c7e80eff9f310f715c",
+        "message": "修正地圖紅點的變數名稱與既有變數重複造成的編譯錯誤",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "eaac95535c57e67a6f10a82e1f9036caf03f1eb6",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48742098010.md"
+  },
+  {
     "id": "48741624988",
     "branch": "claude/dreamy-feynman-ubd950",
     "actor": "xym0116",
