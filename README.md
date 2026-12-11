@@ -96,10 +96,10 @@ Assets/
 
 ### 場景快速設定工具
 
-**餐廳裝潢（第一階段）**：選單 **Tools → Team12 → Decorate Restaurant (Phase 1…)**。工業風 Loft 貓咪咖啡廳：清水模混凝土牆配黑鐵踢腳板、磨石水泥地板（廁所大理石）、天花板加高 1.5 倍並外露水泥橫樑、通風管與水管；每張桌子上方一組琥珀色愛迪生燈泡、VIP 區一大群燈泡、櫃檯上方一排；外牆有黑鐵框工業窗（發光的日光玻璃），加上貓咪海報、大面鏡子、貓咪雕像與盆栽。可以重複執行；**Tools → Team12 → Remove Restaurant Decoration** 會移除裝潢並還原牆面與地板的材質。裝潢物件沒有碰撞體，不會擋到玩家和客人。
+**餐廳裝潢（第一階段）**：選單 **Tools → Team12 → Decorate Restaurant (Phase 1…)**。工業風 Loft 貓咪咖啡廳：清水模混凝土牆配黑鐵踢腳板、磨石水泥地板（廁所大理石）、天花板加高 1.5 倍並外露水泥橫樑、通風管與水管；每張桌子上方一組琥珀色愛迪生燈泡、VIP 區一大群燈泡、櫃檯上方一排；卡座與桌子重新上色為橡木桌面、黑鐵桌腳、黑皮革坐墊；櫃檯區有黑大理石吧台（後方黑鐵酒架、咖啡機、黑板菜單、高腳椅）；用餐區與 VIP 有黑鐵書架；大門牆片換成同色系並加上綠色出口標示；加上貓咪海報、大面鏡子、貓咪雕像與盆栽。可以重複執行；**Tools → Team12 → Remove Restaurant Decoration** 會移除裝潢並還原牆面與地板的材質。裝潢物件沒有碰撞體，不會擋到玩家和客人。
 
 - 模型與材質來自 [Poly Haven](https://polyhaven.com)（CC0，可自由使用），放在 `Assets/_Team12/PolyHaven/`，用 `Tools/polyhaven_fetch.py` 下載與轉檔。
-- 貓咪海報由 `Tools/make_cat_posters.py` 產生，放在 `Assets/_Team12/Textures/Posters/`。
+- 貓咪海報由 `Tools/make_cat_posters.py` 產生，放在 `Assets/_Team12/Textures/Posters/`；黑大理石與卡座重新上色的貼圖由 `Tools/make_industrial_textures.py` 產生，放在 `Assets/_Team12/Textures/Decor/`。
 - 牆面與地板使用 `Team12/WorldTriplanar` shader：依世界座標貼材質，拉長的牆面方塊也不會變形。
 - 燈很多，所以玩家攝影機改用 Deferred（延遲渲染）；內建霧在 Deferred 下不會顯示，由 `DeferredFog` 補上濃煙的霧。天花板會擋住陽光，室內完全由燈具照亮。
 

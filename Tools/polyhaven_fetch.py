@@ -21,6 +21,10 @@ MODELS = {
     "concrete_cat_statue": [""],
     "potted_plant_04": [""],
     "potted_plant_02": ["pot_", "leaves_"],
+    "steel_frame_shelves_01": [""],
+    "steel_frame_shelves_02": [""],
+    "bar_chair_round_01": [""],
+    "book_encyclopedia_set_01": ["cover_", "paper_"],
 }
 # Surface textures (albedo only + roughness for smoothness): used by the world-space wall/floor shader.
 TEXTURES = ["concrete_wall_008", "brushed_concrete", "concrete", "concrete_wall_006", "marble_01"]
