@@ -135,6 +135,10 @@ Assets/
 6. 不要隨意升級 Unity 版本或更動 `Packages/manifest.json`，需要時先跟組員討論。
 7. 每次 Push 後，GitHub Actions 會自動新增一筆「docs: record team upload」提交，記錄上傳者與修改檔案（說明見 [docs/team-activity/GUIDE.md](docs/team-activity/GUIDE.md)）。因此下次開始工作前一定要先 Pull，不要使用強制推送。
 
+## 交接紀錄
+
+最近一次交接（做了什麼、要注意什麼、接下來要做什麼）：[docs/HANDOFF.md](docs/HANDOFF.md)
+
 ## 已知事項
 
 - 目前為桌面測試版，VR 輸入（手把、抓取）尚未實作。
