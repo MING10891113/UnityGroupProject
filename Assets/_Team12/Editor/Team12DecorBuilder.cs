@@ -371,18 +371,8 @@ public static class Team12DecorBuilder
             }
             AddPoint(cl, "Light", new Vector3(vip.center.x, floorY + 2.6f * k, vip.center.z), 7f * k, 2.2f, LampColor);
         }
-        {
-            Bounds pay = zones["PayArea"];
-            var cl = Child(ceiling, "BulbRow_Counter");
-            bool payX = pay.size.x >= pay.size.z;
-            float len = (payX ? pay.size.x : pay.size.z) * 0.6f;
-            for (int i = 0; i < 5; i++)
-            {
-                Vector3 p = pay.center + (payX ? Vector3.right : Vector3.forward) * (-len * 0.5f + len * i / 4f);
-                Bulb(cl, new Vector3(p.x, floorY + 2.55f * k + (i % 2) * 0.18f * k, p.z));
-            }
-            AddPoint(cl, "Light", new Vector3(pay.center.x, floorY + 2.5f * k, pay.center.z), 5.5f * k, 2f, LampColor);
-        }
+        // (the bulbs over the counter are hung by BuildBar, right above the bar)
+        sBulbMesh = mBulb; sSocketMesh = mSocket; sBulbMat = bulbGlow; sCeilY = wallTop;
 
         // ---------- soft fill lights + reflection probes, one per area ----------
         var lights = Child(root.transform, "Lighting");
@@ -665,22 +655,18 @@ public static class Team12DecorBuilder
         var exitT = GameObject.Find("ExitPoint");
         var alarmT = GameObject.Find("FireAlarm");
         var spawnT = GameObject.Find("RestaurantSpawn");
-        float aisle = 1.05f * k, depth = 0.65f * k, height = 1.08f * k;
+        // aisle = wall to the back of the counter: back cabinet (0.55 m) + a 1.3 m walkway for staff.
+        float aisle = 1.85f * k, depth = 0.7f * k, height = 1.08f * k;
 
         WallFace face = null; float len = 0f; Vector3 center = default;
-        foreach (var f in faces)
+        bool Valid(WallFace f, Vector3 c, float l)
         {
-            if (f.zone != "PayArea") continue;
-            float l = Mathf.Min(f.length - 1.2f * k, 4.2f * k);
-            if (l < 2.4f * k) continue;
-            Vector3 c = f.center + f.normal * (aisle + depth * 0.5f); c.y = floorY;
             var rot = Quaternion.LookRotation(f.normal);
-            bool ok = true;
             // Whole footprint (plus the stools in front) inside the counter area.
             foreach (var corner in new[] { new Vector2(-1, -1), new Vector2(1, -1), new Vector2(-1, 1), new Vector2(1, 1) })
             {
                 Vector3 p = c + rot * new Vector3(corner.x * l * 0.5f, 0f, corner.y * (depth * 0.5f + (corner.y > 0 ? 0.6f * k : 0f)));
-                if (p.x < pay.min.x || p.x > pay.max.x || p.z < pay.min.z || p.z > pay.max.z) ok = false;
+                if (p.x < pay.min.x || p.x > pay.max.x || p.z < pay.min.z || p.z > pay.max.z) return false;
             }
             // Keep clear of the exit, the alarm, the start point and the customers' route point (centre of the area).
             float Clear(Vector3 p)
@@ -689,17 +675,33 @@ public static class Team12DecorBuilder
                 float dx = Mathf.Max(0f, Mathf.Abs(local.x) - l * 0.5f), dz = Mathf.Max(0f, Mathf.Abs(local.z) - depth * 0.5f);
                 return Mathf.Sqrt(dx * dx + dz * dz);
             }
-            if (exitT != null && Clear(exitT.transform.position) < 2.2f * k) ok = false;
-            if (alarmT != null && Clear(alarmT.transform.position) < 1.6f * k) ok = false;
-            if (spawnT != null && Clear(spawnT.transform.position) < 0.9f * k) ok = false;
-            if (Clear(pay.center) < 0.8f * k) ok = false;
-            // Nothing else standing there.
+            if (exitT != null && Clear(exitT.transform.position) < 2.2f * k) return false;
+            if (alarmT != null && Clear(alarmT.transform.position) < 1.6f * k) return false;
+            if (spawnT != null && Clear(spawnT.transform.position) < 0.9f * k) return false;
+            if (Clear(pay.center) < 0.8f * k) return false;
+            // Nothing else standing on the counter or in the staff aisle behind it.
+            float zBack = -(aisle + depth * 0.5f) + 0.05f * k, zFront = depth * 0.5f;
+            Vector3 boxC = c + rot * new Vector3(0f, 0.7f * k, (zBack + zFront) * 0.5f);
             Physics.SyncTransforms();
-            foreach (var col in Physics.OverlapBox(c + Vector3.up * 0.7f * k, new Vector3(l * 0.5f, 0.5f * k, depth * 0.5f + aisle * 0.4f), rot, ~0, QueryTriggerInteraction.Ignore))
-                if (col.gameObject != f.wall.gameObject) { ok = false; break; }
-            if (!ok) continue;
-            face = f; len = l; center = c;
-            break;
+            foreach (var col in Physics.OverlapBox(boxC, new Vector3(l * 0.5f, 0.5f * k, (zFront - zBack) * 0.5f), rot, ~0, QueryTriggerInteraction.Ignore))
+                if (col.gameObject != f.wall.gameObject) return false;
+            return true;
+        }
+        // Longest counter first (up to 7.5 m, leaving 0.8 m at each end to walk in), sliding along the wall if needed.
+        foreach (var f in faces)
+        {
+            if (f.zone != "PayArea" || face != null) continue;
+            for (float l = Mathf.Min(f.length - 1.6f * k, 7.5f * k); l >= 2.4f * k && face == null; l -= 0.5f * k)
+            {
+                float slack = Mathf.Max(0f, (f.length - l) * 0.5f - 0.8f * k);
+                foreach (float off in new[] { 0f, -slack, slack, -slack * 0.5f, slack * 0.5f })
+                {
+                    Vector3 c = f.center + f.along * off + f.normal * (aisle + depth * 0.5f); c.y = floorY;
+                    if (!Valid(f, c, l)) continue;
+                    face = f; len = l; center = c;
+                    break;
+                }
+            }
         }
         if (face == null) return false;
 
@@ -815,7 +817,18 @@ public static class Team12DecorBuilder
         }
 
         // A warm light over the bar.
-        AddPoint(bar, "BarLight", bar.TransformPoint(new Vector3(0f, 2.2f * k, -aisle * 0.5f)), 5f * k, 1.6f, LampColor);
+        // A row of Edison bulbs right above the counter, and warm light over each half of the bar.
+        int nb = Mathf.Max(3, Mathf.RoundToInt(len / (0.9f * k)));
+        for (int i = 0; i < nb; i++)
+        {
+            Vector3 lp = new Vector3(-len * 0.5f + len * (i + 0.5f) / nb, 2.45f * k + (i % 2) * 0.16f * k, 0f);
+            HangBulb(bar, bar.TransformPoint(lp), k, brass, black);
+        }
+        foreach (float sx in new[] { -0.27f, 0.27f })
+        {
+            AddPoint(bar, "BarLight", bar.TransformPoint(new Vector3(len * sx, 2.3f * k, -0.2f * k)), Mathf.Max(4.5f * k, len * 0.6f), 1.7f, LampColor);
+            AddPoint(bar, "BackBarLight", bar.TransformPoint(new Vector3(len * sx, 2.1f * k, -aisle)), 3.5f * k, 1.1f, LampColor);
+        }
         DressCounter(bar, len, depth, height, wallZ, k, manifest, black, brass);
         return true;
     }
@@ -1142,7 +1155,7 @@ public static class Team12DecorBuilder
         }
 
         // Cash register (facing the cashier side) with a card reader, tip jar and napkins beside it.
-        Put("CashRegister_01", new Vector3(len * 0.28f, top, -0.02f * k), 0.32f * k, 0f);   // keys towards the cashier
+        Put("CashRegister_01", new Vector3(len * 0.28f, top, -0.02f * k), 0.32f * k, 90f);   // the model faces sideways: keys towards the cashier
         Cube("CardReader", bar, new Vector3(len * 0.28f + 0.3f * k, top + 0.05f * k, 0.12f * k), new Vector3(0.08f * k, 0.1f * k, 0.12f * k), black);
         var jarMesh = Team12MeshKit.Lathe("Decor_Jar", ProfileOf(0f, 0f, 0.045f, 0f, 0.048f, 0.01f, 0.048f, 0.12f, 0.04f, 0.13f, 0.04f, 0.15f, 0f, 0.15f), 20);
         Team12MeshKit.Place("TipJar", bar, jarMesh, glass, new Vector3(len * 0.12f, top, 0.18f * k), k * 1.2f);
@@ -1624,6 +1637,29 @@ public static class Team12DecorBuilder
         t.color = new Color(0.95f, 0.92f, 0.85f); t.alignment = TextAnchor.MiddleCenter; t.raycastTarget = false;
 
         log.Add("貓咪休息區：貓跳台、貓床、逗貓玩具、地毯、立牌");
+    }
+
+    // Shared Edison bulb parts, set by Build so helpers can hang bulbs too.
+    static Mesh sBulbMesh, sSocketMesh;
+    static Material sBulbMat;
+    static float sCeilY;
+
+    /// <summary>One Edison bulb on a black cord from the ceiling, bottom of the glass at bottomPos.</summary>
+    static void HangBulb(Transform parent, Vector3 bottomPos, float k, Material brass, Material black)
+    {
+        if (sBulbMesh == null) return;
+        float bulbH = 0.15f * k * 1.3f, sockH = 0.075f * k * 1.3f;
+        var g = new GameObject("Bulb").transform;
+        g.SetParent(parent, true);
+        g.position = bottomPos;
+        g.rotation = Quaternion.identity;
+        Team12MeshKit.Place("Glass", g, sBulbMesh, sBulbMat, Vector3.zero, k * 1.3f).transform.position = bottomPos;
+        Team12MeshKit.Place("Socket", g, sSocketMesh, brass, Vector3.zero, k * 1.3f).transform.position = bottomPos + Vector3.up * bulbH * 0.92f;
+        float top = bottomPos.y + bulbH + sockH;
+        var cord = Cyl("Cord", g, Vector3.zero, new Vector3(0.01f * k, (sCeilY - top) * 0.5f, 0.01f * k), black);
+        cord.transform.position = new Vector3(bottomPos.x, (top + sCeilY) * 0.5f, bottomPos.z);
+        cord.transform.rotation = Quaternion.identity;
+        cord.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
     }
 
     // ============================== Poly Haven models ==============================
