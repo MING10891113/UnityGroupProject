@@ -31,6 +31,12 @@ MODELS = {
     "croissant": [""],
     "tea_set_01": [""],
     "metal_trash_can": [""],
+    "lemon": [""],
+    "yellow_onion": [""],
+    "food_apple_01": [""],
+    "food_avocado_01": [""],
+    "wooden_cutting_board": [""],
+    "hamburger_buns": [""],
 }
 # Surface textures (albedo only + roughness for smoothness): used by the world-space wall/floor shader.
 TEXTURES = ["concrete_wall_008", "brushed_concrete", "concrete", "concrete_wall_006", "marble_01", "long_white_tiles"]
