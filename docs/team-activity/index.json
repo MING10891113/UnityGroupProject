@@ -1,5 +1,32 @@
 [
   {
+    "id": "48737979622",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "9a616301871cd258be9c094b723e6e2d146e024c",
+    "after": "30624677871cde6dd8c838749708a3eee34fb33d",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 15:38:24 +08:00",
+    "recorded_at_taipei": "2026-12-11 15:38:44 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48737979622",
+    "commits": [
+      {
+        "sha": "e52524391875dc51f22e2324af4f5370748252ba",
+        "message": "大門改為落地黑鐵玻璃門面、吧台升級為收銀檯、工業風廚房與蟑螂、修正無法跳躍",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "30624677871cde6dd8c838749708a3eee34fb33d",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48737979622.md"
+  },
+  {
     "id": "48735685870",
     "branch": "claude/dreamy-feynman-ubd950",
     "actor": "xym0116",
