@@ -216,6 +216,19 @@ public static class Team12DecorBuilder
             float lo = thinX ? db.min.z : db.min.x, hi = thinX ? db.max.z : db.max.x;
             if (left == float.MinValue || mid - left > 3.5f * k) left = lo;
             if (right == float.MaxValue || right - mid > 3.5f * k) right = hi;
+            // Walls running the other way (or any other solid) can end the opening too: cast along the
+            // wall line from the middle and stop at the first thing that isn't the old door piece.
+            Vector3 alongV = thinX ? Vector3.forward : Vector3.right;
+            Vector3 origin = (thinX ? new Vector3(line, 0f, mid) : new Vector3(mid, 0f, line)) + Vector3.up * (floorY + 1.4f * k);
+            Physics.SyncTransforms();
+            foreach (float dir in new[] { -1f, 1f })
+            {
+                float best = float.MaxValue;
+                foreach (var hit in Physics.RaycastAll(origin, alongV * dir, 4.5f * k, ~0, QueryTriggerInteraction.Ignore))
+                    if (!hit.transform.IsChildOf(door.transform) && hit.distance < best) best = hit.distance;
+                if (best == float.MaxValue) continue;
+                if (dir < 0) left = Mathf.Min(left, mid - best); else right = Mathf.Max(right, mid + best);
+            }
             entW = right - left;
             float centreA = (left + right) * 0.5f;
             entC = thinX ? new Vector3(line, floorY, centreA) : new Vector3(centreA, floorY, line);
@@ -416,6 +429,7 @@ public static class Team12DecorBuilder
 
         // ---------- bar counter at the counter area: black marble, back bar with shelves, coffee machine, stools ----------
         bool barBuilt = BuildBar(root.transform, faces, zones, floorY, wallTop, k, manifest, used, black, brass, log);
+        CatLounge(root.transform, zones, floorY, k, black, log);
 
         // ---------- industrial kitchen, packed full ----------
         BuildKitchen(root.transform, faces, zones, floorY, wallTop, k, manifest, black, log);
@@ -1128,7 +1142,7 @@ public static class Team12DecorBuilder
         }
 
         // Cash register (facing the cashier side) with a card reader, tip jar and napkins beside it.
-        Put("CashRegister_01", new Vector3(len * 0.28f, top, -0.02f * k), 0.32f * k, 180f);
+        Put("CashRegister_01", new Vector3(len * 0.28f, top, -0.02f * k), 0.32f * k, 0f);   // keys towards the cashier
         Cube("CardReader", bar, new Vector3(len * 0.28f + 0.3f * k, top + 0.05f * k, 0.12f * k), new Vector3(0.08f * k, 0.1f * k, 0.12f * k), black);
         var jarMesh = Team12MeshKit.Lathe("Decor_Jar", ProfileOf(0f, 0f, 0.045f, 0f, 0.048f, 0.01f, 0.048f, 0.12f, 0.04f, 0.13f, 0.04f, 0.15f, 0f, 0.15f), 20);
         Team12MeshKit.Place("TipJar", bar, jarMesh, glass, new Vector3(len * 0.12f, top, 0.18f * k), k * 1.2f);
@@ -1410,6 +1424,8 @@ public static class Team12DecorBuilder
         bool kx = kz.size.x >= kz.size.z;
         Vector3 rackC = kz.center + (kx ? Vector3.right : Vector3.forward) * ((kx ? kz.size.x : kz.size.z) * 0.22f);
         rackC.y = floorY + 2.45f * k;
+        var potMesh = Team12MeshKit.Lathe("Decor_Pot", ProfileOf(0f, 0f, 0.11f, 0f, 0.12f, 0.01f, 0.12f, 0.15f, 0.13f, 0.155f, 0.13f, 0.16f, 0.115f, 0.16f, 0.115f, 0.02f, 0f, 0.02f), 28);
+        var panMesh = Team12MeshKit.Lathe("Decor_Pan", ProfileOf(0f, 0f, 0.12f, 0f, 0.15f, 0.045f, 0.16f, 0.05f, 0.145f, 0.05f, 0.11f, 0.012f, 0f, 0.012f), 28);
         var rack = new GameObject("PotRack").transform;
         rack.SetParent(kitchen, false);
         rack.position = rackC;
@@ -1424,7 +1440,11 @@ public static class Team12DecorBuilder
         {
             Vector3 lp = new Vector3((i % 2 == 0 ? -0.35f : 0.35f) * k, -0.25f * k, (-0.6f + i * 0.3f) * k);
             Cube("Hook", rack, lp + Vector3.up * 0.12f * k, new Vector3(0.01f * k, 0.25f * k, 0.01f * k), black);
-            Prop(i % 2 == 0 ? "frying_pan" : "cooking_pot", rack, rack.TransformPoint(lp - Vector3.up * 0.1f * k), (i % 2 == 0 ? 0.38f : 0.22f) * k, i % 2 == 0, i * 50f);
+            // Hanging cookware (our own shapes: the kit's pots import at odd sizes).
+            var mesh = i % 2 == 0 ? panMesh : potMesh;
+            var item = Team12MeshKit.Place(i % 2 == 0 ? "HangingPan" : "HangingPot", rack, mesh, i % 2 == 0 ? black : stainless, Vector3.zero, k);
+            item.transform.position = rack.TransformPoint(lp - Vector3.up * 0.12f * k);
+            item.transform.rotation = rack.rotation * Quaternion.Euler(i % 2 == 0 ? 80f : 0f, i * 50f, 0f);
         }
         foreach (float off in new[] { -0.28f, 0.28f })
         {
@@ -1439,34 +1459,40 @@ public static class Team12DecorBuilder
             AddPoint(kitchen, "KitchenLight", p - Vector3.up * 0.1f * k, 5f * k, 1.8f, new Color(1f, 0.85f, 0.65f));
         }
 
-        // Cockroaches near a free corner (the one farthest from the fire), by a bin.
-        var corners = new[] { new Vector3(kz.min.x, floorY, kz.min.z), new Vector3(kz.max.x, floorY, kz.min.z), new Vector3(kz.min.x, floorY, kz.max.z), new Vector3(kz.max.x, floorY, kz.max.z) };
-        Vector3 fire = kz.center;
-        if (keep.Count > 0) fire = keep[0].p;
-        System.Array.Sort(corners, (a, b) => (b - fire).sqrMagnitude.CompareTo((a - fire).sqrMagnitude));
-        foreach (var corner in corners)
+        // Cockroaches on a free bit of kitchen floor (as far from the fire as possible), by a bin.
+        Vector3 fire = keep.Count > 0 ? keep[0].p : kz.center;
+        Vector3 spot = default; float bestD = -1f;
+        for (float x = kz.min.x + 0.6f * k; x < kz.max.x - 0.6f * k; x += 0.4f * k)
+            for (float z = kz.min.z + 0.6f * k; z < kz.max.z - 0.6f * k; z += 0.4f * k)
+            {
+                var p = new Vector3(x, floorY, z);
+                if (!Clear(p) || !FreeFloor(p, 0.45f * k, 0.4f * k, k)) continue;
+                float d = (p - fire).sqrMagnitude;
+                if (d > bestD) { bestD = d; spot = p; }
+            }
+        if (bestD > 0f)
         {
-            Vector3 toCentre = kz.center - corner; toCentre.y = 0f;
-            Vector3 spot = corner + toCentre.normalized * 1.0f * k;
-            if (!FreeFloor(spot, 0.35f * k, 0.5f * k, k)) continue;
             var bin = Model(manifest, "metal_trash_can");
             if (bin != null)
             {
                 var b = Instance(bin, kitchen);
-                b.transform.position = corner + toCentre.normalized * 0.55f * k;
+                b.name = "TrashCan";
+                b.transform.position = spot + new Vector3(0.35f * k, 0f, 0.35f * k);
                 FitHeight(b, 0.75f * k);
                 PlaceBottomAt(b, floorY);
                 ApplyMaterials(b, manifest, "metal_trash_can");
             }
-            var shell = Solid("Decor_Roach", new Color(0.22f, 0.11f, 0.05f), 0.1f, 0.85f);
-            for (int i = 0; i < 7; i++)
+            var spill = Cube("Spill", kitchen, Vector3.zero, new Vector3(0.6f * k, 0.004f * k, 0.45f * k), Solid("Decor_Spill", new Color(0.18f, 0.12f, 0.06f), 0f, 0.9f));
+            spill.transform.position = spot + Vector3.up * 0.003f * k;
+            var shell = Solid("Decor_Roach", new Color(0.24f, 0.12f, 0.05f), 0.1f, 0.85f);
+            for (int i = 0; i < 8; i++)
             {
                 var roach = new GameObject("Cockroach").transform;
                 roach.SetParent(kitchen, false);
-                var off = Random.insideUnitCircle * 0.5f * k;
-                roach.position = spot + new Vector3(off.x, 0.012f * k, off.y);
+                var off = Random.insideUnitCircle * 0.4f * k;
+                roach.position = spot + new Vector3(off.x, 0.015f * k, off.y);
                 roach.rotation = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
-                float L = 0.07f * k;
+                float L = 0.11f * k;
                 var body = GameObject.CreatePrimitive(PrimitiveType.Sphere);
                 Object.DestroyImmediate(body.GetComponent<Collider>());
                 body.name = "Body"; body.transform.SetParent(roach, false);
@@ -1480,18 +1506,124 @@ public static class Team12DecorBuilder
                 head.GetComponent<Renderer>().sharedMaterial = shell;
                 foreach (float sx in new[] { -1f, 1f })
                 {
-                    Cyl("Antenna", roach, new Vector3(sx * L * 0.15f, L * 0.05f, L * 0.95f), new Vector3(0.004f * k, L * 0.45f, 0.004f * k), black, Quaternion.Euler(75f, sx * 25f, 0f));
+                    Cyl("Antenna", roach, new Vector3(sx * L * 0.15f, L * 0.05f, L * 0.95f), new Vector3(0.006f * k, L * 0.45f, 0.006f * k), black, Quaternion.Euler(75f, sx * 25f, 0f));
                     for (int lg = -1; lg <= 1; lg++)
-                        Cyl("Leg", roach, new Vector3(sx * L * 0.33f, -L * 0.05f, lg * L * 0.28f), new Vector3(0.005f * k, L * 0.22f, 0.005f * k), black, Quaternion.Euler(0f, 0f, sx * 70f));
+                        Cyl("Leg", roach, new Vector3(sx * L * 0.33f, -L * 0.05f, lg * L * 0.28f), new Vector3(0.007f * k, L * 0.22f, 0.007f * k), black, Quaternion.Euler(0f, 0f, sx * 70f));
                 }
                 var cr = roach.gameObject.AddComponent<Cockroach>();
-                cr.roamRadius = 0.6f * k; cr.speed = 0.5f * k; cr.fleeDistance = 1.6f * k;
+                cr.roamRadius = 0.55f * k; cr.speed = 0.5f * k; cr.fleeDistance = 1.6f * k;
                 roachCount++;
             }
-            break;
         }
 
         log.Add($"廚房：{units} 組不鏽鋼設備（流理台、水槽、爐台＋抽油煙機、冰箱、層架）、白磁磚牆、吊鍋架、{roachCount} 隻蟑螂");
+    }
+
+    /// <summary>
+    /// Cat lounge in the free part of the counter area: a cat tree (sisal posts, carpeted platforms,
+    /// a hideaway box), a cat bed, toys, a round rug and a little sign. Placed on the biggest open bit
+    /// of floor that keeps clear of the exit, alarm, start point, route point and the bar.
+    /// </summary>
+    static void CatLounge(Transform root, Dictionary<string, Bounds> zones, float floorY, float k, Material black, List<string> log)
+    {
+        if (!zones.TryGetValue("PayArea", out var pay)) return;
+        var avoid = new List<Vector3> { pay.center };
+        foreach (var n in new[] { "ExitPoint", "FireAlarm", "RestaurantSpawn" })
+        {
+            var g = GameObject.Find(n);
+            if (g != null) avoid.Add(g.transform.position);
+        }
+        foreach (var t in root.GetComponentsInChildren<Transform>())
+            if (t.name == "BarStool") avoid.Add(t.position);   // leave the bar seats free
+        Vector3 best = default; float bestScore = -1f;
+        for (float x = pay.min.x + 0.9f * k; x < pay.max.x - 0.9f * k; x += 0.35f * k)
+            for (float z = pay.min.z + 0.9f * k; z < pay.max.z - 0.9f * k; z += 0.35f * k)
+            {
+                var p = new Vector3(x, floorY, z);
+                if (!FreeFloor(p, 0.95f * k, 1.7f * k, k)) continue;
+                float score = float.MaxValue;
+                foreach (var q in avoid) { Vector3 d = q - p; d.y = 0f; score = Mathf.Min(score, d.magnitude); }
+                if (score < 1.8f * k) continue;
+                if (score > bestScore) { bestScore = score; best = p; }
+            }
+        if (bestScore < 0f) { log.Add("貓咪休息區：櫃檯區沒有足夠的空地"); return; }
+
+        var lounge = new GameObject("CatLounge").transform;
+        lounge.SetParent(root, false);
+        lounge.position = best;
+        Vector3 toCentre = pay.center - best; toCentre.y = 0f;
+        lounge.rotation = toCentre.sqrMagnitude > 0.01f ? Quaternion.LookRotation(toCentre.normalized) : Quaternion.identity;
+
+        var sisal = Solid("Decor_Sisal", new Color(0.78f, 0.66f, 0.47f), 0f, 0.1f);
+        var carpet = Solid("Decor_CatCarpet", new Color(0.55f, 0.53f, 0.5f), 0f, 0.05f);
+        var cushion = Solid("Decor_CatCushion", new Color(0.86f, 0.55f, 0.42f), 0f, 0.15f);
+        var rug = Solid("Decor_LoungeRug", new Color(0.82f, 0.78f, 0.7f), 0f, 0.05f);
+        var toyColors = new[] { new Color(0.95f, 0.3f, 0.35f), new Color(0.3f, 0.65f, 0.95f), new Color(0.98f, 0.8f, 0.25f) };
+
+        Cyl("Rug", lounge, new Vector3(0f, 0.006f * k, 0f), new Vector3(1.9f * k, 0.006f * k, 1.9f * k), rug);
+        // Cat tree: base, two sisal posts, three carpeted platforms, a hideaway box with a round door.
+        var tree = new GameObject("CatTree").transform;
+        tree.SetParent(lounge, false);
+        tree.localPosition = new Vector3(-0.3f * k, 0f, -0.25f * k);
+        Cube("Base", tree, new Vector3(0f, 0.04f * k, 0f), new Vector3(0.75f * k, 0.08f * k, 0.6f * k), carpet);
+        Cyl("Post", tree, new Vector3(-0.2f * k, 0.55f * k, 0f), new Vector3(0.11f * k, 0.5f * k, 0.11f * k), sisal);
+        Cyl("Post", tree, new Vector3(0.2f * k, 0.8f * k, -0.05f * k), new Vector3(0.11f * k, 0.75f * k, 0.11f * k), sisal);
+        Cube("Box", tree, new Vector3(-0.15f * k, 0.32f * k, 0.05f * k), new Vector3(0.42f * k, 0.42f * k, 0.42f * k), carpet);
+        Cyl("BoxDoor", tree, new Vector3(-0.15f * k, 0.32f * k, 0.262f * k), new Vector3(0.22f * k, 0.004f * k, 0.22f * k), black, Quaternion.Euler(90f, 0f, 0f));
+        Cube("Platform", tree, new Vector3(-0.15f * k, 1.08f * k, 0f), new Vector3(0.5f * k, 0.05f * k, 0.45f * k), carpet);
+        Cyl("TopBed", tree, new Vector3(0.2f * k, 1.58f * k, -0.05f * k), new Vector3(0.48f * k, 0.04f * k, 0.48f * k), carpet);
+        Team12MeshKit.Place("TopBedRim", tree, Team12MeshKit.Torus("Decor_CatBedRim", 1f, 0.22f, 32, 10), cushion, new Vector3(0.2f * k, 1.62f * k, -0.05f * k), 0.2f * k);
+        Cyl("ToyString", tree, new Vector3(-0.32f * k, 0.88f * k, 0.15f * k), new Vector3(0.006f * k, 0.18f * k, 0.006f * k), black);
+        var ball = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        Object.DestroyImmediate(ball.GetComponent<Collider>());
+        ball.name = "ToyBall"; ball.transform.SetParent(tree, false);
+        ball.transform.localPosition = new Vector3(-0.32f * k, 0.68f * k, 0.15f * k);
+        ball.transform.localScale = Vector3.one * 0.07f * k;
+        ball.GetComponent<Renderer>().sharedMaterial = Solid("Decor_Toy0", toyColors[0], 0f, 0.4f);
+        var blocker = new GameObject("CatTreeBlocker", typeof(BoxCollider));
+        blocker.transform.SetParent(tree, false);
+        blocker.transform.localPosition = new Vector3(0f, 0.85f * k, 0f);
+        blocker.GetComponent<BoxCollider>().size = new Vector3(0.8f * k, 1.7f * k, 0.65f * k);
+
+        // Cat bed on the floor and scattered toys.
+        Team12MeshKit.Place("CatBed", lounge, Team12MeshKit.Torus("Decor_CatBedRim", 1f, 0.22f, 32, 10), cushion, new Vector3(0.55f * k, 0.06f * k, 0.25f * k), 0.28f * k);
+        Cyl("CatBedPad", lounge, new Vector3(0.55f * k, 0.03f * k, 0.25f * k), new Vector3(0.48f * k, 0.03f * k, 0.48f * k), carpet);
+        for (int i = 0; i < 4; i++)
+        {
+            var toy = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            Object.DestroyImmediate(toy.GetComponent<Collider>());
+            toy.name = "Toy"; toy.transform.SetParent(lounge, false);
+            toy.transform.localPosition = new Vector3((-0.6f + i * 0.4f) * k, 0.04f * k, (0.55f - (i % 2) * 0.2f) * k);
+            toy.transform.localScale = new Vector3(0.08f, i == 3 ? 0.05f : 0.08f, i == 3 ? 0.13f : 0.08f) * k;   // the last one is a "mouse"
+            toy.GetComponent<Renderer>().sharedMaterial = Solid("Decor_Toy" + (i % 3), toyColors[i % 3], 0f, 0.4f);
+        }
+
+        // Little A-frame sign.
+        var sign = new GameObject("LoungeSign").transform;
+        sign.SetParent(lounge, false);
+        sign.localPosition = new Vector3(0.75f * k, 0f, -0.45f * k);
+        sign.localRotation = Quaternion.Euler(0f, 200f, 0f);
+        var board = Cube("Board", sign, new Vector3(0f, 0.45f * k, 0f), new Vector3(0.45f * k, 0.6f * k, 0.03f * k), Solid("Decor_Chalkboard", new Color(0.09f, 0.1f, 0.1f), 0f, 0.15f));
+        board.transform.localRotation = Quaternion.Euler(-10f, 0f, 0f);
+        Cube("Leg", sign, new Vector3(0f, 0.4f * k, -0.12f * k), new Vector3(0.4f * k, 0.8f * k, 0.02f * k), Solid("Decor_Oak", new Color(0.62f, 0.42f, 0.25f), 0f, 0.45f)).transform.localRotation = Quaternion.Euler(12f, 0f, 0f);
+        var cgo = new GameObject("SignText", typeof(RectTransform));
+        cgo.transform.SetParent(board.transform.parent, false);
+        var canvas = cgo.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.WorldSpace;
+        var rt = (RectTransform)cgo.transform;
+        float unit = 0.002f * k;
+        rt.localPosition = new Vector3(0f, 0.45f * k, 0.02f * k);
+        rt.localRotation = Quaternion.Euler(-10f, 180f, 0f);
+        rt.localScale = Vector3.one * unit;
+        rt.sizeDelta = new Vector2(0.42f * k / unit, 0.56f * k / unit);
+        var t = new GameObject("Text", typeof(RectTransform)).AddComponent<UnityEngine.UI.Text>();
+        t.transform.SetParent(cgo.transform, false);
+        var r = t.rectTransform; r.anchorMin = Vector2.zero; r.anchorMax = Vector2.one; r.offsetMin = r.offsetMax = Vector2.zero;
+        t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        t.text = "CAT\nLOUNGE\n\n貓咪\n休息區\n=^.^="; t.fontSize = 34; t.fontStyle = FontStyle.Bold;
+        t.color = new Color(0.95f, 0.92f, 0.85f); t.alignment = TextAnchor.MiddleCenter; t.raycastTarget = false;
+
+        log.Add("貓咪休息區：貓跳台、貓床、逗貓玩具、地毯、立牌");
     }
 
     // ============================== Poly Haven models ==============================
