@@ -9,14 +9,16 @@ using UnityEngine.Rendering;
 /// <summary>
 /// Tools > Team12 > Decorate Restaurant (Phase 1: walls, floors, ceiling, lights, art)
 ///
-/// Modern luxury cat-café look for the restaurant in group.unity:
-///   - walls: warm plaster above, smoked-walnut panelling below, thin brass line between
-///     (world-space shader, so the stretched wall cubes don't smear the texture)
-///   - floors: herringbone parquet (dining, VIP, counter), marble (toilets)
-///   - a ceiling with linear light strips, a modern pendant over every table, LED halo rings
-///     over the VIP area and the counter, soft fill lights and reflection probes
-///   - cat posters and large mirrors on the walls, concrete cat statues, potted plants
-/// Kitchen and storage floors are left for phase 2 (industrial kitchen, storage shelves).
+/// Industrial loft cat café look for the restaurant in group.unity:
+///   - walls: board-formed concrete with a black steel skirting (world-space shader, so the
+///     stretched wall cubes don't smear the texture); walls extended up to a 1.5x higher ceiling
+///   - floors: polished concrete everywhere, marble in the toilets
+///   - exposed ceiling: concrete slab, deep concrete beams and girders, a steel air duct, black pipes
+///   - amber Edison bulbs on black cords: a cluster over every table, a big cluster in the VIP area,
+///     a row over the counter (each group has a real light; the player camera uses deferred rendering)
+///   - black steel factory windows with daylight glass on outside walls, cat posters, mirrors,
+///     concrete cat statues, potted plants
+/// Kitchen and storage get their furniture in phase 2.
 ///
 /// Safe to run again: it removes its previous decoration first. "Remove Restaurant Decoration"
 /// puts every wall and floor material back. Decoration has no colliders, so it never blocks the
@@ -32,13 +34,14 @@ public static class Team12DecorBuilder
 
     const float CeilingRaise = 1.5f; // ceiling height = original wall height x this
 
-    // "Latte x caramel walnut x brass": warm mid tones, with the lamps adding the glow.
-    static readonly Color WallTint = new Color(0.80f, 0.68f, 0.56f);    // latte plaster
-    static readonly Color PanelTint = new Color(0.58f, 0.42f, 0.31f);   // caramel walnut panelling
-    static readonly Color FloorTint = new Color(0.86f, 0.72f, 0.58f);   // honey oak herringbone
+    // Industrial loft cafe: raw concrete, black steel, amber Edison bulbs, daylight from factory windows.
+    static readonly Color WallTint = new Color(1f, 0.98f, 0.95f);       // board-formed concrete
+    static readonly Color FloorTint = new Color(1f, 1f, 0.98f);         // polished concrete
     static readonly Color MarbleTint = new Color(0.90f, 0.84f, 0.76f);  // warm stone (toilets)
-    static readonly Color CeilingTint = new Color(0.72f, 0.66f, 0.58f); // warm oat
-    static readonly Color LampColor = new Color(1f, 0.78f, 0.55f);      // ~2700 K
+    static readonly Color CeilingTint = new Color(0.95f, 0.93f, 0.9f);  // exposed concrete slab
+    static readonly Color BeamTint = new Color(1f, 0.97f, 0.93f);       // concrete beams
+    static readonly Color LampColor = new Color(1f, 0.74f, 0.45f);      // Edison bulbs ~2200 K
+    static readonly Color FillColor = new Color(1f, 0.93f, 0.84f);      // general light, warm white
 
     static readonly string[] Zones = { "Kichen", "SeatArea", "VIPArea", "StorageArea", "BathroomArea", "PayArea" };
 
@@ -116,27 +119,31 @@ public static class Team12DecorBuilder
         Undo.RegisterCreatedObjectUndo(root, "Team12 Decor");
         var backup = root.AddComponent<DecorBackup>();
 
-        // ---------- materials ----------
+        // ---------- materials: industrial loft (board-formed concrete, polished concrete floor, black steel) ----------
         var manifest = LoadManifest();
         Texture2D Surf(string id) => AssetDatabase.LoadAssetAtPath<Texture2D>($"{PH}/Surfaces/{id}_albedo.jpg");
+        foreach (var obsolete in new[] { "Decor_FloorParquet", "Decor_LightStrip", "Decor_Halo" })
+            AssetDatabase.DeleteAsset($"{MatDir}/{obsolete}.mat");   // from the earlier "luxury" version
 
-        var wallMat = Tri("Decor_Wall", Surf("plastered_wall_02"), WallTint, 2.6f * k, 0.2f);
-        wallMat.SetTexture("_LowerTex", Surf("smoked_walnut_veneer"));
-        wallMat.SetColor("_LowerColor", PanelTint);
-        wallMat.SetFloat("_LowerTile", 1.8f * k);
-        wallMat.SetFloat("_LowerGloss", 0.5f);
-        wallMat.SetFloat("_SplitY", floorY + 1.05f * k);
-        wallMat.SetFloat("_BandWidth", 0.035f * k);
-        var parquetMat = Tri("Decor_FloorParquet", Surf("herringbone_parquet"), FloorTint, 2.2f * k, 0.5f);
+        var wallMat = Tri("Decor_Wall", Surf("concrete_wall_008"), WallTint, 3.2f * k, 0.18f);
+        // Black steel skirting along the bottom of every wall (the shader's "lower" part, no band).
+        wallMat.SetTexture("_LowerTex", Texture2D.whiteTexture);
+        wallMat.SetColor("_LowerColor", new Color(0.07f, 0.07f, 0.075f));
+        wallMat.SetFloat("_LowerTile", 1f);
+        wallMat.SetFloat("_LowerGloss", 0.45f);
+        wallMat.SetFloat("_SplitY", floorY + 0.12f * k);
+        wallMat.SetFloat("_BandWidth", 0f);
+        var floorMat = Tri("Decor_FloorConcrete", Surf("brushed_concrete"), FloorTint, 4.5f * k, 0.55f);
         var marbleMat = Tri("Decor_FloorMarble", Surf("marble_01"), MarbleTint, 3.2f * k, 0.65f);
-        var ceilingMat = Tri("Decor_Ceiling", Surf("painted_plaster_wall"), CeilingTint, 3.5f * k, 0.08f);
+        var ceilingMat = Tri("Decor_Ceiling", Surf("concrete"), CeilingTint, 3.5f * k, 0.1f);
+        var beamMat = Tri("Decor_Beam", Surf("concrete_wall_006"), BeamTint, 3f * k, 0.12f);
 
         var brass = Solid("Decor_Brass", new Color(0.83f, 0.65f, 0.36f), 0.85f, 0.75f);
-        var black = Solid("Decor_MatteBlack", new Color(0.08f, 0.08f, 0.09f), 0.2f, 0.45f);
+        var black = Solid("Decor_MatteBlack", new Color(0.06f, 0.06f, 0.065f), 0.35f, 0.45f);
+        var steel = Solid("Decor_DuctSteel", new Color(0.78f, 0.79f, 0.8f), 0.9f, 0.55f);
         var mirror = Solid("Decor_Mirror", new Color(0.96f, 0.97f, 0.98f), 1f, 0.97f);
-        var stripGlow = Glow("Decor_LightStrip", new Color(1f, 0.9f, 0.76f), 1.8f);
-        var bulbGlow = Glow("Decor_Bulb", new Color(1f, 0.85f, 0.62f), 2.4f);
-        var haloGlow = Glow("Decor_Halo", new Color(1f, 0.88f, 0.7f), 2.6f);
+        var bulbGlow = Glow("Decor_Bulb", new Color(1f, 0.72f, 0.38f), 3.2f);       // amber filament bulb
+        var daylight = Glow("Decor_WindowLight", new Color(0.86f, 0.9f, 0.95f), 1.25f); // factory windows
 
         // ---------- lighting setup: many lamps -> deferred rendering; a little less sky light inside ----------
         var playerCam = staff != null ? staff.GetComponentInChildren<Camera>() : null;
@@ -166,7 +173,7 @@ public static class Team12DecorBuilder
             backup.Record(r); Undo.RecordObject(r, "Decor");
             r.sharedMaterials = Fill(r.sharedMaterials.Length, m);
         }
-        FloorMat("SeatArea", parquetMat); FloorMat("VIPArea", parquetMat); FloorMat("PayArea", parquetMat);
+        foreach (var z in new[] { "SeatArea", "VIPArea", "PayArea", "Kichen", "StorageArea" }) FloorMat(z, floorMat);
         FloorMat("BathroomArea", marbleMat);
 
         // ---------- walls extended up to the raised ceiling ----------
@@ -183,7 +190,8 @@ public static class Team12DecorBuilder
                  new Vector3(Mathf.Max(b.size.x, 0.05f * k), h, Mathf.Max(b.size.z, 0.05f * k)), wallMat);
         }
 
-        // ---------- ceiling (hidden from the pocket map). It blocks the sun, so the inside is lit by the lamps. ----------
+        // ---------- exposed ceiling: concrete slab, deep beams, ducts and pipes (hidden from the pocket map) ----------
+        // The slab blocks the sun, so the inside is lit by the bulbs and the fill lights.
         var ceiling = Child(root.transform, "Ceiling");
         ceiling.gameObject.AddComponent<HideFromMiniMap>();
         float ct = 0.15f * k;
@@ -192,27 +200,73 @@ public static class Team12DecorBuilder
             new Vector3(building.size.x + 1f * k, ct, building.size.z + 1f * k), ceilingMat);
         slab.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.TwoSided;
 
-        // Linear light strips across every area (emissive only: they look lit and cost nothing).
-        int strips = 0;
-        foreach (var kv in zones)
+        bool longX = building.size.x >= building.size.z;
+        float spanLong = longX ? building.size.x : building.size.z, spanShort = longX ? building.size.z : building.size.x;
+        Vector3 dirLong = longX ? Vector3.right : Vector3.forward, dirShort = longX ? Vector3.forward : Vector3.right;
+        float beamW = 0.35f * k, beamD = 0.45f * k;
+        int beams = 0;
+        // Cross beams every ~3.6 m, and two girders along the length.
+        int crossN = Mathf.Max(2, Mathf.RoundToInt(spanLong / (3.6f * k)));
+        for (int i = 1; i < crossN; i++)
         {
-            Bounds b = kv.Value;
-            bool alongX = b.size.x >= b.size.z;
-            float across = alongX ? b.size.z : b.size.x, len = (alongX ? b.size.x : b.size.z) * 0.75f;
-            int n = Mathf.Max(1, Mathf.FloorToInt(across / (2.6f * k)));
-            for (int i = 0; i < n; i++)
-            {
-                float off = (i + 0.5f) / n - 0.5f;
-                Vector3 c = new Vector3(b.center.x + (alongX ? 0f : off * across), wallTop - 0.015f * k, b.center.z + (alongX ? off * across : 0f));
-                Vector3 size = alongX ? new Vector3(len, 0.03f * k, 0.07f * k) : new Vector3(0.07f * k, 0.03f * k, len);
-                Prim(PrimitiveType.Cube, $"Strip_{kv.Key}_{i}", ceiling, c, size, stripGlow).GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
-                strips++;
-            }
+            Vector3 c = building.center + dirLong * (-spanLong * 0.5f + spanLong * i / crossN);
+            c.y = wallTop - beamD * 0.5f;
+            Prim(PrimitiveType.Cube, $"Beam_{i}", ceiling, c, longX ? new Vector3(beamW, beamD, spanShort) : new Vector3(spanShort, beamD, beamW), beamMat);
+            beams++;
+        }
+        foreach (float f in new[] { -0.25f, 0.25f })
+        {
+            Vector3 c = building.center + dirShort * (spanShort * f);
+            c.y = wallTop - beamD * 0.6f;
+            Prim(PrimitiveType.Cube, "Girder", ceiling, c, longX ? new Vector3(spanLong, beamD * 1.2f, beamW * 1.2f) : new Vector3(beamW * 1.2f, beamD * 1.2f, spanLong), beamMat);
+            beams++;
+        }
+        // A big round steel air duct along the building, with hangers, plus two black pipes.
+        float ductR = 0.24f * k, ductY = wallTop - beamD - ductR - 0.08f * k;
+        Vector3 ductC = building.center + dirShort * (spanShort * 0.36f); ductC.y = ductY;
+        var duct = Prim(PrimitiveType.Cylinder, "AirDuct", ceiling, ductC, new Vector3(ductR * 2f, spanLong * 0.45f, ductR * 2f), steel);
+        duct.transform.rotation = Quaternion.FromToRotation(Vector3.up, dirLong);
+        for (int i = 0; i < 8; i++)
+        {
+            Vector3 p = ductC + dirLong * (-spanLong * 0.42f + spanLong * 0.84f * i / 7f);
+            var band = Prim(PrimitiveType.Cylinder, "DuctBand", ceiling, p, new Vector3(ductR * 2.08f, 0.03f * k, ductR * 2.08f), steel);
+            band.transform.rotation = duct.transform.rotation;
+            Prim(PrimitiveType.Cylinder, "Hanger", ceiling, new Vector3(p.x, (p.y + ductR + wallTop) * 0.5f, p.z),
+                 new Vector3(0.015f * k, (wallTop - p.y - ductR) * 0.5f, 0.015f * k), black);
+        }
+        foreach (var (off, r) in new[] { (0.43f, 0.05f), (-0.4f, 0.04f) })
+        {
+            Vector3 pc = building.center + dirShort * (spanShort * off); pc.y = wallTop - beamD - 0.18f * k;
+            var pipe = Prim(PrimitiveType.Cylinder, "Pipe", ceiling, pc, new Vector3(r * 2f * k, spanLong * 0.46f, r * 2f * k), black);
+            pipe.transform.rotation = Quaternion.FromToRotation(Vector3.up, dirLong);
         }
 
-        // ---------- pendants over the tables ----------
-        var lampModel = Model(manifest, "modern_ceiling_lamp_01");
-        int pendants = 0;
+        // ---------- Edison bulbs: a cluster over every table, a big cluster in the VIP area, a row over the counter ----------
+        var mBulb = Team12MeshKit.Lathe("Decor_EdisonBulb", Profile(p =>
+        {
+            p.Add(new Vector2(0f, 0f)); Team12MeshKit.Arc(p, 0f, 0.05f, 0.05f, -90f, 0f, 6);
+            p.Add(new Vector2(0.048f, 0.09f)); p.Add(new Vector2(0.03f, 0.13f)); p.Add(new Vector2(0.018f, 0.15f)); p.Add(new Vector2(0f, 0.15f));
+        }), 24);
+        var mSocket = Team12MeshKit.Lathe("Decor_BulbSocket", Profile(p =>
+        {
+            p.Add(new Vector2(0f, 0f)); p.Add(new Vector2(0.02f, 0f)); p.Add(new Vector2(0.022f, 0.06f)); p.Add(new Vector2(0.012f, 0.075f)); p.Add(new Vector2(0f, 0.075f));
+        }), 16);
+        int bulbs = 0;
+        // One hanging bulb: cord from the ceiling, brass socket, glowing glass.
+        void Bulb(Transform parent, Vector3 bottomPos)
+        {
+            float bulbH = 0.15f * k * 1.3f, sockH = 0.075f * k * 1.3f;
+            Team12MeshKit.Place("Bulb", parent, mBulb, bulbGlow, bottomPos, k * 1.3f).transform.position = bottomPos;
+            Team12MeshKit.Place("Socket", parent, mSocket, brass, bottomPos + Vector3.up * bulbH * 0.92f, k * 1.3f).transform.position = bottomPos + Vector3.up * bulbH * 0.92f;
+            float top = bottomPos.y + bulbH + sockH;
+            var cord = Prim(PrimitiveType.Cylinder, "Cord", parent, new Vector3(bottomPos.x, (top + wallTop) * 0.5f, bottomPos.z),
+                            new Vector3(0.01f * k, (wallTop - top) * 0.5f, 0.01f * k), black);
+            cord.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
+            bulbs++;
+        }
+        var rng = new System.Random(12);
+        float Rand(float a, float b) => a + (float)rng.NextDouble() * (b - a);
+
         var tables = new List<Bounds>();
         foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsSortMode.None))
             if (t.name.StartsWith("BoothsChairsTables_SM_Table") && (t.parent == null || !t.parent.name.StartsWith("BoothsChairsTables_SM_Table")))
@@ -220,53 +274,42 @@ public static class Team12DecorBuilder
                 var rs = t.GetComponentsInChildren<Renderer>();
                 if (rs.Length > 0) tables.Add(Encapsulate(rs));
             }
+        int clusters = 0;
         foreach (var tb in tables)
         {
-            float lampH = 0.42f * k;
-            float bottom = Mathf.Min(tb.max.y + 1.75f * k, wallTop - 0.8f * k);
-            var hang = Child(ceiling, $"Pendant_{pendants + 1}");
-            hang.position = new Vector3(tb.center.x, bottom, tb.center.z);
-            if (lampModel != null)
+            var cl = Child(ceiling, $"BulbCluster_{++clusters}");
+            Vector3 c = tb.center;
+            float baseY = tb.max.y + 1.45f * k;
+            bool tableAlongX = tb.size.x >= tb.size.z;
+            for (int i = -1; i <= 1; i++)
             {
-                var lamp = Instance(lampModel, hang);
-                FitHeight(lamp, lampH);
-                PlaceBottomAt(lamp, bottom);
-                ApplyMaterials(lamp, manifest, "modern_ceiling_lamp_01");
+                Vector3 off = (tableAlongX ? Vector3.right : Vector3.forward) * (i * Mathf.Min(0.35f * k, (tableAlongX ? tb.size.x : tb.size.z) * 0.25f));
+                Bulb(cl, new Vector3(c.x, baseY + Rand(0f, 0.35f) * k, c.z) + off);
             }
-            else Prim(PrimitiveType.Sphere, "Shade", hang, hang.position + Vector3.up * lampH * 0.5f, Vector3.one * 0.35f * k, black);
-            Prim(PrimitiveType.Sphere, "Bulb", hang, hang.position + Vector3.up * 0.06f * k, Vector3.one * 0.09f * k, bulbGlow);
-            AddPoint(hang, "Light", hang.position - Vector3.up * 0.1f * k, 4.5f * k, 1.9f, LampColor);
-            var cord = Prim(PrimitiveType.Cylinder, "Cord", hang, new Vector3(hang.position.x, (bottom + lampH + wallTop) * 0.5f, hang.position.z),
-                            new Vector3(0.012f * k, (wallTop - bottom - lampH) * 0.5f, 0.012f * k), black);
-            cord.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
-            pendants++;
-        }
-
-        // ---------- LED halo rings: VIP (large, double) and counter ----------
-        var mRing = Team12MeshKit.Torus("Decor_HaloBrass", 1f, 0.035f, 96, 12);
-        var mGlow = Team12MeshKit.Torus("Decor_HaloGlow", 1f, 0.018f, 96, 8);
-        void Halo(string name, Vector3 center, float radius, float heightAboveFloor)
-        {
-            float dropBelowCeiling = wallTop - (floorY + heightAboveFloor);
-            var h = Child(ceiling, name);
-            h.position = new Vector3(center.x, floorY + heightAboveFloor, center.z);
-            AddPoint(h, "Light", h.position - Vector3.up * 0.2f * k, radius * 3.2f, 1.5f, LampColor);
-            Team12MeshKit.Place("Ring", h, mRing, brass, Vector3.zero, radius);
-            Team12MeshKit.Place("Glow", h, mGlow, haloGlow, new Vector3(0f, -0.03f * k, 0f), radius * 0.985f);
-            for (int i = 0; i < 3; i++)
-            {
-                float a = i * Mathf.PI * 2f / 3f;
-                Vector3 p = new Vector3(Mathf.Cos(a) * radius, dropBelowCeiling * 0.5f, Mathf.Sin(a) * radius);
-                Prim(PrimitiveType.Cylinder, "Cable", h, h.position + p, new Vector3(0.008f * k, dropBelowCeiling * 0.5f, 0.008f * k), black)
-                    .GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
-            }
+            AddPoint(cl, "Light", new Vector3(c.x, baseY - 0.1f * k, c.z), 4.8f * k, 1.9f, LampColor);
         }
         if (zones.TryGetValue("VIPArea", out var vip))
         {
-            Halo("Halo_VIP_Outer", vip.center, 1.25f * k, 3.15f * k);
-            Halo("Halo_VIP_Inner", vip.center, 0.75f * k, 2.75f * k);
+            var cl = Child(ceiling, "BulbCluster_VIP");
+            for (int i = 0; i < 11; i++)
+            {
+                float a = i * 2.39996f, r = 0.75f * k * Mathf.Sqrt((i + 0.5f) / 11f);   // sunflower spread
+                Bulb(cl, new Vector3(vip.center.x + Mathf.Cos(a) * r, floorY + Rand(2.6f, 3.4f) * k, vip.center.z + Mathf.Sin(a) * r));
+            }
+            AddPoint(cl, "Light", new Vector3(vip.center.x, floorY + 2.6f * k, vip.center.z), 7f * k, 2.2f, LampColor);
         }
-        Halo("Halo_Counter", zones["PayArea"].center, 0.7f * k, 3.0f * k);
+        {
+            Bounds pay = zones["PayArea"];
+            var cl = Child(ceiling, "BulbRow_Counter");
+            bool payX = pay.size.x >= pay.size.z;
+            float len = (payX ? pay.size.x : pay.size.z) * 0.6f;
+            for (int i = 0; i < 5; i++)
+            {
+                Vector3 p = pay.center + (payX ? Vector3.right : Vector3.forward) * (-len * 0.5f + len * i / 4f);
+                Bulb(cl, new Vector3(p.x, floorY + 2.55f * k + (i % 2) * 0.18f * k, p.z));
+            }
+            AddPoint(cl, "Light", new Vector3(pay.center.x, floorY + 2.5f * k, pay.center.z), 5.5f * k, 2f, LampColor);
+        }
 
         // ---------- soft fill lights + reflection probes, one per area ----------
         var lights = Child(root.transform, "Lighting");
@@ -277,8 +320,8 @@ public static class Team12DecorBuilder
             l.transform.position = new Vector3(b.center.x, wallTop - 0.5f * k, b.center.z);
             l.type = LightType.Point;
             l.range = Mathf.Max(b.size.x, b.size.z) * 0.85f + 2f * k;
-            l.intensity = 0.9f;
-            l.color = LampColor;
+            l.intensity = 1.05f;
+            l.color = FillColor;
             l.shadows = LightShadows.None;
 
             var probe = Child(lights, "Reflections_" + kv.Key).gameObject.AddComponent<ReflectionProbe>();
@@ -297,7 +340,7 @@ public static class Team12DecorBuilder
         var used = new List<(WallFace face, float along)>();
         int mirrors = 0, posters = 0;
 
-        float panelTop = floorY + 1.05f * k;   // the brass line between plaster and panelling
+        float panelTop = floorY + 1.05f * k;   // art hangs from 0.35 m above this (clear of the booths)
         foreach (var want in new[] { ("SeatArea", 4f, 1.9f, 2.0f), ("BathroomArea", 2f, 1.3f, 1.6f), ("VIPArea", 4f, 1.9f, 2.0f) })
         {
             foreach (var f in faces)
@@ -305,9 +348,30 @@ public static class Team12DecorBuilder
                 if (f.zone != want.Item1 || f.length < want.Item2 * k) continue;
                 float my = panelTop + 0.35f * k + want.Item4 * k * 0.5f;   // bottom edge 0.35 m above the line
                 if (!FreeSpot(f, 0f, want.Item3 * k, want.Item4 * k, my, f.wall)) continue;
-                Framed(art, $"Mirror_{want.Item1}", f, 0f, want.Item3 * k, want.Item4 * k, my, mirror, brass, k);
+                Framed(art, $"Mirror_{want.Item1}", f, 0f, want.Item3 * k, want.Item4 * k, my, mirror, black, k);
                 used.Add((f, 0f)); mirrors++;
                 break;
+            }
+        }
+
+        // Black steel factory windows (glowing "daylight" glass) on walls that face outside.
+        int windows = 0;
+        {
+            float ww = 2.4f * k, wh = 2.4f * k, wy = floorY + 1.35f * k + wh * 0.5f;
+            foreach (var f in faces)
+            {
+                if (windows >= 14 || !f.exterior || f.zone == "BathroomArea" || f.length < 3f * k) continue;
+                int slots = Mathf.Clamp(Mathf.FloorToInt(f.length / (4.2f * k)), 1, 4);
+                for (int s = 0; s < slots && windows < 14; s++)
+                {
+                    float along = ((s + 0.5f) / slots - 0.5f) * f.length;
+                    bool near = false;
+                    foreach (var u in used)
+                        if (u.face.wall == f.wall && u.face.normal == f.normal && Mathf.Abs(u.along - along) < 2.6f * k) near = true;
+                    if (near || !FreeSpot(f, along, ww, wh, wy, f.wall)) continue;
+                    FactoryWindow(art, $"Window_{windows + 1}", f, along, ww, wh, wy, daylight, black, k);
+                    used.Add((f, along)); windows++;
+                }
             }
         }
 
@@ -323,7 +387,7 @@ public static class Team12DecorBuilder
             foreach (var f in faces)
             {
                 if (posters >= 16) break;
-                if (f.zone == "Kichen" || f.zone == "StorageArea") continue;   // phase 2
+                if (f.zone == "Kichen" || f.zone == "StorageArea") continue;   // phase 2 (kitchen, storage)
                 int slots = Mathf.Clamp(Mathf.FloorToInt(f.length / (4.5f * k)), 1, 3);
                 for (int s = 0; s < slots && posters < 16; s++)
                 {
@@ -400,9 +464,8 @@ public static class Team12DecorBuilder
             }
         }
 
-        log.Add($"天花板燈帶 {strips} 條、吊燈 {pendants} 盞（每張桌子上方）、光環吊燈 3 圈");
-        log.Add($"壁畫 {posters} 幅、大鏡子 {mirrors} 面、貓咪雕像 {statues} 座、盆栽 {plants} 盆");
-        log.Add("廚房與倉庫地板留到第二階段（工業風廚房、倉庫貨架）");
+        log.Add($"外露水泥橫樑 {beams} 根、通風管與水管；愛迪生燈泡 {bulbs} 顆（{clusters} 組桌上燈串＋VIP 燈群＋櫃檯一排）");
+        log.Add($"工業風鐵窗 {windows} 扇、壁畫 {posters} 幅、大鏡子 {mirrors} 面、貓咪雕像 {statues} 座、盆栽 {plants} 盆");
         log.Add("想還原：Tools → Team12 → Remove Restaurant Decoration");
 
         EditorSceneManager.MarkSceneDirty(root.scene);
@@ -431,6 +494,7 @@ public static class Team12DecorBuilder
         public Vector3 along;    // horizontal direction along the face
         public float length;
         public string zone;
+        public bool exterior;    // the other side of the wall is outside the building
     }
 
     /// <summary>Faces of the wall cubes that look into one of the areas.</summary>
@@ -452,7 +516,11 @@ public static class Team12DecorBuilder
                 foreach (var kv in zones)
                     if (probe.x > kv.Value.min.x && probe.x < kv.Value.max.x && probe.z > kv.Value.min.z && probe.z < kv.Value.max.z) { zone = kv.Key; break; }
                 if (zone == null) continue;
-                faces.Add(new WallFace { wall = w, center = new Vector3(c.x, 0f, c.z), normal = n, along = thinX ? Vector3.forward : Vector3.right, length = len, zone = zone });
+                Vector3 behind = c - n * (thick + 0.7f * k);
+                bool outside = true;
+                foreach (var kv in zones)
+                    if (behind.x > kv.Value.min.x && behind.x < kv.Value.max.x && behind.z > kv.Value.min.z && behind.z < kv.Value.max.z) { outside = false; break; }
+                faces.Add(new WallFace { wall = w, center = new Vector3(c.x, 0f, c.z), normal = n, along = thinX ? Vector3.forward : Vector3.right, length = len, zone = zone, exterior = outside });
             }
         }
         return faces;
@@ -485,6 +553,41 @@ public static class Team12DecorBuilder
         var quad = Prim(PrimitiveType.Quad, "Face", g, Vector3.zero, Vector3.one, face);
         quad.transform.localPosition = new Vector3(0f, 0f, -0.037f * k);
         quad.transform.localScale = new Vector3(w, h, 1f);
+    }
+
+    /// <summary>Black steel window frame with a 3 x 4 grid of mullions over glowing glass.</summary>
+    static void FactoryWindow(Transform parent, string name, WallFace f, float along, float w, float h, float y, Material glass, Material steel, float k)
+    {
+        var g = Child(parent, name);
+        Vector3 c = f.center + f.along * along; c.y = y;
+        g.position = c;
+        g.rotation = Quaternion.LookRotation(-f.normal);
+        var pane = Prim(PrimitiveType.Quad, "Glass", g, Vector3.zero, Vector3.one, glass);
+        pane.transform.localPosition = new Vector3(0f, 0f, -0.02f * k);
+        pane.transform.localScale = new Vector3(w, h, 1f);
+        float bar = 0.06f * k, depth = 0.06f * k, z = -0.045f * k;
+        void Bar(Vector3 lp, Vector3 size)
+        {
+            var b = Prim(PrimitiveType.Cube, "Mullion", g, Vector3.zero, Vector3.one, steel);
+            b.transform.localPosition = lp;
+            b.transform.localScale = size;
+        }
+        Bar(new Vector3(0f, h * 0.5f, z), new Vector3(w + bar, bar * 1.6f, depth));
+        Bar(new Vector3(0f, -h * 0.5f, z), new Vector3(w + bar, bar * 1.6f, depth));
+        Bar(new Vector3(-w * 0.5f, 0f, z), new Vector3(bar * 1.6f, h, depth));
+        Bar(new Vector3(w * 0.5f, 0f, z), new Vector3(bar * 1.6f, h, depth));
+        for (int i = 1; i < 3; i++) Bar(new Vector3(-w * 0.5f + w * i / 3f, 0f, z), new Vector3(bar, h, depth));
+        for (int i = 1; i < 4; i++) Bar(new Vector3(0f, -h * 0.5f + h * i / 4f, z), new Vector3(w, bar, depth));
+        var sill = Prim(PrimitiveType.Cube, "Sill", g, Vector3.zero, Vector3.one, steel);
+        sill.transform.localPosition = new Vector3(0f, -h * 0.5f - bar, -0.08f * k);
+        sill.transform.localScale = new Vector3(w + 0.2f * k, 0.04f * k, 0.16f * k);
+    }
+
+    static List<Vector2> Profile(System.Action<List<Vector2>> build)
+    {
+        var p = new List<Vector2>();
+        build(p);
+        return p;
     }
 
     static bool FreeFloor(Vector3 p, float radius, float height, float k)
