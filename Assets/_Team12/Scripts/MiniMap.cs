@@ -131,6 +131,14 @@ public class MiniMap : MonoBehaviour
         at.font = font; at.fontSize = 34; at.alignment = TextAnchor.MiddleCenter;
         at.color = new Color(1f, 0.85f, 0.1f); at.text = "▲";
         arrow.gameObject.AddComponent<Outline>().effectColor = Color.black;
+        // Red dot on the tip of the triangle: the way you are facing.
+        var tip = NewRect("FacingDot", arrow);
+        tip.anchoredPosition = new Vector2(0f, 17f);
+        tip.sizeDelta = new Vector2(22f, 22f);
+        var dot = tip.gameObject.AddComponent<Text>();
+        dot.font = font; dot.fontSize = 18; dot.alignment = TextAnchor.MiddleCenter;
+        dot.color = new Color(1f, 0.15f, 0.12f); dot.text = "●";
+        tip.gameObject.AddComponent<Outline>().effectColor = Color.black;
 
         hint = NewText("Hint", panel, "M 放大地圖", 20, TextAnchor.LowerCenter);
         var hr = hint.rectTransform;
@@ -200,7 +208,7 @@ public class MiniMap : MonoBehaviour
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1f, 0f);
             panel.anchoredPosition = new Vector2(-30f, 60f);
             panel.sizeDelta = new Vector2(openSize, openSize);
-            hint.text = "▲ 你的位置與面向　｜　按 M 關閉地圖";
+            hint.text = "▲ 你的位置（<color=#FF3A2E>●</color> 面向）　｜　按 M 關閉地圖";
         }
         else
         {
