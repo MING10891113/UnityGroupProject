@@ -14,6 +14,7 @@ public class DecorBackup : MonoBehaviour
     public DeferredFog addedFog;          // fog effect added to that camera
     public int cameraPath = -1;           // its original RenderingPath
     public float ambientIntensity = -1f;  // original RenderSettings.ambientIntensity
+    public List<Renderer> hidden = new List<Renderer>();   // renderers the tool switched off (old entrance)
 
     public void Record(Renderer r)
     {
@@ -33,5 +34,6 @@ public class DecorBackup : MonoBehaviour
             if (renderers[i] != null) renderers[i].sharedMaterials = materials.GetRange(at, n).ToArray();
             at += n;
         }
+        foreach (var r in hidden) if (r != null) r.enabled = true;
     }
 }
