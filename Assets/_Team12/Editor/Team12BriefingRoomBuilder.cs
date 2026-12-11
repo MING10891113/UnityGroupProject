@@ -91,9 +91,21 @@ public static class Team12BriefingRoomBuilder
         // and the pocket map / smoke / nav mesh only cover the restaurant.
         root.position = anchor + new Vector3(-200f, 0f, 0f);
 
+        // Where the player enters the restaurant: behind the counter, facing the dining room.
+        // A spawn the team moved by hand is kept (the old default was Staff's own position).
         var restSpawn = Child(root, "RestaurantSpawn");
-        if (oldSpawn.HasValue) restSpawn.SetPositionAndRotation(oldSpawn.Value.position, oldSpawn.Value.rotation);
-        else restSpawn.SetPositionAndRotation(staff.transform.position, Quaternion.Euler(0f, staff.transform.eulerAngles.y, 0f));
+        bool movedByHand = oldSpawn.HasValue && (oldSpawn.Value.position - staff.transform.position).sqrMagnitude > 0.01f;
+        if (movedByHand) restSpawn.SetPositionAndRotation(oldSpawn.Value.position, oldSpawn.Value.rotation);
+        else if (CounterSpawn(staff, feetToCenter, eyeH, k, out var counterPose))
+        {
+            restSpawn.SetPositionAndRotation(counterPose.position, counterPose.rotation);
+            log.Add("進入餐廳的位置：櫃檯，面向用餐區");
+        }
+        else
+        {
+            restSpawn.SetPositionAndRotation(staff.transform.position, Quaternion.Euler(0f, staff.transform.eulerAngles.y, 0f));
+            log.Add("櫃檯附近找不到空位，進入位置先用 Staff 原本的位置");
+        }
 
         float W = RoomW * k, D = RoomD * k, H = RoomH * k, t = 0.2f * k;
 
@@ -515,7 +527,7 @@ public static class Team12BriefingRoomBuilder
               "請做出正確的火災應變：通報、關瓦斯、\n" +
               "疏散客人，最後把嚇得躲起來的\n" +
               "<color=#FFD36B><b>兩隻貓咪</b></color>救出餐廳。\n\n" +
-              "起火後限時 <b>150 秒</b>，冷靜行動！");
+              "起火後限時 <b>{fire} 秒</b>，冷靜行動！");
 
         Board(root, "Board_Tips", new Vector3(sideX, boardY, D * 0.5f - boardOff), 0f, frontW, 2.1f * k, k,
               Amber, "注意事項", 46,
@@ -528,14 +540,14 @@ public static class Team12BriefingRoomBuilder
 
         Board(root, "Board_Flow", new Vector3(-W * 0.5f + boardOff, 2.0f * k, 0.4f * k), -90f, 6.2f * k, 3.1f * k, k,
               SkyBlue, "遊戲流程", 50,
-              "<color=#7FB8FF><b>第一階段　營業（60 秒）</b></color>\n" +
+              "<color=#7FB8FF><b>第一階段　營業（{shift} 秒）</b></color>\n" +
               "   1. 廚房出餐台的<b>餐點</b> → 送到<b>用餐區</b>的桌上\n" +
               "   2. VIP 區的<b>空盤</b> → 收回廚房出餐台\n" +
-              "   地上的<color=#6BE38C>綠色標記</color>就是要放的位置。完成兩項，或 60 秒後就會起火。\n\n" +
-              "<color=#FF7A5C><b>第二階段　火災（限時 150 秒）</b></color>\n" +
+              "   地上的<color=#6BE38C>綠色標記</color>就是要放的位置。完成 {tasks} 項，或 {shift} 秒後就會起火。\n\n" +
+              "<color=#FF7A5C><b>第二階段　火災（限時 {fire} 秒）</b></color>\n" +
               "   1. 到<b>櫃檯</b>按下<b>火災警報</b>　<color=#FFD36B>← 一定要先做！按了客人才會開始逃生</color>\n" +
               "   2. 到<b>廚房</b>關閉<b>瓦斯總開關</b>\n" +
-              "   3. 火還小時可以拿<b>滅火器</b>撲滅；燃燒點 3 個以上就放棄，立即疏散\n" +
+              "   3. 火還小時可以拿<b>滅火器</b>撲滅；燃燒點 {bigfire} 個以上就放棄，立即疏散\n" +
               "   4. 找到<b>兩隻躲起來的貓咪</b>，一次抱一隻，走到<b>大門</b>就算救出\n\n" +
               "<color=#6BE38C><b>過關條件</b></color>　貓咪全部救出 ＋ 客人全部離開 ＋ 你站在大門\n" +
               "畫面左上角會有檢查清單，隨時告訴你還差哪一步。");
@@ -557,6 +569,49 @@ public static class Team12BriefingRoomBuilder
         log.Add($"準備室位置：餐廳旁 200 m 處（場景比例 {k:0.0} 倍）");
         log.Add("進入餐廳的位置：RestaurantSpawn（可在 Scene 視窗拖動，重建時會保留）");
         return root;
+    }
+
+    /// <summary>
+    /// A free spot on the counter floor (PayArea) near its centre, with room for the player,
+    /// facing the dining room (SeatArea).
+    /// </summary>
+    static bool CounterSpawn(GameObject staff, float feetToCenter, float eyeH, float k, out Pose pose)
+    {
+        pose = default;
+        var pay = GameObject.Find("PayArea");
+        if (pay == null || !pay.TryGetComponent<Renderer>(out var payR)) return false;
+        Bounds b = payR.bounds;
+        float floorY = b.max.y;
+        Vector3 lookAt = b.center;
+        var seat = GameObject.Find("SeatArea");
+        if (seat != null && seat.TryGetComponent<Renderer>(out var seatR)) lookAt = seatR.bounds.center;
+
+        float radius = 0.35f * k, step = 0.35f * k;
+        var candidates = new List<Vector3>();
+        for (float x = b.min.x + 0.5f * k; x <= b.max.x - 0.5f * k; x += step)
+            for (float z = b.min.z + 0.5f * k; z <= b.max.z - 0.5f * k; z += step)
+                candidates.Add(new Vector3(x, floorY, z));
+        candidates.Sort((p, q) => (p - b.center).sqrMagnitude.CompareTo((q - b.center).sqrMagnitude));
+
+        Physics.SyncTransforms();
+        foreach (var c in candidates)
+        {
+            // Must stand on the floor (not on a counter top)...
+            if (!Physics.Raycast(c + Vector3.up * (eyeH * 2f), Vector3.down, out var hit, eyeH * 3f, ~0, QueryTriggerInteraction.Ignore)) continue;
+            if (Mathf.Abs(hit.point.y - floorY) > 0.15f * k) continue;
+            // ...with nothing in the way from knee to head.
+            Vector3 lo = hit.point + Vector3.up * (radius + 0.2f * k), hi = hit.point + Vector3.up * Mathf.Max(eyeH, radius * 2f + 0.3f * k);
+            bool blocked = false;
+            foreach (var col in Physics.OverlapCapsule(lo, hi, radius, ~0, QueryTriggerInteraction.Ignore))
+                if (!col.transform.IsChildOf(staff.transform)) { blocked = true; break; }
+            if (blocked) continue;
+
+            Vector3 face = lookAt - hit.point; face.y = 0f;
+            pose = new Pose(hit.point + Vector3.up * (feetToCenter + 0.05f * k),
+                            face.sqrMagnitude > 0.01f ? Quaternion.LookRotation(face.normalized) : Quaternion.identity);
+            return true;
+        }
+        return false;
     }
 
     static void ControlsBoard(Transform root, Vector3 localPos, float yaw, float w, float h, float k)
@@ -671,7 +726,16 @@ public static class Team12BriefingRoomBuilder
         t.raycastTarget = false;
         t.horizontalOverflow = HorizontalWrapMode.Wrap;
         t.verticalOverflow = VerticalWrapMode.Overflow;
+        BindRuleText(t);
         return rt;
+    }
+
+    /// <summary>Texts with {shift} / {fire} / {tasks} / {bigfire} show the GameManager's current values when the game starts.</summary>
+    static void BindRuleText(Text t)
+    {
+        if (t.text.IndexOf('{') < 0) return;
+        t.gameObject.AddComponent<RuleText>().template = t.text;
+        t.text = RuleText.Fill(t.text, Object.FindFirstObjectByType<GameManager>());
     }
 
     static RectTransform Rect(string name, Transform parent)
@@ -745,12 +809,12 @@ public static class Team12BriefingRoomBuilder
         left.offsetMin = new Vector2(50f, 40f); left.offsetMax = new Vector2(0f, -120f);
 
         var right = ScreenText(panel, "Flow", font,
-            "<color=#7FB8FF><b>營業（60 秒）</b></color>\n" +
+            "<color=#7FB8FF><b>營業（{shift} 秒）</b></color>\n" +
             "餐點送到用餐區、空盤收回廚房（綠色標記）\n\n" +
-            "<color=#FF7A5C><b>火災（限時 150 秒）</b></color>\n" +
+            "<color=#FF7A5C><b>火災（限時 {fire} 秒）</b></color>\n" +
             "1. 櫃檯按火災警報（客人才會逃生）\n" +
             "2. 廚房關瓦斯總開關\n" +
-            "3. 火小可滅火，燃燒點 3 個以上就放棄\n" +
+            "3. 火小可滅火，燃燒點 {bigfire} 個以上就放棄\n" +
             "4. 兩隻貓咪一次抱一隻到大門\n\n" +
             "<color=#6BE38C><b>過關</b></color>　貓咪全救出 ＋ 客人全離開 ＋ 你在大門\n" +
             "<color=#FFD36B><b>小心</b></color>　頭在濃煙裡或靠近火焰會受傷", 30, TextAnchor.UpperLeft, Color.white);
@@ -788,6 +852,7 @@ public static class Team12BriefingRoomBuilder
         t.lineSpacing = 1.2f;
         t.horizontalOverflow = HorizontalWrapMode.Wrap;
         t.verticalOverflow = VerticalWrapMode.Overflow;
+        BindRuleText(t);
         rt.gameObject.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.6f);
         return rt;
     }

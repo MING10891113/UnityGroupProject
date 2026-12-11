@@ -1,5 +1,493 @@
 [
   {
+    "id": "48754236786",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "65596fd2d697ead2392b90138f4c02b46a6ea674",
+    "after": "9649454527aac03cdf0922bc377c0da435d876e1",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 17:27:23 +08:00",
+    "recorded_at_taipei": "2026-12-11 17:27:42 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48754236786",
+    "commits": [
+      {
+        "sha": "9649454527aac03cdf0922bc377c0da435d876e1",
+        "message": "新增交接紀錄 docs/HANDOFF.md（做了什麼、注意事項、後續規劃）",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48754236786.md"
+  },
+  {
+    "id": "48748042398",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "a27b1f831cae65de3b5ea3b00d10f351fa5b01ba",
+    "after": "68b033d404335f8bcb188e243cf3c8e057656da7",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 16:47:38 +08:00",
+    "recorded_at_taipei": "2026-12-11 16:47:59 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48748042398",
+    "commits": [
+      {
+        "sha": "68b033d404335f8bcb188e243cf3c8e057656da7",
+        "message": "更新場景：廚房動線分區、貓咪休息區、收銀機方向",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48748042398.md"
+  },
+  {
+    "id": "48744495653",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "a8e0b1c497cbdfa694564c61d7b2f75def14a5fc",
+    "after": "4dace1a24626ef7efbee8dc7b20cff8fc77f3082",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 16:24:09 +08:00",
+    "recorded_at_taipei": "2026-12-11 16:24:29 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48744495653",
+    "commits": [
+      {
+        "sha": "a9370d9680d4ed0746677b83838a7c1749ba3313",
+        "message": "廚房依出餐動線重新分區、貓咪休息區靠牆重新設計、收銀機改朝店員",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "4dace1a24626ef7efbee8dc7b20cff8fc77f3082",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48744495653.md"
+  },
+  {
+    "id": "48742907876",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "ff57bbea80c2b48103b51849f148988f96e31a4d",
+    "after": "d31953735ac5163b2547018f9065b456842fce3d",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 16:13:24 +08:00",
+    "recorded_at_taipei": "2026-12-11 16:13:45 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48742907876",
+    "commits": [
+      {
+        "sha": "bbf027b94c0b6ac6fe64c0899b3a1b59d23f8fb8",
+        "message": "進入餐廳時面向吧台",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "d31953735ac5163b2547018f9065b456842fce3d",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48742907876.md"
+  },
+  {
+    "id": "48742603395",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "539fdb4cefc02d082d7be7da9b092fd7b8fd3e22",
+    "after": "b89bf806b29a623abf2de3b93c388fb63cf95506",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 16:11:20 +08:00",
+    "recorded_at_taipei": "2026-12-11 16:11:43 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48742603395",
+    "commits": [
+      {
+        "sha": "b89bf806b29a623abf2de3b93c388fb63cf95506",
+        "message": "更新場景：吧台加長、貓咪休息區、廚房、大門",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48742603395.md"
+  },
+  {
+    "id": "48742098010",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "4e1882e7ae3d481db64543f2ed828af47be76d60",
+    "after": "eaac95535c57e67a6f10a82e1f9036caf03f1eb6",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 16:07:52 +08:00",
+    "recorded_at_taipei": "2026-12-11 16:08:10 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48742098010",
+    "commits": [
+      {
+        "sha": "929556a364a77aea690b21c7e80eff9f310f715c",
+        "message": "修正地圖紅點的變數名稱與既有變數重複造成的編譯錯誤",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "eaac95535c57e67a6f10a82e1f9036caf03f1eb6",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48742098010.md"
+  },
+  {
+    "id": "48741624988",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "a67e0bcb0742cf1dae2d796ea2090fd62f044c04",
+    "after": "3d9e953668961512065874e781062ae2dff7c27d",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 16:04:41 +08:00",
+    "recorded_at_taipei": "2026-12-11 16:05:03 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48741624988",
+    "commits": [
+      {
+        "sha": "3c19e1f8cd75d752dfd4e75dd5ae8f23575c2376",
+        "message": "地圖上的玩家三角形尖端加紅點，標示面向",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "3d9e953668961512065874e781062ae2dff7c27d",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48741624988.md"
+  },
+  {
+    "id": "48740993811",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "660ec55f8457b39f3b508757be99c9b623e3ec9b",
+    "after": "1b46a6b727c3627867d9202190f9ec9766a6969b",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 16:00:24 +08:00",
+    "recorded_at_taipei": "2026-12-11 16:00:43 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48740993811",
+    "commits": [
+      {
+        "sha": "7ba549fec69f634e66d66e3d6dcab1ed37674868",
+        "message": "吧台加長加寬、走道可進入、燈泡改沿吧台排列、收銀機轉向",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "1b46a6b727c3627867d9202190f9ec9766a6969b",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48740993811.md"
+  },
+  {
+    "id": "48740323271",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "3118322e8c6b7e5fd907ded6e34ecee7b20df8f7",
+    "after": "093908e35452806df8a8cdbefefc2931e6469553",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 15:55:27 +08:00",
+    "recorded_at_taipei": "2026-12-11 15:55:46 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48740323271",
+    "commits": [
+      {
+        "sha": "093908e35452806df8a8cdbefefc2931e6469553",
+        "message": "更新餐廳裝潢場景（工業風、吧台、廚房）",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48740323271.md"
+  },
+  {
+    "id": "48739599270",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "fcb383f2b8e55fda9bf9c9e3caa7759f6accd75b",
+    "after": "18885b058b447ab610bcba317bad38555bfbad31",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 15:50:10 +08:00",
+    "recorded_at_taipei": "2026-12-11 15:50:27 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48739599270",
+    "commits": [
+      {
+        "sha": "18885b058b447ab610bcba317bad38555bfbad31",
+        "message": "修正變數名稱重複造成的編譯錯誤",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48739599270.md"
+  },
+  {
+    "id": "48739575057",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "1f98860096b7ad5c70de22c4245bd492f16a6b2e",
+    "after": "fcb383f2b8e55fda9bf9c9e3caa7759f6accd75b",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 15:49:59 +08:00",
+    "recorded_at_taipei": "2026-12-11 15:50:18 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48739575057",
+    "commits": [
+      {
+        "sha": "c24c150136bf2578e905a5705b899195fdfe530f",
+        "message": "大門補滿右側空隙、收銀機轉向、櫃檯旁加貓咪休息區、蟑螂改放在廚房空地、吊鍋架換成鍋具",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "fcb383f2b8e55fda9bf9c9e3caa7759f6accd75b",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48739575057.md"
+  },
+  {
+    "id": "48737979622",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "9a616301871cd258be9c094b723e6e2d146e024c",
+    "after": "30624677871cde6dd8c838749708a3eee34fb33d",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 15:38:24 +08:00",
+    "recorded_at_taipei": "2026-12-11 15:38:44 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48737979622",
+    "commits": [
+      {
+        "sha": "e52524391875dc51f22e2324af4f5370748252ba",
+        "message": "大門改為落地黑鐵玻璃門面、吧台升級為收銀檯、工業風廚房與蟑螂、修正無法跳躍",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "30624677871cde6dd8c838749708a3eee34fb33d",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48737979622.md"
+  },
+  {
+    "id": "48735685870",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "f16c5dc1b7bac3727e4ace385ccf5baa9c698429",
+    "after": "aa28b6ea179d9b3593656a11fff33e66464d0473",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 15:21:43 +08:00",
+    "recorded_at_taipei": "2026-12-11 15:22:00 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48735685870",
+    "commits": [
+      {
+        "sha": "1b08509f52bbecebf84949c4ae27b1dac253a9b3",
+        "message": "工業風家具：黑大理石吧台、黑鐵書架、卡座與桌子重新上色；修正大門與倒下的雕像，移除鐵窗",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "aa28b6ea179d9b3593656a11fff33e66464d0473",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48735685870.md"
+  },
+  {
+    "id": "48734110513",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "b1933769bc37fe00a0873af15c375063901e4b75",
+    "after": "a55e10b607d715f9c40c786747f67b1d8f1e55e4",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 15:10:12 +08:00",
+    "recorded_at_taipei": "2026-12-11 15:10:33 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48734110513",
+    "commits": [
+      {
+        "sha": "46bd56f30790c1c161a2b3c4658b83cedc729481",
+        "message": "裝潢改為工業風 Loft 咖啡廳：清水模牆、水泥地板、外露橫樑與管線、愛迪生燈泡、工業鐵窗",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "a55e10b607d715f9c40c786747f67b1d8f1e55e4",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48734110513.md"
+  },
+  {
+    "id": "48732457046",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "438f1a7c67626c0a79b1ee54ed3e2fc94ad837ca",
+    "after": "6981088c847d475af0cf7057e45c445b6a2ad440",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 14:58:06 +08:00",
+    "recorded_at_taipei": "2026-12-11 14:58:27 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48732457046",
+    "commits": [
+      {
+        "sha": "6c7e31dcf1e5a3df2daf339c8faad179c34fbe89",
+        "message": "裝潢配色改為拿鐵 × 焦糖胡桃 × 黃銅，整體調亮；鏡子與海報移到金色線上方",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "6981088c847d475af0cf7057e45c445b6a2ad440",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48732457046.md"
+  },
+  {
+    "id": "48719427090",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "b72ddabefc2597cfe5c860f459d410926b3a3d0b",
+    "after": "0a35c1dfab328f0bdbf9dc227159dff5f91afa67",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 13:16:26 +08:00",
+    "recorded_at_taipei": "2026-12-11 13:16:42 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48719427090",
+    "commits": [
+      {
+        "sha": "977506ffca0a4b2ba3c41a2b641bd961d6ea94f3",
+        "message": "裝潢調整：深色溫暖色系、天花板加高 1.5 倍、天花板擋光去除牆影、每盞吊燈有光源、地圖預設開啟",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "0a35c1dfab328f0bdbf9dc227159dff5f91afa67",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48719427090.md"
+  },
+  {
+    "id": "48716853179",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "83fb790cc5bf11975d113a72c0b04ec61d700ff3",
+    "after": "f0d7b72e64944ada6149cb381c8b99129f1d4ac9",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 12:55:38 +08:00",
+    "recorded_at_taipei": "2026-12-11 12:55:55 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48716853179",
+    "commits": [
+      {
+        "sha": "f698430a7f22babc38b1085808dff0232cecc510",
+        "message": "餐廳裝潢第一階段：現代奢華貓咪咖啡廳的牆面、地板、天花板、燈具與壁畫",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "f0d7b72e64944ada6149cb381c8b99129f1d4ac9",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48716853179.md"
+  },
+  {
+    "id": "48712535458",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "b9d81bdb2ca916dffc8cf14737e910fc561caab8",
+    "after": "2393394205e9120396fd392000fe85f75a780f57",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 12:20:51 +08:00",
+    "recorded_at_taipei": "2026-12-11 12:21:07 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48712535458",
+    "commits": [
+      {
+        "sha": "61c43062bf5d50e60a8f27ffcf5ca2f905d2947b",
+        "message": "延長測試時間、進場改在櫃檯、規則說明自動同步",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "2393394205e9120396fd392000fe85f75a780f57",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48712535458.md"
+  },
+  {
+    "id": "48644046142",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "0ef7e312eb79b057ecee8aa339e414cb7a47937d",
+    "after": "fe57f2e73b8947b7f495b13f5a2c39ba85b27a5b",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 04:47:51 +08:00",
+    "recorded_at_taipei": "2026-12-11 04:48:07 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48644046142",
+    "commits": [
+      {
+        "sha": "77d49f1602e8db4d6219433f780c8075de5c7943",
+        "message": "Merge pull request #5 from MING10891113/claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "fe57f2e73b8947b7f495b13f5a2c39ba85b27a5b",
+        "message": "docs: record team upload 48643583774",
+        "author_login": "github-actions[bot]"
+      }
+    ],
+    "detail": "pushes/48644046142.md"
+  },
+  {
     "id": "48643583774",
     "branch": "main",
     "actor": "xym0116",

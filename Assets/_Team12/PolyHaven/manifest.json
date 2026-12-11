@@ -1,0 +1,301 @@
+{
+  "models": {
+    "concrete_cat_statue": {
+      "fbx": "concrete_cat_statue.fbx",
+      "materials": [
+        {
+          "name": "concrete_cat_statue",
+          "match": "",
+          "cutout": false,
+          "albedo": "concrete_cat_statue_albedo.jpg",
+          "normal": "concrete_cat_statue_normal.jpg",
+          "ms": "concrete_cat_statue_ms.png"
+        }
+      ]
+    },
+    "potted_plant_04": {
+      "fbx": "potted_plant_04.fbx",
+      "materials": [
+        {
+          "name": "potted_plant_04",
+          "match": "",
+          "cutout": false,
+          "albedo": "potted_plant_04_albedo.jpg",
+          "normal": "potted_plant_04_normal.jpg",
+          "ms": "potted_plant_04_ms.png"
+        }
+      ]
+    },
+    "potted_plant_02": {
+      "fbx": "potted_plant_02.fbx",
+      "materials": [
+        {
+          "name": "potted_plant_02_pot",
+          "match": "pot",
+          "cutout": false,
+          "albedo": "potted_plant_02_pot_albedo.jpg",
+          "normal": "potted_plant_02_pot_normal.jpg",
+          "ms": "potted_plant_02_pot_ms.png"
+        },
+        {
+          "name": "potted_plant_02_leaves",
+          "match": "leaves",
+          "cutout": true,
+          "albedo": "potted_plant_02_leaves_albedo.png",
+          "normal": "potted_plant_02_leaves_normal.jpg",
+          "ms": "potted_plant_02_leaves_ms.png"
+        }
+      ]
+    },
+    "steel_frame_shelves_01": {
+      "fbx": "steel_frame_shelves_01.fbx",
+      "materials": [
+        {
+          "name": "steel_frame_shelves_01",
+          "match": "",
+          "cutout": false,
+          "albedo": "steel_frame_shelves_01_albedo.jpg",
+          "normal": "steel_frame_shelves_01_normal.jpg",
+          "ms": "steel_frame_shelves_01_ms.png"
+        }
+      ]
+    },
+    "steel_frame_shelves_02": {
+      "fbx": "steel_frame_shelves_02.fbx",
+      "materials": [
+        {
+          "name": "steel_frame_shelves_02",
+          "match": "",
+          "cutout": false,
+          "albedo": "steel_frame_shelves_02_albedo.jpg",
+          "normal": "steel_frame_shelves_02_normal.jpg",
+          "ms": "steel_frame_shelves_02_ms.png"
+        }
+      ]
+    },
+    "bar_chair_round_01": {
+      "fbx": "bar_chair_round_01.fbx",
+      "materials": [
+        {
+          "name": "bar_chair_round_01",
+          "match": "",
+          "cutout": false,
+          "albedo": "bar_chair_round_01_albedo.jpg",
+          "normal": "bar_chair_round_01_normal.jpg",
+          "ms": "bar_chair_round_01_ms.png"
+        }
+      ]
+    },
+    "book_encyclopedia_set_01": {
+      "fbx": "book_encyclopedia_set_01.fbx",
+      "materials": [
+        {
+          "name": "book_encyclopedia_set_01_cover",
+          "match": "cover",
+          "cutout": false,
+          "albedo": "book_encyclopedia_set_01_cover_albedo.jpg",
+          "normal": "book_encyclopedia_set_01_cover_normal.jpg",
+          "ms": "book_encyclopedia_set_01_cover_ms.png"
+        },
+        {
+          "name": "book_encyclopedia_set_01_paper",
+          "match": "paper",
+          "cutout": false,
+          "albedo": "book_encyclopedia_set_01_paper_albedo.jpg",
+          "normal": "book_encyclopedia_set_01_paper_normal.jpg",
+          "ms": "book_encyclopedia_set_01_paper_ms.png"
+        }
+      ]
+    },
+    "CashRegister_01": {
+      "fbx": "CashRegister_01.fbx",
+      "materials": [
+        {
+          "name": "CashRegister_01",
+          "match": "",
+          "cutout": false,
+          "albedo": "CashRegister_01_albedo.jpg",
+          "normal": "CashRegister_01_normal.jpg",
+          "ms": "CashRegister_01_ms.png"
+        },
+        {
+          "name": "CashRegister_01_glass",
+          "match": "glass",
+          "cutout": false,
+          "albedo": "CashRegister_01_glass_albedo.jpg",
+          "normal": "CashRegister_01_glass_normal.jpg",
+          "ms": "CashRegister_01_glass_ms.png"
+        }
+      ]
+    },
+    "strawberry_chocolate_cake": {
+      "fbx": "strawberry_chocolate_cake.fbx",
+      "materials": [
+        {
+          "name": "strawberry_chocolate_cake",
+          "match": "",
+          "cutout": false,
+          "albedo": "strawberry_chocolate_cake_albedo.jpg",
+          "normal": "strawberry_chocolate_cake_normal.jpg",
+          "ms": "strawberry_chocolate_cake_ms.png"
+        }
+      ]
+    },
+    "carrot_cake": {
+      "fbx": "carrot_cake.fbx",
+      "materials": [
+        {
+          "name": "carrot_cake",
+          "match": "",
+          "cutout": false,
+          "albedo": "carrot_cake_albedo.jpg",
+          "normal": "carrot_cake_normal.jpg",
+          "ms": "carrot_cake_ms.png"
+        }
+      ]
+    },
+    "croissant": {
+      "fbx": "croissant.fbx",
+      "materials": [
+        {
+          "name": "croissant",
+          "match": "",
+          "cutout": false,
+          "albedo": "croissant_albedo.jpg",
+          "normal": "croissant_normal.jpg",
+          "ms": "croissant_ms.png"
+        }
+      ]
+    },
+    "tea_set_01": {
+      "fbx": "tea_set_01.fbx",
+      "materials": [
+        {
+          "name": "tea_set_01",
+          "match": "",
+          "cutout": false,
+          "albedo": "tea_set_01_albedo.jpg",
+          "normal": "tea_set_01_normal.jpg",
+          "ms": "tea_set_01_ms.png"
+        }
+      ]
+    },
+    "metal_trash_can": {
+      "fbx": "metal_trash_can.fbx",
+      "materials": [
+        {
+          "name": "metal_trash_can",
+          "match": "",
+          "cutout": false,
+          "albedo": "metal_trash_can_albedo.jpg",
+          "normal": "metal_trash_can_normal.jpg",
+          "ms": "metal_trash_can_ms.png"
+        }
+      ]
+    },
+    "lemon": {
+      "fbx": "lemon.fbx",
+      "materials": [
+        {
+          "name": "lemon",
+          "match": "",
+          "cutout": false,
+          "albedo": "lemon_albedo.jpg",
+          "normal": "lemon_normal.jpg",
+          "ms": "lemon_ms.png"
+        }
+      ]
+    },
+    "yellow_onion": {
+      "fbx": "yellow_onion.fbx",
+      "materials": [
+        {
+          "name": "yellow_onion",
+          "match": "",
+          "cutout": false,
+          "albedo": "yellow_onion_albedo.jpg",
+          "normal": "yellow_onion_normal.jpg",
+          "ms": "yellow_onion_ms.png"
+        }
+      ]
+    },
+    "food_apple_01": {
+      "fbx": "food_apple_01.fbx",
+      "materials": [
+        {
+          "name": "food_apple_01",
+          "match": "",
+          "cutout": false,
+          "albedo": "food_apple_01_albedo.jpg",
+          "normal": "food_apple_01_normal.jpg",
+          "ms": "food_apple_01_ms.png"
+        }
+      ]
+    },
+    "food_avocado_01": {
+      "fbx": "food_avocado_01.fbx",
+      "materials": [
+        {
+          "name": "food_avocado_01",
+          "match": "",
+          "cutout": false,
+          "albedo": "food_avocado_01_albedo.jpg",
+          "normal": "food_avocado_01_normal.jpg",
+          "ms": "food_avocado_01_ms.png"
+        }
+      ]
+    },
+    "wooden_cutting_board": {
+      "fbx": "wooden_cutting_board.fbx",
+      "materials": [
+        {
+          "name": "wooden_cutting_board",
+          "match": "",
+          "cutout": false,
+          "albedo": "wooden_cutting_board_albedo.jpg",
+          "normal": "wooden_cutting_board_normal.jpg",
+          "ms": "wooden_cutting_board_ms.png"
+        }
+      ]
+    },
+    "hamburger_buns": {
+      "fbx": "hamburger_buns.fbx",
+      "materials": [
+        {
+          "name": "hamburger_buns",
+          "match": "",
+          "cutout": false,
+          "albedo": "hamburger_buns_albedo.jpg",
+          "normal": "hamburger_buns_normal.jpg",
+          "ms": "hamburger_buns_ms.png"
+        }
+      ]
+    }
+  },
+  "textures": {
+    "concrete_wall_008": {
+      "albedo": "concrete_wall_008_albedo.jpg",
+      "smoothness": 0.26
+    },
+    "brushed_concrete": {
+      "albedo": "brushed_concrete_albedo.jpg",
+      "smoothness": 0.22
+    },
+    "concrete": {
+      "albedo": "concrete_albedo.jpg",
+      "smoothness": 0.49
+    },
+    "concrete_wall_006": {
+      "albedo": "concrete_wall_006_albedo.jpg",
+      "smoothness": 0.23
+    },
+    "marble_01": {
+      "albedo": "marble_01_albedo.jpg",
+      "smoothness": 0.49
+    },
+    "long_white_tiles": {
+      "albedo": "long_white_tiles_albedo.jpg",
+      "smoothness": 0.76
+    }
+  }
+}
