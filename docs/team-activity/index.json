@@ -1,5 +1,32 @@
 [
   {
+    "id": "48744495653",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "a8e0b1c497cbdfa694564c61d7b2f75def14a5fc",
+    "after": "4dace1a24626ef7efbee8dc7b20cff8fc77f3082",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 16:24:09 +08:00",
+    "recorded_at_taipei": "2026-12-11 16:24:29 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48744495653",
+    "commits": [
+      {
+        "sha": "a9370d9680d4ed0746677b83838a7c1749ba3313",
+        "message": "廚房依出餐動線重新分區、貓咪休息區靠牆重新設計、收銀機改朝店員",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "4dace1a24626ef7efbee8dc7b20cff8fc77f3082",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48744495653.md"
+  },
+  {
     "id": "48742907876",
     "branch": "claude/dreamy-feynman-ubd950",
     "actor": "xym0116",
