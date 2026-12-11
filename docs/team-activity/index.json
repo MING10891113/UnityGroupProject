@@ -1,5 +1,27 @@
 [
   {
+    "id": "48760341018",
+    "branch": "ci/readme-100-records",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "0000000000000000000000000000000000000000",
+    "after": "5cf8a6b99f243180aa897d22a2791cf4e42b1715",
+    "created": true,
+    "forced": false,
+    "scope": "建立新分支：收錄 push payload 提供的提交（無 before 可比較）；不補登既有歷史。",
+    "workflow_created_at_taipei": "2026-12-11 18:05:41 +08:00",
+    "recorded_at_taipei": "2026-12-11 18:06:00 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48760341018",
+    "commits": [
+      {
+        "sha": "5cf8a6b99f243180aa897d22a2791cf4e42b1715",
+        "message": "ci: show the latest 100 upload records in README",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/48760341018.md"
+  },
+  {
     "id": "48754829422",
     "branch": "main",
     "actor": "xym0116",
