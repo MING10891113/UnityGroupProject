@@ -16965,8 +16965,8 @@ MonoBehaviour:
   smokeLayer: {fileID: 794176168}
   useShiftPhase: 1
   shiftTasksRequired: 2
-  shiftMaxDuration: 60
-  timeLimit: 150
+  shiftMaxDuration: 180
+  timeLimit: 300
   maxHeatExposure: 3
   smokeHeatRate: 0.35
   bigFireNodeCount: 3
@@ -20993,7 +20993,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ceilingY: 4.5299997
   lowestY: 3.36
-  sinkDuration: 140
+  sinkDuration: 280
   sheet: {fileID: 244369603}
   viewer: {fileID: 1899204427}
   smokeColor: {r: 0.16, g: 0.15, b: 0.15, a: 1}

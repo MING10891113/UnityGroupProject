@@ -29,10 +29,10 @@ public class GameManager : MonoBehaviour
     [Header("Shift (before the fire)")]
     public bool useShiftPhase = true;
     public int shiftTasksRequired = 2;
-    public float shiftMaxDuration = 60f; // the fire starts after this even if tasks aren't done
+    public float shiftMaxDuration = 180f; // the fire starts after this even if tasks aren't done
 
     [Header("Rules")]
-    public float timeLimit = 150f;       // seconds after the fire starts
+    public float timeLimit = 300f;       // seconds after the fire starts
     public float maxHeatExposure = 3f;   // seconds you can stand inside a fire's danger radius
     public float smokeHeatRate = 0.35f;  // heat per second while your head is inside the smoke layer
     public int bigFireNodeCount = 3;     // from this many burning nodes on, tell the player to stop fighting the fire
@@ -250,7 +250,7 @@ public class GameManager : MonoBehaviour
         FadeAlpha = 1f;
         TeleportPlayer(restaurantSpawn);
         InBriefing = false;
-        ShowNotice("開始營業！先完成兩項營業工作", 4f);
+        ShowNotice($"開始營業！先完成 {shiftTasksRequired} 項營業工作", 4f);
         UpdateObjective();
         yield return new WaitForSeconds(0.15f);
         for (float t = 1f; t > 0f; t -= Time.deltaTime / 0.6f) { FadeAlpha = t; yield return null; }
