@@ -153,12 +153,13 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-11 12:20:51 +08:00。
+最近上傳者：xym0116；時間：2026-12-11 12:55:38 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-11 12:55:38 +08:00 | xym0116 | [餐廳裝潢第一階段：現代奢華貓咪咖啡廳的牆面、地板、天花板、燈具與壁畫；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48716853179.md) |
 | 2026-12-11 12:20:51 +08:00 | xym0116 | [延長測試時間、進場改在櫃檯、規則說明自動同步；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48712535458.md) |
 | 2026-12-11 04:47:51 +08:00 | xym0116 | [Merge pull request #5 from MING10891113/claude/dreamy-feynman-ubd950；docs: record team upload 48643583774](docs/team-activity/pushes/48644046142.md) |
 | 2026-12-11 04:45:25 +08:00 | xym0116 | [docs: record team upload 48629747904；準備室前方吊燈改成左右兩盞、M 地圖移到右下角並縮小一半；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48641069427；修正準備室貓咪浮在坐墊上方：坐好後依骨頭位置貼齊坐墊；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48642213813；更新準備室場景：吊燈左右兩盞、貓咪貼齊坐墊；docs: record team upload 48643313642；Merge pull request #5 from MING10891113/claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48643583774.md) |
