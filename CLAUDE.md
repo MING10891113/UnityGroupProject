@@ -1,0 +1,18 @@
+# Team12 Unity 專案備忘（給 Claude）
+
+餐廳火災應變訓練 + 找回走失的貓咪。Unity 2023.2.22f1，Built-in Render Pipeline，舊版 Input Manager，桌機鍵盤滑鼠展示。
+
+## 必須同步的地方
+改了玩法（流程步驟、按鍵、過關/失敗條件、時間、工作內容）時，以下四處要一起更新，並在回覆中告訴使用者改了哪些：
+1. `Assets/_Team12/Editor/Team12BriefingRoomBuilder.cs`：準備室看板（任務簡報、遊戲流程、操作按鍵、注意事項）與 `Link()` 裡的 H 操作說明
+2. `Assets/_Team12/Scripts/GameManager.cs` 的 `UpdateObjective()`（畫面左上角目標）與 `GameUI.cs` 的檢查清單
+3. `README.md` 的操作方式與遊戲流程
+4. 數字（秒數、工作數、燃燒點數）用 `{shift}` `{fire}` `{tasks}` `{bigfire}` 代號（`RuleText.cs` 會在遊戲開始時代入 GameManager 的值），不要寫死
+
+看板文字改了以後，使用者要在 Unity 重跑 Tools → Team12 → Build Briefing Room 才會更新。
+
+## 工作方式
+- 雲端沒有 Unity：改程式後用 dotnet 編譯檢查，再請使用者 Pull、在 Unity 執行選單工具、存場景、Play 測試並截圖。
+- 場景物件盡量用 Editor 選單工具產生（可重複執行、保留手動調整的位置），不要手改 `group.unity`，除非只是改數值。
+- 新增 .cs 要一起提交 .meta（fileFormatVersion 2 + 隨機 guid）。
+- 只有一個主場景 `Assets/group.unity`，同一時間只能一個人改。
