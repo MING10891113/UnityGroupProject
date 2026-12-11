@@ -157,12 +157,13 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-11 16:47:38 +08:00。
+最近上傳者：xym0116；時間：2026-12-11 17:27:23 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-11 17:27:23 +08:00 | xym0116 | [新增交接紀錄 docs/HANDOFF.md（做了什麼、注意事項、後續規劃）](docs/team-activity/pushes/48754236786.md) |
 | 2026-12-11 16:47:38 +08:00 | xym0116 | [更新場景：廚房動線分區、貓咪休息區、收銀機方向](docs/team-activity/pushes/48748042398.md) |
 | 2026-12-11 16:24:09 +08:00 | xym0116 | [廚房依出餐動線重新分區、貓咪休息區靠牆重新設計、收銀機改朝店員；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48744495653.md) |
 | 2026-12-11 16:13:24 +08:00 | xym0116 | [進入餐廳時面向吧台；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48742907876.md) |
@@ -192,5 +193,4 @@ Assets/
 | 2026-12-11 02:55:18 +08:00 | xym0116 | [準備室改成貓咪主題的高級風格：貓耳金框門、守門貓咪、發光貓掌步道](docs/team-activity/pushes/48621946572.md) |
 | 2026-12-11 02:29:36 +08:00 | xym0116 | [新增開場訓練準備室：任務簡報、遊戲流程、操作按鍵、注意事項看板與開始訓練門](docs/team-activity/pushes/48616817983.md) |
 | 2026-12-10 12:51:17 +08:00 | sesfinalend | [訓練流程：營業階段、警報、瓦斯、客人疏散、兩隻貓、濃煙蹲下、驚慌動作；docs: record team upload 48218158773；在 Unity 實際套用並擺好設備；修正場景比例、找路、互動射線；docs: record team upload 48221444197；修正轉動視角抖動：PlayerMovement 改用不衝突的轉向方式；docs: record team upload 48222440947；修正拿起的物品會越飄越遠、放下後消失；docs: record team upload 48223077356；5 位坐著的客人、隨身地圖、廚師檯面道具、客人與員工分開計算；docs: record team upload 48318886882；在 Unity 套用：5 位坐著的客人、M 鍵地圖、廚師檯面；修正找路錯誤訊息；docs: record team upload 48321443639；Merge pull request #3 from MING10891113/feature/training-flow](docs/team-activity/pushes/48475087286.md) |
-| 2026-12-09 22:14:30 +08:00 | MING10891113 | [在 Unity 套用：5 位坐著的客人、M 鍵地圖、廚師檯面；修正找路錯誤訊息](docs/team-activity/pushes/48321443639.md) |
 <!-- team-activity:end -->

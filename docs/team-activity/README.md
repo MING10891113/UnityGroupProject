@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-11 17:27:23 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 新增交接紀錄 docs/HANDOFF.md（做了什麼、注意事項、後續規劃） | [查看](pushes/48754236786.md) |
 | 2026-12-11 16:47:38 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 更新場景：廚房動線分區、貓咪休息區、收銀機方向 | [查看](pushes/48748042398.md) |
 | 2026-12-11 16:24:09 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 廚房依出餐動線重新分區、貓咪休息區靠牆重新設計、收銀機改朝店員；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/48744495653.md) |
 | 2026-12-11 16:13:24 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 進入餐廳時面向吧台；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/48742907876.md) |
