@@ -1,5 +1,27 @@
 [
   {
+    "id": "48754236786",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "65596fd2d697ead2392b90138f4c02b46a6ea674",
+    "after": "9649454527aac03cdf0922bc377c0da435d876e1",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 17:27:23 +08:00",
+    "recorded_at_taipei": "2026-12-11 17:27:42 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48754236786",
+    "commits": [
+      {
+        "sha": "9649454527aac03cdf0922bc377c0da435d876e1",
+        "message": "新增交接紀錄 docs/HANDOFF.md（做了什麼、注意事項、後續規劃）",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48754236786.md"
+  },
+  {
     "id": "48748042398",
     "branch": "claude/dreamy-feynman-ubd950",
     "actor": "xym0116",
