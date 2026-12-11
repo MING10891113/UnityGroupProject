@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-11 15:49:59 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 大門補滿右側空隙、收銀機轉向、櫃檯旁加貓咪休息區、蟑螂改放在廚房空地、吊鍋架換成鍋具；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/48739575057.md) |
 | 2026-12-11 15:38:24 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 大門改為落地黑鐵玻璃門面、吧台升級為收銀檯、工業風廚房與蟑螂、修正無法跳躍；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/48737979622.md) |
 | 2026-12-11 15:21:43 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 工業風家具：黑大理石吧台、黑鐵書架、卡座與桌子重新上色；修正大門與倒下的雕像，移除鐵窗；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/48735685870.md) |
 | 2026-12-11 15:10:12 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 裝潢改為工業風 Loft 咖啡廳：清水模牆、水泥地板、外露橫樑與管線、愛迪生燈泡、工業鐵窗；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/48734110513.md) |

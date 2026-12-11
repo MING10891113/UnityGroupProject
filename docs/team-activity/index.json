@@ -1,5 +1,32 @@
 [
   {
+    "id": "48739575057",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "1f98860096b7ad5c70de22c4245bd492f16a6b2e",
+    "after": "fcb383f2b8e55fda9bf9c9e3caa7759f6accd75b",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 15:49:59 +08:00",
+    "recorded_at_taipei": "2026-12-11 15:50:18 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48739575057",
+    "commits": [
+      {
+        "sha": "c24c150136bf2578e905a5705b899195fdfe530f",
+        "message": "大門補滿右側空隙、收銀機轉向、櫃檯旁加貓咪休息區、蟑螂改放在廚房空地、吊鍋架換成鍋具",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "fcb383f2b8e55fda9bf9c9e3caa7759f6accd75b",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48739575057.md"
+  },
+  {
     "id": "48737979622",
     "branch": "claude/dreamy-feynman-ubd950",
     "actor": "xym0116",
