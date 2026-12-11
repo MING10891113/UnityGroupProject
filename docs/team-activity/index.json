@@ -1,5 +1,37 @@
 [
   {
+    "id": "48760523221",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "12c8d8d83deee05ca4b34601773e1a30ebbff165",
+    "after": "cce1a9e580130972e4af82ee18ce14c61198f2f5",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 18:06:49 +08:00",
+    "recorded_at_taipei": "2026-12-11 18:07:07 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48760523221",
+    "commits": [
+      {
+        "sha": "5cf8a6b99f243180aa897d22a2791cf4e42b1715",
+        "message": "ci: show the latest 100 upload records in README",
+        "author_login": "claude"
+      },
+      {
+        "sha": "c45ffb6ef6a0ca8eed9947b8e0fc92671c6ca8da",
+        "message": "docs: record team upload 48760341018",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "cce1a9e580130972e4af82ee18ce14c61198f2f5",
+        "message": "Merge pull request #7 from MING10891113/ci/readme-100-records",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/48760523221.md"
+  },
+  {
     "id": "48760341018",
     "branch": "ci/readme-100-records",
     "actor": "ccalice07",
