@@ -1,5 +1,32 @@
 [
   {
+    "id": "48712535458",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "b9d81bdb2ca916dffc8cf14737e910fc561caab8",
+    "after": "2393394205e9120396fd392000fe85f75a780f57",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 12:20:51 +08:00",
+    "recorded_at_taipei": "2026-12-11 12:21:07 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48712535458",
+    "commits": [
+      {
+        "sha": "61c43062bf5d50e60a8f27ffcf5ca2f905d2947b",
+        "message": "延長測試時間、進場改在櫃檯、規則說明自動同步",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "2393394205e9120396fd392000fe85f75a780f57",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48712535458.md"
+  },
+  {
     "id": "48644046142",
     "branch": "claude/dreamy-feynman-ubd950",
     "actor": "xym0116",
