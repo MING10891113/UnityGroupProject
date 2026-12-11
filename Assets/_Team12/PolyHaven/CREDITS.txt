@@ -1,0 +1,1 @@
+All models and textures in this folder are from Poly Haven (https://polyhaven.com), licensed CC0 (public domain). Fetched with Tools/polyhaven_fetch.py.

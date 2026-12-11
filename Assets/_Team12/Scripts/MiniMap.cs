@@ -73,6 +73,7 @@ public class MiniMap : MonoBehaviour
         var hideRoots = new List<Transform>();
         if (player != null) hideRoots.Add(player);
         foreach (var cat in FindObjectsByType<CatAI>(FindObjectsSortMode.None)) hideRoots.Add(cat.transform);
+        foreach (var h in FindObjectsByType<HideFromMiniMap>(FindObjectsSortMode.None)) hideRoots.Add(h.transform); // ceiling, lamps
         foreach (var root in hideRoots)
             foreach (var r in root.GetComponentsInChildren<Renderer>())
                 if (r.enabled) { r.enabled = false; hidden.Add(r); }

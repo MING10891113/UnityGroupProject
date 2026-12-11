@@ -96,6 +96,12 @@ Assets/
 
 ### 場景快速設定工具
 
+**餐廳裝潢（第一階段）**：選單 **Tools → Team12 → Decorate Restaurant (Phase 1…)**。現代奢華的貓咪咖啡廳風格：牆面上半部暖白灰泥、下半部煙燻胡桃木、中間金色細線；用餐區、VIP、櫃檯鋪人字拼木地板，廁所鋪大理石；加上天花板與燈帶、每張桌子上方的現代吊燈、VIP 與櫃檯的 LED 光環吊燈、貓咪海報、大面鏡子、貓咪雕像與盆栽。可以重複執行；**Tools → Team12 → Remove Restaurant Decoration** 會移除裝潢並還原牆面與地板的材質。裝潢物件沒有碰撞體，不會擋到玩家和客人。
+
+- 模型與材質來自 [Poly Haven](https://polyhaven.com)（CC0，可自由使用），放在 `Assets/_Team12/PolyHaven/`，用 `Tools/polyhaven_fetch.py` 下載與轉檔。
+- 貓咪海報由 `Tools/make_cat_posters.py` 產生，放在 `Assets/_Team12/Textures/Posters/`。
+- 牆面與地板使用 `Team12/WorldTriplanar` shader：依世界座標貼材質，拉長的牆面方塊也不會變形。
+
 **開場準備室**：選單 **Tools → Team12 → Build Briefing Room (開場準備室)**，要先執行過下面的 Setup Fire Scenario。準備室蓋在餐廳旁 200 m 處，可以重複執行；進入餐廳時出現的位置是 `Team12_BriefingRoom/RestaurantSpawn`，在 Scene 視窗拖動後，重建時會保留位置。之後重跑 Setup Fire Scenario 也會自動重新連上準備室。不想要準備室時，在 `GameManager` 取消勾選 **Start In Briefing**。
 
 **規則數字會自動同步**：準備室看板與 H 操作說明裡的秒數、工作數量、放棄滅火的燃燒點數，是遊戲開始時從 `GameManager` 讀出來的（`RuleText.cs`）。在 Inspector 改 `Shift Max Duration`、`Time Limit` 等數值，看板會跟著變，不用重建準備室。改了玩法本身（步驟、按鍵、過關條件）時，請同步更新 `Team12BriefingRoomBuilder.cs` 裡的看板文字、H 說明和本 README。

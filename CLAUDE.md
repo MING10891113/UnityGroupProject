@@ -11,6 +11,13 @@
 
 看板文字改了以後，使用者要在 Unity 重跑 Tools → Team12 → Build Briefing Room 才會更新。
 
+## 場景工具（Tools → Team12）
+- Setup Fire Scenario：火災情境（起火點、貓、NPC、警報、瓦斯、HUD…）
+- Build Briefing Room：開場準備室（看板、開始門、進入餐廳的位置 RestaurantSpawn）
+- Decorate Restaurant (Phase 1)：牆面/地板材質、天花板、燈具、壁畫、鏡子、雕像、盆栽；Remove Restaurant Decoration 可還原
+- 素材：Poly Haven（CC0）用 `Tools/polyhaven_fetch.py` 下載轉檔到 `Assets/_Team12/PolyHaven/`；新增素材時改腳本裡的清單再重跑
+- 裝潢物件不要加碰撞體（客人找路的 NavMesh 只看碰撞體）；天花板等會擋住地圖拍照的東西放在有 `HideFromMiniMap` 的物件底下
+
 ## 工作方式
 - 雲端沒有 Unity：改程式後用 dotnet 編譯檢查，再請使用者 Pull、在 Unity 執行選單工具、存場景、Play 測試並截圖。
 - 場景物件盡量用 Editor 選單工具產生（可重複執行、保留手動調整的位置），不要手改 `group.unity`，除非只是改數值。
