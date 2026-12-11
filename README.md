@@ -153,12 +153,13 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-11 15:50:10 +08:00。
+最近上傳者：xym0116；時間：2026-12-11 15:55:27 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-11 15:55:27 +08:00 | xym0116 | [更新餐廳裝潢場景（工業風、吧台、廚房）](docs/team-activity/pushes/48740323271.md) |
 | 2026-12-11 15:50:10 +08:00 | xym0116 | [修正變數名稱重複造成的編譯錯誤](docs/team-activity/pushes/48739599270.md) |
 | 2026-12-11 15:49:59 +08:00 | xym0116 | [大門補滿右側空隙、收銀機轉向、櫃檯旁加貓咪休息區、蟑螂改放在廚房空地、吊鍋架換成鍋具；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48739575057.md) |
 | 2026-12-11 15:38:24 +08:00 | xym0116 | [大門改為落地黑鐵玻璃門面、吧台升級為收銀檯、工業風廚房與蟑螂、修正無法跳躍；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48737979622.md) |

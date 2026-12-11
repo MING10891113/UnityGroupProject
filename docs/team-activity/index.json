@@ -1,5 +1,27 @@
 [
   {
+    "id": "48740323271",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "3118322e8c6b7e5fd907ded6e34ecee7b20df8f7",
+    "after": "093908e35452806df8a8cdbefefc2931e6469553",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 15:55:27 +08:00",
+    "recorded_at_taipei": "2026-12-11 15:55:46 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48740323271",
+    "commits": [
+      {
+        "sha": "093908e35452806df8a8cdbefefc2931e6469553",
+        "message": "更新餐廳裝潢場景（工業風、吧台、廚房）",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48740323271.md"
+  },
+  {
     "id": "48739599270",
     "branch": "claude/dreamy-feynman-ubd950",
     "actor": "xym0116",
