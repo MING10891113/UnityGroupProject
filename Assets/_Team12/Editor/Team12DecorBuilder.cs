@@ -1533,8 +1533,8 @@ public static class Team12DecorBuilder
             var g = GameObject.Find(n);
             if (g != null) avoid.Add(g.transform.position);
         }
-        foreach (var t in root.GetComponentsInChildren<Transform>())
-            if (t.name == "BarStool") avoid.Add(t.position);   // leave the bar seats free
+        foreach (var stool in root.GetComponentsInChildren<Transform>())
+            if (stool.name == "BarStool") avoid.Add(stool.position);   // leave the bar seats free
         Vector3 best = default; float bestScore = -1f;
         for (float x = pay.min.x + 0.9f * k; x < pay.max.x - 0.9f * k; x += 0.35f * k)
             for (float z = pay.min.z + 0.9f * k; z < pay.max.z - 0.9f * k; z += 0.35f * k)
