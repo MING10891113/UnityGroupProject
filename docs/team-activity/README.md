@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-11 13:16:26 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 裝潢調整：深色溫暖色系、天花板加高 1.5 倍、天花板擋光去除牆影、每盞吊燈有光源、地圖預設開啟；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/48719427090.md) |
 | 2026-12-11 12:55:38 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 餐廳裝潢第一階段：現代奢華貓咪咖啡廳的牆面、地板、天花板、燈具與壁畫；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/48716853179.md) |
 | 2026-12-11 12:20:51 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 延長測試時間、進場改在櫃檯、規則說明自動同步；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/48712535458.md) |
 | 2026-12-11 04:47:51 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | Merge pull request #5 from MING10891113/claude/dreamy-feynman-ubd950；docs: record team upload 48643583774 | [查看](pushes/48644046142.md) |
