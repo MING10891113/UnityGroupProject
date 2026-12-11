@@ -1,5 +1,32 @@
 [
   {
+    "id": "48740993811",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "660ec55f8457b39f3b508757be99c9b623e3ec9b",
+    "after": "1b46a6b727c3627867d9202190f9ec9766a6969b",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-11 16:00:24 +08:00",
+    "recorded_at_taipei": "2026-12-11 16:00:43 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/48740993811",
+    "commits": [
+      {
+        "sha": "7ba549fec69f634e66d66e3d6dcab1ed37674868",
+        "message": "吧台加長加寬、走道可進入、燈泡改沿吧台排列、收銀機轉向",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "1b46a6b727c3627867d9202190f9ec9766a6969b",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/48740993811.md"
+  },
+  {
     "id": "48740323271",
     "branch": "claude/dreamy-feynman-ubd950",
     "actor": "xym0116",
