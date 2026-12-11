@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-11 16:00:24 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 吧台加長加寬、走道可進入、燈泡改沿吧台排列、收銀機轉向；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/48740993811.md) |
 | 2026-12-11 15:55:27 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 更新餐廳裝潢場景（工業風、吧台、廚房） | [查看](pushes/48740323271.md) |
 | 2026-12-11 15:50:10 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 修正變數名稱重複造成的編譯錯誤 | [查看](pushes/48739599270.md) |
 | 2026-12-11 15:49:59 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 大門補滿右側空隙、收銀機轉向、櫃檯旁加貓咪休息區、蟑螂改放在廚房空地、吊鍋架換成鍋具；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/48739575057.md) |
