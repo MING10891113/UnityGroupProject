@@ -25,9 +25,15 @@ MODELS = {
     "steel_frame_shelves_02": [""],
     "bar_chair_round_01": [""],
     "book_encyclopedia_set_01": ["cover_", "paper_"],
+    "CashRegister_01": ["", "glass_"],
+    "strawberry_chocolate_cake": [""],
+    "carrot_cake": [""],
+    "croissant": [""],
+    "tea_set_01": [""],
+    "metal_trash_can": [""],
 }
 # Surface textures (albedo only + roughness for smoothness): used by the world-space wall/floor shader.
-TEXTURES = ["concrete_wall_008", "brushed_concrete", "concrete", "concrete_wall_006", "marble_01"]
+TEXTURES = ["concrete_wall_008", "brushed_concrete", "concrete", "concrete_wall_006", "marble_01", "long_white_tiles"]
 
 
 def get(url):

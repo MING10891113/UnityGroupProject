@@ -57,6 +57,7 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        isGrounded = CheckGround();
         body.MoveRotation(Quaternion.Euler(0f, yaw, 0f));
         body.velocity = new Vector3(moveInput.x * moveSpeed, body.velocity.y, moveInput.z * moveSpeed);
 
@@ -93,13 +94,20 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    void OnCollisionEnter(Collision collision)
+    /// <summary>
+    /// Standing on something? Checked every physics step with a small sphere at the feet, instead of
+    /// collision enter/exit: walking from one floor piece onto the next used to fire an "exit" and
+    /// left the player unable to jump.
+    /// </summary>
+    bool CheckGround()
     {
-        isGrounded = true;
-    }
-
-    void OnCollisionExit(Collision collision)
-    {
-        isGrounded = false;
+        var col = GetComponent<Collider>();
+        if (col == null) return true;
+        Bounds b = col.bounds;
+        float r = Mathf.Min(b.extents.x, b.extents.z) * 0.6f;
+        Vector3 feet = new Vector3(b.center.x, b.min.y + r - 0.08f, b.center.z);
+        foreach (var hit in Physics.OverlapSphere(feet, r, ~0, QueryTriggerInteraction.Ignore))
+            if (hit != col && !hit.transform.IsChildOf(transform)) return true;
+        return false;
     }
 }
