@@ -15,6 +15,8 @@ public class DecorBackup : MonoBehaviour
     public int cameraPath = -1;           // its original RenderingPath
     public float ambientIntensity = -1f;  // original RenderSettings.ambientIntensity
     public List<Renderer> hidden = new List<Renderer>();   // renderers the tool switched off (old entrance)
+    public Transform spawn;                  // RestaurantSpawn, turned to face the bar
+    public Quaternion spawnRotation = Quaternion.identity;
 
     public void Record(Renderer r)
     {
@@ -35,5 +37,6 @@ public class DecorBackup : MonoBehaviour
             at += n;
         }
         foreach (var r in hidden) if (r != null) r.enabled = true;
+        if (spawn != null) spawn.rotation = spawnRotation;
     }
 }

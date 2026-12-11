@@ -72,6 +72,7 @@ public static class Team12DecorBuilder
         if (backup != null)
         {
             foreach (var r in backup.renderers) if (r != null) Undo.RecordObject(r, "Restore materials");
+            if (backup.spawn != null) Undo.RecordObject(backup.spawn, "Restore spawn");
             backup.RestoreAll();
             if (backup.playerCamera != null) { Undo.RecordObject(backup.playerCamera, "Restore camera"); backup.playerCamera.renderingPath = (RenderingPath)backup.cameraPath; }
             if (backup.addedFog != null) Undo.DestroyObjectImmediate(backup.addedFog);
@@ -420,6 +421,21 @@ public static class Team12DecorBuilder
         // ---------- bar counter at the counter area: black marble, back bar with shelves, coffee machine, stools ----------
         bool barBuilt = BuildBar(root.transform, faces, zones, floorY, wallTop, k, manifest, used, black, brass, log);
         CatLounge(root.transform, zones, floorY, k, black, log);
+        // Enter the restaurant facing the bar.
+        var barT = root.transform.Find("Bar");
+        var spawnT = GameObject.Find("RestaurantSpawn");
+        if (barT != null && spawnT != null)
+        {
+            Vector3 look = barT.position - spawnT.transform.position; look.y = 0f;
+            if (look.sqrMagnitude > 0.01f)
+            {
+                backup.spawn = spawnT.transform;
+                backup.spawnRotation = spawnT.transform.rotation;
+                Undo.RecordObject(spawnT.transform, "Decor");
+                spawnT.transform.rotation = Quaternion.LookRotation(look.normalized);
+                log.Add("進入餐廳時面向吧台");
+            }
+        }
 
         // ---------- industrial kitchen, packed full ----------
         BuildKitchen(root.transform, faces, zones, floorY, wallTop, k, manifest, black, log);
