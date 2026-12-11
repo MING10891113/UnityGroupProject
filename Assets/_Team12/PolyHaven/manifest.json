@@ -46,6 +46,66 @@
           "ms": "potted_plant_02_leaves_ms.png"
         }
       ]
+    },
+    "steel_frame_shelves_01": {
+      "fbx": "steel_frame_shelves_01.fbx",
+      "materials": [
+        {
+          "name": "steel_frame_shelves_01",
+          "match": "",
+          "cutout": false,
+          "albedo": "steel_frame_shelves_01_albedo.jpg",
+          "normal": "steel_frame_shelves_01_normal.jpg",
+          "ms": "steel_frame_shelves_01_ms.png"
+        }
+      ]
+    },
+    "steel_frame_shelves_02": {
+      "fbx": "steel_frame_shelves_02.fbx",
+      "materials": [
+        {
+          "name": "steel_frame_shelves_02",
+          "match": "",
+          "cutout": false,
+          "albedo": "steel_frame_shelves_02_albedo.jpg",
+          "normal": "steel_frame_shelves_02_normal.jpg",
+          "ms": "steel_frame_shelves_02_ms.png"
+        }
+      ]
+    },
+    "bar_chair_round_01": {
+      "fbx": "bar_chair_round_01.fbx",
+      "materials": [
+        {
+          "name": "bar_chair_round_01",
+          "match": "",
+          "cutout": false,
+          "albedo": "bar_chair_round_01_albedo.jpg",
+          "normal": "bar_chair_round_01_normal.jpg",
+          "ms": "bar_chair_round_01_ms.png"
+        }
+      ]
+    },
+    "book_encyclopedia_set_01": {
+      "fbx": "book_encyclopedia_set_01.fbx",
+      "materials": [
+        {
+          "name": "book_encyclopedia_set_01_cover",
+          "match": "cover",
+          "cutout": false,
+          "albedo": "book_encyclopedia_set_01_cover_albedo.jpg",
+          "normal": "book_encyclopedia_set_01_cover_normal.jpg",
+          "ms": "book_encyclopedia_set_01_cover_ms.png"
+        },
+        {
+          "name": "book_encyclopedia_set_01_paper",
+          "match": "paper",
+          "cutout": false,
+          "albedo": "book_encyclopedia_set_01_paper_albedo.jpg",
+          "normal": "book_encyclopedia_set_01_paper_normal.jpg",
+          "ms": "book_encyclopedia_set_01_paper_ms.png"
+        }
+      ]
     }
   },
   "textures": {
