@@ -1,5 +1,42 @@
 [
   {
+    "id": "49088380149",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "bab7f950e9f241f1c011e6990430c5445c449daf",
+    "after": "1eedbbe0e9467335ddd604d4807c7300f183f835",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-13 16:40:53 +08:00",
+    "recorded_at_taipei": "2026-12-13 16:41:12 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/49088380149",
+    "commits": [
+      {
+        "sha": "c992669d8a0760d6b541d9526504ef3b722d1ca7",
+        "message": "docs: 新增完整流程測試清單 TEST_CHECKLIST.md",
+        "author_login": "claude"
+      },
+      {
+        "sha": "293e12e34e386318fc1401d7184ce005463d306c",
+        "message": "docs: record team upload 48926243551",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "f37da7f01e38b0c869663afc940fa01d748481dc",
+        "message": "Merge main into docs/test-checklist（衝突只在自動上傳紀錄，採用 main 的版本）",
+        "author_login": "claude"
+      },
+      {
+        "sha": "1eedbbe0e9467335ddd604d4807c7300f183f835",
+        "message": "Merge pull request #8 from MING10891113/docs/test-checklist",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/49088380149.md"
+  },
+  {
     "id": "49088187753",
     "branch": "main",
     "actor": "ccalice07",
