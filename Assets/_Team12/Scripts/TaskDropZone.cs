@@ -24,6 +24,8 @@ public class TaskDropZone : MonoBehaviour
     public bool Done { get; private set; }
 
     static readonly List<TaskDropZone> all = new List<TaskDropZone>();
+    /// <summary>Every task zone in the scene (used by the ground guide line).</summary>
+    public static IReadOnlyList<TaskDropZone> All => all;
 
     Transform frame;
     Material frameMat;

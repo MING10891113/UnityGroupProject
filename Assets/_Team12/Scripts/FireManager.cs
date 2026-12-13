@@ -70,7 +70,28 @@ public class FireManager : MonoBehaviour
     }
 
     /// <summary>FireNode asks this before igniting its neighbours.</summary>
-    public bool CanSpread() => allowSpread && BurningCount < maxBurning;
+    public bool CanSpread() => allowSpread && BurningCount < maxBurning + (GasBoost ? gasExtraBurning : 0);
+
+    [Header("Difficulty (set by GameManager)")]
+    [Tooltip("Multiplies every node's spreadDelay (difficulty: >1 slower, <1 faster).")]
+    public float spreadDelayScale = 1f;
+    [Tooltip("While the gas is left open (hard mode): spread delay multiplier, flame size / danger radius multiplier, extra burning points.")]
+    public float gasSpreadScale = 0.5f;
+    public float gasFlameScale = 1.4f;
+    public int gasExtraBurning = 2;
+
+    /// <summary>Hard mode with the gas still open: the fire grows.</summary>
+    public bool GasBoost { get; private set; }
+    public float SpreadDelayScale => spreadDelayScale * (GasBoost ? gasSpreadScale : 1f);
+    public float DangerScale => GasBoost ? gasFlameScale : 1f;
+
+    /// <summary>Turn the "gas is feeding the fire" boost on or off (bigger flames, faster spread).</summary>
+    public void SetGasBoost(bool on)
+    {
+        if (GasBoost == on) return;
+        GasBoost = on;
+        foreach (var n in allNodes) if (n != null) n.SetFlameScale(DangerScale);
+    }
 
     void HandleIgnited(FireNode node)
     {

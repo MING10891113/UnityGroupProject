@@ -42,6 +42,7 @@ public class MiniMap : MonoBehaviour
     RectTransform panel, mapRect, arrow;
     readonly List<(RectTransform rt, Transform target)> movers = new List<(RectTransform, Transform)>();
     readonly List<(GameObject dot, FireNode node)> fireDots = new List<(GameObject, FireNode)>();
+    readonly List<(GameObject dot, CatAI cat)> catDots = new List<(GameObject, CatAI)>();
     Text hint;
     bool large;
     bool wasInBriefing = true;
@@ -124,6 +125,23 @@ public class MiniMap : MonoBehaviour
             fireDots.Add((dot.gameObject, node));
         }
 
+        // Cats (easy mode only, while they are still hiding)
+        foreach (var cat in FindObjectsByType<CatAI>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            var t = NewText("Cat", mapRect, "貓", 22, TextAnchor.MiddleCenter);
+            t.fontStyle = FontStyle.Bold;
+            t.color = new Color(1f, 0.6f, 0.15f);
+            t.rectTransform.sizeDelta = new Vector2(40f, 40f);
+            var ring = NewRect("Ring", t.rectTransform);
+            ring.sizeDelta = new Vector2(34f, 34f);
+            var ri = ring.gameObject.AddComponent<Image>();
+            ri.color = new Color(1f, 0.55f, 0.1f, 0.35f);
+            ring.SetAsFirstSibling();
+            t.gameObject.SetActive(false);
+            movers.Add((t.rectTransform, cat.transform));
+            catDots.Add((t.gameObject, cat));
+        }
+
         // You are here
         arrow = NewRect("Player", mapRect);
         arrow.sizeDelta = new Vector2(40f, 40f);
@@ -161,7 +179,8 @@ public class MiniMap : MonoBehaviour
         var gm = GameManager.Instance;
         bool inBriefing = gm != null && gm.InBriefing;
         if (inBriefing && large) { large = false; Layout(); }
-        if (wasInBriefing && !inBriefing && openOnEnter) { large = true; Layout(); } // just entered the restaurant
+        bool openNow = gm != null ? gm.Settings.mapOpenOnEnter : openOnEnter;   // difficulty decides
+        if (wasInBriefing && !inBriefing && openNow) { large = true; Layout(); } // just entered the restaurant
         wasInBriefing = inBriefing;
         if (Input.GetKeyDown(toggleKey))
         {
@@ -171,6 +190,13 @@ public class MiniMap : MonoBehaviour
 
         foreach (var m in movers)
             if (m.target != null) m.rt.anchoredPosition = ToMap(m.target.position);
+        bool showCats = gm != null && gm.Settings.mapShowsCats && gm.FireStarted;
+        foreach (var c in catDots)
+        {
+            bool on = showCats && c.cat != null && c.cat.isActiveAndEnabled && c.cat.State == CatAI.CatState.Hidden;
+            if (c.dot.activeSelf != on) c.dot.SetActive(on);
+            if (on) c.dot.transform.localScale = Vector3.one * (1f + 0.15f * Mathf.Sin(Time.time * 5f));
+        }
         foreach (var f in fireDots)
         {
             bool on = f.node != null && f.node.CurrentState == FireNode.State.Burning;

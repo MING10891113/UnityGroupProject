@@ -31,6 +31,29 @@ public class FireNode : MonoBehaviour
 
     public State CurrentState { get; private set; } = State.Unlit;
 
+    /// <summary>Danger radius right now (bigger while the gas feeds the fire in hard mode).</summary>
+    public float DangerRadius => dangerRadius * (FireManager.Instance != null ? FireManager.Instance.DangerScale : 1f);
+
+    ParticleSystem[] particles;
+    float[] baseSizes;
+
+    /// <summary>Make the flames bigger / back to normal (particle start size).</summary>
+    public void SetFlameScale(float scale)
+    {
+        if (visualEffect == null) return;
+        if (particles == null)
+        {
+            particles = visualEffect.GetComponentsInChildren<ParticleSystem>(true);
+            baseSizes = new float[particles.Length];
+            for (int i = 0; i < particles.Length; i++) baseSizes[i] = particles[i].main.startSizeMultiplier;
+        }
+        for (int i = 0; i < particles.Length; i++)
+        {
+            var m = particles[i].main;
+            m.startSizeMultiplier = baseSizes[i] * scale;
+        }
+    }
+
     public System.Action<FireNode> OnIgnited;
     public System.Action<FireNode> OnExtinguished;
 
@@ -53,7 +76,13 @@ public class FireNode : MonoBehaviour
 
     IEnumerator SpreadRoutine()
     {
-        yield return new WaitForSeconds(spreadDelay);
+        float waited = 0f;
+        while (waited < spreadDelay)   // the delay can change while waiting (gas closed / left open)
+        {
+            var m = FireManager.Instance;
+            waited += Time.deltaTime / Mathf.Max(0.05f, m != null ? m.SpreadDelayScale : 1f);
+            yield return null;
+        }
 
         // Keep trying while burning: FireManager may hold spreading back
         // (spreading turned off, or too many nodes burning at once).

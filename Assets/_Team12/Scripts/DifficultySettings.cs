@@ -1,0 +1,63 @@
+using UnityEngine;
+
+public enum Difficulty { Easy, Hard }
+
+/// <summary>
+/// Everything that changes between 簡單 and 困難. The GameManager holds one of these for each mode
+/// (edit the numbers there in the Inspector) and applies the chosen one when the player presses
+/// a difficulty button in the briefing room.
+/// </summary>
+[System.Serializable]
+public class DifficultySettings
+{
+    [Header("引導與資訊")]
+    [Tooltip("地上顯示發光路線，指向下一個目標")]
+    public bool guideLine = true;
+    [Tooltip("找貓時，路線也會指向貓咪")]
+    public bool guideToCats = true;
+    [Tooltip("一進餐廳地圖就開著")]
+    public bool mapOpenOnEnter = true;
+    [Tooltip("地圖上標出貓咪的位置")]
+    public bool mapShowsCats = true;
+    [Tooltip("左上角顯示完整的任務與檢查清單；關掉時失火後只顯示「失火了！」")]
+    public bool fullChecklist = true;
+
+    [Header("時間與貓咪")]
+    [Tooltip("起火後的限時（秒）")]
+    public float timeLimit = 300f;
+    [Tooltip("需要救出幾隻貓（多的貓不會出現）")]
+    [Min(1)] public int catsToRescue = 1;
+
+    [Header("火勢與濃煙")]
+    [Tooltip("最多同時燃燒幾個點")]
+    [Min(1)] public int maxBurning = 3;
+    [Tooltip("火勢蔓延的等待時間倍率：大於 1 = 比較慢")]
+    public float spreadDelayScale = 1.6f;
+    [Tooltip("濃煙降到最低所需時間的倍率：大於 1 = 降得比較慢")]
+    public float smokeSinkScale = 1.5f;
+    [Tooltip("濃煙條累積速度的倍率：小於 1 = 累積比較慢")]
+    public float smokeFillScale = 0.6f;
+    [Tooltip("沒關瓦斯會讓火勢變大（蔓延更快、火焰與危險範圍變大、可以燒更多點）")]
+    public bool gasMatters = false;
+
+    [Header("貓咪行為")]
+    [Tooltip("貓咪叫的間隔（秒，最短 / 最長）")]
+    public Vector2 meowInterval = new Vector2(1.5f, 3f);
+    [Tooltip("躲好後就待著不動（不會在附近亂跑）")]
+    public bool catsStayStill = true;
+    [Tooltip("玩家靠太近或火燒過來時，貓咪會跑到別的藏身處")]
+    public bool catsRelocate = false;
+
+    public static DifficultySettings DefaultEasy() => new DifficultySettings();
+
+    public static DifficultySettings DefaultHard() => new DifficultySettings
+    {
+        guideLine = false, guideToCats = false,
+        mapOpenOnEnter = false, mapShowsCats = false,
+        fullChecklist = false,
+        timeLimit = 150f, catsToRescue = 2,
+        maxBurning = 5, spreadDelayScale = 0.6f, smokeSinkScale = 0.35f, smokeFillScale = 1.5f,
+        gasMatters = true,
+        meowInterval = new Vector2(6f, 12f), catsStayStill = false, catsRelocate = true,
+    };
+}
