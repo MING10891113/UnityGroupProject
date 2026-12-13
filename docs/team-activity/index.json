@@ -1,5 +1,27 @@
 [
   {
+    "id": "49084217504",
+    "branch": "feature/kitchen-bin-plate-frame",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "525ab21b4e6f33caf729beee4c468f06dd629a79",
+    "after": "8d1c1cde7ad089d039e033c93a87605e526b42d9",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-13 15:54:21 +08:00",
+    "recorded_at_taipei": "2026-12-13 15:54:46 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/49084217504",
+    "commits": [
+      {
+        "sha": "8d1c1cde7ad089d039e033c93a87605e526b42d9",
+        "message": "簡單／困難模式、地面發光路線引導、貓咪驚慌叫聲改為凶猛嘶吼",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/49084217504.md"
+  },
+  {
     "id": "49082419980",
     "branch": "feature/kitchen-bin-plate-frame",
     "actor": "ccalice07",
