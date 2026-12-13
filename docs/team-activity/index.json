@@ -1,5 +1,27 @@
 [
   {
+    "id": "49078316201",
+    "branch": "feature/kitchen-bin-plate-frame",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "47d7539c288e2c3906ed276bd8e16cbf529d9243",
+    "after": "b235b63a6ce3e96e470ed0e4aac6366776b6bda2",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-13 14:46:08 +08:00",
+    "recorded_at_taipei": "2026-12-13 14:46:26 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/49078316201",
+    "commits": [
+      {
+        "sha": "b235b63a6ce3e96e470ed0e4aac6366776b6bda2",
+        "message": "貓咪：避免卡進桌子與門口、抱起時顯示雙手抱貓、起火後大叫亂跑",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/49078316201.md"
+  },
+  {
     "id": "49076412440",
     "branch": "feature/kitchen-bin-plate-frame",
     "actor": "ccalice07",
