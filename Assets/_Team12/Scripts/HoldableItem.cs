@@ -73,6 +73,34 @@ public class HoldableItem : MonoBehaviour, IInteractable
         }
     }
 
+    /// <summary>
+    /// Sets the item down upright with its bottom on <paramref name="surface"/> (e.g. a plate in a
+    /// table's place frame), at rest, so it doesn't land on the edge and slide off.
+    /// </summary>
+    public void PlaceAt(Vector3 surface, float yaw)
+    {
+        IsHeld = false;
+        transform.SetParent(null, true);
+        transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+        transform.position = surface;
+        if (col != null)
+        {
+            col.enabled = true;
+            Physics.SyncTransforms();
+            float bottom = col.bounds.min.y;
+            transform.position += Vector3.up * (surface.y - bottom + 0.002f);
+        }
+        if (rb != null)
+        {
+            rb.position = transform.position;
+            rb.rotation = transform.rotation;
+            rb.isKinematic = false;
+            rb.velocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            rb.interpolation = savedInterpolation;
+        }
+    }
+
     // Override whichever of these make sense for the item.
     public virtual void OnUseDown(InteractionController user) { }
     public virtual void OnUseHold(InteractionController user) { }

@@ -62,7 +62,9 @@ public class GameUI : MonoBehaviour
             {
                 if (interaction.CarriedCat != null) p = "抱著貓咪（走到大門 / Q 放下）";
                 else if (interaction.HeldItem != null)
-                    p = $"手持：{interaction.HeldItem.itemName}（左鍵使用 / Q 放下）";
+                    p = TaskDropZone.SnapZoneFor(interaction.HeldItem, interaction) != null
+                        ? $"按 Q 把{interaction.HeldItem.itemName}放進桌上的綠框"
+                        : $"手持：{interaction.HeldItem.itemName}（左鍵使用 / Q 放下）";
             }
             promptText.text = p ?? "";
         }
