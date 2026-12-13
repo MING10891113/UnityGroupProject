@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-13 15:54:21 +08:00 | ccalice07 | feature/kitchen-bin-plate-frame | 簡單／困難模式、地面發光路線引導、貓咪驚慌叫聲改為凶猛嘶吼 | [查看](pushes/49084217504.md) |
 | 2026-12-13 15:33:33 +08:00 | ccalice07 | feature/kitchen-bin-plate-frame | 疾走與體力、右上角剩餘貓咪數、背包防火裝、火災時 3 顆心 | [查看](pushes/49082419980.md) |
 | 2026-12-13 15:14:05 +08:00 | ccalice07 | feature/kitchen-bin-plate-frame | 出餐台工具：已在爐子旁時改顯示「不用再移動」，並提醒存場景與提交 | [查看](pushes/49080717635.md) |
 | 2026-12-13 15:12:23 +08:00 | ccalice07 | feature/kitchen-bin-plate-frame | 貓咪：起火後驚慌嘶吼、抱起後會看玩家/撇頭/委屈叫/掙扎（平衡條小遊戲） | [查看](pushes/49080578043.md) |
