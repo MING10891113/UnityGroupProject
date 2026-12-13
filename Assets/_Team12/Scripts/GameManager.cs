@@ -7,7 +7,10 @@ using UnityEngine.SceneManagement;
 ///   Briefing room (read the rules, press E at the start door) -> Shift (normal work: 2 tasks or 60 s) -> Fire (alarm, gas, extinguisher, evacuation,
 ///   find both cats) -> Won / Lost.
 /// Win: every cat has been carried to the exit, every customer has left, and the player
-/// is standing at the exit. Lose: the timer runs out, or heat / smoke exposure fills up.
+/// is standing at the exit. Lose: the timer runs out (cats still missing), or all lives are gone.
+/// Lives (fire phase only, 3 hearts): one is lost when you touch a fire (unless wearing the fire
+/// suit from the backpack), when the smoke bar reaches half, when an evacuating customer / coworker
+/// runs into you, or when a kitchen cockroach touches you. After a hit you are safe for a moment.
 /// </summary>
 public class GameManager : MonoBehaviour
 {
@@ -33,10 +36,25 @@ public class GameManager : MonoBehaviour
 
     [Header("Rules")]
     public float timeLimit = 300f;       // seconds after the fire starts
-    public float maxHeatExposure = 3f;   // seconds you can stand inside a fire's danger radius
-    public float smokeHeatRate = 0.35f;  // heat per second while your head is inside the smoke layer
+    public float maxHeatExposure = 3f;   // scale of the 濃煙 bar (full after maxHeatExposure / smokeHeatRate s in smoke)
+    public float smokeHeatRate = 0.35f;  // how fast the 濃煙 bar fills
     public int bigFireNodeCount = 3;     // from this many burning nodes on, tell the player to stop fighting the fire
     public bool lockCursor = true;
+
+    [Header("Difficulty (難易度：準備室的兩個按鈕選擇)")]
+    public DifficultySettings easy = DifficultySettings.DefaultEasy();
+    public DifficultySettings hard = DifficultySettings.DefaultHard();
+
+    [Header("Lives (火災時的愛心)")]
+    public int maxLives = 3;
+    [Tooltip("少一顆心後，幾秒內不會再受傷")]
+    public float hurtInvulnerableSeconds = 2f;
+    [Tooltip("濃煙條到這個比例就少一顆心（然後濃煙條歸零）")]
+    [Range(0.1f, 1f)] public float smokeLifeAt = 0.5f;
+    [Tooltip("逃跑中的客人 / 員工離玩家身體多近算撞到（公尺）")]
+    public float npcBumpDistance = 0.45f;
+    [Tooltip("蟑螂離玩家身體多近算碰到（公尺）")]
+    public float roachTouchDistance = 0.15f;
 
     [Header("Briefing room (開場準備室)")]
     [Tooltip("Start the game in the briefing room; the shift begins when the player uses the start door.")]
@@ -51,6 +69,15 @@ public class GameManager : MonoBehaviour
     [Header("Performance")]
     public int targetFrameRate = 60;     // caps FPS: less GPU load, heat and coil whine
 
+    // ---- difficulty ----
+    public Difficulty CurrentDifficulty { get; private set; } = Difficulty.Easy;
+    /// <summary>Has the player pressed a difficulty button yet?</summary>
+    public bool DifficultyChosen { get; private set; }
+    public DifficultySettings Settings => CurrentDifficulty == Difficulty.Hard ? hard : easy;
+    public string DifficultyName => CurrentDifficulty == Difficulty.Hard ? "困難" : "簡單";
+    /// <summary>Raised when the difficulty changes (rule texts refresh their numbers).</summary>
+    public static event System.Action DifficultyChanged;
+
     // ---- state read by the HUD ----
     public bool FireStarted => CurrentPhase == Phase.Fire;
     /// <summary>True while the player is still in the briefing room (nothing in the restaurant runs yet).</summary>
@@ -59,9 +86,26 @@ public class GameManager : MonoBehaviour
     public float FadeAlpha { get; private set; }
     bool transitioning;
     public float TimeRemaining => Mathf.Max(0f, timeLimit - timer);
-    public float HeatExposure01 => Mathf.Clamp01(heat / maxHeatExposure);
+    /// <summary>濃煙 bar: 0..1, fills while your head is in the smoke layer; at smokeLifeAt you lose a life.</summary>
+    public float Smoke01 => Mathf.Clamp01(smoke / Mathf.Max(0.01f, maxHeatExposure));
     public bool InSmoke { get; private set; }
     public bool InFireRadius { get; private set; }
+    /// <summary>In a fire, but the fire suit is keeping you safe.</summary>
+    public bool SuitProtecting { get; private set; }
+    public int Lives { get; private set; }
+    /// <summary>Time.time of the last lost life (HUD flash), negative if never.</summary>
+    public float LastHurtTime { get; private set; } = -100f;
+    public bool Invulnerable => Time.time < invulnerableUntil;
+    /// <summary>Cats the player has never picked up yet.</summary>
+    public int CatsNotFound
+    {
+        get
+        {
+            int n = 0;
+            if (cats != null) foreach (var c in cats) if (c != null && !c.Found) n++;
+            return n;
+        }
+    }
     public string Objective { get; private set; } = "";
     public string EndMessage { get; private set; } = "";
 
@@ -82,8 +126,16 @@ public class GameManager : MonoBehaviour
 
     float timer;
     float shiftTimer;
-    float heat;
+    float smoke;  // smoke exposure
+    float baseSmokeRate, baseSinkDuration;
+    CatAI[] allCats;
+    bool gasWarned;
+    float invulnerableUntil;
+    float playerRadius = 0.4f;
     FireNode[] nodes;
+    CatAI[] cats;
+    NPCEvacuate[] npcs = new NPCEvacuate[0];
+    PlayerMovement playerMove;
     InteractionController interaction;
     Transform eye;
     string notice;
@@ -102,7 +154,15 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         nodes = FindObjectsByType<FireNode>(FindObjectsSortMode.None);
-        TotalCats = FindObjectsByType<CatAI>(FindObjectsSortMode.None).Length;
+        allCats = FindObjectsByType<CatAI>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        System.Array.Sort(allCats, (a, b) => string.CompareOrdinal(a.name, b.name));
+        cats = allCats;
+        TotalCats = cats.Length;
+        Lives = maxLives;
+        baseSmokeRate = smokeHeatRate;
+        if (smokeLayer != null) baseSinkDuration = smokeLayer.sinkDuration;
+        ApplyDifficulty(); // easy until the player picks one in the briefing room
+        if (FindFirstObjectByType<GroundGuide>() == null) new GameObject("GroundGuide").AddComponent<GroundGuide>();
 
         if (player != null)
         {
@@ -111,6 +171,12 @@ public class GameManager : MonoBehaviour
             // interpolation the Rigidbody-driven player visibly stutters.
             if (player.TryGetComponent<Rigidbody>(out var rb))
                 rb.interpolation = RigidbodyInterpolation.Interpolate;
+
+            // Sprint / stamina and the backpack (fire suit) live on the player; added here so the scene needs no change.
+            playerMove = player.GetComponent<PlayerMovement>();
+            if (player.GetComponent<PlayerBackpack>() == null) player.gameObject.AddComponent<PlayerBackpack>();
+            if (player.GetComponent<PlayerStamina>() == null) player.gameObject.AddComponent<PlayerStamina>();
+            if (player.TryGetComponent<Collider>(out var pc)) playerRadius = Mathf.Clamp(pc.bounds.extents.x, 0.2f, 0.6f);
         }
         if (interaction != null && interaction.eye != null) eye = interaction.eye.transform;
         else if (player != null)
@@ -155,14 +221,16 @@ public class GameManager : MonoBehaviour
         }
 
         timer += Time.deltaTime;
-        if (timer >= timeLimit) { End(false, "時間到，火勢已無法控制"); return; }
-
-        UpdateHeat();
-        if (heat >= maxHeatExposure)
+        if (timer >= timeLimit)
         {
-            End(false, InSmoke && !InFireRadius ? "吸入過多濃煙，訓練失敗" : "被火焰灼傷，訓練失敗");
+            int missing = TotalCats - CatsRescued;
+            End(false, missing > 0 ? $"時間到，還有 {missing} 隻貓咪沒有救出" : "時間到，火勢已無法控制");
             return;
         }
+
+        UpdateHazards();
+        if (State != GameState.Playing) return;
+        UpdateGas();
 
         bool atExit = player != null && exitPoint != null &&
                       Vector3.Distance(Flat(player.position), Flat(exitPoint.position)) <= exitRadius;
@@ -188,24 +256,125 @@ public class GameManager : MonoBehaviour
         UpdateObjective();
     }
 
-    void UpdateHeat()
+    /// <summary>Hard mode: the gas left open feeds the fire (it spreads faster and the flames grow).</summary>
+    void UpdateGas()
+    {
+        bool boost = Settings.gasMatters && !GasClosed;
+        if (fireManager != null) fireManager.SetGasBoost(boost);
+        if (boost && !gasWarned && timer > 15f)
+        {
+            gasWarned = true;
+            ShowNotice("瓦斯沒關，火勢越來越大了！", 3.5f);
+        }
+    }
+
+    // ---------------- difficulty ----------------
+
+    /// <summary>Called by the difficulty buttons in the briefing room.</summary>
+    public void SetDifficulty(Difficulty d)
+    {
+        CurrentDifficulty = d;
+        DifficultyChosen = true;
+        ApplyDifficulty();
+        ShowNotice(d == Difficulty.Hard
+            ? "已選擇【困難】模式：沒有路線引導、地圖預設關閉，自己記得步驟！"
+            : "已選擇【簡單】模式：地上有路線引導，地圖會標出貓咪", 4f);
+        DifficultyChanged?.Invoke();
+        UpdateObjective();
+    }
+
+    void ApplyDifficulty()
+    {
+        var s = Settings;
+        timeLimit = s.timeLimit;
+        if (smokeLayer != null && baseSinkDuration > 0f) smokeLayer.sinkDuration = baseSinkDuration * s.smokeSinkScale;
+        if (fireManager != null)
+        {
+            fireManager.maxBurning = s.maxBurning;
+            fireManager.spreadDelayScale = s.spreadDelayScale;
+        }
+
+        // Only as many cats as this mode needs take part; the others stay out of the restaurant.
+        var active = new System.Collections.Generic.List<CatAI>();
+        for (int i = 0; i < allCats.Length; i++)
+        {
+            var cat = allCats[i];
+            if (cat == null) continue;
+            bool use = i < Mathf.Max(1, s.catsToRescue);
+            if (cat.gameObject.activeSelf != use && cat.State == CatAI.CatState.Idle) cat.gameObject.SetActive(use);
+            if (!use) continue;
+            active.Add(cat);
+            cat.minMeowInterval = s.meowInterval.x;
+            cat.maxMeowInterval = Mathf.Max(s.meowInterval.x, s.meowInterval.y);
+            cat.stayStill = s.catsStayStill;
+            cat.relocate = s.catsRelocate;
+        }
+        cats = active.ToArray();
+        TotalCats = cats.Length;
+    }
+
+    void UpdateHazards()
     {
         InFireRadius = false;
+        FireNode touching = null;
         if (player != null)
         {
             foreach (var n in nodes)
             {
                 if (n.CurrentState == FireNode.State.Burning &&
-                    Vector3.Distance(Flat(player.position), Flat(n.transform.position)) < n.dangerRadius)
-                { InFireRadius = true; break; }
+                    Vector3.Distance(Flat(player.position), Flat(n.transform.position)) < n.DangerRadius)
+                { InFireRadius = true; touching = n; break; }
             }
         }
         InSmoke = smokeLayer != null && eye != null && smokeLayer.IsInSmoke(eye.position.y);
+        float rate = baseSmokeRate * Settings.smokeFillScale;
+        smoke = InSmoke ? smoke + rate * Time.deltaTime : Mathf.Max(0f, smoke - rate * 0.5f * Time.deltaTime);
 
-        float rate = 0f;
-        if (InFireRadius) rate += 1f;
-        if (InSmoke) rate += smokeHeatRate;
-        heat = rate > 0f ? heat + rate * Time.deltaTime : Mathf.Max(0f, heat - Time.deltaTime * 0.5f);
+        // 1) Fire: the fire suit protects you completely.
+        SuitProtecting = InFireRadius && PlayerBackpack.SuitOn;
+        if (InFireRadius && !SuitProtecting) Hurt("被火燒到", touching.transform.position);
+
+        // 2) Smoke: half a bar costs a life, then the bar starts over.
+        if (Smoke01 >= smokeLifeAt && Hurt("吸入太多濃煙", null)) smoke = 0f;
+        if (player == null) return;
+
+        // 3) Customers / coworkers running for the exit.
+        Vector3 me = Flat(player.position);
+        foreach (var npc in npcs)
+        {
+            if (npc == null || !npc.isActiveAndEnabled || npc.State != NPCEvacuate.NPCState.Evacuating || npc.MoveAmount < 0.5f) continue;
+            if (Mathf.Abs(npc.transform.position.y - player.position.y) > 2f) continue;
+            Vector3 d = me - Flat(npc.transform.position);
+            if (d.magnitude > playerRadius + npcBumpDistance) continue;
+            if (Vector3.Dot(npc.transform.forward, d.normalized) < 0.2f) continue; // only when it runs into you
+            Hurt(npc.isStaff ? "被逃跑的員工撞到" : "被逃跑的客人撞到", npc.transform.position);
+            break;
+        }
+
+        // 4) Kitchen cockroaches.
+        float feetY = player.TryGetComponent<Collider>(out var pc) ? pc.bounds.min.y : player.position.y;
+        foreach (var roach in Cockroach.All)
+        {
+            if (roach == null) continue;
+            Vector3 rp = roach.transform.position;
+            if (Mathf.Abs(rp.y - feetY) > 0.5f) continue;
+            if ((me - Flat(rp)).magnitude > playerRadius + roachTouchDistance) continue;
+            Hurt("被蟑螂爬到", rp);
+            break;
+        }
+    }
+
+    /// <summary>Lose one life (fire phase only, not right after another hit). Returns true if a life was lost.</summary>
+    public bool Hurt(string reason, Vector3? from)
+    {
+        if (State != GameState.Playing || !FireStarted || Invulnerable) return false;
+        Lives--;
+        LastHurtTime = Time.time;
+        invulnerableUntil = Time.time + hurtInvulnerableSeconds;
+        if (from.HasValue && playerMove != null) playerMove.Knockback(player.position - from.Value, 8f);
+        if (Lives <= 0) End(false, $"{reason}，{maxLives} 顆心都用完了，訓練失敗");
+        else ShowNotice($"{reason}！少一顆心（剩 {Lives} 顆）", 2.5f);
+        return true;
     }
 
     static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0f, v.z);
@@ -222,7 +391,8 @@ public class GameManager : MonoBehaviour
         CurrentPhase = Phase.Fire;
 
         foreach (var cat in FindObjectsByType<CatAI>(FindObjectsSortMode.None)) cat.OnFireStarted();
-        var npcs = FindObjectsByType<NPCEvacuate>(FindObjectsSortMode.None);
+        npcs = FindObjectsByType<NPCEvacuate>(FindObjectsSortMode.None);
+        Lives = maxLives;
         CustomersRemaining = 0; StaffRemaining = 0;
         foreach (var npc in npcs)
         {
@@ -230,7 +400,7 @@ public class GameManager : MonoBehaviour
             npc.OnFireStarted();
         }
         if (smokeLayer != null) smokeLayer.Begin();
-        ShowNotice("失火了！");
+        ShowNotice($"失火了！你有 {maxLives} 顆心：小心火焰、濃煙、逃跑的人和蟑螂", 4f);
         UpdateObjective();
     }
 
@@ -240,6 +410,11 @@ public class GameManager : MonoBehaviour
     public void BeginTraining()
     {
         if (!InBriefing || transitioning) return;
+        if (!DifficultyChosen && FindFirstObjectByType<DifficultyButton>() != null)
+        {
+            ShowNotice("先選擇難度：按門兩旁的【簡單】或【困難】按鈕", 3f);
+            return;
+        }
         StartCoroutine(EnterRestaurant());
     }
 
@@ -250,7 +425,7 @@ public class GameManager : MonoBehaviour
         FadeAlpha = 1f;
         TeleportPlayer(restaurantSpawn);
         InBriefing = false;
-        ShowNotice($"開始營業！先完成 {shiftTasksRequired} 項營業工作", 4f);
+        ShowNotice($"【{DifficultyName}模式】開始營業！先完成 {shiftTasksRequired} 項營業工作", 4f);
         UpdateObjective();
         yield return new WaitForSeconds(0.15f);
         for (float t = 1f; t > 0f; t -= Time.deltaTime / 0.6f) { FadeAlpha = t; yield return null; }
@@ -297,7 +472,7 @@ public class GameManager : MonoBehaviour
     {
         if (GasClosed) return;
         GasClosed = true;
-        ShowNotice("已關閉瓦斯總開關");
+        ShowNotice(Settings.gasMatters ? "已關閉瓦斯總開關，火勢不會再被瓦斯助長" : "已關閉瓦斯總開關");
     }
 
     public void OnPersonEscaped(bool isStaff = false)
@@ -320,21 +495,24 @@ public class GameManager : MonoBehaviour
     {
         if (InBriefing)
         {
-            Objective = "準備室：看完牆上的說明，走到綠色的「開始訓練」門前按 E";
+            Objective = DifficultyChosen
+                ? $"準備室：已選【{DifficultyName}】模式，走到綠色的「開始訓練」門前按 E"
+                : "準備室：看完牆上的說明，先按門兩旁的按鈕選擇【簡單】或【困難】，再到綠色的門前按 E";
             return;
         }
         if (CurrentPhase == Phase.Shift)
         {
             Objective = useShiftPhase
-                ? "營業中：把廚房的餐點送到用餐區、把 VIP 區的空盤收回廚房（綠色標記）"
+                ? "營業中：把廚房的餐點送到用餐區、把 VIP 區的空盤收回廚房（到綠色標記處，準星對準桌上的綠框按 Q）"
                 : "營業中：熟悉餐廳環境";
             return;
         }
 
-        if (!AlarmRaised) Objective = "失火了！先到櫃檯按下火災警報（E）";
-        else if (CarryingCat) Objective = "抱著貓咪，從大門逃生";
-        else if (CatsRescued < TotalCats) Objective = "找到躲起來的貓咪，一次抱一隻到大門";
-        else if (PeopleRemaining > 0) Objective = "等客人和員工全部離開，再從大門逃生";
+        if (!Settings.fullChecklist) Objective = "失火了！";   // hard mode: remember the steps yourself
+        else if (!AlarmRaised) Objective = "失火了！先到櫃檯按下火災警報（E）";
+        else if (CarryingCat) Objective = "抱著貓咪，從大門逃生（掙扎時按住左/右鍵保持平衡）";
+        else if (CatsRescued < TotalCats) Objective = $"跟著叫聲找到躲起來的貓咪（還有 {CatsNotFound} 隻沒找到），一次抱一隻到大門";
+        else if (PeopleRemaining > 0) Objective = "等客人和員工全部離開，再從大門逃生（別擋在門口，會被撞到）";
         else Objective = "從大門逃生！";
     }
 

@@ -17,6 +17,10 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("上下看的最大角度")]
     public float maxPitch = 85f;
 
+    /// <summary>Set every frame by PlayerStamina (sprint ×1.7, exhausted ×0.5, putting on the fire suit…).</summary>
+    [HideInInspector] public float speedMultiplier = 1f;
+    Vector3 knock; // short shove when the player gets hurt (fire, someone running into you)
+
     Rigidbody body;
     Camera cam;
 
@@ -59,7 +63,9 @@ public class PlayerMovement : MonoBehaviour
     {
         isGrounded = CheckGround();
         body.MoveRotation(Quaternion.Euler(0f, yaw, 0f));
-        body.velocity = new Vector3(moveInput.x * moveSpeed, body.velocity.y, moveInput.z * moveSpeed);
+        float speed = moveSpeed * speedMultiplier;
+        body.velocity = new Vector3(moveInput.x * speed + knock.x, body.velocity.y, moveInput.z * speed + knock.z);
+        knock = Vector3.MoveTowards(knock, Vector3.zero, Time.fixedDeltaTime * 25f);
 
         if (jumpQueued)
         {
@@ -73,6 +79,14 @@ public class PlayerMovement : MonoBehaviour
         // 每一幀直接設定攝影機的最終角度，轉向就會很順
         if (cam != null)
             cam.transform.rotation = Quaternion.Euler(pitch, yaw, 0f);
+    }
+
+    /// <summary>Push the player away (horizontal), e.g. out of a fire after getting burnt.</summary>
+    public void Knockback(Vector3 direction, float speed)
+    {
+        direction.y = 0f;
+        if (direction.sqrMagnitude < 0.0001f) return;
+        knock = direction.normalized * speed;
     }
 
     /// <summary>
