@@ -333,7 +333,7 @@ public class GameManager : MonoBehaviour
         }
 
         if (!AlarmRaised) Objective = "失火了！先到櫃檯按下火災警報（E）";
-        else if (CarryingCat) Objective = "抱著貓咪，從大門逃生";
+        else if (CarryingCat) Objective = "抱著貓咪，從大門逃生（掙扎時按住左/右鍵保持平衡）";
         else if (CatsRescued < TotalCats) Objective = "跟著叫聲找到躲起來的貓咪，一次抱一隻到大門";
         else if (PeopleRemaining > 0) Objective = "等客人和員工全部離開，再從大門逃生";
         else Objective = "從大門逃生！";
