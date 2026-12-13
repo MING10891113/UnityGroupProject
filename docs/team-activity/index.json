@@ -1,5 +1,157 @@
 [
   {
+    "id": "49088363741",
+    "branch": "docs/test-checklist",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "293e12e34e386318fc1401d7184ce005463d306c",
+    "after": "f37da7f01e38b0c869663afc940fa01d748481dc",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-13 16:40:43 +08:00",
+    "recorded_at_taipei": "2026-12-13 16:41:10 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/49088363741",
+    "commits": [
+      {
+        "sha": "1ab0654aaadf27bb5dad4a1a01408e015aea3c8b",
+        "message": "廚房垃圾桶移到角落、餐點放桌提示綠框與瓷器碰撞聲",
+        "author_login": "claude"
+      },
+      {
+        "sha": "92cb079b402da300c529754697f0717414a69282",
+        "message": "docs: record team upload 49071806732",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "1c7737dcd6a3987bfba859609de3d3598541c358",
+        "message": "修正垃圾桶穿模、綠框看不到、離桌太遠也能放進框",
+        "author_login": "claude"
+      },
+      {
+        "sha": "5f7cc8c6ecd04c642c5aa06ec3febe3747cf6d7c",
+        "message": "docs: record team upload 49074040818",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "2e58d60c65d37ba1218a6096f0d1ecfb0e21d326",
+        "message": "修正餐點越拿越大、新增把出餐台移到爐子旁的工具",
+        "author_login": "claude"
+      },
+      {
+        "sha": "4df290a41b7d0cc7f8f454c66246e71b9f5bbb46",
+        "message": "docs: record team upload 49075472866",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "17425a5a19dd2dee358af9ad42651892d252a56e",
+        "message": "灼傷、濃煙分成兩條進度條；出餐台移動工具加強",
+        "author_login": "claude"
+      },
+      {
+        "sha": "47d7539c288e2c3906ed276bd8e16cbf529d9243",
+        "message": "docs: record team upload 49076412440",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "b235b63a6ce3e96e470ed0e4aac6366776b6bda2",
+        "message": "貓咪：避免卡進桌子與門口、抱起時顯示雙手抱貓、起火後大叫亂跑",
+        "author_login": "claude"
+      },
+      {
+        "sha": "213dded7688a27b1767115dcd8f0a2fa9fa4d6e7",
+        "message": "docs: record team upload 49078316201",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "bebadb0478bc0df27cbcbcc3fd3f2ac606621a99",
+        "message": "貓咪：起火後驚慌嘶吼、抱起後會看玩家/撇頭/委屈叫/掙扎（平衡條小遊戲）",
+        "author_login": "claude"
+      },
+      {
+        "sha": "d25ced7af80fce17922228f439d3b4a958ad3f25",
+        "message": "docs: record team upload 49080578043",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "78da0a09d6290165a61b45786ec5b49a311f6930",
+        "message": "出餐台工具：已在爐子旁時改顯示「不用再移動」，並提醒存場景與提交",
+        "author_login": "claude"
+      },
+      {
+        "sha": "0d39661309b197558435d1120348036520a53970",
+        "message": "docs: record team upload 49080717635",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "a2b1c62a2c8919e38886009a6eccdcb77eb47076",
+        "message": "疾走與體力、右上角剩餘貓咪數、背包防火裝、火災時 3 顆心",
+        "author_login": "claude"
+      },
+      {
+        "sha": "525ab21b4e6f33caf729beee4c468f06dd629a79",
+        "message": "docs: record team upload 49082419980",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "8d1c1cde7ad089d039e033c93a87605e526b42d9",
+        "message": "簡單／困難模式、地面發光路線引導、貓咪驚慌叫聲改為凶猛嘶吼",
+        "author_login": "claude"
+      },
+      {
+        "sha": "7c2c3c398e9a7dc0c464e8cfa53187658cf216ab",
+        "message": "docs: record team upload 49084217504",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "7a348135e6d612b8ec09ad3bc0d36b24fc9117e3",
+        "message": "新增牆壁與家具整理工具：補牆角縫隙、剪掉 VIP 門口多出的牆、把穿牆桌椅推出來",
+        "author_login": "claude"
+      },
+      {
+        "sha": "73cd5668d7e112a8001e40c4d5ef7f3eddbdb549",
+        "message": "docs: record team upload 49086423946",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "2d1d83751ed734b62559e7be0585d3daef83042f",
+        "message": "更新場景:牆壁縫隙、桌椅穿模、出餐檯、準備室難度按鈕",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "3d7cd7f553ffb4203a9e8354b9797295073753ed",
+        "message": "Merge branch 'feature/kitchen-bin-plate-frame' of https://github.com/MING10891113/UnityGroupProject into feature/kitchen-bin-plate-frame",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "3f982880c90f84866fc400f44b6cda374a77c078",
+        "message": "docs: record team upload 49086896446",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "de98dc6cb11e29b9d33ca678a7c295023c6546c3",
+        "message": "修正牆壁縫隙、VIP門口牆、桌椅穿模",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "c072de931d435de477d290391e465df03a45c1f0",
+        "message": "Merge PR #9: 疾走體力、三顆愛心、背包防火裝、難度模式、地面引導、牆壁修正",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "bab7f950e9f241f1c011e6990430c5445c449daf",
+        "message": "docs: record team upload 49088187753",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "f37da7f01e38b0c869663afc940fa01d748481dc",
+        "message": "Merge main into docs/test-checklist（衝突只在自動上傳紀錄，採用 main 的版本）",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/49088363741.md"
+  },
+  {
     "id": "49088187753",
     "branch": "main",
     "actor": "ccalice07",
