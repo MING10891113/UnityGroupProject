@@ -530,14 +530,16 @@ public static class Team12BriefingRoomBuilder
               "起火後限時 <b>{fire} 秒</b>，冷靜行動！");
 
         Board(root, "Board_Tips", new Vector3(sideX, boardY, D * 0.5f - boardOff), 0f, frontW, 2.1f * k, k,
-              Amber, "注意事項", 46,
-              "• 準心（畫面中央的 +）對準物品，\n   靠近一點才會出現按鍵提示\n" +
-              "• 濃煙會從天花板慢慢往下降，\n   <b>頭在煙裡「濃煙」條會上升 → 按住 C 蹲低</b>\n" +
-              "• 太靠近火焰「灼傷」條會上升，離開後會慢慢降回\n" +
-              "• 抱貓需要兩隻手，會先放下手上的東西\n" +
-              "• 貓咪掙扎時看畫面中間的平衡條，指標碰到兩端貓咪就會跑掉\n" +
+              Amber, "注意事項", 38,
+              "• 準心（畫面中央的 +）對準物品，靠近一點才會出現按鍵提示\n" +
+              "• 起火後有 <color=#FF7A5C><b>{lives} 顆心</b></color>，以下情況各少一顆：\n" +
+              "   碰到火、濃煙條到一半、被逃跑的客人或員工撞到、碰到廚房蟑螂\n" +
+              "• 濃煙會從天花板往下降，<b>頭在煙裡濃煙條會上升 → 按住 C 蹲低</b>\n" +
+              "• <b>B</b> 打開背包，按 <b>1</b> 穿上防火裝：被火燒到不扣心（濃煙還是會）\n" +
+              "• 按住 <b>Shift</b> 疾走，體力用完會比平常慢一半，要休息一下\n" +
+              "• 抱貓需要兩隻手；貓咪掙扎時看中間的平衡條，碰到兩端貓咪會跑掉\n" +
               "• 迷路時按 M 看地圖\n" +
-              "• <color=#FF7A5C>失敗：超過時限，或左下角灼傷／濃煙條其中一條滿了</color>");
+              "• <color=#FF7A5C>失敗：{fire} 秒內沒救出全部貓咪，或 {lives} 顆心用完</color>");
 
         Board(root, "Board_Flow", new Vector3(-W * 0.5f + boardOff, 2.0f * k, 0.4f * k), -90f, 6.2f * k, 3.1f * k, k,
               SkyBlue, "遊戲流程", 50,
@@ -546,11 +548,11 @@ public static class Team12BriefingRoomBuilder
               "   2. VIP 區的<b>空盤</b> → 收回廚房出餐台\n" +
               "   地上的<color=#6BE38C>綠色標記</color>是目的地，拿著盤子時桌上會出現<color=#6BE38C>綠框</color>，準星對準綠框按 Q 放進去才算完成（沒對準會掉到地上）。\n" +
               "   完成 {tasks} 項，或 {shift} 秒後就會起火。\n\n" +
-              "<color=#FF7A5C><b>第二階段　火災（限時 {fire} 秒）</b></color>\n" +
+              "<color=#FF7A5C><b>第二階段　火災（限時 {fire} 秒，{lives} 顆心）</b></color>\n" +
               "   1. 到<b>櫃檯</b>按下<b>火災警報</b>　<color=#FFD36B>← 一定要先做！按了客人才會開始逃生</color>\n" +
               "   2. 到<b>廚房</b>關閉<b>瓦斯總開關</b>\n" +
               "   3. 火還小時可以拿<b>滅火器</b>撲滅；燃燒點 {bigfire} 個以上就放棄，立即疏散\n" +
-              "   4. 找到<b>兩隻躲起來的貓咪</b>（受驚的貓會大叫、亂跑，<b>跟著叫聲找</b>），一次抱一隻，走到<b>大門</b>就算救出\n      抱著時貓咪會掙扎，按住滑鼠<b>左/右鍵</b>保持平衡，失衡貓咪會掙脫\n\n" +
+              "   4. 找到<b>兩隻躲起來的貓咪</b>（受驚的貓會大叫、亂跑，<b>跟著叫聲找</b>），右上角會顯示還沒找到幾隻，一次抱一隻，走到<b>大門</b>就算救出\n      抱著時貓咪會掙扎，按住滑鼠<b>左/右鍵</b>保持平衡，失衡貓咪會掙脫\n\n" +
               "<color=#6BE38C><b>過關條件</b></color>　貓咪全部救出 ＋ 客人全部離開 ＋ 你站在大門\n" +
               "畫面左上角會有檢查清單，隨時告訴你還差哪一步。");
 
@@ -628,7 +630,9 @@ public static class Team12BriefingRoomBuilder
             { "Q", "放下手上的東西 / 把貓咪放下" },
             { "滑鼠左鍵", "按住：使用物品（噴滅火器）" },
             { "左 / 右鍵", "抱貓時貓咪掙扎：按住左鍵或右鍵把平衡條拉回中間" },
+            { "Shift", "按住：疾走（消耗體力，用完會變慢）" },
             { "C", "按住：蹲下，躲在濃煙下方（移動變慢）" },
+            { "B → 1", "打開背包 → 穿上 / 脫下防火裝" },
             { "M", "開關地圖（進入餐廳後）" },
             { "H", "遊戲中隨時再看一次操作說明" },
             { "Esc", "放開滑鼠游標" },
@@ -800,6 +804,7 @@ public static class Team12BriefingRoomBuilder
         var left = ScreenText(panel, "Controls", font,
             "<color=#6BE38C><b>按鍵</b></color>\n" +
             "<b>W A S D</b>　移動\n" +
+            "<b>Shift（按住）</b>　疾走（耗體力）\n" +
             "<b>滑鼠</b>　轉動視角\n" +
             "<b>Space</b>　跳躍\n" +
             "<b>E</b>　撿起 / 互動\n" +
@@ -807,6 +812,7 @@ public static class Team12BriefingRoomBuilder
             "<b>左鍵（按住）</b>　噴滅火器\n" +
             "<b>左/右鍵（按住）</b>　抱貓時保持平衡\n" +
             "<b>C（按住）</b>　蹲下躲濃煙\n" +
+            "<b>B → 1</b>　背包：穿脫防火裝\n" +
             "<b>M</b>　地圖\n" +
             "<b>Esc</b>　放開滑鼠", 30, TextAnchor.UpperLeft, Color.white);
         left.anchorMin = new Vector2(0f, 0f); left.anchorMax = new Vector2(0.4f, 1f);
@@ -815,13 +821,13 @@ public static class Team12BriefingRoomBuilder
         var right = ScreenText(panel, "Flow", font,
             "<color=#7FB8FF><b>營業（{shift} 秒）</b></color>\n" +
             "餐點送到用餐區、空盤收回廚房（綠色標記；準星對準桌上綠框按 Q）\n\n" +
-            "<color=#FF7A5C><b>火災（限時 {fire} 秒）</b></color>\n" +
+            "<color=#FF7A5C><b>火災（限時 {fire} 秒，{lives} 顆心）</b></color>\n" +
             "1. 櫃檯按火災警報（客人才會逃生）\n" +
             "2. 廚房關瓦斯總開關\n" +
             "3. 火小可滅火，燃燒點 {bigfire} 個以上就放棄\n" +
             "4. 跟著叫聲找貓，一次抱一隻到大門\n   （貓咪掙扎時按住左/右鍵保持平衡）\n\n" +
             "<color=#6BE38C><b>過關</b></color>　貓咪全救出 ＋ 客人全離開 ＋ 你在大門\n" +
-            "<color=#FFD36B><b>小心</b></color>　靠近火焰＝灼傷條、頭在濃煙裡＝濃煙條，任一條滿就失敗", 30, TextAnchor.UpperLeft, Color.white);
+            "<color=#FFD36B><b>少一顆心</b></color>　碰到火（穿防火裝就不會）、濃煙條到一半、被逃跑的人撞到、碰到蟑螂；心用完或時間到還沒救出全部貓咪就失敗", 30, TextAnchor.UpperLeft, Color.white);
         right.anchorMin = new Vector2(0.4f, 0f); right.anchorMax = new Vector2(1f, 1f);
         right.offsetMin = new Vector2(20f, 40f); right.offsetMax = new Vector2(-50f, -120f);
         panel.gameObject.SetActive(false);

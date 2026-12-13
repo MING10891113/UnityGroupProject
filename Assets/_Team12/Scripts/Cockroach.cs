@@ -3,12 +3,23 @@ using UnityEngine;
 /// <summary>
 /// A cockroach in the kitchen: scuttles around its corner in short dashes, stops, turns, and
 /// runs away from the player when they come close. Decoration only (no collider).
+/// After the fire starts they panic: they scatter much further across the kitchen floor, faster, and
+/// no longer keep away from the player. Touching one costs the player a life (checked by GameManager).
 /// </summary>
 public class Cockroach : MonoBehaviour
 {
     public float roamRadius = 0.8f;
     public float speed = 0.6f;
     public float fleeDistance = 1.5f;
+    [Tooltip("起火後亂竄的範圍倍率（相對於 roamRadius）")]
+    public float panicRoamScale = 4f;
+    [Tooltip("起火後的速度倍率")]
+    public float panicSpeedScale = 2.5f;
+
+    public static readonly System.Collections.Generic.List<Cockroach> All = new System.Collections.Generic.List<Cockroach>();
+    void OnEnable() => All.Add(this);
+    void OnDisable() => All.Remove(this);
+    bool Panicking => GameManager.Instance != null && GameManager.Instance.FireStarted;
 
     Vector3 home, target;
     float wait;
@@ -25,14 +36,15 @@ public class Cockroach : MonoBehaviour
 
     void PickTarget()
     {
-        var r = Random.insideUnitCircle * roamRadius;
+        var r = Random.insideUnitCircle * roamRadius * (Panicking ? panicRoamScale : 1f);
         target = home + new Vector3(r.x, 0f, r.y);
     }
 
     void Update()
     {
         float s = speed;
-        if (player != null)
+        if (Panicking) s *= panicSpeedScale;
+        else if (player != null)
         {
             Vector3 away = transform.position - player.position; away.y = 0f;
             if (away.magnitude < fleeDistance)

@@ -60,6 +60,9 @@ public class CatAI : MonoBehaviour, IInteractable
     public float carryTilt = 55f;
     public Color armColor = new Color(0.93f, 0.76f, 0.63f);
     public Color sleeveColor = new Color(0.2f, 0.25f, 0.32f);
+    [Tooltip("穿著防火裝時袖子的顏色")]
+    public Color suitSleeveColor = new Color(0.78f, 0.74f, 0.62f);
+    Material clothMat;
 
     public CatState State { get; private set; } = CatState.Idle;
 
@@ -187,6 +190,7 @@ public class CatAI : MonoBehaviour, IInteractable
     {
         if (arms == null) BuildArms();
         if (!arms.activeSelf) arms.SetActive(true);
+        if (clothMat != null) clothMat.color = PlayerBackpack.SuitOn ? suitSleeveColor : sleeveColor;
         float L = bodyLen;
         for (int side = 0; side < 2; side++)
         {
@@ -215,7 +219,7 @@ public class CatAI : MonoBehaviour, IInteractable
         arms = new GameObject(name + "_CarryArms");
         var shader = Shader.Find("Standard");
         var skin = new Material(shader) { color = armColor };
-        var cloth = new Material(shader) { color = sleeveColor };
+        var cloth = clothMat = new Material(shader) { color = sleeveColor };
         armParts = new Transform[6];
         for (int i = 0; i < 6; i++)
         {
@@ -473,6 +477,9 @@ public class CatAI : MonoBehaviour, IInteractable
 
     public string InteractionPrompt => "按 E 抱起貓咪";
 
+    /// <summary>Has the player picked this cat up at least once (used for the "cats not found yet" counter)?</summary>
+    public bool Found { get; private set; }
+
     public bool CanInteract(InteractionController interactor) =>
         State == CatState.Hidden && interactor.CarriedCat == null;
 
@@ -480,6 +487,7 @@ public class CatAI : MonoBehaviour, IInteractable
     {
         if (!CanInteract(interactor)) return;
         State = CatState.Carried;
+        Found = true;
         walking = false;
         interactor.BeginCarry(this);
         carrier = interactor;

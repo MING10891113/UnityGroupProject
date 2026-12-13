@@ -6,6 +6,7 @@ using UnityEngine.UI;
 /// The text is written with tokens, which are filled in from the GameManager when the game starts:
 ///   {shift}   = shift length in seconds        {fire}    = time limit after the fire starts
 ///   {tasks}   = shift tasks needed             {bigfire} = burning points at which to stop fighting the fire
+///   {lives}   = hearts during the fire
 /// So changing a number on the GameManager updates every board and the help screen.
 /// </summary>
 [RequireComponent(typeof(Text))]
@@ -25,6 +26,7 @@ public class RuleText : MonoBehaviour
         return s.Replace("{shift}", Mathf.RoundToInt(gm.shiftMaxDuration).ToString())
                 .Replace("{fire}", Mathf.RoundToInt(gm.timeLimit).ToString())
                 .Replace("{tasks}", gm.shiftTasksRequired.ToString())
-                .Replace("{bigfire}", gm.bigFireNodeCount.ToString());
+                .Replace("{bigfire}", gm.bigFireNodeCount.ToString())
+                .Replace("{lives}", gm.maxLives.ToString());
     }
 }

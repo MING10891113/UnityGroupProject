@@ -7,7 +7,7 @@
 1. `Assets/_Team12/Editor/Team12BriefingRoomBuilder.cs`：準備室看板（任務簡報、遊戲流程、操作按鍵、注意事項）與 `Link()` 裡的 H 操作說明
 2. `Assets/_Team12/Scripts/GameManager.cs` 的 `UpdateObjective()`（畫面左上角目標）與 `GameUI.cs` 的檢查清單
 3. `README.md` 的操作方式與遊戲流程
-4. 數字（秒數、工作數、燃燒點數）用 `{shift}` `{fire}` `{tasks}` `{bigfire}` 代號（`RuleText.cs` 會在遊戲開始時代入 GameManager 的值），不要寫死
+4. 數字（秒數、工作數、燃燒點數、愛心數）用 `{shift}` `{fire}` `{tasks}` `{bigfire}` `{lives}` 代號（`RuleText.cs` 會在遊戲開始時代入 GameManager 的值），不要寫死
 
 看板文字改了以後，使用者要在 Unity 重跑 Tools → Team12 → Build Briefing Room 才會更新。
 
