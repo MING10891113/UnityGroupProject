@@ -109,7 +109,9 @@ public static class Team12ServingCounterMover
         if (food != null && food.TryGetComponent<Rigidbody>(out var rb)) { Undo.RecordObject(rb, "Move serving counter"); rb.position = food.position; }
         EditorSceneManager.MarkSceneDirty(root.scene);
 
-        string msg = $"出餐台已移到爐子{bestSide}的空地（移動了 {delta.magnitude:0.0} m，新位置 x={counter.position.x:0.0}, z={counter.position.z:0.0}），餐點、收空盤的綠圈也一起移過去。";
+        string msg = delta.magnitude < 0.05f
+            ? $"出餐台本來就已經在爐子{bestSide}的空地（x={counter.position.x:0.0}, z={counter.position.z:0.0}），這次不用再移動。\n記得按 Ctrl+S 存場景，並提交 Assets/group.unity，不然重開 Unity 會回到舊位置。"
+            : $"出餐台已移到爐子{bestSide}的空地（移動了 {delta.magnitude:0.0} m，新位置 x={counter.position.x:0.0}, z={counter.position.z:0.0}），餐點、收空盤的綠圈也一起移過去。\n請按 Ctrl+S 存場景，並提交 Assets/group.unity。";
         if (decor != null)
         {
             Team12DecorBuilder.BuildMenu();   // heat lamps over the pass and the kitchen units follow the counter
