@@ -30,6 +30,86 @@ public class GameUI : MonoBehaviour
 
     readonly StringBuilder sb = new StringBuilder();
 
+    // 灼傷 / 濃煙 bars (made in code at start, bottom-left of the HUD).
+    GameObject barsRoot;
+    RectTransform burnFill, smokeFill;
+    Image burnFillImg, smokeFillImg;
+    Text burnPct, smokePct;
+    static readonly Color BurnColor = new Color(1f, 0.42f, 0.12f);
+    static readonly Color SmokeColor = new Color(0.62f, 0.62f, 0.72f);
+
+    void Start() => BuildBars();
+
+    void BuildBars()
+    {
+        Text any = warningText != null ? warningText : objectiveText != null ? objectiveText : promptText;
+        if (any == null) return;
+        var canvas = any.GetComponentInParent<Canvas>();
+        if (canvas == null) return;
+
+        barsRoot = new GameObject("ExposureBars", typeof(RectTransform));
+        var rt = (RectTransform)barsRoot.transform;
+        rt.SetParent(canvas.transform, false);
+        rt.anchorMin = rt.anchorMax = rt.pivot = Vector2.zero;
+        rt.anchoredPosition = new Vector2(40f, 100f);
+        rt.sizeDelta = new Vector2(520f, 90f);
+        MakeBar(rt, any.font, "灼傷", BurnColor, 48f, out burnFill, out burnFillImg, out burnPct);
+        MakeBar(rt, any.font, "濃煙", SmokeColor, 0f, out smokeFill, out smokeFillImg, out smokePct);
+        barsRoot.SetActive(false);
+    }
+
+    static void MakeBar(RectTransform parent, Font font, string label, Color color, float y,
+                        out RectTransform fill, out Image fillImg, out Text pct)
+    {
+        Text MakeText(string name, string text, float x, float w, TextAnchor a)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            var r = (RectTransform)go.transform;
+            r.SetParent(parent, false);
+            r.anchorMin = r.anchorMax = r.pivot = Vector2.zero;
+            r.anchoredPosition = new Vector2(x, y);
+            r.sizeDelta = new Vector2(w, 40f);
+            var t = go.AddComponent<Text>();
+            t.font = font; t.fontSize = 28; t.alignment = a; t.color = Color.white; t.text = text;
+            t.raycastTarget = false;
+            var o = go.AddComponent<Outline>(); o.effectColor = new Color(0f, 0f, 0f, 0.8f);
+            return t;
+        }
+        MakeText(label + "Label", label, 0f, 80f, TextAnchor.MiddleLeft);
+
+        var bg = new GameObject(label + "Bar", typeof(RectTransform));
+        var br = (RectTransform)bg.transform;
+        br.SetParent(parent, false);
+        br.anchorMin = br.anchorMax = br.pivot = Vector2.zero;
+        br.anchoredPosition = new Vector2(80f, y + 8f);
+        br.sizeDelta = new Vector2(330f, 24f);
+        var bgImg = bg.AddComponent<Image>();
+        bgImg.color = new Color(0f, 0f, 0f, 0.55f);
+        bgImg.raycastTarget = false;
+
+        var f = new GameObject("Fill", typeof(RectTransform));
+        fill = (RectTransform)f.transform;
+        fill.SetParent(br, false);
+        fill.anchorMin = Vector2.zero; fill.anchorMax = new Vector2(0f, 1f);
+        fill.offsetMin = new Vector2(2f, 2f); fill.offsetMax = new Vector2(-2f, -2f);
+        fillImg = f.AddComponent<Image>();
+        fillImg.color = color;
+        fillImg.raycastTarget = false;
+
+        pct = MakeText(label + "Percent", "0%", 420f, 100f, TextAnchor.MiddleLeft);
+    }
+
+    void UpdateBar(RectTransform fill, Image img, Text pct, float v, Color baseColor)
+    {
+        if (fill == null) return;
+        fill.anchorMax = new Vector2(Mathf.Clamp01(v), 1f);
+        // Flash red as it gets close to full.
+        Color c = baseColor;
+        if (v > 0.66f) c = Color.Lerp(baseColor, Color.red, 0.5f + 0.5f * Mathf.Sin(Time.time * 12f));
+        img.color = c;
+        if (pct != null) pct.text = Mathf.RoundToInt(Mathf.Clamp01(v) * 100f) + "%";
+    }
+
     void Update()
     {
         var gm = gameManager != null ? gameManager : GameManager.Instance;
@@ -69,6 +149,17 @@ public class GameUI : MonoBehaviour
                             : $"手持：{interaction.HeldItem.itemName}（左鍵使用 / Q 放下）";
             }
             promptText.text = p ?? "";
+        }
+
+        if (barsRoot != null)
+        {
+            bool show = gm.FireStarted && gm.State == GameManager.GameState.Playing;
+            if (barsRoot.activeSelf != show) barsRoot.SetActive(show);
+            if (show)
+            {
+                UpdateBar(burnFill, burnFillImg, burnPct, gm.Burn01, BurnColor);
+                UpdateBar(smokeFill, smokeFillImg, smokePct, gm.Smoke01, SmokeColor);
+            }
         }
 
         if (warningText)

@@ -532,11 +532,11 @@ public static class Team12BriefingRoomBuilder
         Board(root, "Board_Tips", new Vector3(sideX, boardY, D * 0.5f - boardOff), 0f, frontW, 2.1f * k, k,
               Amber, "注意事項", 46,
               "• 準心（畫面中央的 +）對準物品，\n   靠近一點才會出現按鍵提示\n" +
-              "• 濃煙會從天花板慢慢往下降，\n   <b>頭在煙裡會受傷 → 按住 C 蹲低</b>\n" +
-              "• 太靠近火焰也會受傷\n" +
+              "• 濃煙會從天花板慢慢往下降，\n   <b>頭在煙裡「濃煙」條會上升 → 按住 C 蹲低</b>\n" +
+              "• 太靠近火焰「灼傷」條會上升，離開後會慢慢降回\n" +
               "• 抱貓需要兩隻手，會先放下手上的東西\n" +
               "• 迷路時按 M 看地圖\n" +
-              "• <color=#FF7A5C>失敗：超過時限，或熱度累積滿</color>");
+              "• <color=#FF7A5C>失敗：超過時限，或左下角灼傷／濃煙條其中一條滿了</color>");
 
         Board(root, "Board_Flow", new Vector3(-W * 0.5f + boardOff, 2.0f * k, 0.4f * k), -90f, 6.2f * k, 3.1f * k, k,
               SkyBlue, "遊戲流程", 50,
@@ -818,7 +818,7 @@ public static class Team12BriefingRoomBuilder
             "3. 火小可滅火，燃燒點 {bigfire} 個以上就放棄\n" +
             "4. 兩隻貓咪一次抱一隻到大門\n\n" +
             "<color=#6BE38C><b>過關</b></color>　貓咪全救出 ＋ 客人全離開 ＋ 你在大門\n" +
-            "<color=#FFD36B><b>小心</b></color>　頭在濃煙裡或靠近火焰會受傷", 30, TextAnchor.UpperLeft, Color.white);
+            "<color=#FFD36B><b>小心</b></color>　靠近火焰＝灼傷條、頭在濃煙裡＝濃煙條，任一條滿就失敗", 30, TextAnchor.UpperLeft, Color.white);
         right.anchorMin = new Vector2(0.4f, 0f); right.anchorMax = new Vector2(1f, 1f);
         right.offsetMin = new Vector2(20f, 40f); right.offsetMax = new Vector2(-50f, -120f);
         panel.gameObject.SetActive(false);

@@ -33,8 +33,8 @@ public class GameManager : MonoBehaviour
 
     [Header("Rules")]
     public float timeLimit = 300f;       // seconds after the fire starts
-    public float maxHeatExposure = 3f;   // seconds you can stand inside a fire's danger radius
-    public float smokeHeatRate = 0.35f;  // heat per second while your head is inside the smoke layer
+    public float maxHeatExposure = 3f;   // seconds you can stand inside a fire's danger radius (灼傷 bar)
+    public float smokeHeatRate = 0.35f;  // how fast the 濃煙 bar fills, relative to the 灼傷 bar (full after maxHeatExposure / smokeHeatRate s)
     public int bigFireNodeCount = 3;     // from this many burning nodes on, tell the player to stop fighting the fire
     public bool lockCursor = true;
 
@@ -59,7 +59,11 @@ public class GameManager : MonoBehaviour
     public float FadeAlpha { get; private set; }
     bool transitioning;
     public float TimeRemaining => Mathf.Max(0f, timeLimit - timer);
-    public float HeatExposure01 => Mathf.Clamp01(heat / maxHeatExposure);
+    public float HeatExposure01 => Mathf.Max(Burn01, Smoke01);
+    /// <summary>灼傷 bar: 0..1, fills while standing next to a fire; full = fail.</summary>
+    public float Burn01 => Mathf.Clamp01(heat / Mathf.Max(0.01f, maxHeatExposure));
+    /// <summary>濃煙 bar: 0..1, fills while your head is in the smoke layer; full = fail.</summary>
+    public float Smoke01 => Mathf.Clamp01(smoke / Mathf.Max(0.01f, maxHeatExposure));
     public bool InSmoke { get; private set; }
     public bool InFireRadius { get; private set; }
     public string Objective { get; private set; } = "";
@@ -82,7 +86,8 @@ public class GameManager : MonoBehaviour
 
     float timer;
     float shiftTimer;
-    float heat;
+    float heat;   // burn exposure
+    float smoke;  // smoke exposure (same scale as heat)
     FireNode[] nodes;
     InteractionController interaction;
     Transform eye;
@@ -158,11 +163,8 @@ public class GameManager : MonoBehaviour
         if (timer >= timeLimit) { End(false, "時間到，火勢已無法控制"); return; }
 
         UpdateHeat();
-        if (heat >= maxHeatExposure)
-        {
-            End(false, InSmoke && !InFireRadius ? "吸入過多濃煙，訓練失敗" : "被火焰灼傷，訓練失敗");
-            return;
-        }
+        if (heat >= maxHeatExposure) { End(false, "被火焰灼傷，訓練失敗"); return; }
+        if (smoke >= maxHeatExposure) { End(false, "吸入過多濃煙，訓練失敗"); return; }
 
         bool atExit = player != null && exitPoint != null &&
                       Vector3.Distance(Flat(player.position), Flat(exitPoint.position)) <= exitRadius;
@@ -202,10 +204,9 @@ public class GameManager : MonoBehaviour
         }
         InSmoke = smokeLayer != null && eye != null && smokeLayer.IsInSmoke(eye.position.y);
 
-        float rate = 0f;
-        if (InFireRadius) rate += 1f;
-        if (InSmoke) rate += smokeHeatRate;
-        heat = rate > 0f ? heat + rate * Time.deltaTime : Mathf.Max(0f, heat - Time.deltaTime * 0.5f);
+        // Two separate bars: each fills while exposed and slowly recovers otherwise.
+        heat = InFireRadius ? heat + Time.deltaTime : Mathf.Max(0f, heat - Time.deltaTime * 0.5f);
+        smoke = InSmoke ? smoke + smokeHeatRate * Time.deltaTime : Mathf.Max(0f, smoke - smokeHeatRate * 0.5f * Time.deltaTime);
     }
 
     static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0f, v.z);

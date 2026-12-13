@@ -63,38 +63,41 @@ public static class Team12ServingCounterMover
         Vector3 bestC = Vector3.zero; float bestScore = float.MaxValue; string bestSide = null;
         Vector3[] dirs = { Vector3.left, Vector3.back, Vector3.right, Vector3.forward };
         string[] sideNames = { "西側", "南側", "東側", "北側" };
-        float gap = 0.12f * k;
-        for (int i = 0; i < dirs.Length; i++)
+        var why = new List<string>();
+        // Try with a walkway round the counter first, then with less room.
+        foreach (float aisle in new[] { 0.5f * k, 0.25f * k, 0.05f * k })
         {
-            Vector3 d = dirs[i];
-            float reach = Mathf.Abs(Vector3.Dot(ob.extents, d)) + Mathf.Abs(Vector3.Dot(cb.extents, d)) + gap;
-            Vector3 c = ob.center + d * reach; c.y = cb.center.y;
-
-            // Stay inside the kitchen with room to walk round it.
-            float margin = 0.9f * k;
-            if (c.x - cb.extents.x < kz.min.x + margin || c.x + cb.extents.x > kz.max.x - margin ||
-                c.z - cb.extents.z < kz.min.z + margin || c.z + cb.extents.z > kz.max.z - margin) continue;
-            // Not on top of a fire point.
-            bool onFire = false;
-            foreach (var f in fires)
+            for (int i = 0; i < dirs.Length; i++)
             {
-                Vector3 df = f - c; df.y = 0f;
-                if (Mathf.Abs(df.x) < cb.extents.x + 0.4f * k && Mathf.Abs(df.z) < cb.extents.z + 0.4f * k) { onFire = true; break; }
-            }
-            if (onFire) continue;
-            // Free floor (plus an aisle round it).
-            bool blocked = false;
-            var half = new Vector3(cb.extents.x + 0.5f * k, cb.extents.y * 0.9f, cb.extents.z + 0.5f * k);
-            foreach (var col in Physics.OverlapBox(new Vector3(c.x, floorY + cb.extents.y + 0.1f * k, c.z), half, Quaternion.identity, ~0, QueryTriggerInteraction.Ignore))
-                if (!Ignored(col)) { blocked = true; break; }
-            if (blocked) continue;
+                Vector3 d = dirs[i];
+                float reach = Mathf.Abs(Vector3.Dot(ob.extents, d)) + Mathf.Abs(Vector3.Dot(cb.extents, d)) + 0.12f * k;
+                Vector3 c = ob.center + d * reach; c.y = cb.center.y;
 
-            // Prefer the side nearest where it was (towards the kitchen door and the dining room).
-            Vector3 dd = c - cb.center; dd.y = 0f;
-            float score = dd.magnitude;
-            if (score < bestScore) { bestScore = score; bestC = c; bestSide = sideNames[i]; }
+                float margin = 0.3f * k;
+                if (c.x - cb.extents.x < kz.min.x + margin || c.x + cb.extents.x > kz.max.x - margin ||
+                    c.z - cb.extents.z < kz.min.z + margin || c.z + cb.extents.z > kz.max.z - margin)
+                { why.Add($"{sideNames[i]}：超出廚房範圍"); continue; }
+                bool onFire = false;
+                foreach (var f in fires)
+                {
+                    Vector3 df = f - c; df.y = 0f;
+                    if (Mathf.Abs(df.x) < cb.extents.x + 0.2f * k && Mathf.Abs(df.z) < cb.extents.z + 0.2f * k) { onFire = true; break; }
+                }
+                if (onFire) { why.Add($"{sideNames[i]}：壓到起火點"); continue; }
+                string hit = null;
+                var half = new Vector3(cb.extents.x + aisle, cb.extents.y * 0.9f, cb.extents.z + aisle);
+                foreach (var col in Physics.OverlapBox(new Vector3(c.x, floorY + cb.extents.y + 0.1f * k, c.z), half, Quaternion.identity, ~0, QueryTriggerInteraction.Ignore))
+                    if (!Ignored(col)) { hit = col.name; break; }
+                if (hit != null) { why.Add($"{sideNames[i]}：會碰到 {hit}"); continue; }
+
+                // Prefer the side nearest where it was (towards the kitchen door and the dining room).
+                Vector3 dd = c - cb.center; dd.y = 0f;
+                if (dd.magnitude < bestScore) { bestScore = dd.magnitude; bestC = c; bestSide = sideNames[i]; }
+            }
+            if (bestSide != null) break;
         }
-        if (bestSide == null) { Say("爐子四周都沒有足夠的空地放出餐台。可以在 Scene 視窗手動拖動 Kitchen_ServingCounter。"); return; }
+        Debug.Log("[Team12] 出餐台候選位置檢查：" + string.Join("、", why));
+        if (bestSide == null) { Say("爐子四周都沒有足夠的空地放出餐台：\n" + string.Join("\n", why) + "\n\n可以在 Scene 視窗手動拖動 Kitchen_ServingCounter。"); return; }
 
         Vector3 delta = bestC - cb.center; delta.y = 0f;
         foreach (var t in new[] { counter, food, zone })
@@ -106,7 +109,7 @@ public static class Team12ServingCounterMover
         if (food != null && food.TryGetComponent<Rigidbody>(out var rb)) { Undo.RecordObject(rb, "Move serving counter"); rb.position = food.position; }
         EditorSceneManager.MarkSceneDirty(root.scene);
 
-        string msg = $"出餐台已移到爐子{bestSide}的空地（移動了 {delta.magnitude:0.0} m），餐點、收空盤的綠圈也一起移過去。";
+        string msg = $"出餐台已移到爐子{bestSide}的空地（移動了 {delta.magnitude:0.0} m，新位置 x={counter.position.x:0.0}, z={counter.position.z:0.0}），餐點、收空盤的綠圈也一起移過去。";
         if (decor != null)
         {
             Team12DecorBuilder.BuildMenu();   // heat lamps over the pass and the kitchen units follow the counter
