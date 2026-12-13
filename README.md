@@ -193,12 +193,13 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：ccalice07；時間：2026-12-13 16:24:38 +08:00。
+最近上傳者：ccalice07；時間：2026-12-13 16:38:19 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-13 16:38:19 +08:00 | ccalice07 | [修正牆壁縫隙、VIP門口牆、桌椅穿模](docs/team-activity/pushes/49088141772.md) |
 | 2026-12-13 16:24:38 +08:00 | ccalice07 | [更新場景:牆壁縫隙、桌椅穿模、出餐檯、準備室難度按鈕；Merge branch 'feature/kitchen-bin-plate-frame' of https://github.com/MING10891113/UnityGroupProject into feature/kitchen-bin-plate-frame](docs/team-activity/pushes/49086896446.md) |
 | 2026-12-13 16:19:28 +08:00 | ccalice07 | [新增牆壁與家具整理工具：補牆角縫隙、剪掉 VIP 門口多出的牆、把穿牆桌椅推出來](docs/team-activity/pushes/49086423946.md) |
 | 2026-12-13 15:54:21 +08:00 | ccalice07 | [簡單／困難模式、地面發光路線引導、貓咪驚慌叫聲改為凶猛嘶吼](docs/team-activity/pushes/49084217504.md) |

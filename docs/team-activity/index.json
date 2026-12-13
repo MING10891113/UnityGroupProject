@@ -1,5 +1,27 @@
 [
   {
+    "id": "49088141772",
+    "branch": "feature/kitchen-bin-plate-frame",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "3f982880c90f84866fc400f44b6cda374a77c078",
+    "after": "de98dc6cb11e29b9d33ca678a7c295023c6546c3",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-13 16:38:19 +08:00",
+    "recorded_at_taipei": "2026-12-13 16:38:43 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/49088141772",
+    "commits": [
+      {
+        "sha": "de98dc6cb11e29b9d33ca678a7c295023c6546c3",
+        "message": "修正牆壁縫隙、VIP門口牆、桌椅穿模",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/49088141772.md"
+  },
+  {
     "id": "49086896446",
     "branch": "feature/kitchen-bin-plate-frame",
     "actor": "ccalice07",
