@@ -326,7 +326,7 @@ public class GameManager : MonoBehaviour
         if (CurrentPhase == Phase.Shift)
         {
             Objective = useShiftPhase
-                ? "營業中：把廚房的餐點送到用餐區、把 VIP 區的空盤收回廚房（到綠色標記處，按 Q 放進桌上的綠框）"
+                ? "營業中：把廚房的餐點送到用餐區、把 VIP 區的空盤收回廚房（到綠色標記處，準星對準桌上的綠框按 Q）"
                 : "營業中：熟悉餐廳環境";
             return;
         }

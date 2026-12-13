@@ -543,7 +543,7 @@ public static class Team12BriefingRoomBuilder
               "<color=#7FB8FF><b>第一階段　營業（{shift} 秒）</b></color>\n" +
               "   1. 廚房出餐台的<b>餐點</b> → 送到<b>用餐區</b>的桌上\n" +
               "   2. VIP 區的<b>空盤</b> → 收回廚房出餐台\n" +
-              "   地上的<color=#6BE38C>綠色標記</color>是目的地，拿著盤子靠近桌子會出現<color=#6BE38C>綠框</color>，按 Q 放進框內才算完成。\n" +
+              "   地上的<color=#6BE38C>綠色標記</color>是目的地，拿著盤子時桌上會出現<color=#6BE38C>綠框</color>，準星對準綠框按 Q 放進去才算完成（沒對準會掉到地上）。\n" +
               "   完成 {tasks} 項，或 {shift} 秒後就會起火。\n\n" +
               "<color=#FF7A5C><b>第二階段　火災（限時 {fire} 秒）</b></color>\n" +
               "   1. 到<b>櫃檯</b>按下<b>火災警報</b>　<color=#FFD36B>← 一定要先做！按了客人才會開始逃生</color>\n" +
@@ -811,7 +811,7 @@ public static class Team12BriefingRoomBuilder
 
         var right = ScreenText(panel, "Flow", font,
             "<color=#7FB8FF><b>營業（{shift} 秒）</b></color>\n" +
-            "餐點送到用餐區、空盤收回廚房（綠色標記；靠近桌子按 Q 放進綠框）\n\n" +
+            "餐點送到用餐區、空盤收回廚房（綠色標記；準星對準桌上綠框按 Q）\n\n" +
             "<color=#FF7A5C><b>火災（限時 {fire} 秒）</b></color>\n" +
             "1. 櫃檯按火災警報（客人才會逃生）\n" +
             "2. 廚房關瓦斯總開關\n" +
