@@ -549,7 +549,7 @@ public static class Team12BriefingRoomBuilder
               "   1. 到<b>櫃檯</b>按下<b>火災警報</b>　<color=#FFD36B>← 一定要先做！按了客人才會開始逃生</color>\n" +
               "   2. 到<b>廚房</b>關閉<b>瓦斯總開關</b>\n" +
               "   3. 火還小時可以拿<b>滅火器</b>撲滅；燃燒點 {bigfire} 個以上就放棄，立即疏散\n" +
-              "   4. 找到<b>兩隻躲起來的貓咪</b>，一次抱一隻，走到<b>大門</b>就算救出\n\n" +
+              "   4. 找到<b>兩隻躲起來的貓咪</b>（受驚的貓會大叫、亂跑，<b>跟著叫聲找</b>），一次抱一隻，走到<b>大門</b>就算救出\n\n" +
               "<color=#6BE38C><b>過關條件</b></color>　貓咪全部救出 ＋ 客人全部離開 ＋ 你站在大門\n" +
               "畫面左上角會有檢查清單，隨時告訴你還差哪一步。");
 
@@ -816,7 +816,7 @@ public static class Team12BriefingRoomBuilder
             "1. 櫃檯按火災警報（客人才會逃生）\n" +
             "2. 廚房關瓦斯總開關\n" +
             "3. 火小可滅火，燃燒點 {bigfire} 個以上就放棄\n" +
-            "4. 兩隻貓咪一次抱一隻到大門\n\n" +
+            "4. 跟著叫聲找貓，一次抱一隻到大門\n\n" +
             "<color=#6BE38C><b>過關</b></color>　貓咪全救出 ＋ 客人全離開 ＋ 你在大門\n" +
             "<color=#FFD36B><b>小心</b></color>　靠近火焰＝灼傷條、頭在濃煙裡＝濃煙條，任一條滿就失敗", 30, TextAnchor.UpperLeft, Color.white);
         right.anchorMin = new Vector2(0.4f, 0f); right.anchorMax = new Vector2(1f, 1f);
