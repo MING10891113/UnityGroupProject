@@ -1714,20 +1714,38 @@ public static class Team12DecorBuilder
             binC = binCorner + binOut * 1.0f * k - binSide * 0.9f * k;
         }
         binC.y = floorY;
+        // The model is already a pair of cans with a lid, so one copy is enough (two copies overlapped).
         bool binsPlaced = false;
         var binModel = Model(manifest, "metal_trash_can");
         if (binModel != null)
         {
-            for (int bi = 0; bi < 2; bi++)
+            var b = Instance(binModel, kitchen);
+            b.name = "TrashCans";
+            b.transform.position = binC;
+            FitHeight(b, 0.75f * k);
+            // Turn it so its long side runs along the wall.
+            var brs = b.GetComponentsInChildren<Renderer>();
+            if (brs.Length > 0)
             {
-                var b = Instance(binModel, kitchen);
-                b.name = "TrashCan";
-                b.transform.position = binC + binSide * ((bi == 0 ? 0.3f : -0.3f) * k) - binOut * 0.05f * k;
-                b.transform.rotation = Quaternion.Euler(0f, bi * 37f, 0f) * b.transform.rotation;
-                FitHeight(b, 0.75f * k);
-                PlaceBottomAt(b, floorY);
-                ApplyMaterials(b, manifest, "metal_trash_can");
+                Bounds bb = Encapsulate(brs);
+                bool longX = bb.size.x >= bb.size.z;
+                bool wallAlongX = Mathf.Abs(binSide.x) >= Mathf.Abs(binSide.z);
+                if (longX != wallAlongX) b.transform.rotation = Quaternion.Euler(0f, 90f, 0f) * b.transform.rotation;
+                // Too wide for the gap? Shrink it to fit.
+                bb = Encapsulate(brs);
+                float along = wallAlongX ? bb.size.x : bb.size.z;
+                if (along > mw - 0.1f * k) b.transform.localScale *= (mw - 0.1f * k) / along;
+                // Centre it on the free slot and set it back against the wall.
+                bb = Encapsulate(brs);
+                Vector3 off = binC - bb.center; off.y = 0f;
+                b.transform.position += off;
+                bb = Encapsulate(brs);
+                float depth = Mathf.Abs(Vector3.Dot(bb.extents, new Vector3(Mathf.Abs(binOut.x), 0f, Mathf.Abs(binOut.z))));
+                Vector3 wallPt = binC - binOut * (md * 0.5f + 0.02f * k);
+                b.transform.position += binOut * (Vector3.Dot(wallPt - bb.center, binOut) + depth + 0.04f * k);
             }
+            PlaceBottomAt(b, floorY);
+            ApplyMaterials(b, manifest, "metal_trash_can");
             binsPlaced = true;
         }
         Vector3 spot = binC + binOut * (md * 0.5f + 0.3f * k);
