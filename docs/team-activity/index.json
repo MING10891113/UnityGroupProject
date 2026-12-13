@@ -1,5 +1,27 @@
 [
   {
+    "id": "49080578043",
+    "branch": "feature/kitchen-bin-plate-frame",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "213dded7688a27b1767115dcd8f0a2fa9fa4d6e7",
+    "after": "bebadb0478bc0df27cbcbcc3fd3f2ac606621a99",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-13 15:12:23 +08:00",
+    "recorded_at_taipei": "2026-12-13 15:12:42 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/49080578043",
+    "commits": [
+      {
+        "sha": "bebadb0478bc0df27cbcbcc3fd3f2ac606621a99",
+        "message": "貓咪：起火後驚慌嘶吼、抱起後會看玩家/撇頭/委屈叫/掙扎（平衡條小遊戲）",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/49080578043.md"
+  },
+  {
     "id": "49078316201",
     "branch": "feature/kitchen-bin-plate-frame",
     "actor": "ccalice07",

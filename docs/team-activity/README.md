@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-13 15:12:23 +08:00 | ccalice07 | feature/kitchen-bin-plate-frame | 貓咪：起火後驚慌嘶吼、抱起後會看玩家/撇頭/委屈叫/掙扎（平衡條小遊戲） | [查看](pushes/49080578043.md) |
 | 2026-12-13 14:46:08 +08:00 | ccalice07 | feature/kitchen-bin-plate-frame | 貓咪：避免卡進桌子與門口、抱起時顯示雙手抱貓、起火後大叫亂跑 | [查看](pushes/49078316201.md) |
 | 2026-12-13 14:23:49 +08:00 | ccalice07 | feature/kitchen-bin-plate-frame | 灼傷、濃煙分成兩條進度條；出餐台移動工具加強 | [查看](pushes/49076412440.md) |
 | 2026-12-13 14:12:35 +08:00 | ccalice07 | feature/kitchen-bin-plate-frame | 修正餐點越拿越大、新增把出餐台移到爐子旁的工具 | [查看](pushes/49075472866.md) |
