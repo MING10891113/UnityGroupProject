@@ -158,12 +158,13 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：ccalice07；時間：2026-12-13 13:28:48 +08:00。
+最近上傳者：ccalice07；時間：2026-12-13 13:55:39 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-13 13:55:39 +08:00 | ccalice07 | [修正垃圾桶穿模、綠框看不到、離桌太遠也能放進框](docs/team-activity/pushes/49074040818.md) |
 | 2026-12-13 13:28:48 +08:00 | ccalice07 | [廚房垃圾桶移到角落、餐點放桌提示綠框與瓷器碰撞聲](docs/team-activity/pushes/49071806732.md) |
 | 2026-12-11 18:06:49 +08:00 | ccalice07 | [ci: show the latest 100 upload records in README；docs: record team upload 48760341018；Merge pull request #7 from MING10891113/ci/readme-100-records](docs/team-activity/pushes/48760523221.md) |
 | 2026-12-11 18:05:41 +08:00 | ccalice07 | [ci: show the latest 100 upload records in README](docs/team-activity/pushes/48760341018.md) |
