@@ -32,27 +32,52 @@ Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳
 | Space | 跳躍 |
 | E | 撿起物品／互動（抱起貓咪、按火災警報、關瓦斯） |
 | Q | 放下手上的物品／把貓咪放下 |
-| C（按住） | 蹲下：在濃煙下方前進，移動速度減半 |
+| Left Shift（按住） | 疾走：移動速度 1.7 倍，消耗體力（左下角體力條）；體力用完會「疲勞」，移動速度比正常慢 50%，體力回到六成才恢復 |
+| C（按住） | 蹲下：在濃煙下方前進，移動速度減半（蹲下時不能疾走） |
+| B | 打開／關上背包 |
+| 1（背包打開時） | 穿上／脫下防火裝（約 1.5 秒，期間走得很慢）；穿著時被火燒到不會少一顆心 |
 | M | 開關隨身地圖：顯示目前位置與面向、各區域名稱（進入餐廳後才能用） |
 | H | 開關操作說明（遊戲中隨時可看） |
 | R | 過關或失敗後重新開始 |
 | 滑鼠左鍵 | 使用手上的物品（滅火器：按住噴射） |
 | 滑鼠右鍵 | 使用物品（次要動作） |
+| 滑鼠左／右鍵（抱貓時） | 貓咪掙扎時按住左鍵或右鍵，把平衡條拉回中間；指標碰到兩端貓咪會掙脫 |
 
 ## 遊戲流程
 
-0. **開場準備室**：按 Play 後先出現在「訓練準備室」。牆上有任務簡報、遊戲流程、操作按鍵、注意事項四塊看板，看完後走到綠色的「開始訓練」門前按 E，畫面淡出後進入餐廳。進入餐廳時站在櫃檯，面向吧台（執行裝潢工具後；沒有吧台時面向用餐區）。
-1. **營業階段**：把廚房出餐台的餐點送到用餐區、把 VIP 區的空盤收回廚房（地上有綠色標記，按 E 拿起、Q 放下）。完成兩項工作，或營業 180 秒後**起火**。
+0. **開場準備室**：按 Play 後先出現在「訓練準備室」。牆上有任務簡報、遊戲流程、操作按鍵、注意事項四塊看板，看完後走到綠色的「開始訓練」門前按 E，畫面淡出後進入餐廳。進入餐廳時站在櫃檯，面向吧台（執行裝潢工具後；沒有吧台時面向用餐區）。開門前要先選擇難度：門的左邊是【簡單】按鈕、右邊是【困難】按鈕，對著按鈕按 E（沒選的話門打不開）。
+1. **營業階段**：把廚房出餐台的餐點送到用餐區、把 VIP 區的空盤收回廚房（地上有綠色標記，按 E 拿起；拿著盤子時目標桌上會出現綠框，準星對準綠框（或把盤子拿到綠框正上方）按 Q 就會把盤子穩穩放進框內；沒對準就會直接掉下去（可能掉到地上）。放進框內才算完成，放下與掉落時有瓷器碰撞聲）。完成兩項工作，或營業 180 秒後**起火**。
+   - **難度差別**（數值可在 GameManager 的 Easy / Hard 欄位調整）：
+
+     | 項目 | 簡單 | 困難 |
+     | --- | --- | --- |
+     | 地面路線引導 | 一直顯示，也會指向貓咪 | 不顯示 |
+     | 地圖（M） | 一進餐廳就開著，標出貓咪位置 | 預設關閉，不標貓 |
+     | 左上角任務清單 | 完整步驟 | 失火後只顯示「失火了！」 |
+     | 火災限時 | 300 秒 | 150 秒 |
+     | 火勢蔓延 | 慢，最多燒 3 個點 | 快，可燒 5 個點 |
+     | 濃煙下降 | 慢（1.5 倍時間） | 快（0.35 倍時間） |
+     | 濃煙條累積 | 慢（0.6 倍） | 快（1.5 倍） |
+     | 貓咪 | 一直叫、躲好不動 | 偶爾才叫，玩家靠太近（最多 2 次）或火燒過來時會跑到別的藏身處 |
+     | 需要救的貓 | 1 隻 | 2 隻 |
+     | 關瓦斯 | 只是打勾項目 | 沒關的話火勢變大（蔓延更快、火焰和危險範圍變大、可多燒 2 個點） |
+
+   - **地面路線引導**（簡單模式）：地上有一條發光、箭頭往前流動的線，沿著可走的路從腳下連到下一個目標，目標處有光柱。營業時指向要拿的餐點／空盤，拿著時指向要放的桌子；失火後依序指向警報器 → 瓦斯開關 → 還沒救的貓咪 → 大門。
 2. **起火**：火勢沿起火點（FireNode）蔓延，天花板下的濃煙層會逐漸下降。5 位客人坐在座位上驚慌，廚師在廚房檯面前停下手邊工作。
 3. **應變步驟**（畫面左上角有檢查清單）：
    - 到櫃檯按下**火災警報**（E）：警報響起，客人自己走向出口。
    - 到廚房關閉**瓦斯總開關**（E）：這版不影響火勢，是訓練中的正確動作。
    - 火還小時可以用**滅火器**撲滅；燃燒點達 3 個時，畫面會提示放棄滅火、立即疏散。
-4. **找貓**：兩隻貓咪起火後各自躲到不同的藏身處。按 E 抱起，一次只能抱一隻（抱貓時雙手會放下其他物品），走到大門就算救出一隻。
+4. **找貓**：貓咪（簡單 1 隻、困難 2 隻）起火後各自躲到不同的藏身處，受驚後會不時發出凶猛的嘶吼（3D 音效，越近越大聲）並在附近亂跑，可以跟著叫聲找。按 E 抱起，畫面中會看到雙手抱著貓；一次只能抱一隻（抱貓時雙手會放下其他物品），走到大門就算救出一隻。畫面右上角會顯示「未找到的貓咪」數量，要在時限內把全部貓咪救出。抱著時貓咪會時而看著玩家、時而撇頭、時而委屈地叫，偶爾會掙扎：畫面中間出現平衡條，按住滑鼠左鍵或右鍵把指標拉回中間；指標碰到兩端貓咪會掙脫跑掉，要再抱起來。
 5. **過關**：兩隻貓咪都救出、客人全部離開，而且玩家站在大門。
-6. **失敗**：
-   - 起火後超過 300 秒仍未完成。
-   - 熱度累積滿了：站在火焰旁邊，或站著時頭部在濃煙裡（蹲下就不會吸入濃煙）。
+6. **生命（起火後才有）**：畫面右上角有 3 顆心，以下情況各少一顆，少一顆後 2 秒內不會再受傷（畫面閃紅、被推開）：
+   - 碰到火（進入燃燒點的危險範圍）；穿著背包裡的**防火裝**就不會扣。
+   - 左下角「濃煙」條到一半（紅線）：站著時頭部在濃煙裡會上升，扣心後歸零；蹲下就不會吸入濃煙。
+   - 被逃跑中的客人或員工迎面撞到（不要擋在走道和門口）。
+   - 碰到廚房的蟑螂：起火後蟑螂會在廚房地上到處亂竄。
+7. **失敗**：
+   - 起火後超過 300 秒還沒救出全部貓咪（或還沒完成其他條件）。
+   - 3 顆心都用完。
 ## 專案結構
 
 ```
@@ -75,18 +100,25 @@ Assets/
 
 | 腳本 | 說明 |
 | --- | --- |
-| `GameManager.cs` | 營業／起火兩個階段、倒數計時、熱度與濃煙傷害、過關條件；設定目標幀率 |
+| `GameManager.cs` | 營業／起火兩個階段、倒數計時、3 顆心（火、濃煙、被人撞、蟑螂）、過關條件；遊戲開始時幫玩家加上體力與背包；設定目標幀率 |
+| `DifficultySettings.cs` | 簡單／困難的所有差別（路線、地圖、清單、限時、火勢、濃煙、貓咪、瓦斯） |
+| `DifficultyButton.cs` | 準備室門兩旁的難度按鈕 |
+| `GroundGuide.cs` | 地面發光路線：沿可走的路從玩家連到下一個目標 |
+| `PlayerStamina.cs` | 按住 Shift 疾走與體力值；體力用完移動速度減半 |
+| `PlayerBackpack.cs` | B 背包，按 1 穿脫防火裝（穿著時火燒不扣心） |
 | `FireManager.cs` / `FireNode.cs` | 起火點節點圖與火勢蔓延；可關閉蔓延、限制同時燃燒數量 |
 | `FireVisualEffect.cs` | 火焰、煙霧與閃爍光源；僅在玩家附近啟用光源以節省效能 |
 | `FireExtinguisher.cs` | 滅火器，按住左鍵朝前方錐形範圍內的起火點滅火 |
-| `CatAI.cs` | 貓咪營業時在附近走動，起火後各自躲到不同藏身處；可抱起、放下、救出 |
+| `CatAI.cs` | 貓咪營業時在附近走動，起火後各自躲到不同藏身處，會發出凶猛的嘶吼（程式產生；Panic Clips 欄位可換成自己的音檔）；簡單模式躲好不動，困難模式會在附近亂跑，玩家靠太近或火燒過來時換藏身處；抱起時畫面中顯示雙手抱貓；藏身、放下、救出時會避開桌面與門框等模型 |
 | `NPCEvacuate.cs` | 客人起火後原地驚慌，按下警報後沿疏散路線走到出口 |
 | `PanicMotion.cs` | 用程式做的驚慌動作：張望、發抖、雙手舉起、走路擺動（不需要動畫檔） |
 | `FireAlarm.cs` / `GasValve.cs` | 火災警報器（程式產生警報聲、紅燈閃爍）／瓦斯總開關 |
-| `TaskDropZone.cs` | 營業工作：把指定物品放進區域就算完成 |
+| `TaskDropZone.cs` | 營業工作：拿著盤子時在桌面顯示綠框，準星對準綠框按 Q 會把盤子放進框內，沒對準就照常掉落；放進框內才算完成 |
+| `PorcelainSound.cs` | 盤子放上桌的「叮」聲與掉到地上的瓷器碰撞聲（程式產生，不需要音效檔） |
 | `SmokeLayer.cs` | 下降的濃煙層與霧效 |
 | `EvacNavMesh.cs` | 遊戲開始時自動建立可行走地圖，讓客人繞過牆壁走到出口（不需手動烘焙） |
 | `PlayerCrouch.cs` | 按住 C 蹲下 |
+| `Cockroach.cs` | 廚房蟑螂：平常會躲玩家，起火後在廚房地上亂竄，碰到玩家少一顆心 |
 | `SitPose.cs` | 讓客人坐在座位上（程式調整下半身），上半身繼續吃東西、喝飲料 |
 | `MiniMap.cs` | 隨身地圖：區域名稱、目前位置與面向、出口、警報器、瓦斯開關、滅火器、起火點 |
 | `InteractionController.cs` | 處理 E / Q / 左鍵 / 右鍵互動，以及抱貓 |
@@ -96,7 +128,9 @@ Assets/
 
 ### 場景快速設定工具
 
-**餐廳裝潢（第一階段）**：選單 **Tools → Team12 → Decorate Restaurant (Phase 1…)**。工業風 Loft 貓咪咖啡廳：清水模混凝土牆配黑鐵踢腳板、磨石水泥地板（廁所大理石）、天花板加高 1.5 倍並外露水泥橫樑、通風管與水管；每張桌子上方一組琥珀色愛迪生燈泡、VIP 區一大群燈泡、櫃檯上方一排；卡座與桌子重新上色為橡木桌面、黑鐵桌腳、黑皮革坐墊；櫃檯區有黑大理石吧台兼收銀檯（收銀機、甜點玻璃櫃、招財貓、小費罐、後方黑鐵酒架、咖啡機、磨豆機、咖啡豆、黑板菜單、粉紅霓虹招牌、高腳椅、檯面下暖光燈條）；廚房依出餐動線分區：離出餐台最近是回收與洗碗（收碗盆、洗碗機、雙槽水槽、濕滑警示牌），接著是烹飪線（爐台、油炸機、煎台，上方整排抽油煙機），再來是備料（砧板、蔬果、刀架、香料架、水槽），最遠是冷藏與倉儲（冰箱、烤盤推車、乾貨架），出餐台上有保溫燈與出單夾，白磁磚牆、吊鍋架，地上有會躲玩家的蟑螂；櫃檯區靠牆有貓咪休息區（貓跳台、牆面攀爬跳板、牆上招牌、貓床、碗、玩具、客人軟墊）；用餐區與 VIP 有黑鐵書架；大門改成落地黑鐵玻璃門面並加上綠色出口標示；加上貓咪海報、大面鏡子、貓咪雕像與盆栽。可以重複執行；**Tools → Team12 → Remove Restaurant Decoration** 會移除裝潢並還原牆面與地板的材質。裝潢物件沒有碰撞體，不會擋到玩家和客人。
+**餐廳裝潢（第一階段）**：選單 **Tools → Team12 → Decorate Restaurant (Phase 1…)**。工業風 Loft 貓咪咖啡廳：清水模混凝土牆配黑鐵踢腳板、磨石水泥地板（廁所大理石）、天花板加高 1.5 倍並外露水泥橫樑、通風管與水管；每張桌子上方一組琥珀色愛迪生燈泡、VIP 區一大群燈泡、櫃檯上方一排；卡座與桌子重新上色為橡木桌面、黑鐵桌腳、黑皮革坐墊；櫃檯區有黑大理石吧台兼收銀檯（收銀機、甜點玻璃櫃、招財貓、小費罐、後方黑鐵酒架、咖啡機、磨豆機、咖啡豆、黑板菜單、粉紅霓虹招牌、高腳椅、檯面下暖光燈條）；廚房依出餐動線分區：離出餐台最近是回收與洗碗（收碗盆、洗碗機、雙槽水槽、濕滑警示牌），接著是烹飪線（爐台、油炸機、煎台，上方整排抽油煙機），再來是備料（砧板、蔬果、刀架、香料架、水槽），最遠是冷藏與倉儲（冰箱、烤盤推車、乾貨架），出餐台上有保溫燈與出單夾，白磁磚牆、吊鍋架，廚房深處角落（遠離廚房門口）放一組垃圾桶，旁邊有會躲玩家的蟑螂；櫃檯區靠牆有貓咪休息區（貓跳台、牆面攀爬跳板、牆上招牌、貓床、碗、玩具、客人軟墊）；用餐區與 VIP 有黑鐵書架；大門改成落地黑鐵玻璃門面並加上綠色出口標示；加上貓咪海報、大面鏡子、貓咪雕像與盆栽。可以重複執行；**Tools → Team12 → Remove Restaurant Decoration** 會移除裝潢並還原牆面與地板的材質。裝潢物件沒有碰撞體，不會擋到玩家和客人。
+
+**出餐台位置**：選單 **Tools → Team12 → Move Serving Counter Beside Stove** 會把出餐台從廚房門口移到爐子旁邊的空地（餐點、收空盤的綠圈一起移動，爐子與起火點不動），並自動重跑裝潢讓保溫燈跟著移動；跑完記得 Ctrl+S。
 
 - 模型與材質來自 [Poly Haven](https://polyhaven.com)（CC0，可自由使用），放在 `Assets/_Team12/PolyHaven/`，用 `Tools/polyhaven_fetch.py` 下載與轉檔。
 - 貓咪海報由 `Tools/make_cat_posters.py` 產生，放在 `Assets/_Team12/Textures/Posters/`；黑大理石與卡座重新上色的貼圖由 `Tools/make_industrial_textures.py` 產生，放在 `Assets/_Team12/Textures/Decor/`。
@@ -106,6 +140,8 @@ Assets/
 **開場準備室**：選單 **Tools → Team12 → Build Briefing Room (開場準備室)**，要先執行過下面的 Setup Fire Scenario。準備室蓋在餐廳旁 200 m 處，可以重複執行；進入餐廳時出現的位置是 `Team12_BriefingRoom/RestaurantSpawn`，在 Scene 視窗拖動後，重建時會保留位置。之後重跑 Setup Fire Scenario 也會自動重新連上準備室。不想要準備室時，在 `GameManager` 取消勾選 **Start In Briefing**。
 
 **規則數字會自動同步**：準備室看板與 H 操作說明裡的秒數、工作數量、放棄滅火的燃燒點數，是遊戲開始時從 `GameManager` 讀出來的（`RuleText.cs`）。在 Inspector 改 `Shift Max Duration`、`Time Limit` 等數值，看板會跟著變，不用重建準備室。改了玩法本身（步驟、按鍵、過關條件）時，請同步更新 `Team12BriefingRoomBuilder.cs` 裡的看板文字、H 說明和本 README。
+
+選單 **Tools → Team12 → Fix Walls And Furniture Clipping** 會整理牆壁與家具：補上牆角的小縫隙（看得到外面天空的地方）、剪掉通往 VIP 區門口多出來的一段牆、把穿進牆裡的桌椅整組推出來（座位上的客人、桌上的盤子與工作標記一起移），最後自動重跑裝潢。可以重複執行，Console 會列出改了哪些。
 
 選單 **Tools → Team12 → Setup Fire Scenario (current scene)** 會依照物件名稱，自動在目前場景建立整個情境：起火點、兩隻貓的藏身處、NPC、火災警報器、瓦斯開關、營業工作物品與區域、疏散路線、濃煙層、滅火器、出口、管理器與 HUD，並在玩家身上加上蹲下功能。
 
@@ -157,13 +193,24 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：ccalice07；時間：2026-12-12 11:38:27 +08:00。
+最近上傳者：ccalice07；時間：2026-12-13 16:38:50 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
-| 2026-12-12 11:38:27 +08:00 | ccalice07 | [docs: 新增完整流程測試清單 TEST_CHECKLIST.md](docs/team-activity/pushes/48926243551.md) |
+| 2026-12-13 16:38:50 +08:00 | ccalice07 | [廚房垃圾桶移到角落、餐點放桌提示綠框與瓷器碰撞聲；docs: record team upload 49071806732；修正垃圾桶穿模、綠框看不到、離桌太遠也能放進框；docs: record team upload 49074040818；修正餐點越拿越大、新增把出餐台移到爐子旁的工具；docs: record team upload 49075472866；灼傷、濃煙分成兩條進度條；出餐台移動工具加強；docs: record team upload 49076412440；貓咪：避免卡進桌子與門口、抱起時顯示雙手抱貓、起火後大叫亂跑；docs: record team upload 49078316201；貓咪：起火後驚慌嘶吼、抱起後會看玩家/撇頭/委屈叫/掙扎（平衡條小遊戲）；docs: record team upload 49080578043；出餐台工具：已在爐子旁時改顯示「不用再移動」，並提醒存場景與提交；docs: record team upload 49080717635；疾走與體力、右上角剩餘貓咪數、背包防火裝、火災時 3 顆心；docs: record team upload 49082419980；簡單／困難模式、地面發光路線引導、貓咪驚慌叫聲改為凶猛嘶吼；docs: record team upload 49084217504；新增牆壁與家具整理工具：補牆角縫隙、剪掉 VIP 門口多出的牆、把穿牆桌椅推出來；docs: record team upload 49086423946；更新場景:牆壁縫隙、桌椅穿模、出餐檯、準備室難度按鈕；Merge branch 'feature/kitchen-bin-plate-frame' of https://github.com/MING10891113/UnityGroupProject into feature/kitchen-bin-plate-frame；docs: record team upload 49086896446；修正牆壁縫隙、VIP門口牆、桌椅穿模；Merge PR #9: 疾走體力、三顆愛心、背包防火裝、難度模式、地面引導、牆壁修正](docs/team-activity/pushes/49088187753.md) |
+| 2026-12-13 16:24:38 +08:00 | ccalice07 | [更新場景:牆壁縫隙、桌椅穿模、出餐檯、準備室難度按鈕；Merge branch 'feature/kitchen-bin-plate-frame' of https://github.com/MING10891113/UnityGroupProject into feature/kitchen-bin-plate-frame](docs/team-activity/pushes/49086896446.md) |
+| 2026-12-13 16:19:28 +08:00 | ccalice07 | [新增牆壁與家具整理工具：補牆角縫隙、剪掉 VIP 門口多出的牆、把穿牆桌椅推出來](docs/team-activity/pushes/49086423946.md) |
+| 2026-12-13 15:54:21 +08:00 | ccalice07 | [簡單／困難模式、地面發光路線引導、貓咪驚慌叫聲改為凶猛嘶吼](docs/team-activity/pushes/49084217504.md) |
+| 2026-12-13 15:33:33 +08:00 | ccalice07 | [疾走與體力、右上角剩餘貓咪數、背包防火裝、火災時 3 顆心](docs/team-activity/pushes/49082419980.md) |
+| 2026-12-13 15:14:05 +08:00 | ccalice07 | [出餐台工具：已在爐子旁時改顯示「不用再移動」，並提醒存場景與提交](docs/team-activity/pushes/49080717635.md) |
+| 2026-12-13 15:12:23 +08:00 | ccalice07 | [貓咪：起火後驚慌嘶吼、抱起後會看玩家/撇頭/委屈叫/掙扎（平衡條小遊戲）](docs/team-activity/pushes/49080578043.md) |
+| 2026-12-13 14:46:08 +08:00 | ccalice07 | [貓咪：避免卡進桌子與門口、抱起時顯示雙手抱貓、起火後大叫亂跑](docs/team-activity/pushes/49078316201.md) |
+| 2026-12-13 14:23:49 +08:00 | ccalice07 | [灼傷、濃煙分成兩條進度條；出餐台移動工具加強](docs/team-activity/pushes/49076412440.md) |
+| 2026-12-13 14:12:35 +08:00 | ccalice07 | [修正餐點越拿越大、新增把出餐台移到爐子旁的工具](docs/team-activity/pushes/49075472866.md) |
+| 2026-12-13 13:55:39 +08:00 | ccalice07 | [修正垃圾桶穿模、綠框看不到、離桌太遠也能放進框](docs/team-activity/pushes/49074040818.md) |
+| 2026-12-13 13:28:48 +08:00 | ccalice07 | [廚房垃圾桶移到角落、餐點放桌提示綠框與瓷器碰撞聲](docs/team-activity/pushes/49071806732.md) |
 | 2026-12-11 18:06:49 +08:00 | ccalice07 | [ci: show the latest 100 upload records in README；docs: record team upload 48760341018；Merge pull request #7 from MING10891113/ci/readme-100-records](docs/team-activity/pushes/48760523221.md) |
 | 2026-12-11 18:05:41 +08:00 | ccalice07 | [ci: show the latest 100 upload records in README](docs/team-activity/pushes/48760341018.md) |
 | 2026-12-11 17:31:08 +08:00 | xym0116 | [docs: record team upload 48644046142；延長測試時間、進場改在櫃檯、規則說明自動同步；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48712535458；餐廳裝潢第一階段：現代奢華貓咪咖啡廳的牆面、地板、天花板、燈具與壁畫；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48716853179；裝潢調整：深色溫暖色系、天花板加高 1.5 倍、天花板擋光去除牆影、每盞吊燈有光源、地圖預設開啟；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48719427090；裝潢配色改為拿鐵 × 焦糖胡桃 × 黃銅，整體調亮；鏡子與海報移到金色線上方；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48732457046；裝潢改為工業風 Loft 咖啡廳：清水模牆、水泥地板、外露橫樑與管線、愛迪生燈泡、工業鐵窗；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48734110513；工業風家具：黑大理石吧台、黑鐵書架、卡座與桌子重新上色；修正大門與倒下的雕像，移除鐵窗；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48735685870；大門改為落地黑鐵玻璃門面、吧台升級為收銀檯、工業風廚房與蟑螂、修正無法跳躍；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48737979622；大門補滿右側空隙、收銀機轉向、櫃檯旁加貓咪休息區、蟑螂改放在廚房空地、吊鍋架換成鍋具；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；修正變數名稱重複造成的編譯錯誤；docs: record team upload 48739575057；docs: record team upload 48739599270；更新餐廳裝潢場景（工業風、吧台、廚房）；docs: record team upload 48740323271；吧台加長加寬、走道可進入、燈泡改沿吧台排列、收銀機轉向；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48740993811；地圖上的玩家三角形尖端加紅點，標示面向；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48741624988；修正地圖紅點的變數名稱與既有變數重複造成的編譯錯誤；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48742098010；更新場景：吧台加長、貓咪休息區、廚房、大門；docs: record team upload 48742603395；進入餐廳時面向吧台；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48742907876；廚房依出餐動線重新分區、貓咪休息區靠牆重新設計、收銀機改朝店員；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48744495653；更新場景：廚房動線分區、貓咪休息區、收銀機方向；docs: record team upload 48748042398；新增交接紀錄 docs/HANDOFF.md（做了什麼、注意事項、後續規劃）；docs: record team upload 48754236786；Merge pull request #6 from MING10891113/claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48754829422.md) |
