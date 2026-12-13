@@ -5,10 +5,14 @@ using UnityEngine;
 /// A lost cat (the scene has two).
 ///   Idle    : during the shift it pads around near where it was placed.
 ///   Hidden  : when the fire starts it runs off to a hide spot no other cat has taken
-///             (teleports, so no NavMesh is needed). Look at it + E to pick it up.
-///   Carried : in the player's arms (hidden from view). Q puts it down again.
+///             (teleports, so no NavMesh is needed). Scared, it yowls every few seconds (3D sound,
+///             so you can find it by ear) and now and then dashes about near its hiding place.
+///             Look at it + E to pick it up.
+///   Carried : held in the player's arms, in front of the camera. Q puts it down again.
 ///   Rescued : delivered to the exit; it sits there.
-/// Uses the Realistic Cat Demo animator states (Idle / Walk / Sitting_Idle) when present.
+/// Every place the cat is put (hide spot, put down, rescued) is checked against both colliders
+/// and visible meshes, so it doesn't end up inside a table top or a door frame.
+/// Uses the Realistic Cat Demo animator states (Idle / Walk / Run / Sitting_Idle) when present.
 /// </summary>
 public class CatAI : MonoBehaviour, IInteractable
 {
@@ -22,40 +26,91 @@ public class CatAI : MonoBehaviour, IInteractable
     public float walkSpeed = 0.35f;
     public Vector2 pauseRange = new Vector2(2f, 5f);
 
-    [Header("Optional meow hint")]
+    [Header("Scared after the fire starts")]
+    [Tooltip("How far (in cat body lengths) it may dash about around its hiding place.")]
+    public float panicRadius = 2.5f;
+    [Tooltip("Dash speed in body lengths per second.")]
+    public float runSpeed = 2.2f;
+    public Vector2 cowerRange = new Vector2(2f, 5f);
+
+    [Header("Meow (a sound is made in code if no source is set)")]
     public AudioSource meowSource;
-    public float minMeowInterval = 5f;
-    public float maxMeowInterval = 10f;
+    public float minMeowInterval = 2.5f;
+    public float maxMeowInterval = 5f;
+    [Range(0f, 1f)] public float meowVolume = 1f;
+
+    [Header("Carried")]
+    [Tooltip("Where the cat is held in front of the camera, in body lengths (forward, down).")]
+    public Vector2 carryOffset = new Vector2(0.8f, 0.35f);
+    [Tooltip("How far the cat leans back (nose up) in your arms, degrees.")]
+    public float carryTilt = 55f;
+    public Color armColor = new Color(0.93f, 0.76f, 0.63f);
+    public Color sleeveColor = new Color(0.2f, 0.25f, 0.32f);
 
     public CatState State { get; private set; } = CatState.Idle;
 
     static readonly HashSet<Transform> takenSpots = new HashSet<Transform>();
+    static List<Renderer> obstacleRenderers;
+    static AudioClip[] meowClips;
 
     Animator anim;
     Vector3 home;
     Vector3 wanderTarget;
     float pauseUntil;
     bool walking;
-    float feetOffset; // distance from the pivot down to the cat's feet
+    float feetOffset;      // distance from the pivot down to the cat's feet
+    float bodyLen = 0.5f;  // nose to tail (m)
+    float bodyH = 0.35f;   // height (m)
+    Vector3 localCenter;   // body centre in the cat's own frame
+    Collider[] cols;
+    Renderer[] rends;
+    InteractionController carrier;
+    Vector3 panicCenter;
+    float nextMeow;
 
     static readonly int IdleHash = Animator.StringToHash("Idle");
     static readonly int WalkHash = Animator.StringToHash("Walk");
+    static readonly int RunHash = Animator.StringToHash("Run");
     static readonly int SitHash = Animator.StringToHash("Sitting_Idle");
 
     void Awake()
     {
         anim = GetComponentInChildren<Animator>();
         home = transform.position;
-        var rs = GetComponentsInChildren<Renderer>();
-        if (rs.Length > 0)
+        cols = GetComponentsInChildren<Collider>();
+        rends = GetComponentsInChildren<Renderer>();
+        if (rends.Length > 0)
         {
-            Bounds b = rs[0].bounds;
-            foreach (var r in rs) b.Encapsulate(r.bounds);
+            Bounds b = rends[0].bounds;
+            foreach (var r in rends) b.Encapsulate(r.bounds);
             feetOffset = transform.position.y - b.min.y;
+            bodyLen = Mathf.Max(0.1f, Mathf.Max(b.size.x, b.size.z));
+            bodyH = Mathf.Max(0.1f, b.size.y);
+            localCenter = Quaternion.Inverse(transform.rotation) * (b.center - transform.position);
+        }
+        if (meowSource == null)
+        {
+            meowSource = gameObject.AddComponent<AudioSource>();
+            meowSource.playOnAwake = false;
+            meowSource.spatialBlend = 1f;
+            meowSource.rolloffMode = AudioRolloffMode.Logarithmic;
+            meowSource.minDistance = 3f;
+            meowSource.maxDistance = 40f;
+            meowSource.dopplerLevel = 0f;
+        }
+        if (meowClips == null)
+        {
+            meowClips = new AudioClip[4];
+            for (int i = 0; i < meowClips.Length; i++) meowClips[i] = MakeMeow("CatMeow" + i, 31 + i, i >= 2);
         }
     }
 
-    void OnDestroy() => takenSpots.Clear();
+    void OnDestroy()
+    {
+        if (arms != null) Destroy(arms);
+        takenSpots.Clear();
+        obstacleRenderers = null;
+    }
 
     void Start()
     {
@@ -65,8 +120,80 @@ public class CatAI : MonoBehaviour, IInteractable
 
     void Update()
     {
-        if (State != CatState.Idle || wanderRadius <= 0f) return;
+        if (State == CatState.Idle) UpdateWander();
+        else if (State == CatState.Hidden) UpdatePanic();
+    }
 
+    void LateUpdate()
+    {
+        if (State != CatState.Carried || carrier == null) { if (arms != null && arms.activeSelf) arms.SetActive(false); return; }
+        Transform eye = carrier.eye != null ? carrier.eye.transform : carrier.transform;
+        float near = carrier.eye != null ? carrier.eye.nearClipPlane : 0.1f;
+        // Held up in front of you, facing you, leaning back with its belly on your arms.
+        Quaternion rot = eye.rotation * Quaternion.Euler(-carryTilt, 180f, 0f);
+        float fwd = Mathf.Max(bodyLen * carryOffset.x, near + bodyLen * 0.45f);
+        Vector3 center = eye.position + eye.forward * fwd - eye.up * (bodyLen * carryOffset.y);
+        transform.SetPositionAndRotation(center - rot * localCenter, rot);
+        PlaceArms(eye, center, near);
+    }
+
+    // Two simple forearms coming up from the bottom of the view and holding the cat under its chest.
+    GameObject arms;
+    Transform[] armParts;
+
+    void PlaceArms(Transform eye, Vector3 catCenter, float near)
+    {
+        if (arms == null) BuildArms();
+        if (!arms.activeSelf) arms.SetActive(true);
+        float L = bodyLen;
+        for (int side = 0; side < 2; side++)
+        {
+            float sx = side == 0 ? -1f : 1f;
+            Vector3 elbow = eye.position + eye.forward * Mathf.Max(near + 0.05f, L * 0.35f) - eye.up * (L * 0.75f) + eye.right * (sx * L * 0.42f);
+            Vector3 hand = catCenter - eye.up * (L * 0.12f) + eye.right * (sx * L * 0.2f) - eye.forward * (L * 0.12f);
+            Vector3 wrist = Vector3.Lerp(elbow, hand, 0.55f);
+            Segment(armParts[side * 3 + 0], elbow, wrist, L * 0.085f);   // sleeve
+            Segment(armParts[side * 3 + 1], wrist, hand, L * 0.065f);    // forearm
+            armParts[side * 3 + 2].position = hand + (hand - wrist).normalized * (L * 0.04f);   // hand
+            armParts[side * 3 + 2].rotation = Quaternion.LookRotation(hand - wrist, eye.up);
+            armParts[side * 3 + 2].localScale = new Vector3(L * 0.16f, L * 0.07f, L * 0.2f);
+        }
+    }
+
+    static void Segment(Transform t, Vector3 a, Vector3 b, float radius)
+    {
+        Vector3 d = b - a;
+        t.position = (a + b) * 0.5f;
+        t.rotation = Quaternion.FromToRotation(Vector3.up, d);
+        t.localScale = new Vector3(radius * 2f, d.magnitude * 0.5f, radius * 2f);
+    }
+
+    void BuildArms()
+    {
+        arms = new GameObject(name + "_CarryArms");
+        var shader = Shader.Find("Standard");
+        var skin = new Material(shader) { color = armColor };
+        var cloth = new Material(shader) { color = sleeveColor };
+        armParts = new Transform[6];
+        for (int i = 0; i < 6; i++)
+        {
+            var part = GameObject.CreatePrimitive(i % 3 == 2 ? PrimitiveType.Sphere : PrimitiveType.Capsule);
+            Destroy(part.GetComponent<Collider>());
+            part.name = i % 3 == 0 ? "Sleeve" : i % 3 == 1 ? "Forearm" : "Hand";
+            part.transform.SetParent(arms.transform, false);
+            var r = part.GetComponent<Renderer>();
+            r.sharedMaterial = i % 3 == 0 ? cloth : skin;
+            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            r.receiveShadows = false;
+            armParts[i] = part.transform;
+        }
+    }
+
+    // ---------------- shift: calm wandering ----------------
+
+    void UpdateWander()
+    {
+        if (wanderRadius <= 0f) return;
         if (!walking)
         {
             if (Time.time < pauseUntil) return;
@@ -81,19 +208,25 @@ public class CatAI : MonoBehaviour, IInteractable
             walking = true;
             PlayAnim(WalkHash);
         }
-
-        Vector3 to = wanderTarget - transform.position; to.y = 0f;
-        bool blocked = Physics.Raycast(transform.position + Vector3.up * 0.15f, to.normalized, 0.4f,
-                                       ~0, QueryTriggerInteraction.Ignore);
-        if (to.magnitude < 0.05f || blocked)
+        if (StepTowards(wanderTarget, walkSpeed))
         {
             walking = false;
             pauseUntil = Time.time + Random.Range(pauseRange.x, pauseRange.y);
             PlayAnim(Random.value < 0.4f ? SitHash : IdleHash);
-            return;
         }
-        transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(to), Time.deltaTime * 4f);
-        transform.position += to.normalized * Mathf.Min(walkSpeed * Time.deltaTime, to.magnitude);
+    }
+
+    /// <summary>Moves towards target; true when it got there or something is in the way.</summary>
+    bool StepTowards(Vector3 target, float speed)
+    {
+        Vector3 to = target - transform.position; to.y = 0f;
+        bool blocked = to.sqrMagnitude > 0.0001f &&
+                       Physics.Raycast(transform.position + Vector3.up * Mathf.Min(0.15f, bodyH * 0.4f), to.normalized,
+                                       bodyLen * 0.6f, ~0, QueryTriggerInteraction.Ignore);
+        if (to.magnitude < 0.05f || blocked) return true;
+        transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(to), Time.deltaTime * 6f);
+        transform.position += to.normalized * Mathf.Min(speed * Time.deltaTime, to.magnitude);
+        return false;
     }
 
     /// <summary>Is there a surface at the cat's current feet height under `pivotPos`?</summary>
@@ -105,6 +238,8 @@ public class CatAI : MonoBehaviour, IInteractable
                && Mathf.Abs(hit.point.y - feetY) < 0.25f;
     }
 
+    // ---------------- fire: hide, yowl, dash about ----------------
+
     public void OnFireStarted()
     {
         if (State != CatState.Idle) return;
@@ -115,12 +250,66 @@ public class CatAI : MonoBehaviour, IInteractable
         if (spot != null)
         {
             takenSpots.Add(spot);
-            transform.SetPositionAndRotation(spot.position + Vector3.up * feetOffset, spot.rotation);
+            Vector3 feet = FindClearSpot(spot.position, bodyLen * 3f);
+            transform.SetPositionAndRotation(feet + Vector3.up * feetOffset, spot.rotation);
         }
-        PlayAnim(IdleHash);
+        StartPanic();
+    }
 
-        if (meowSource != null)
-            Invoke(nameof(Meow), Random.Range(minMeowInterval, maxMeowInterval));
+    void StartPanic()
+    {
+        panicCenter = transform.position - Vector3.up * feetOffset;
+        walking = false;
+        pauseUntil = Time.time + Random.Range(cowerRange.x, cowerRange.y);
+        nextMeow = Time.time + Random.Range(0.5f, 2f);
+        PlayAnim(IdleHash);
+    }
+
+    void UpdatePanic()
+    {
+        var gm = GameManager.Instance;
+        bool fire = gm == null || gm.FireStarted;
+        if (!fire) return;
+
+        if (Time.time >= nextMeow)
+        {
+            Meow(walking ? 1f : 0.85f);
+            nextMeow = Time.time + Random.Range(minMeowInterval, maxMeowInterval);
+        }
+
+        if (!walking)
+        {
+            if (Time.time < pauseUntil) return;
+            // Dash to another clear bit of floor near the hiding place.
+            Vector2 r = Random.insideUnitCircle * (bodyLen * panicRadius);
+            Vector3 feetTarget = panicCenter + new Vector3(r.x, 0f, r.y);
+            if (!IsClear(feetTarget) || NearFire(feetTarget))
+            {
+                pauseUntil = Time.time + 0.5f;
+                return;
+            }
+            wanderTarget = feetTarget + Vector3.up * feetOffset;
+            walking = true;
+            PlayAnim(RunHash, WalkHash);
+            if (Random.value < 0.6f) { Meow(1f); nextMeow = Time.time + Random.Range(minMeowInterval, maxMeowInterval); }
+        }
+        if (StepTowards(wanderTarget, bodyLen * runSpeed))
+        {
+            walking = false;
+            pauseUntil = Time.time + Random.Range(cowerRange.x, cowerRange.y);
+            PlayAnim(Random.value < 0.3f ? SitHash : IdleHash);
+        }
+    }
+
+    bool NearFire(Vector3 p)
+    {
+        foreach (var n in FindObjectsByType<FireNode>(FindObjectsSortMode.None))
+        {
+            if (n.CurrentState != FireNode.State.Burning) continue;
+            Vector3 d = n.transform.position - p; d.y = 0f;
+            if (d.magnitude < n.dangerRadius) return true;
+        }
+        return false;
     }
 
     Transform PickFreeSpot()
@@ -134,12 +323,16 @@ public class CatAI : MonoBehaviour, IInteractable
         return free.Count > 0 ? free[Random.Range(0, free.Count)] : null;
     }
 
-    void Meow()
+    void Meow(float vol)
     {
-        if (State != CatState.Hidden) return;
-        meowSource.Play();
-        Invoke(nameof(Meow), Random.Range(minMeowInterval, maxMeowInterval));
+        if (meowSource == null) return;
+        meowSource.pitch = Random.Range(0.9f, 1.12f);
+        // A clip set on the source in the Inspector wins; otherwise use the generated meows.
+        var clip = meowSource.clip != null ? meowSource.clip : meowClips[Random.Range(0, meowClips.Length)];
+        meowSource.PlayOneShot(clip, vol * meowVolume);
     }
+
+    // ---------------- player interaction ----------------
 
     public string InteractionPrompt => "按 E 抱起貓咪";
 
@@ -150,34 +343,175 @@ public class CatAI : MonoBehaviour, IInteractable
     {
         if (!CanInteract(interactor)) return;
         State = CatState.Carried;
-        CancelInvoke();
+        walking = false;
         interactor.BeginCarry(this);
-        gameObject.SetActive(false); // "in the player's arms"
+        carrier = interactor;
+        SetHeld(true);
+        PlayAnim(IdleHash);
+    }
+
+    /// <summary>Colliders off and no shadow while in the player's arms (it's right in front of the camera).</summary>
+    void SetHeld(bool held)
+    {
+        foreach (var c in cols) if (c != null) c.enabled = !held;
+        foreach (var r in rends)
+            if (r != null) r.shadowCastingMode = held ? UnityEngine.Rendering.ShadowCastingMode.Off : UnityEngine.Rendering.ShadowCastingMode.On;
     }
 
     /// <summary>Q while carrying: the cat is set down and can be picked up again.</summary>
     public void PutDown(Vector3 floorPoint)
     {
+        carrier = null;
+        SetHeld(false);
         State = CatState.Hidden;
-        transform.position = floorPoint + Vector3.up * feetOffset;
+        Vector3 feet = FindClearSpot(floorPoint, bodyLen * 3f);
+        transform.SetPositionAndRotation(feet + Vector3.up * feetOffset, Quaternion.Euler(0f, transform.eulerAngles.y, 0f));
         gameObject.SetActive(true);
-        PlayAnim(IdleHash);
-        if (meowSource != null) Invoke(nameof(Meow), Random.Range(minMeowInterval, maxMeowInterval));
+        StartPanic();
     }
 
     /// <summary>Delivered to the exit.</summary>
     public void Rescue(Vector3 floorPoint)
     {
+        carrier = null;
+        SetHeld(false);
         State = CatState.Rescued;
-        CancelInvoke();
-        transform.position = floorPoint + Vector3.up * feetOffset;
+        walking = false;
+        Vector3 feet = FindClearSpot(floorPoint, bodyLen * 5f);
+        transform.SetPositionAndRotation(feet + Vector3.up * feetOffset, Quaternion.Euler(0f, Random.Range(0f, 360f), 0f));
         gameObject.SetActive(true);
         PlayAnim(SitHash);
     }
 
-    void PlayAnim(int stateHash)
+    // ---------------- finding room for the cat ----------------
+
+    /// <summary>
+    /// The nearest point to `feet` (searching outwards up to maxRadius) where the cat fits:
+    /// ground under it, no colliders and no visible meshes (table tops, door frames) in its space.
+    /// </summary>
+    Vector3 FindClearSpot(Vector3 feet, float maxRadius)
+    {
+        feet = SnapToGround(feet);
+        if (IsClear(feet)) return feet;
+        float step = Mathf.Max(0.1f, bodyLen * 0.4f);
+        for (float rad = step; rad <= maxRadius; rad += step)
+        {
+            int n = Mathf.Max(8, Mathf.RoundToInt(2f * Mathf.PI * rad / step));
+            float a0 = Random.Range(0f, 360f);
+            for (int i = 0; i < n; i++)
+            {
+                Vector3 p = feet + Quaternion.Euler(0f, a0 + i * 360f / n, 0f) * Vector3.forward * rad;
+                p = SnapToGround(p);
+                if (IsClear(p)) return p;
+            }
+        }
+        Debug.LogWarning($"[CatAI] {name}：附近找不到空位，放在原位 {feet}");
+        return feet;
+    }
+
+    Vector3 SnapToGround(Vector3 p)
+    {
+        if (Physics.Raycast(p + Vector3.up * bodyH, Vector3.down, out RaycastHit hit, bodyH * 2.5f, ~0, QueryTriggerInteraction.Ignore))
+            return hit.point;
+        return p;
+    }
+
+    bool IsOwnOrCat(Transform t) => t.IsChildOf(transform) || t.GetComponentInParent<CatAI>() != null ||
+                                    t.GetComponentInParent<InteractionController>() != null;
+
+    bool IsClear(Vector3 feet)
+    {
+        // Ground under it, at about the same height.
+        if (!Physics.Raycast(feet + Vector3.up * 0.3f, Vector3.down, out RaycastHit g, 0.6f, ~0, QueryTriggerInteraction.Ignore) ||
+            Mathf.Abs(g.point.y - feet.y) > 0.15f)
+            return false;
+
+        float r = bodyLen * 0.5f;
+        float lift = Mathf.Max(0.03f, bodyH * 0.12f);   // ignore the floor and rugs
+        // Colliders.
+        Vector3 a = feet + Vector3.up * (r + lift), b = feet + Vector3.up * Mathf.Max(r + lift + 0.01f, bodyH * 1.15f - r);
+        foreach (var c in Physics.OverlapCapsule(a, b, r, ~0, QueryTriggerInteraction.Ignore))
+            if (!IsOwnOrCat(c.transform)) return false;
+        // Visible meshes without colliders (table tops, frames, decoration).
+        var box = new Bounds(feet + Vector3.up * (lift + bodyH * 0.6f), new Vector3(r * 2f, bodyH * 1.2f, r * 2f));
+        foreach (var rr in ObstacleRenderers())
+            if (rr != null && rr.enabled && rr.gameObject.activeInHierarchy && rr.bounds.Intersects(box) && !IsOwnOrCat(rr.transform))
+                return false;
+        return true;
+    }
+
+    static List<Renderer> ObstacleRenderers()
+    {
+        if (obstacleRenderers != null) return obstacleRenderers;
+        obstacleRenderers = new List<Renderer>();
+        foreach (var r in FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+        {
+            if (r is ParticleSystemRenderer || r is TrailRenderer || r is LineRenderer) continue;
+            // A mesh whose own collider covers all of it (walls, floors) is already handled exactly by
+            // the physics check, and a wall's box would be far too big. Keep meshes with no collider,
+            // or only a partial one (a table whose collider is just the leg/base, not the top).
+            Bounds b = r.bounds;
+            var own = r.GetComponent<Collider>();
+            if (own != null)
+            {
+                Bounds cb = own.bounds; cb.Expand(0.05f);
+                if (cb.Contains(b.min) && cb.Contains(b.max)) continue;
+            }
+            // Skip flat things (floors, ceilings, zone planes, floor markers, rugs) and room-sized
+            // meshes (a whole set of walls in one mesh: its box would cover the entire room).
+            if (b.size.y < 0.02f) continue;
+            if (b.size.x > 12f && b.size.z > 12f) continue;
+            if (b.size.x > 4f && b.size.z > 4f && b.size.y > 2f) continue;
+            obstacleRenderers.Add(r);
+        }
+        return obstacleRenderers;
+    }
+
+    void PlayAnim(int stateHash, int fallbackHash = 0)
     {
         if (anim == null || anim.runtimeAnimatorController == null || !anim.isActiveAndEnabled) return;
         if (anim.HasState(0, stateHash)) anim.CrossFade(stateHash, 0.2f, 0);
+        else if (fallbackHash != 0 && anim.HasState(0, fallbackHash)) anim.CrossFade(fallbackHash, 0.2f, 0);
+    }
+
+    // ---------------- meow synthesis ----------------
+
+    /// <summary>A "mee-ow": a gliding voiced tone whose vowel goes from ee to ow. Yowls are longer and higher.</summary>
+    static AudioClip MakeMeow(string name, int seed, bool yowl)
+    {
+        const int rate = 44100;
+        var rng = new System.Random(seed);
+        float dur = yowl ? 1.05f + (float)rng.NextDouble() * 0.3f : 0.6f + (float)rng.NextDouble() * 0.2f;
+        float fStart = (yowl ? 560f : 480f) + (float)rng.NextDouble() * 80f;
+        float fPeak = fStart * (yowl ? 1.65f : 1.45f);
+        float fEnd = fStart * 1.05f;
+        int n = (int)(rate * dur);
+        var data = new float[n];
+        float phase = 0f, peak = 0.0001f;
+        for (int i = 0; i < n; i++)
+        {
+            float t = i / (float)n;
+            float f0 = t < 0.35f ? Mathf.Lerp(fStart, fPeak, Mathf.SmoothStep(0f, 1f, t / 0.35f))
+                                 : Mathf.Lerp(fPeak, fEnd, Mathf.SmoothStep(0f, 1f, (t - 0.35f) / 0.65f));
+            if (yowl) f0 *= 1f + 0.025f * Mathf.Sin(2f * Mathf.PI * 6.5f * i / rate);   // wavering
+            phase += 2f * Mathf.PI * f0 / rate;
+            // Vowel: formants slide from "ee" (high F2) to "ow" (low F2).
+            float f1 = Mathf.Lerp(1000f, 750f, t), f2 = Mathf.Lerp(2600f, 1100f, t);
+            float s = 0f;
+            for (int h = 1; h <= 10; h++)
+            {
+                float fh = f0 * h;
+                float w = Mathf.Exp(-Mathf.Pow((fh - f1) / 450f, 2f)) + 0.7f * Mathf.Exp(-Mathf.Pow((fh - f2) / 650f, 2f)) + 0.08f / h;
+                s += w * Mathf.Sin(phase * h);
+            }
+            s += 0.04f * ((float)rng.NextDouble() * 2f - 1f);   // breath
+            float env = Mathf.Clamp01(i / (rate * 0.04f)) * Mathf.Clamp01((n - i) / (n * 0.3f));
+            data[i] = s * env;
+            peak = Mathf.Max(peak, Mathf.Abs(data[i]));
+        }
+        for (int i = 0; i < n; i++) data[i] *= 0.85f / peak;
+        var clip = AudioClip.Create(name, n, 1, rate, false);
+        clip.SetData(data, 0);
+        return clip;
     }
 }
