@@ -15,6 +15,7 @@
 - Setup Fire Scenario：火災情境（起火點、貓、NPC、警報、瓦斯、HUD…）
 - Build Briefing Room：開場準備室（看板、開始門、進入餐廳的位置 RestaurantSpawn）
 - Decorate Restaurant (Phase 1)：牆面/地板材質、天花板、燈具、壁畫、鏡子、雕像、盆栽；Remove Restaurant Decoration 可還原
+- Move Serving Counter Beside Stove：把出餐台（連同餐點、收空盤綠圈）從廚房門口移到爐子旁的空地，並自動重跑裝潢
 - 素材：Poly Haven（CC0）用 `Tools/polyhaven_fetch.py` 下載轉檔到 `Assets/_Team12/PolyHaven/`；新增素材時改腳本裡的清單再重跑
 - 裝潢後玩家攝影機是 Deferred 渲染，霧由 `DeferredFog`（影像效果）畫出；新增燈光不用擔心數量，但要關陰影
 - 裝潢物件不要加碰撞體（客人找路的 NavMesh 只看碰撞體）；天花板等會擋住地圖拍照的東西放在有 `HideFromMiniMap` 的物件底下

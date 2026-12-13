@@ -12,11 +12,13 @@ public class HoldableItem : MonoBehaviour, IInteractable
     Rigidbody rb;
     Collider col;
     RigidbodyInterpolation savedInterpolation;
+    Vector3 worldScale;   // the item's size in the world, kept the same however it is parented
 
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
         col = GetComponent<Collider>();
+        worldScale = transform.lossyScale;
 
         // Very thin items (plates) can slip through the floor when dropped: keep the box at least 6 cm thick.
         if (col is BoxCollider box)
@@ -53,6 +55,8 @@ public class HoldableItem : MonoBehaviour, IInteractable
         transform.SetParent(holdPoint, false);
         transform.localPosition = Vector3.zero;
         transform.localRotation = Quaternion.identity;
+        // Keep its real size in the hand (the player/camera may be scaled).
+        KeepWorldScale();
     }
 
     public void OnDropped()
@@ -61,6 +65,9 @@ public class HoldableItem : MonoBehaviour, IInteractable
         transform.SetParent(null, true);
         // Level it so a plate lands flat.
         transform.rotation = Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
+        // Back to its own size: SetParent keeps the scaled-up size from the hand, which used to
+        // make the plate grow a little every time it was picked up and put down.
+        KeepWorldScale();
         if (col != null) col.enabled = true;
         if (rb != null)
         {
@@ -82,6 +89,7 @@ public class HoldableItem : MonoBehaviour, IInteractable
         IsHeld = false;
         transform.SetParent(null, true);
         transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+        KeepWorldScale();
         transform.position = surface;
         if (col != null)
         {
@@ -99,6 +107,15 @@ public class HoldableItem : MonoBehaviour, IInteractable
             rb.angularVelocity = Vector3.zero;
             rb.interpolation = savedInterpolation;
         }
+    }
+
+    void KeepWorldScale()
+    {
+        Vector3 ps = transform.parent != null ? transform.parent.lossyScale : Vector3.one;
+        transform.localScale = new Vector3(
+            worldScale.x / Mathf.Max(0.0001f, Mathf.Abs(ps.x)),
+            worldScale.y / Mathf.Max(0.0001f, Mathf.Abs(ps.y)),
+            worldScale.z / Mathf.Max(0.0001f, Mathf.Abs(ps.z)));
     }
 
     // Override whichever of these make sense for the item.
