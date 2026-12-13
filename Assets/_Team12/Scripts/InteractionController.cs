@@ -85,7 +85,8 @@ public class InteractionController : MonoBehaviour
     {
         if (HeldItem == null) return;
         HeldItem.OnUseUp(this); // e.g. stop the extinguisher spray
-        HeldItem.OnDropped();
+        // Near a task's table frame: set the plate down neatly in it; otherwise just let go.
+        if (!TaskDropZone.TrySnap(HeldItem, this)) HeldItem.OnDropped();
         HeldItem = null;
     }
 

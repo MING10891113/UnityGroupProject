@@ -1405,12 +1405,24 @@ public static class Team12DecorBuilder
         }
         Vector3 W(Transform u, float x, float y, float z) => u.TransformPoint(new Vector3(x, y, z));
 
+        // The bins go in the corner at the far end of the pass's wall (away from the kitchen door and
+        // the routes to the fire): leave the wall slot nearest that corner empty for them.
+        Vector3 binCorner = new Vector3(pass.x - kz.min.x < kz.max.x - pass.x ? kz.max.x : kz.min.x, floorY,
+                                        pass.z - kz.min.z < kz.max.z - pass.z ? kz.min.z : kz.max.z);
+        int binSlot = -1; float binBest = float.MaxValue;
+        for (int i = 0; i < slots.Count; i++)
+        {
+            Vector3 d = slots[i].c - binCorner; d.y = 0f;
+            if (d.magnitude < 2.2f * mw && d.sqrMagnitude < binBest) { binBest = d.sqrMagnitude; binSlot = i; }
+        }
+
         int count = slots.Count, zi = 0, zStart = 0;
         var zoneUsed = new int[4];
         for (int i = 0; i < count; i++)
         {
             while (zi < 3 && i >= zStart + Mathf.Max(1, Mathf.RoundToInt(count * zoneShare[zi]))) { zStart += Mathf.Max(1, Mathf.RoundToInt(count * zoneShare[zi])); zi++; }
             string type = zonesPlan[zi][zoneUsed[zi]++ % zonesPlan[zi].Length];
+            if (i == binSlot) continue;   // kept free for the trash cans
             var (f, along, c, rot) = slots[i];
             var u = new GameObject("Kitchen_" + type).transform;
             u.SetParent(kitchen, false);
@@ -1683,31 +1695,48 @@ public static class Team12DecorBuilder
             AddPoint(kitchen, "KitchenLight", p - Vector3.up * 0.1f * k, 5f * k, 1.8f, new Color(1f, 0.85f, 0.65f));
         }
 
-        // Cockroaches on a free bit of kitchen floor (as far from the fire as possible), by a bin.
-        Vector3 fire = keep.Count > 0 ? keep[0].p : kz.center;
-        Vector3 spot = default; float bestD = -1f;
-        for (float x = kz.min.x + 0.6f * k; x < kz.max.x - 0.6f * k; x += 0.4f * k)
-            for (float z = kz.min.z + 0.6f * k; z < kz.max.z - 0.6f * k; z += 0.4f * k)
-            {
-                var p = new Vector3(x, floorY, z);
-                if (!Clear(p) || !FreeFloor(p, 0.45f * k, 0.4f * k, k)) continue;
-                float d = (p - fire).sqrMagnitude;
-                if (d > bestD) { bestD = d; spot = p; }
-            }
-        if (bestD > 0f)
+        // Two trash cans in the freed corner slot (out of the way of the door and the fire routes),
+        // with a spill and cockroaches on the floor in front of them.
+        Vector3 binC, binOut, binSide;
+        if (binSlot >= 0)
         {
-            var bin = Model(manifest, "metal_trash_can");
-            if (bin != null)
+            binC = slots[binSlot].c;
+            binOut = slots[binSlot].rot * Vector3.forward;          // into the room
+            binSide = slots[binSlot].rot * Vector3.right;           // along the wall
+            // Push the pair towards the corner end of the slot.
+            Vector3 toCorner = binCorner - binC; toCorner.y = 0f;
+            if (Vector3.Dot(toCorner, binSide) < 0f) binSide = -binSide;
+        }
+        else
+        {
+            binOut = new Vector3(Mathf.Sign(kz.center.x - binCorner.x), 0f, 0f);
+            binSide = new Vector3(0f, 0f, Mathf.Sign(binCorner.z - kz.center.z));
+            binC = binCorner + binOut * 1.0f * k - binSide * 0.9f * k;
+        }
+        binC.y = floorY;
+        bool binsPlaced = false;
+        var binModel = Model(manifest, "metal_trash_can");
+        if (binModel != null)
+        {
+            for (int bi = 0; bi < 2; bi++)
             {
-                var b = Instance(bin, kitchen);
+                var b = Instance(binModel, kitchen);
                 b.name = "TrashCan";
-                b.transform.position = spot + new Vector3(0.35f * k, 0f, 0.35f * k);
+                b.transform.position = binC + binSide * ((bi == 0 ? 0.3f : -0.3f) * k) - binOut * 0.05f * k;
+                b.transform.rotation = Quaternion.Euler(0f, bi * 37f, 0f) * b.transform.rotation;
                 FitHeight(b, 0.75f * k);
                 PlaceBottomAt(b, floorY);
                 ApplyMaterials(b, manifest, "metal_trash_can");
             }
+            binsPlaced = true;
+        }
+        Vector3 spot = binC + binOut * (md * 0.5f + 0.3f * k);
+        spot.y = floorY;
+        if (binsPlaced || binSlot >= 0)
+        {
             var spill = Cube("Spill", kitchen, Vector3.zero, new Vector3(0.6f * k, 0.004f * k, 0.45f * k), Solid("Decor_Spill", new Color(0.18f, 0.12f, 0.06f), 0f, 0.9f));
             spill.transform.position = spot + Vector3.up * 0.003f * k;
+            spill.transform.rotation = Quaternion.LookRotation(binOut);
             var shell = Solid("Decor_Roach", new Color(0.24f, 0.12f, 0.05f), 0.1f, 0.85f);
             for (int i = 0; i < 8; i++)
             {
