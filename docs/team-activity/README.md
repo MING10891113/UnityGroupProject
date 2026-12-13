@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-13 14:23:49 +08:00 | ccalice07 | feature/kitchen-bin-plate-frame | 灼傷、濃煙分成兩條進度條；出餐台移動工具加強 | [查看](pushes/49076412440.md) |
 | 2026-12-13 14:12:35 +08:00 | ccalice07 | feature/kitchen-bin-plate-frame | 修正餐點越拿越大、新增把出餐台移到爐子旁的工具 | [查看](pushes/49075472866.md) |
 | 2026-12-13 13:55:39 +08:00 | ccalice07 | feature/kitchen-bin-plate-frame | 修正垃圾桶穿模、綠框看不到、離桌太遠也能放進框 | [查看](pushes/49074040818.md) |
 | 2026-12-13 13:28:48 +08:00 | ccalice07 | feature/kitchen-bin-plate-frame | 廚房垃圾桶移到角落、餐點放桌提示綠框與瓷器碰撞聲 | [查看](pushes/49071806732.md) |
