@@ -462,6 +462,7 @@ public class GameUI : MonoBehaviour
                                     .Append($" 營業工作 {gm.ShiftTasksDone}/{gm.shiftTasksRequired}");
             return sb.ToString();
         }
+        if (!gm.Settings.fullChecklist) return "";   // hard mode: no step list once the fire starts
         sb.Append(Mark(gm.AlarmRaised)).Append(" 按下火災警報\n");
         sb.Append(Mark(gm.GasClosed)).Append(" 關閉瓦斯總開關\n");
         sb.Append(Mark(gm.AlarmRaised && gm.PeopleRemaining == 0))

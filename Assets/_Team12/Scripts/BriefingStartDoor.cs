@@ -12,7 +12,16 @@ public class BriefingStartDoor : MonoBehaviour, IInteractable
 
     float baseIntensity;
 
-    public string InteractionPrompt => "按 E 開始訓練（進入餐廳）";
+    public string InteractionPrompt
+    {
+        get
+        {
+            var gm = GameManager.Instance;
+            if (gm != null && !gm.DifficultyChosen && FindFirstObjectByType<DifficultyButton>() != null)
+                return "先按門兩旁的按鈕選擇【簡單】或【困難】";
+            return gm != null && gm.DifficultyChosen ? $"按 E 開始訓練（{gm.DifficultyName}模式）" : "按 E 開始訓練（進入餐廳）";
+        }
+    }
 
     public bool CanInteract(InteractionController interactor) =>
         GameManager.Instance != null && GameManager.Instance.InBriefing;

@@ -7,13 +7,14 @@
 1. `Assets/_Team12/Editor/Team12BriefingRoomBuilder.cs`：準備室看板（任務簡報、遊戲流程、操作按鍵、注意事項）與 `Link()` 裡的 H 操作說明
 2. `Assets/_Team12/Scripts/GameManager.cs` 的 `UpdateObjective()`（畫面左上角目標）與 `GameUI.cs` 的檢查清單
 3. `README.md` 的操作方式與遊戲流程
-4. 數字（秒數、工作數、燃燒點數、愛心數）用 `{shift}` `{fire}` `{tasks}` `{bigfire}` `{lives}` 代號（`RuleText.cs` 會在遊戲開始時代入 GameManager 的值），不要寫死
+4. 數字（秒數、工作數、燃燒點數、愛心數）用 `{shift}` `{fire}` `{tasks}` `{bigfire}` `{lives}` 代號，分難度的用 `{fire_easy}` `{fire_hard}` `{cats_easy}` `{cats_hard}`、目前難度 `{mode}`（`RuleText.cs` 會在遊戲開始時代入 GameManager 的值），不要寫死
 
 看板文字改了以後，使用者要在 Unity 重跑 Tools → Team12 → Build Briefing Room 才會更新。
 
 ## 場景工具（Tools → Team12）
 - Setup Fire Scenario：火災情境（起火點、貓、NPC、警報、瓦斯、HUD…）
-- Build Briefing Room：開場準備室（看板、開始門、進入餐廳的位置 RestaurantSpawn）
+- Build Briefing Room：開場準備室（看板、開始門、門兩旁的簡單／困難按鈕、進入餐廳的位置 RestaurantSpawn）
+- 難度的數值在 GameManager 的 Easy / Hard（`DifficultySettings`），選了難度才套用到限時、火勢、濃煙、貓咪
 - Decorate Restaurant (Phase 1)：牆面/地板材質、天花板、燈具、壁畫、鏡子、雕像、盆栽；Remove Restaurant Decoration 可還原
 - Move Serving Counter Beside Stove：把出餐台（連同餐點、收空盤綠圈）從廚房門口移到爐子旁的空地，並自動重跑裝潢
 - 素材：Poly Haven（CC0）用 `Tools/polyhaven_fetch.py` 下載轉檔到 `Assets/_Team12/PolyHaven/`；新增素材時改腳本裡的清單再重跑

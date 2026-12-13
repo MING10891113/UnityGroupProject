@@ -32,6 +32,16 @@ public class CatAI : MonoBehaviour, IInteractable
     [Tooltip("Dash speed in body lengths per second.")]
     public float runSpeed = 2.2f;
     public Vector2 cowerRange = new Vector2(2f, 5f);
+    [Tooltip("簡單模式：躲好後待著不動（不會在附近亂跑）")]
+    public bool stayStill;
+    [Tooltip("困難模式：玩家靠太近或火燒過來時，跑到別的藏身處")]
+    public bool relocate;
+    [Tooltip("玩家多近（公尺）會把貓嚇跑")]
+    public float relocateDistance = 3f;
+    [Tooltip("被玩家嚇跑最多幾次（之後就不跑了，不然永遠抓不到）")]
+    public int maxPlayerScares = 2;
+    [Tooltip("跑走一次後，多久內不會再跑")]
+    public float relocateCooldown = 12f;
 
     [Header("Voice (sounds are made in code; drop your own clips in to replace them)")]
     public AudioSource meowSource;
@@ -95,6 +105,11 @@ public class CatAI : MonoBehaviour, IInteractable
     InteractionController carrier;
     Vector3 panicCenter;
     float nextMeow;
+    Transform mySpot;
+    bool relocating;
+    float relocateEnd, nextRelocate;
+    int playerScares;
+    bool scaredByPlayer;
 
     static readonly int IdleHash = Animator.StringToHash("Idle");
     static readonly int WalkHash = Animator.StringToHash("Walk");
@@ -292,13 +307,67 @@ public class CatAI : MonoBehaviour, IInteractable
         State = CatState.Hidden;
         walking = false;
 
-        var spot = PickFreeSpot();
-        if (spot != null)
+        MoveToSpot(PickFreeSpot());
+        nextRelocate = Time.time + 6f; // give the player a moment before it can run off
+        StartPanic();
+    }
+
+    void MoveToSpot(Transform spot)
+    {
+        if (spot == null) return;
+        if (mySpot != null) takenSpots.Remove(mySpot);
+        mySpot = spot;
+        takenSpots.Add(spot);
+        Vector3 feet = FindClearSpot(spot.position, bodyLen * 3f);
+        transform.SetPositionAndRotation(feet + Vector3.up * feetOffset, spot.rotation);
+    }
+
+    /// <summary>
+    /// Hard mode: the player came too close (or a fire is getting near). Dash away for a moment,
+    /// then turn up at another hiding place.
+    /// </summary>
+    bool CheckRelocate()
+    {
+        if (!relocate || Time.time < nextRelocate) return false;
+        Vector3 feet = transform.position - Vector3.up * feetOffset;
+        var gm = GameManager.Instance;
+        Transform player = gm != null ? gm.player : null;
+
+        Vector3 away = Vector3.zero;
+        bool fire = NearFire(feet, 1.6f);
+        bool scared = false;
+        if (!fire && player != null && playerScares < maxPlayerScares)
         {
-            takenSpots.Add(spot);
-            Vector3 feet = FindClearSpot(spot.position, bodyLen * 3f);
-            transform.SetPositionAndRotation(feet + Vector3.up * feetOffset, spot.rotation);
+            Vector3 d = feet - player.position; d.y = 0f;
+            if (d.magnitude < relocateDistance) { scared = true; away = d.normalized; }
         }
+        if (!fire && !scared) return false;
+        if (fire) away = Random.insideUnitSphere.WithY(0f).normalized;
+
+        relocating = true;
+        scaredByPlayer = scared;
+        relocateEnd = Time.time + 1.1f;
+        Vector3 target = feet + away * (bodyLen * 3f);
+        wanderTarget = (IsClear(target) ? target : feet) + Vector3.up * feetOffset;
+        walking = false;
+        PlayAnim(RunHash, WalkHash);
+        Meow(PanicSet(), 1f);
+        return true;
+    }
+
+    void UpdateRelocate()
+    {
+        StepTowards(wanderTarget, bodyLen * runSpeed * 1.5f);
+        if (Time.time < relocateEnd) return;
+        relocating = false;
+        var next = PickFreeSpot(mySpot);
+        if (next != null) MoveToSpot(next);
+        if (scaredByPlayer)
+        {
+            playerScares++;
+            if (GameManager.Instance != null) GameManager.Instance.ShowNotice("貓咪被你嚇跑了！跟著叫聲再找找", 3f);
+        }
+        nextRelocate = Time.time + relocateCooldown;
         StartPanic();
     }
 
@@ -317,11 +386,15 @@ public class CatAI : MonoBehaviour, IInteractable
         bool fire = gm == null || gm.FireStarted;
         if (!fire) return;
 
+        if (relocating) { UpdateRelocate(); return; }
+        if (CheckRelocate()) return;
+
         if (Time.time >= nextMeow)
         {
             Meow(PanicSet(), walking ? 1f : 0.85f);
             nextMeow = Time.time + Random.Range(minMeowInterval, maxMeowInterval);
         }
+        if (stayStill) return; // easy mode: stays put in its hiding place
 
         if (!walking)
         {
@@ -347,25 +420,25 @@ public class CatAI : MonoBehaviour, IInteractable
         }
     }
 
-    bool NearFire(Vector3 p)
+    bool NearFire(Vector3 p, float radiusScale = 1f)
     {
         foreach (var n in FindObjectsByType<FireNode>(FindObjectsSortMode.None))
         {
             if (n.CurrentState != FireNode.State.Burning) continue;
             Vector3 d = n.transform.position - p; d.y = 0f;
-            if (d.magnitude < n.dangerRadius) return true;
+            if (d.magnitude < n.DangerRadius * radiusScale) return true;
         }
         return false;
     }
 
-    Transform PickFreeSpot()
+    Transform PickFreeSpot(Transform except = null)
     {
         if (hideSpots == null || hideSpots.Length == 0) return null;
         var free = new List<Transform>();
         foreach (var s in hideSpots)
-            if (s != null && !takenSpots.Contains(s)) free.Add(s);
+            if (s != null && s != except && !takenSpots.Contains(s) && !NearFire(s.position, 1.3f)) free.Add(s);
         if (free.Count == 0) // more cats than spots: share
-            foreach (var s in hideSpots) if (s != null) free.Add(s);
+            foreach (var s in hideSpots) if (s != null && s != except) free.Add(s);
         return free.Count > 0 ? free[Random.Range(0, free.Count)] : null;
     }
 
@@ -488,6 +561,7 @@ public class CatAI : MonoBehaviour, IInteractable
         if (!CanInteract(interactor)) return;
         State = CatState.Carried;
         Found = true;
+        relocating = false;
         walking = false;
         interactor.BeginCarry(this);
         carrier = interactor;
@@ -625,14 +699,15 @@ public class CatAI : MonoBehaviour, IInteractable
     // ---------------- meow synthesis ----------------
 
     // Additive "voice": harmonics of f0 shaped by two formants (the vowel), plus noise.
-    static float Voice(float phase, float f0, float f1, float f2, int harmonics)
+    static float Voice(float phase, float f0, float f1, float f2, int harmonics,
+                       float bw1 = 420f, float bw2 = 700f, float maxFreq = 9000f, float floor = 0.06f)
     {
         float s = 0f;
         for (int h = 1; h <= harmonics; h++)
         {
             float fh = f0 * h;
-            if (fh > 9000f) break;
-            float w = Mathf.Exp(-Mathf.Pow((fh - f1) / 420f, 2f)) + 0.75f * Mathf.Exp(-Mathf.Pow((fh - f2) / 700f, 2f)) + 0.06f / h;
+            if (fh > maxFreq) break;
+            float w = Mathf.Exp(-Mathf.Pow((fh - f1) / bw1, 2f)) + 0.75f * Mathf.Exp(-Mathf.Pow((fh - f2) / bw2, 2f)) + floor / h;
             s += w * Mathf.Sin(phase * h);
         }
         return s;
@@ -649,36 +724,47 @@ public class CatAI : MonoBehaviour, IInteractable
     }
 
     /// <summary>
-    /// Scared stress yowl ("MRRAOWW"): a harsh, noisy screech at the start, then a raspy voiced
-    /// cry that falls from ~650 Hz to ~350 Hz while the vowel goes from "ee" to "ow" (~1.2-1.5 s).
+    /// Fierce, terrified yowl ("RRAAOOWW-rrr"), ~1.6-1.9 s: swells in while the pitch climbs from
+    /// ~650 to ~760 Hz, holds there loud, bright and raspy (lots of energy above 4 kHz), slides down to
+    /// ~580 Hz as it fades, then ends in a quieter, darker tail falling from ~480 to ~400 Hz.
     /// </summary>
     static AudioClip MakePanicYowl(string name, int seed)
     {
         const int rate = 44100;
         var rng = new System.Random(seed);
-        float dur = 1.15f + (float)rng.NextDouble() * 0.35f;
-        float fPeak = 640f + (float)rng.NextDouble() * 80f;
-        float fEnd = 340f + (float)rng.NextDouble() * 40f;
+        float R() => (float)rng.NextDouble();
+        float dur = 1.6f + R() * 0.3f;
+        float fStart = 630f + R() * 40f, fPeak = 740f + R() * 40f, fMid = 570f + R() * 30f, fEnd = 390f + R() * 20f;
+        float tail = dur - 0.42f;
         int n = (int)(rate * dur);
         var data = new float[n];
         float phase = 0f, hp = 0f, lp = 0f, lastNoise = 0f;
         for (int i = 0; i < n; i++)
         {
-            float sec = i / (float)rate, t = i / (float)n;
-            float f0 = sec < 0.18f ? Mathf.Lerp(fPeak * 1.3f, fPeak, sec / 0.18f)
-                                   : Mathf.Lerp(fPeak, fEnd, Mathf.SmoothStep(0f, 1f, (sec - 0.18f) / (dur - 0.18f)));
-            f0 *= 1f + 0.012f * ((float)rng.NextDouble() * 2f - 1f);                 // jitter: rough voice
+            float sec = i / (float)rate;
+            float f0 = sec < 0.5f ? Mathf.Lerp(fStart, fPeak, Mathf.SmoothStep(0f, 1f, sec / 0.5f))
+                     : sec < 0.85f ? fPeak
+                     : sec < tail ? Mathf.Lerp(fPeak, fMid, Mathf.SmoothStep(0f, 1f, (sec - 0.85f) / (tail - 0.85f)))
+                     : Mathf.Lerp(480f, fEnd, (sec - tail) / 0.42f);
+            f0 *= 1f + 0.015f * (R() * 2f - 1f);                                      // jitter: rough voice
             phase += 2f * Mathf.PI * f0 / rate;
-            float f1 = Mathf.Lerp(1100f, 700f, t), f2 = Mathf.Lerp(3200f, 1250f, t);
-            float voiced = Voice(phase, f0, f1, f2, 14);
-            voiced *= 1f + 0.45f * Mathf.Sin(phase * 0.5f);                          // subharmonic: raspy growl
-            // Screech: bright noise, strongest at the start.
-            float white = (float)rng.NextDouble() * 2f - 1f;
-            hp = 0.6f * (hp + white - lastNoise); lastNoise = white;                 // high-pass...
-            lp += 0.35f * (hp - lp);                                                  // ...then low-pass: a hiss band round 2-5 kHz
-            float screech = lp * Mathf.Lerp(1.6f, 0.06f, Mathf.Clamp01(sec / 0.3f));
-            float env = Mathf.Clamp01(sec / 0.03f) * (t < 0.55f ? 1f : Mathf.Pow(1f - (t - 0.55f) / 0.45f, 1.6f));
-            data[i] = (voiced * 0.75f + screech) * env;
+
+            float loud = Mathf.Clamp01((tail - sec) / 0.3f);                          // 1 = main cry, 0 = tail
+            float f2Main = Mathf.Lerp(3200f, 4000f, Mathf.Clamp01(sec / 0.6f)) - Mathf.Lerp(0f, 900f, Mathf.Clamp01((sec - 0.9f) / 0.6f));
+            float f1 = Mathf.Lerp(900f, 1500f, loud), f2 = Mathf.Lerp(1700f, f2Main, loud);
+            float voiced = Voice(phase, f0, f1, f2, 16, 600f, 900f, 10000f, 0.08f) * (1f + 0.3f * Mathf.Sin(phase * 0.5f)); // subharmonic rasp
+
+            // Hiss pulsing with the voice: the harsh, "angry" part of the cry.
+            float white = R() * 2f - 1f;
+            hp = 0.5f * (hp + white - lastNoise); lastNoise = white;
+            lp += 0.55f * (hp - lp);
+            float hiss = lp * (0.55f + 0.45f * Mathf.Sin(phase)) * 1.4f * loud;
+
+            float env = Mathf.Lerp(0.05f, 1f, Mathf.SmoothStep(0f, 1f, sec / 0.6f))
+                      * (sec < 0.9f ? 1f : Mathf.Lerp(1f, 0.5f, (sec - 0.9f) / 0.45f));
+            if (sec >= tail - 0.05f) env = Mathf.Lerp(0.45f, 0.22f, (sec - tail + 0.05f) / 0.15f);
+            env *= Mathf.Clamp01((dur - sec) / 0.08f) * Mathf.Clamp01(sec / 0.15f);
+            data[i] = (voiced * 0.7f + hiss) * env;
         }
         return Finish(name, data, rate);
     }
