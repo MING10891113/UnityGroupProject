@@ -1,5 +1,32 @@
 [
   {
+    "id": "49086896446",
+    "branch": "feature/kitchen-bin-plate-frame",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "73cd5668d7e112a8001e40c4d5ef7f3eddbdb549",
+    "after": "3d7cd7f553ffb4203a9e8354b9797295073753ed",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-13 16:24:38 +08:00",
+    "recorded_at_taipei": "2026-12-13 16:24:57 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/49086896446",
+    "commits": [
+      {
+        "sha": "2d1d83751ed734b62559e7be0585d3daef83042f",
+        "message": "更新場景:牆壁縫隙、桌椅穿模、出餐檯、準備室難度按鈕",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "3d7cd7f553ffb4203a9e8354b9797295073753ed",
+        "message": "Merge branch 'feature/kitchen-bin-plate-frame' of https://github.com/MING10891113/UnityGroupProject into feature/kitchen-bin-plate-frame",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/49086896446.md"
+  },
+  {
     "id": "49086423946",
     "branch": "feature/kitchen-bin-plate-frame",
     "actor": "ccalice07",
