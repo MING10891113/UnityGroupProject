@@ -38,6 +38,12 @@ public class GameUI : MonoBehaviour
     static readonly Color BurnColor = new Color(1f, 0.42f, 0.12f);
     static readonly Color SmokeColor = new Color(0.62f, 0.62f, 0.72f);
 
+    // Balance bar while a carried cat struggles (centre of the screen, below the crosshair).
+    GameObject balanceRoot;
+    RectTransform balanceMarker;
+    Image balanceMarkerImg;
+    RectTransform struggleTimeFill;
+
     void Start() => BuildBars();
 
     void BuildBars()
@@ -56,6 +62,56 @@ public class GameUI : MonoBehaviour
         MakeBar(rt, any.font, "灼傷", BurnColor, 48f, out burnFill, out burnFillImg, out burnPct);
         MakeBar(rt, any.font, "濃煙", SmokeColor, 0f, out smokeFill, out smokeFillImg, out smokePct);
         barsRoot.SetActive(false);
+
+        BuildBalanceBar(canvas.transform, any.font);
+    }
+
+    static Image Box(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Vector2 pos, Vector2 size, Color c)
+    {
+        var go = new GameObject(name, typeof(RectTransform));
+        var r = (RectTransform)go.transform;
+        r.SetParent(parent, false);
+        r.anchorMin = anchorMin; r.anchorMax = anchorMax; r.pivot = new Vector2(0.5f, 0.5f);
+        r.anchoredPosition = pos; r.sizeDelta = size;
+        var img = go.AddComponent<Image>();
+        img.color = c; img.raycastTarget = false;
+        return img;
+    }
+
+    void BuildBalanceBar(Transform canvas, Font font)
+    {
+        const float W = 560f, H = 30f;
+        balanceRoot = new GameObject("CatBalance", typeof(RectTransform));
+        var rt = (RectTransform)balanceRoot.transform;
+        rt.SetParent(canvas, false);
+        rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.anchoredPosition = new Vector2(0f, -170f);
+        rt.sizeDelta = new Vector2(W, 120f);
+
+        var title = new GameObject("Title", typeof(RectTransform));
+        var tr = (RectTransform)title.transform;
+        tr.SetParent(rt, false);
+        tr.anchorMin = tr.anchorMax = tr.pivot = new Vector2(0.5f, 0.5f);
+        tr.anchoredPosition = new Vector2(0f, 42f); tr.sizeDelta = new Vector2(W + 300f, 40f);
+        var tt = title.AddComponent<Text>();
+        tt.font = font; tt.fontSize = 30; tt.alignment = TextAnchor.MiddleCenter; tt.color = new Color(1f, 0.85f, 0.4f);
+        tt.text = "貓咪在掙扎！按住 滑鼠左鍵 ← / → 右鍵，把貓咪保持在中間"; tt.raycastTarget = false;
+        title.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.8f);
+
+        var c = new Vector2(0.5f, 0.5f);
+        Box(rt, "Back", c, c, Vector2.zero, new Vector2(W, H), new Color(0f, 0f, 0f, 0.6f));
+        Box(rt, "DangerL", c, c, new Vector2(-W * 0.42f, 0f), new Vector2(W * 0.16f, H - 6f), new Color(0.85f, 0.15f, 0.1f, 0.8f));
+        Box(rt, "DangerR", c, c, new Vector2(W * 0.42f, 0f), new Vector2(W * 0.16f, H - 6f), new Color(0.85f, 0.15f, 0.1f, 0.8f));
+        Box(rt, "Safe", c, c, Vector2.zero, new Vector2(W * 0.3f, H - 6f), new Color(0.3f, 0.85f, 0.4f, 0.7f));
+        balanceMarkerImg = Box(rt, "Marker", c, c, Vector2.zero, new Vector2(12f, H + 18f), Color.white);
+        balanceMarker = balanceMarkerImg.rectTransform;
+
+        // How long the struggle still lasts.
+        var timeBack = Box(rt, "TimeBack", c, c, new Vector2(0f, -30f), new Vector2(W, 8f), new Color(0f, 0f, 0f, 0.5f));
+        var fill = Box(timeBack.transform, "TimeFill", Vector2.zero, new Vector2(1f, 1f), Vector2.zero, Vector2.zero, new Color(1f, 0.85f, 0.4f));
+        struggleTimeFill = fill.rectTransform;
+        struggleTimeFill.offsetMin = struggleTimeFill.offsetMax = Vector2.zero;
+        balanceRoot.SetActive(false);
     }
 
     static void MakeBar(RectTransform parent, Font font, string label, Color color, float y,
@@ -140,7 +196,8 @@ public class GameUI : MonoBehaviour
             string p = interaction != null ? interaction.CurrentPrompt : null;
             if (string.IsNullOrEmpty(p) && interaction != null)
             {
-                if (interaction.CarriedCat != null) p = "抱著貓咪（走到大門 / Q 放下）";
+                if (interaction.CarriedCat != null)
+                    p = interaction.CarriedCat.IsStruggling ? "" : "抱著貓咪（走到大門 / Q 放下）";
                 else if (interaction.HeldItem != null)
                     p = TaskDropZone.SnapZoneFor(interaction.HeldItem, interaction) != null
                         ? $"按 Q 把{interaction.HeldItem.itemName}放進綠框"
@@ -159,6 +216,20 @@ public class GameUI : MonoBehaviour
             {
                 UpdateBar(burnFill, burnFillImg, burnPct, gm.Burn01, BurnColor);
                 UpdateBar(smokeFill, smokeFillImg, smokePct, gm.Smoke01, SmokeColor);
+            }
+        }
+
+        if (balanceRoot != null)
+        {
+            var cat = interaction != null ? interaction.CarriedCat : null;
+            bool show = cat != null && cat.IsStruggling && gm.State == GameManager.GameState.Playing;
+            if (balanceRoot.activeSelf != show) balanceRoot.SetActive(show);
+            if (show)
+            {
+                float b = Mathf.Clamp(cat.Balance, -1f, 1f);
+                balanceMarker.anchoredPosition = new Vector2(b * 560f * 0.5f, 0f);
+                balanceMarkerImg.color = Mathf.Abs(b) > 0.7f ? Color.Lerp(Color.white, Color.red, 0.5f + 0.5f * Mathf.Sin(Time.time * 14f)) : Color.white;
+                struggleTimeFill.anchorMax = new Vector2(cat.StruggleLeft01, 1f);
             }
         }
 

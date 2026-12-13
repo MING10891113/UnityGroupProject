@@ -33,11 +33,25 @@ public class CatAI : MonoBehaviour, IInteractable
     public float runSpeed = 2.2f;
     public Vector2 cowerRange = new Vector2(2f, 5f);
 
-    [Header("Meow (a sound is made in code if no source is set)")]
+    [Header("Voice (sounds are made in code; drop your own clips in to replace them)")]
     public AudioSource meowSource;
-    public float minMeowInterval = 2.5f;
-    public float maxMeowInterval = 5f;
+    [Tooltip("Scared yowls while hiding after the fire starts. Empty = generated (harsh, raspy stress call).")]
+    public AudioClip[] panicClips;
+    [Tooltip("Whiny, sulky mews while being carried. Empty = generated (long, clean, slowly falling mew).")]
+    public AudioClip[] whineClips;
+    public float minMeowInterval = 2f;
+    public float maxMeowInterval = 4f;
     [Range(0f, 1f)] public float meowVolume = 1f;
+
+    [Header("Carried: looks at you / looks away / struggles")]
+    [Tooltip("Seconds between struggles (min, max).")]
+    public Vector2 struggleGap = new Vector2(4f, 8f);
+    [Tooltip("How long one struggle lasts (min, max).")]
+    public Vector2 struggleLength = new Vector2(3.5f, 5f);
+    [Tooltip("How hard the cat pushes the balance off centre (per second).")]
+    public float strugglePush = 1.1f;
+    [Tooltip("How hard the mouse buttons push it back (per second).")]
+    public float balanceControl = 2.4f;
 
     [Header("Carried")]
     [Tooltip("Where the cat is held in front of the camera, in body lengths (forward, down).")]
@@ -51,7 +65,18 @@ public class CatAI : MonoBehaviour, IInteractable
 
     static readonly HashSet<Transform> takenSpots = new HashSet<Transform>();
     static List<Renderer> obstacleRenderers;
-    static AudioClip[] meowClips;
+    static AudioClip[] genPanic, genWhine;
+
+    /// <summary>While carried: the cat is struggling and the player must keep it balanced.</summary>
+    public bool IsStruggling { get; private set; }
+    /// <summary>-1 (falls off left) .. 0 (balanced) .. +1 (falls off right).</summary>
+    public float Balance { get; private set; }
+    /// <summary>0..1: how much of the current struggle is left.</summary>
+    public float StruggleLeft01 => IsStruggling ? Mathf.Clamp01((struggleEnd - Time.time) / Mathf.Max(0.1f, struggleDur)) : 0f;
+
+    enum CarryMood { Look, Away, Struggle }
+    CarryMood mood;
+    float moodUntil, struggleEnd, struggleDur, nextStruggle, pushDir, pushUntil, nextWhine, awayYaw;
 
     Animator anim;
     Vector3 home;
@@ -98,10 +123,15 @@ public class CatAI : MonoBehaviour, IInteractable
             meowSource.maxDistance = 40f;
             meowSource.dopplerLevel = 0f;
         }
-        if (meowClips == null)
+        if (genPanic == null)
         {
-            meowClips = new AudioClip[4];
-            for (int i = 0; i < meowClips.Length; i++) meowClips[i] = MakeMeow("CatMeow" + i, 31 + i, i >= 2);
+            genPanic = new AudioClip[3];
+            genWhine = new AudioClip[3];
+            for (int i = 0; i < 3; i++)
+            {
+                genPanic[i] = MakePanicYowl("CatPanicYowl" + i, 41 + i);
+                genWhine[i] = MakeWhine("CatWhine" + i, 61 + i);
+            }
         }
     }
 
@@ -122,6 +152,7 @@ public class CatAI : MonoBehaviour, IInteractable
     {
         if (State == CatState.Idle) UpdateWander();
         else if (State == CatState.Hidden) UpdatePanic();
+        else if (State == CatState.Carried) UpdateCarried();
     }
 
     void LateUpdate()
@@ -130,9 +161,20 @@ public class CatAI : MonoBehaviour, IInteractable
         Transform eye = carrier.eye != null ? carrier.eye.transform : carrier.transform;
         float near = carrier.eye != null ? carrier.eye.nearClipPlane : 0.1f;
         // Held up in front of you, facing you, leaning back with its belly on your arms.
-        Quaternion rot = eye.rotation * Quaternion.Euler(-carryTilt, 180f, 0f);
+        // Looking away = turned to one side; struggling = squirming and leaning with the balance.
+        float yaw = 180f, roll = 0f, pitch = -carryTilt;
+        float t = Time.time;
+        if (mood == CarryMood.Away) yaw += awayYaw;
+        if (IsStruggling)
+        {
+            yaw += Mathf.Sin(t * 6.3f) * 18f;
+            pitch += Mathf.Sin(t * 9.1f) * 10f;
+            roll = Mathf.Sin(t * 8f) * 12f - Balance * 35f;
+        }
+        Quaternion rot = eye.rotation * Quaternion.Euler(pitch, yaw, roll);
         float fwd = Mathf.Max(bodyLen * carryOffset.x, near + bodyLen * 0.45f);
-        Vector3 center = eye.position + eye.forward * fwd - eye.up * (bodyLen * carryOffset.y);
+        Vector3 center = eye.position + eye.forward * fwd - eye.up * (bodyLen * carryOffset.y)
+                         + eye.right * (Balance * bodyLen * 0.35f);
         transform.SetPositionAndRotation(center - rot * localCenter, rot);
         PlaceArms(eye, center, near);
     }
@@ -273,7 +315,7 @@ public class CatAI : MonoBehaviour, IInteractable
 
         if (Time.time >= nextMeow)
         {
-            Meow(walking ? 1f : 0.85f);
+            Meow(PanicSet(), walking ? 1f : 0.85f);
             nextMeow = Time.time + Random.Range(minMeowInterval, maxMeowInterval);
         }
 
@@ -291,7 +333,7 @@ public class CatAI : MonoBehaviour, IInteractable
             wanderTarget = feetTarget + Vector3.up * feetOffset;
             walking = true;
             PlayAnim(RunHash, WalkHash);
-            if (Random.value < 0.6f) { Meow(1f); nextMeow = Time.time + Random.Range(minMeowInterval, maxMeowInterval); }
+            if (Random.value < 0.6f) { Meow(PanicSet(), 1f); nextMeow = Time.time + Random.Range(minMeowInterval, maxMeowInterval); }
         }
         if (StepTowards(wanderTarget, bodyLen * runSpeed))
         {
@@ -323,13 +365,108 @@ public class CatAI : MonoBehaviour, IInteractable
         return free.Count > 0 ? free[Random.Range(0, free.Count)] : null;
     }
 
-    void Meow(float vol)
+    AudioClip[] PanicSet() => panicClips != null && panicClips.Length > 0 ? panicClips : genPanic;
+    AudioClip[] WhineSet() => whineClips != null && whineClips.Length > 0 ? whineClips : genWhine;
+
+    void Meow(AudioClip[] set, float vol)
     {
-        if (meowSource == null) return;
-        meowSource.pitch = Random.Range(0.9f, 1.12f);
-        // A clip set on the source in the Inspector wins; otherwise use the generated meows.
-        var clip = meowSource.clip != null ? meowSource.clip : meowClips[Random.Range(0, meowClips.Length)];
+        if (meowSource == null || set == null || set.Length == 0) return;
+        var clip = set[Random.Range(0, set.Length)];
+        if (clip == null) return;
+        meowSource.pitch = Random.Range(0.94f, 1.08f);
         meowSource.PlayOneShot(clip, vol * meowVolume);
+    }
+
+    // ---------------- carried: look at you, look away, struggle ----------------
+
+    void BeginCarryMoods()
+    {
+        mood = CarryMood.Look;
+        moodUntil = Time.time + Random.Range(1.5f, 2.5f);
+        nextStruggle = Time.time + Random.Range(2.5f, 4f);
+        nextWhine = Time.time + Random.Range(0.8f, 2f);
+        IsStruggling = false;
+        Balance = 0f;
+    }
+
+    void UpdateCarried()
+    {
+        if (carrier == null) return;
+        float t = Time.time;
+
+        if (IsStruggling)
+        {
+            // The cat shoves one way, then the other; leaning further makes it easier to tip.
+            if (t >= pushUntil)
+            {
+                // Half the time it keeps leaning the way it already leans, otherwise a random way.
+                pushDir = Random.value < 0.5f && Balance != 0f ? Mathf.Sign(Balance) : (Random.value < 0.5f ? -1f : 1f);
+                pushUntil = t + Random.Range(0.5f, 1.2f);
+            }
+            float input = (Input.GetMouseButton(1) ? 1f : 0f) - (Input.GetMouseButton(0) ? 1f : 0f);
+            float v = pushDir * strugglePush * Random.Range(0.7f, 1.3f) + Balance * 0.9f + input * balanceControl;
+            Balance += v * Time.deltaTime;
+            if (Mathf.Abs(Balance) >= 1f) { Escape(); return; }
+            if (t >= struggleEnd)
+            {
+                IsStruggling = false;
+                mood = CarryMood.Look;
+                moodUntil = t + Random.Range(1.5f, 3f);
+                nextStruggle = t + Random.Range(struggleGap.x, struggleGap.y);
+                PlayAnim(IdleHash);
+                Meow(WhineSet(), 0.55f);
+                nextWhine = t + Random.Range(2.5f, 5f);
+            }
+            return;
+        }
+
+        Balance = Mathf.MoveTowards(Balance, 0f, Time.deltaTime * 1.5f);
+        if (t >= nextStruggle)
+        {
+            IsStruggling = true;
+            mood = CarryMood.Struggle;
+            struggleDur = Random.Range(struggleLength.x, struggleLength.y);
+            struggleEnd = t + struggleDur;
+            pushUntil = 0f;
+            PlayAnim(RunHash, WalkHash);   // legs flailing
+            Meow(PanicSet(), 0.6f);
+            return;
+        }
+        if (t >= moodUntil)
+        {
+            // Alternate between looking up at you and looking away.
+            if (mood == CarryMood.Look) { mood = CarryMood.Away; awayYaw = (Random.value < 0.5f ? -1f : 1f) * Random.Range(45f, 75f); }
+            else mood = CarryMood.Look;
+            moodUntil = t + (mood == CarryMood.Look ? Random.Range(1.5f, 3f) : Random.Range(1f, 2.5f));
+        }
+        if (t >= nextWhine)
+        {
+            Meow(WhineSet(), 0.55f);   // it's right in front of you: not too loud
+            nextWhine = t + Random.Range(3f, 6f);
+        }
+    }
+
+    /// <summary>The balance tipped over: the cat wriggles free, lands nearby and runs off again.</summary>
+    void Escape()
+    {
+        var who = carrier;
+        IsStruggling = false;
+        Balance = 0f;
+        carrier = null;
+        if (who != null) who.ReleaseCarriedCat();
+        SetHeld(false);
+        State = CatState.Hidden;
+        Transform eye = who != null && who.eye != null ? who.eye.transform : transform;
+        Vector3 fwd = eye.forward; fwd.y = 0f;
+        if (fwd.sqrMagnitude < 0.001f) fwd = Vector3.forward;
+        Vector3 start = (who != null ? who.transform.position : transform.position) + fwd.normalized * bodyLen * 1.5f;
+        Vector3 feet = FindClearSpot(start, bodyLen * 4f);
+        transform.SetPositionAndRotation(feet + Vector3.up * feetOffset, Quaternion.LookRotation(fwd));
+        StartPanic();
+        pauseUntil = Time.time;   // dash off straight away
+        Meow(PanicSet(), 1f);
+        nextMeow = Time.time + Random.Range(minMeowInterval, maxMeowInterval);
+        if (GameManager.Instance != null) GameManager.Instance.ShowNotice("貓咪掙脫了！再把牠抱起來", 3f);
     }
 
     // ---------------- player interaction ----------------
@@ -348,6 +485,7 @@ public class CatAI : MonoBehaviour, IInteractable
         carrier = interactor;
         SetHeld(true);
         PlayAnim(IdleHash);
+        BeginCarryMoods();
     }
 
     /// <summary>Colliders off and no shadow while in the player's arms (it's right in front of the camera).</summary>
@@ -362,6 +500,7 @@ public class CatAI : MonoBehaviour, IInteractable
     public void PutDown(Vector3 floorPoint)
     {
         carrier = null;
+        IsStruggling = false; Balance = 0f;
         SetHeld(false);
         State = CatState.Hidden;
         Vector3 feet = FindClearSpot(floorPoint, bodyLen * 3f);
@@ -374,6 +513,7 @@ public class CatAI : MonoBehaviour, IInteractable
     public void Rescue(Vector3 floorPoint)
     {
         carrier = null;
+        IsStruggling = false; Balance = 0f;
         SetHeld(false);
         State = CatState.Rescued;
         walking = false;
@@ -476,42 +616,88 @@ public class CatAI : MonoBehaviour, IInteractable
 
     // ---------------- meow synthesis ----------------
 
-    /// <summary>A "mee-ow": a gliding voiced tone whose vowel goes from ee to ow. Yowls are longer and higher.</summary>
-    static AudioClip MakeMeow(string name, int seed, bool yowl)
+    // Additive "voice": harmonics of f0 shaped by two formants (the vowel), plus noise.
+    static float Voice(float phase, float f0, float f1, float f2, int harmonics)
+    {
+        float s = 0f;
+        for (int h = 1; h <= harmonics; h++)
+        {
+            float fh = f0 * h;
+            if (fh > 9000f) break;
+            float w = Mathf.Exp(-Mathf.Pow((fh - f1) / 420f, 2f)) + 0.75f * Mathf.Exp(-Mathf.Pow((fh - f2) / 700f, 2f)) + 0.06f / h;
+            s += w * Mathf.Sin(phase * h);
+        }
+        return s;
+    }
+
+    static AudioClip Finish(string name, float[] data, int rate)
+    {
+        float peak = 0.0001f;
+        foreach (float v in data) peak = Mathf.Max(peak, Mathf.Abs(v));
+        for (int i = 0; i < data.Length; i++) data[i] *= 0.9f / peak;
+        var clip = AudioClip.Create(name, data.Length, 1, rate, false);
+        clip.SetData(data, 0);
+        return clip;
+    }
+
+    /// <summary>
+    /// Scared stress yowl ("MRRAOWW"): a harsh, noisy screech at the start, then a raspy voiced
+    /// cry that falls from ~650 Hz to ~350 Hz while the vowel goes from "ee" to "ow" (~1.2-1.5 s).
+    /// </summary>
+    static AudioClip MakePanicYowl(string name, int seed)
     {
         const int rate = 44100;
         var rng = new System.Random(seed);
-        float dur = yowl ? 1.05f + (float)rng.NextDouble() * 0.3f : 0.6f + (float)rng.NextDouble() * 0.2f;
-        float fStart = (yowl ? 560f : 480f) + (float)rng.NextDouble() * 80f;
-        float fPeak = fStart * (yowl ? 1.65f : 1.45f);
-        float fEnd = fStart * 1.05f;
+        float dur = 1.15f + (float)rng.NextDouble() * 0.35f;
+        float fPeak = 640f + (float)rng.NextDouble() * 80f;
+        float fEnd = 340f + (float)rng.NextDouble() * 40f;
         int n = (int)(rate * dur);
         var data = new float[n];
-        float phase = 0f, peak = 0.0001f;
+        float phase = 0f, hp = 0f, lp = 0f, lastNoise = 0f;
         for (int i = 0; i < n; i++)
         {
-            float t = i / (float)n;
-            float f0 = t < 0.35f ? Mathf.Lerp(fStart, fPeak, Mathf.SmoothStep(0f, 1f, t / 0.35f))
-                                 : Mathf.Lerp(fPeak, fEnd, Mathf.SmoothStep(0f, 1f, (t - 0.35f) / 0.65f));
-            if (yowl) f0 *= 1f + 0.025f * Mathf.Sin(2f * Mathf.PI * 6.5f * i / rate);   // wavering
+            float sec = i / (float)rate, t = i / (float)n;
+            float f0 = sec < 0.18f ? Mathf.Lerp(fPeak * 1.3f, fPeak, sec / 0.18f)
+                                   : Mathf.Lerp(fPeak, fEnd, Mathf.SmoothStep(0f, 1f, (sec - 0.18f) / (dur - 0.18f)));
+            f0 *= 1f + 0.012f * ((float)rng.NextDouble() * 2f - 1f);                 // jitter: rough voice
             phase += 2f * Mathf.PI * f0 / rate;
-            // Vowel: formants slide from "ee" (high F2) to "ow" (low F2).
-            float f1 = Mathf.Lerp(1000f, 750f, t), f2 = Mathf.Lerp(2600f, 1100f, t);
-            float s = 0f;
-            for (int h = 1; h <= 10; h++)
-            {
-                float fh = f0 * h;
-                float w = Mathf.Exp(-Mathf.Pow((fh - f1) / 450f, 2f)) + 0.7f * Mathf.Exp(-Mathf.Pow((fh - f2) / 650f, 2f)) + 0.08f / h;
-                s += w * Mathf.Sin(phase * h);
-            }
-            s += 0.04f * ((float)rng.NextDouble() * 2f - 1f);   // breath
-            float env = Mathf.Clamp01(i / (rate * 0.04f)) * Mathf.Clamp01((n - i) / (n * 0.3f));
-            data[i] = s * env;
-            peak = Mathf.Max(peak, Mathf.Abs(data[i]));
+            float f1 = Mathf.Lerp(1100f, 700f, t), f2 = Mathf.Lerp(3200f, 1250f, t);
+            float voiced = Voice(phase, f0, f1, f2, 14);
+            voiced *= 1f + 0.45f * Mathf.Sin(phase * 0.5f);                          // subharmonic: raspy growl
+            // Screech: bright noise, strongest at the start.
+            float white = (float)rng.NextDouble() * 2f - 1f;
+            hp = 0.6f * (hp + white - lastNoise); lastNoise = white;                 // high-pass...
+            lp += 0.35f * (hp - lp);                                                  // ...then low-pass: a hiss band round 2-5 kHz
+            float screech = lp * Mathf.Lerp(1.6f, 0.06f, Mathf.Clamp01(sec / 0.3f));
+            float env = Mathf.Clamp01(sec / 0.03f) * (t < 0.55f ? 1f : Mathf.Pow(1f - (t - 0.55f) / 0.45f, 1.6f));
+            data[i] = (voiced * 0.75f + screech) * env;
         }
-        for (int i = 0; i < n; i++) data[i] *= 0.85f / peak;
-        var clip = AudioClip.Create(name, n, 1, rate, false);
-        clip.SetData(data, 0);
-        return clip;
+        return Finish(name, data, rate);
+    }
+
+    /// <summary>
+    /// Whiny, sulky mew ("mew~~"): a clean, long tone sliding slowly from ~430 Hz to ~360 Hz,
+    /// with a slight waver, loud at the start and fading out (~1-1.7 s).
+    /// </summary>
+    static AudioClip MakeWhine(string name, int seed)
+    {
+        const int rate = 44100;
+        var rng = new System.Random(seed);
+        float dur = 1.0f + (float)rng.NextDouble() * 0.7f;
+        float fStart = 420f + (float)rng.NextDouble() * 30f, fEnd = fStart * (0.84f + (float)rng.NextDouble() * 0.04f);
+        int n = (int)(rate * dur);
+        var data = new float[n];
+        float phase = 0f;
+        for (int i = 0; i < n; i++)
+        {
+            float sec = i / (float)rate, t = i / (float)n;
+            float f0 = Mathf.Lerp(fStart, fEnd, t) * (1f + 0.012f * Mathf.Sin(2f * Mathf.PI * 5f * sec));
+            phase += 2f * Mathf.PI * f0 / rate;
+            float f1 = Mathf.Lerp(950f, 800f, t), f2 = Mathf.Lerp(2000f, 1600f, t);
+            float s = Voice(phase, f0, f1, f2, 12) + 0.015f * ((float)rng.NextDouble() * 2f - 1f);
+            float env = Mathf.Clamp01(sec / 0.06f) * Mathf.Lerp(1f, 0.25f, Mathf.Clamp01((t - 0.2f) / 0.8f)) * Mathf.Clamp01((n - i) / (rate * 0.08f));
+            data[i] = s * env;
+        }
+        return Finish(name, data, rate);
     }
 }
