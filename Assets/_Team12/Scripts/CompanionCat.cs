@@ -82,7 +82,9 @@ public class CompanionCat : MonoBehaviour
         if (anim != null) anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
         foreach (var smr in copy.GetComponentsInChildren<SkinnedMeshRenderer>(true)) smr.updateWhenOffscreen = true;
 
-        ApplyCoat(copy, Resources.Load<Texture2D>(CoatTexturePath), coatTint);
+        var coatTex = Resources.Load<Texture2D>(CoatTexturePath);
+        if (coatTex == null) Debug.LogWarning($"[CompanionCat] 找不到毛色貼圖 Resources/{CoatTexturePath}，用原本的毛色");
+        ApplyCoat(copy, coatTex, coatTint);
 
         copy.AddComponent<HideFromMiniMap>();
         var cc = copy.AddComponent<CompanionCat>();
@@ -93,12 +95,14 @@ public class CompanionCat : MonoBehaviour
     /// <summary>
     /// Give the companion its own fur: swap the body colour texture (skin, shell fur and fur cards all
     /// use the same atlas) and/or tint it. Works on material copies, so the rescue cats and the display
-    /// cats keep their own look. Eyes and whiskers are left alone.
+    /// cats keep their own look. Only the eyes are left alone (note: in this cat model the material called
+    /// "Whiskers" is used by the fur cards that cover the whole body, so it must be recoloured too).
     /// </summary>
     static void ApplyCoat(GameObject cat, Texture2D coat, Color tint)
     {
         bool tinted = tint != Color.white;
         if (coat == null && !tinted) return;
+        int swapped = 0;
         foreach (var r in cat.GetComponentsInChildren<Renderer>(true))
         {
             var mats = r.materials; // instances: only this cat changes
@@ -106,13 +110,13 @@ public class CompanionCat : MonoBehaviour
             {
                 if (m == null) continue;
                 string n = (m.name + " " + r.name).ToLowerInvariant();
-                if (n.Contains("eye") || n.Contains("whisker") || n.Contains("sclera")) continue;
+                if (n.Contains("eye") || n.Contains("sclera") || n.Contains("iris")) continue;
                 if (coat != null)
                     foreach (var prop in new[] { "_BaseMap", "_MainTex" })
                     {
                         if (!m.HasProperty(prop)) continue;
                         var t = m.GetTexture(prop);
-                        if (t != null && (t.name.Contains("Base_color") || t.name.Contains("Albedo"))) m.SetTexture(prop, coat);
+                        if (t != null && (t.name.Contains("Base_color") || t.name.Contains("Albedo"))) { m.SetTexture(prop, coat); swapped++; }
                     }
                 if (tinted)
                     foreach (var prop in new[] { "_BaseColor", "_Color", "_RootColor", "_TipColor" })
@@ -120,6 +124,7 @@ public class CompanionCat : MonoBehaviour
             }
             r.materials = mats;
         }
+        Debug.Log(coat != null ? $"[CompanionCat] 陪伴貓咪換毛色：{swapped} 個材質換成 {coat.name}" : "[CompanionCat] 陪伴貓咪只套用毛色倍率");
     }
 
     static float HeightOf(GameObject go)

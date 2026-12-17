@@ -1,5 +1,64 @@
 [
   {
+    "id": "50083703855",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "f542f1ba1190da63e15b2c9d55347f494c396b82",
+    "after": "0ecccc86405b62eb9959d955ff4c6095b7e8d7c2",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 23:05:18 +08:00",
+    "recorded_at_taipei": "2026-12-17 23:05:36 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50083703855",
+    "commits": [
+      {
+        "sha": "0ecccc86405b62eb9959d955ff4c6095b7e8d7c2",
+        "message": "修正陪伴貓咪毛色沒換到：覆蓋全身的毛片材質（名為 Whiskers）也要換色",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50083703855.md"
+  },
+  {
+    "id": "50082794744",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "2542e28d07e6235cdce07738a3fd0b45695acccd",
+    "after": "0bfcae9ce26a892bd61ed435f9f325055f06b4f8",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 23:01:11 +08:00",
+    "recorded_at_taipei": "2026-12-17 23:01:38 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50082794744",
+    "commits": [
+      {
+        "sha": "2b3e7ef32e7cc3b48dd0231cb80a2a21d7cee32d",
+        "message": "陪伴貓咪",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "4a87f17868514597f89ad4b1f805922c861dc812",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "2f350e89f387e677162f4a6acc1679357a033c06",
+        "message": "Update group.unity",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "0bfcae9ce26a892bd61ed435f9f325055f06b4f8",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50082794744.md"
+  },
+  {
     "id": "50081680394",
     "branch": "feature/gravity-hitbox-crouch-place",
     "actor": "ccalice07",
