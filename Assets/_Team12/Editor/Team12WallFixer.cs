@@ -11,6 +11,8 @@ using UnityEngine;
 /// Tidies up the restaurant's walls (the cubes under "Enviroment") and the furniture ("Table&Chair"):
 ///   1. Corner gaps: a wall that stops a few centimetres short of the wall it should meet
 ///      (you could see the sky through the slit) is lengthened into that wall.
+///   1b. Corner overhangs: a wall end that pokes a few centimetres past the outer face of the wall it
+///      crosses (a thin strip standing out of the wall surface) is cut back flush with that face.
 ///   2. Doorway stubs: a short dead-end piece of wall (1.8-3 m) that carries on past a T-junction
 ///      into an opening (the one beside the VIP doorway) is cut back to the junction.
 ///   3. Furniture in walls: each table set (booths + table + what's on it, and a customer seated
@@ -51,16 +53,17 @@ public static class Team12WallFixer
         var walls = CollectWalls(env.transform);
         int gaps = CloseCornerGaps(walls, log);
         int stubs = TrimDoorwayStubs(walls, log);
+        int overhangs = TrimCornerOverhangs(walls, log);
         walls = CollectWalls(env.transform);   // fresh bounds after the changes
         int moved = PushFurnitureOutOfWalls(walls, log);
         int floors = FillFloorGaps(env.transform, walls, log);
 
         EditorSceneManager.MarkSceneDirty(env.scene);
-        string msg = $"牆壁與家具整理完成：\n補上牆角縫隙 {gaps} 處、修掉門口多出來的牆 {stubs} 段、把穿進牆的桌椅推出來 {moved} 組、補上地板和牆之間的空隙 {floors} 段。";
-        if (gaps + stubs + moved + floors == 0) msg = "沒有發現需要修正的牆角縫隙、門口多出來的牆、穿進牆的桌椅或地板空隙。";
+        string msg = $"牆壁與家具整理完成：\n補上牆角縫隙 {gaps} 處、修掉門口多出來的牆 {stubs} 段、修平凸出的牆角 {overhangs} 處、把穿進牆的桌椅推出來 {moved} 組、補上地板和牆之間的空隙 {floors} 段。";
+        if (gaps + stubs + overhangs + moved + floors == 0) msg = "沒有發現需要修正的牆角縫隙、門口多出來的牆、凸出的牆角、穿進牆的桌椅或地板空隙。";
         Debug.Log("[Team12WallFixer]\n" + msg + "\n" + log);
 
-        if (gaps + stubs + moved + floors > 0 && GameObject.Find("Team12_Decor") != null)
+        if (gaps + stubs + overhangs + moved + floors > 0 && GameObject.Find("Team12_Decor") != null)
         {
             Team12DecorBuilder.BuildMenu();     // wall finishes / table lamps follow the new layout
             msg += "\n裝潢已自動重跑。";
@@ -166,6 +169,41 @@ public static class Team12WallFixer
                     if (!FreeEnd(walls, w, end)) continue;
                     if (side < 0) SetSpan(w, j0, w.Hi); else SetSpan(w, w.Lo, j1);
                     log.AppendLine($"門口多出來的牆：{Path(w.t)} 剪掉 {stub:0.0} m（接到 {Path(v.t)} 為止）");
+                    n++;
+                    break;
+                }
+            }
+        }
+        return n;
+    }
+
+    const float MaxOverhang = 0.3f;
+
+    /// <summary>
+    /// A wall that runs into a perpendicular wall and comes out a few centimetres on its far side
+    /// shows a thin strip standing out of that wall's surface. Cut the end back flush with the face.
+    /// </summary>
+    static int TrimCornerOverhangs(List<Wall> walls, StringBuilder log)
+    {
+        int n = 0;
+        foreach (var w in walls)
+        {
+            if (w.locked) continue;
+            foreach (int side in new[] { -1, 1 })
+            {
+                foreach (var v in walls)
+                {
+                    if (v == w || v.axis != w.Other) continue;
+                    // w's whole thickness lies within v's length (w meets v's side, not its end)...
+                    if (w.OLo < v.Lo - 0.01f || w.OHi > v.Hi + 0.01f) continue;
+                    float vlo = v.b.min[w.axis], vhi = v.b.max[w.axis];
+                    float over;
+                    // ...and w passes through v, sticking out a little on the other side.
+                    if (side < 0) { over = vlo - w.Lo; if (w.Hi <= vhi) continue; }
+                    else { over = w.Hi - vhi; if (w.Lo >= vlo) continue; }
+                    if (over <= 0.005f || over > MaxOverhang) continue;
+                    if (side < 0) SetSpan(w, vlo, w.Hi); else SetSpan(w, w.Lo, vhi);
+                    log.AppendLine($"凸出的牆角：{Path(w.t)} 穿過 {Path(v.t)} 多出 {over * 100f:0} cm，剪平");
                     n++;
                     break;
                 }
