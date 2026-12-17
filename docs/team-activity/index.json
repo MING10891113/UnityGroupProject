@@ -1,5 +1,27 @@
 [
   {
+    "id": "50086092201",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "7c7e9cb5c6266922368682f956d3409492571afd",
+    "after": "0ad03eee526279267de7f9f8f4967be88ca4e8f0",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 23:16:21 +08:00",
+    "recorded_at_taipei": "2026-12-17 23:16:41 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50086092201",
+    "commits": [
+      {
+        "sha": "0ad03eee526279267de7f9f8f4967be88ca4e8f0",
+        "message": "陪伴貓咪換毛色更穩：用同一張貼圖辨認身體材質、找不到就改用藍灰倍率，Console 列出每個材質",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50086092201.md"
+  },
+  {
     "id": "50084678385",
     "branch": "feature/gravity-hitbox-crouch-place",
     "actor": "ccalice07",
