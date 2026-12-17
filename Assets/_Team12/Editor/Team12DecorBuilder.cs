@@ -173,6 +173,13 @@ public static class Team12DecorBuilder
             if (!zoneRenderers.TryGetValue(zone, out var r)) return;
             backup.Record(r); Undo.RecordObject(r, "Decor");
             r.sharedMaterials = Fill(r.sharedMaterials.Length, m);
+            // Floor strips added by Fix Walls And Furniture Clipping (children of the slab) match it.
+            foreach (var fr in r.GetComponentsInChildren<Renderer>(true))
+            {
+                if (fr == r || !fr.name.StartsWith(Team12WallFixer.FloorFillName)) continue;
+                backup.Record(fr); Undo.RecordObject(fr, "Decor");
+                fr.sharedMaterials = Fill(fr.sharedMaterials.Length, m);
+            }
         }
         foreach (var z in new[] { "SeatArea", "VIPArea", "PayArea", "Kichen", "StorageArea" }) FloorMat(z, floorMat);
         FloorMat("BathroomArea", marbleMat);
@@ -1096,15 +1103,21 @@ public static class Team12DecorBuilder
         }
         Panel(-hw + bar, hw - bar, doorH, height - bar, 1.1f * k, 1.2f * k);
         // Two door leaves: steel frames around glass, brass pull handles on the room side.
+        // Each leaf is its own object with its pivot on the hinge (outer edge), named DoorLeaf_L / DoorLeaf_R,
+        // so ExitDoor can swing them open (outwards) when the player escapes.
         foreach (float sgn in new[] { -1f, 1f })
         {
+            var leaf = new GameObject(sgn < 0 ? "DoorLeaf_L" : "DoorLeaf_R").transform;
+            leaf.SetParent(g, false);
+            leaf.localPosition = new Vector3(sgn * hd, 0f, 0f);
+            Vector3 L(float x, float y, float z) => new Vector3(x - sgn * hd, y, z);
             float x0 = sgn < 0 ? -hd : 0f, x1 = sgn < 0 ? 0f : hd, cx = (x0 + x1) * 0.5f, w = x1 - x0;
-            Cube("DoorGlass", g, new Vector3(cx, doorH * 0.5f, 0.01f * k), new Vector3(w, doorH, 0.02f * k), glass);
-            Cube("DoorStile", g, new Vector3(x0 + bar * 0.5f, doorH * 0.5f, 0.01f * k), new Vector3(bar, doorH, depth * 0.6f), steel);
-            Cube("DoorStile", g, new Vector3(x1 - bar * 0.5f, doorH * 0.5f, 0.01f * k), new Vector3(bar, doorH, depth * 0.6f), steel);
-            Cube("DoorRail", g, new Vector3(cx, 0.1f * k, 0.01f * k), new Vector3(w, 0.2f * k, depth * 0.6f), steel);
-            Cube("DoorRail", g, new Vector3(cx, doorH - bar * 0.5f, 0.01f * k), new Vector3(w, bar, depth * 0.6f), steel);
-            Cyl("PullHandle", g, new Vector3(sgn * 0.14f * k, 1.15f * k, 0.12f * k),   // next to the meeting stiles
+            Cube("DoorGlass", leaf, L(cx, doorH * 0.5f, 0.01f * k), new Vector3(w, doorH, 0.02f * k), glass);
+            Cube("DoorStile", leaf, L(x0 + bar * 0.5f, doorH * 0.5f, 0.01f * k), new Vector3(bar, doorH, depth * 0.6f), steel);
+            Cube("DoorStile", leaf, L(x1 - bar * 0.5f, doorH * 0.5f, 0.01f * k), new Vector3(bar, doorH, depth * 0.6f), steel);
+            Cube("DoorRail", leaf, L(cx, 0.1f * k, 0.01f * k), new Vector3(w, 0.2f * k, depth * 0.6f), steel);
+            Cube("DoorRail", leaf, L(cx, doorH - bar * 0.5f, 0.01f * k), new Vector3(w, bar, depth * 0.6f), steel);
+            Cyl("PullHandle", leaf, L(sgn * 0.14f * k, 1.15f * k, 0.12f * k),   // next to the meeting stiles
                 new Vector3(0.035f * k, 0.55f * k, 0.035f * k), brass);
         }
     }
