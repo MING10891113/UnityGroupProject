@@ -26,6 +26,9 @@ public class CompanionCat : MonoBehaviour
     [Range(0f, 1f)] public float meowVolume = 0.8f;
     public float fleeSeconds = 2.5f;
 
+    /// <summary>Optional fur texture for the companion only (same layout as cat_5_Atlas_4K_Base_color).</summary>
+    public const string CoatTexturePath = "CompanionCat/CoatBaseColor";
+
     GameManager gm;
     Transform player, eye, body;
     Collider[] playerCols;
@@ -50,7 +53,10 @@ public class CompanionCat : MonoBehaviour
     /// an Animator, e.g. the briefing-room DisplayCat, so it really walks, runs and sits), scaled to the
     /// size of <paramref name="sizeRef"/> (a rescue cat). Without an animated cat it copies sizeRef itself.
     /// </summary>
-    public static CompanionCat Create(GameObject animatedSource, CatAI sizeRef, float sceneScale)
+    public static CompanionCat Create(GameObject animatedSource, CatAI sizeRef, float sceneScale) =>
+        Create(animatedSource, sizeRef, sceneScale, Color.white);
+
+    public static CompanionCat Create(GameObject animatedSource, CatAI sizeRef, float sceneScale, Color coatTint)
     {
         GameObject source = animatedSource != null ? animatedSource : (sizeRef != null ? sizeRef.gameObject : null);
         if (source == null) return null;
@@ -76,10 +82,44 @@ public class CompanionCat : MonoBehaviour
         if (anim != null) anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
         foreach (var smr in copy.GetComponentsInChildren<SkinnedMeshRenderer>(true)) smr.updateWhenOffscreen = true;
 
+        ApplyCoat(copy, Resources.Load<Texture2D>(CoatTexturePath), coatTint);
+
         copy.AddComponent<HideFromMiniMap>();
         var cc = copy.AddComponent<CompanionCat>();
         cc.k = sceneScale;
         return cc;
+    }
+
+    /// <summary>
+    /// Give the companion its own fur: swap the body colour texture (skin, shell fur and fur cards all
+    /// use the same atlas) and/or tint it. Works on material copies, so the rescue cats and the display
+    /// cats keep their own look. Eyes and whiskers are left alone.
+    /// </summary>
+    static void ApplyCoat(GameObject cat, Texture2D coat, Color tint)
+    {
+        bool tinted = tint != Color.white;
+        if (coat == null && !tinted) return;
+        foreach (var r in cat.GetComponentsInChildren<Renderer>(true))
+        {
+            var mats = r.materials; // instances: only this cat changes
+            foreach (var m in mats)
+            {
+                if (m == null) continue;
+                string n = (m.name + " " + r.name).ToLowerInvariant();
+                if (n.Contains("eye") || n.Contains("whisker") || n.Contains("sclera")) continue;
+                if (coat != null)
+                    foreach (var prop in new[] { "_BaseMap", "_MainTex" })
+                    {
+                        if (!m.HasProperty(prop)) continue;
+                        var t = m.GetTexture(prop);
+                        if (t != null && (t.name.Contains("Base_color") || t.name.Contains("Albedo"))) m.SetTexture(prop, coat);
+                    }
+                if (tinted)
+                    foreach (var prop in new[] { "_BaseColor", "_Color", "_RootColor", "_TipColor" })
+                        if (m.HasProperty(prop)) m.SetColor(prop, m.GetColor(prop) * tint);
+            }
+            r.materials = mats;
+        }
     }
 
     static float HeightOf(GameObject go)
