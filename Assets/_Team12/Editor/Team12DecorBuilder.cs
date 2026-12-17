@@ -1274,6 +1274,20 @@ public static class Team12DecorBuilder
     /// cockroaches in one corner. Keeps clear of the fire points, oven, gas valve, cook, serving counter,
     /// task spots and extinguisher, so the training still works.
     /// </summary>
+    /// <summary>Do two kitchen units (each halfW wide and halfD deep around c, facing rot) overlap on the floor?</summary>
+    static bool FootprintsOverlap(Vector3 a, Quaternion ra, Vector3 b, Quaternion rb, float halfW, float halfD)
+    {
+        Vector3 ax = ra * Vector3.right, az = ra * Vector3.forward, bx = rb * Vector3.right, bz = rb * Vector3.forward;
+        Vector3 d = b - a; d.y = 0f;
+        foreach (var n in new[] { ax, az, bx, bz })
+        {
+            float ra_ = halfW * Mathf.Abs(Vector3.Dot(ax, n)) + halfD * Mathf.Abs(Vector3.Dot(az, n));
+            float rb_ = halfW * Mathf.Abs(Vector3.Dot(bx, n)) + halfD * Mathf.Abs(Vector3.Dot(bz, n));
+            if (Mathf.Abs(Vector3.Dot(d, n)) >= ra_ + rb_ - 0.01f) return false;   // a separating axis
+        }
+        return true;
+    }
+
     static void BuildKitchen(Transform root, List<WallFace> faces, Dictionary<string, Bounds> zones, float floorY, float ceilY, float k,
                              Dictionary<string, ModelEntry> manifest, Material black, List<string> log)
     {
@@ -1376,6 +1390,11 @@ public static class Team12DecorBuilder
                 bool blocked = false;
                 foreach (var col in Physics.OverlapBox(c + Vector3.up * 1.05f * k, new Vector3(mw * 0.48f, 0.85f * k, md * 0.45f), rot, ~0, QueryTriggerInteraction.Ignore))
                     if (col.gameObject != f.wall.gameObject) { blocked = true; break; }
+                // In a corner the slots of the two walls would share the same floor (e.g. a speed rack
+                // run into the dry-goods shelf): keep the first, skip any slot overlapping it.
+                if (!blocked)
+                    foreach (var o in slots)
+                        if (FootprintsOverlap(c, rot, o.c, o.rot, mw * 0.5f, md * 0.5f)) { blocked = true; break; }
                 if (!blocked) slots.Add((f, along, c, rot));
             }
         }
