@@ -1,5 +1,27 @@
 [
   {
+    "id": "50088165669",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "eaad6f521f45c4feb288421a78af74e24d1b1fdd",
+    "after": "86300e9fb540094cb0179bb41b3050b1e059cd2d",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 23:25:53 +08:00",
+    "recorded_at_taipei": "2026-12-17 23:26:17 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50088165669",
+    "commits": [
+      {
+        "sha": "86300e9fb540094cb0179bb41b3050b1e059cd2d",
+        "message": "修平穿過牆凸出幾公分的牆角（Fix Walls 工具），廚房牆角兩個設備不再重疊（裝潢工具）",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50088165669.md"
+  },
+  {
     "id": "50086092201",
     "branch": "feature/gravity-hitbox-crouch-place",
     "actor": "ccalice07",

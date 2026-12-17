@@ -197,12 +197,13 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：ccalice07；時間：2026-12-17 23:16:21 +08:00。
+最近上傳者：ccalice07；時間：2026-12-17 23:25:53 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-17 23:25:53 +08:00 | ccalice07 | [修平穿過牆凸出幾公分的牆角（Fix Walls 工具），廚房牆角兩個設備不再重疊（裝潢工具）](docs/team-activity/pushes/50088165669.md) |
 | 2026-12-17 23:16:21 +08:00 | ccalice07 | [陪伴貓咪換毛色更穩：用同一張貼圖辨認身體材質、找不到就改用藍灰倍率，Console 列出每個材質](docs/team-activity/pushes/50086092201.md) |
 | 2026-12-17 23:09:49 +08:00 | ccalice07 | [陪伴貓咪毛色修正；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place](docs/team-activity/pushes/50084678385.md) |
 | 2026-12-17 23:05:18 +08:00 | ccalice07 | [修正陪伴貓咪毛色沒換到：覆蓋全身的毛片材質（名為 Whiskers）也要換色](docs/team-activity/pushes/50083703855.md) |
