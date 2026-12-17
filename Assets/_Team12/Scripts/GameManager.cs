@@ -9,8 +9,9 @@ using UnityEngine.SceneManagement;
 /// Win: every cat has been carried to the exit, every customer has left, and the player opens the
 /// front door (E at the exit) and goes out. Lose: the timer runs out (cats still missing), or all lives are gone.
 /// The fire suit is not in the backpack at the start: pick it up from the stand next to the fire alarm.
+/// Smoke bar: from half full you walk slower, a full bar costs a life.
 /// Lives (fire phase only, 3 hearts): one is lost when you touch a fire (unless wearing the fire
-/// suit, picked up at the counter area and put on from the backpack), when the smoke bar reaches half, when an evacuating customer / coworker
+/// suit, picked up at the counter area and put on from the backpack), when the smoke bar is full, when an evacuating customer / coworker
 /// runs into you, or when a kitchen cockroach touches you. After a hit you are safe for a moment.
 /// </summary>
 public class GameManager : MonoBehaviour
@@ -44,24 +45,33 @@ public class GameManager : MonoBehaviour
     public int bigFireNodeCount = 3;     // from this many burning nodes on, tell the player to stop fighting the fire
     public bool lockCursor = true;
 
-    [Header("Difficulty (難易度：準備室的兩個按鈕選擇)")]
+    [Header("Difficulty (難易度：準備室的三個按鈕選擇)")]
     public DifficultySettings easy = DifficultySettings.DefaultEasy();
+    public DifficultySettings medium = DifficultySettings.DefaultMedium();
     public DifficultySettings hard = DifficultySettings.DefaultHard();
 
     [Header("Lives (火災時的愛心)")]
     public int maxLives = 3;
     [Tooltip("少一顆心後，幾秒內不會再受傷")]
     public float hurtInvulnerableSeconds = 2f;
-    [Tooltip("濃煙條到這個比例就少一顆心（然後濃煙條歸零）")]
-    [Range(0.1f, 1f)] public float smokeLifeAt = 0.5f;
+    [Tooltip("濃煙條到這個比例開始走不快（嗆到）")]
+    [Range(0.1f, 1f)] public float smokeSlowAt = 0.5f;
+    [Tooltip("嗆到時的移動速度倍率")]
+    [Range(0.2f, 1f)] public float smokeSlowMultiplier = 0.6f;
+    [Tooltip("濃煙條到這個比例（滿了）就少一顆心，然後濃煙條歸零")]
+    [Range(0.1f, 1f)] public float smokeHurtAt = 1f;
     [Tooltip("逃跑中的客人 / 員工離玩家身體多近算撞到（公尺）")]
     public float npcBumpDistance = 0.45f;
     [Tooltip("蟑螂離玩家身體多近算碰到（公尺）")]
     public float roachTouchDistance = 0.15f;
+    [Tooltip("起火點離放盤子的工作區（出餐台）至少要多遠（公尺，水平）；太近的會在遊戲開始時往外移")]
+    public float fireClearFromTaskZone = 4f;
 
     [Header("Briefing room (開場準備室)")]
     [Tooltip("Start the game in the briefing room; the shift begins when the player uses the start door.")]
     public bool startInBriefing = true;
+    [Tooltip("營業中有一隻貓咪跟在玩家旁邊（火警響了會被嚇跑）")]
+    public bool companionCat = true;
     public Transform briefingSpawn;
     [Tooltip("Where the player appears in the restaurant when training starts.")]
     public Transform restaurantSpawn;
@@ -76,8 +86,9 @@ public class GameManager : MonoBehaviour
     public Difficulty CurrentDifficulty { get; private set; } = Difficulty.Easy;
     /// <summary>Has the player pressed a difficulty button yet?</summary>
     public bool DifficultyChosen { get; private set; }
-    public DifficultySettings Settings => CurrentDifficulty == Difficulty.Hard ? hard : easy;
-    public string DifficultyName => CurrentDifficulty == Difficulty.Hard ? "困難" : "簡單";
+    public DifficultySettings Settings => CurrentDifficulty == Difficulty.Hard ? hard : CurrentDifficulty == Difficulty.Medium ? medium : easy;
+    public string DifficultyName => NameOf(CurrentDifficulty);
+    public static string NameOf(Difficulty d) => d == Difficulty.Hard ? "困難" : d == Difficulty.Medium ? "中等" : "簡單";
     /// <summary>Raised when the difficulty changes (rule texts refresh their numbers).</summary>
     public static event System.Action DifficultyChanged;
 
@@ -89,9 +100,12 @@ public class GameManager : MonoBehaviour
     public float FadeAlpha { get; private set; }
     bool transitioning;
     public float TimeRemaining => Mathf.Max(0f, timeLimit - timer);
-    /// <summary>濃煙 bar: 0..1, fills while your head is in the smoke layer; at smokeLifeAt you lose a life.</summary>
+    /// <summary>濃煙 bar: 0..1, fills while your head is in the smoke layer; from smokeSlowAt you walk slower,
+    /// when it is full (smokeHurtAt) you lose a life.</summary>
     public float Smoke01 => Mathf.Clamp01(smoke / Mathf.Max(0.01f, maxHeatExposure));
     public bool InSmoke { get; private set; }
+    /// <summary>Half a smoke bar or more: coughing, walking slower (PlayerStamina applies smokeSlowMultiplier).</summary>
+    public bool SmokeSlowed => FireStarted && State == GameState.Playing && Smoke01 >= smokeSlowAt;
     public bool InFireRadius { get; private set; }
     /// <summary>In a fire, but the fire suit is keeping you safe.</summary>
     public bool SuitProtecting { get; private set; }
@@ -170,6 +184,7 @@ public class GameManager : MonoBehaviour
         baseSmokeRate = smokeHeatRate;
         if (smokeLayer != null) baseSinkDuration = smokeLayer.sinkDuration;
         ApplyDifficulty(); // easy until the player picks one in the briefing room
+        KeepFireAwayFromTaskZones();
         if (FindFirstObjectByType<GroundGuide>() == null) new GameObject("GroundGuide").AddComponent<GroundGuide>();
 
         if (player != null)
@@ -194,15 +209,19 @@ public class GameManager : MonoBehaviour
         }
 
         // Fire suit stand next to the fire alarm (counter area), unless one was placed in the scene.
+        float k = 1.4f; // scene scale (the player's eye is ~1.6 m above the feet in real life)
+        if (player != null && eye != null && player.TryGetComponent<Collider>(out var pcol))
+            k = Mathf.Clamp((eye.position.y - pcol.bounds.min.y) / 1.6f, 0.6f, 3f);
         SuitPickup = FindFirstObjectByType<FireSuitPickup>();
         if (SuitPickup == null)
         {
             var alarm = FindFirstObjectByType<FireAlarm>();
-            float k = 1.4f;
-            if (player != null && eye != null && player.TryGetComponent<Collider>(out var pcol))
-                k = Mathf.Clamp((eye.position.y - pcol.bounds.min.y) / 1.6f, 0.6f, 3f);
             if (alarm != null) SuitPickup = FireSuitPickup.Spawn(alarm.transform, k);
         }
+
+        // A pet cat that walks beside the player during the shift (a copy of one of the scene's cats).
+        if (companionCat && allCats.Length > 0 && FindFirstObjectByType<CompanionCat>() == null)
+            CompanionCat.Create(allCats[0], k);
 
         if (hidePlayerBody && player != null && player.TryGetComponent<Renderer>(out var body))
             body.enabled = false;
@@ -306,19 +325,24 @@ public class GameManager : MonoBehaviour
         ApplyDifficulty();
         ShowNotice(d == Difficulty.Hard
             ? "已選擇【困難】模式：沒有路線引導、地圖預設關閉，自己記得步驟！"
-            : "已選擇【簡單】模式：地上有路線引導，地圖會標出貓咪", 4f);
+            : d == Difficulty.Medium
+                ? "已選擇【中等】模式：有路線引導和步驟清單，但貓咪要自己找"
+                : "已選擇【簡單】模式：地上有路線引導，地圖會標出貓咪", 4f);
         DifficultyChanged?.Invoke();
         UpdateObjective();
     }
 
     void ApplyDifficulty()
     {
-        easy.ResolveAuto(false);
-        hard.ResolveAuto(true);
+        if (medium == null) medium = DifficultySettings.DefaultMedium();
+        easy.ResolveAuto(Difficulty.Easy);
+        medium.ResolveAuto(Difficulty.Medium);
+        hard.ResolveAuto(Difficulty.Hard);
         var s = Settings;
         timeLimit = s.timeLimit;
         Cockroach.SizeScale = s.roachScale;
         Cockroach.SpeedScale = s.roachSpeedScale;
+        Cockroach.RoamAnywhere = s.roachRoamAnywhere > 0;
         if (smokeLayer != null && baseSinkDuration > 0f) smokeLayer.sinkDuration = baseSinkDuration * s.smokeSinkScale;
         if (fireManager != null)
         {
@@ -345,6 +369,30 @@ public class GameManager : MonoBehaviour
         TotalCats = cats.Length;
     }
 
+    /// <summary>
+    /// The stove flame used to sit about 2 m from the serving counter, so a player who had
+    /// just put the plate down got burned the moment the fire started. Push any fire node that
+    /// is closer than <see cref="fireClearFromTaskZone"/> to a plate drop zone straight away from it.
+    /// </summary>
+    void KeepFireAwayFromTaskZones()
+    {
+        if (nodes == null || fireClearFromTaskZone <= 0f) return;
+        var zones = FindObjectsByType<TaskDropZone>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach (var n in nodes)
+        {
+            if (n == null) continue;
+            foreach (var z in zones)
+            {
+                Vector3 d = Flat(n.transform.position) - Flat(z.transform.position);
+                float dist = d.magnitude;
+                if (dist >= fireClearFromTaskZone) continue;
+                Vector3 dir = dist > 0.01f ? d / dist : Vector3.right;
+                Vector3 p = n.transform.position + dir * (fireClearFromTaskZone - dist);
+                n.transform.position = p;
+            }
+        }
+    }
+
     void UpdateHazards()
     {
         InFireRadius = false;
@@ -366,8 +414,8 @@ public class GameManager : MonoBehaviour
         SuitProtecting = InFireRadius && PlayerBackpack.SuitOn;
         if (InFireRadius && !SuitProtecting) Hurt("被火燒到", touching.transform.position);
 
-        // 2) Smoke: half a bar costs a life, then the bar starts over.
-        if (Smoke01 >= smokeLifeAt && Hurt("吸入太多濃煙", null)) smoke = 0f;
+        // 2) Smoke: from half a bar you walk slower (PlayerStamina); a full bar costs a life, then it starts over.
+        if (Smoke01 >= smokeHurtAt - 0.0001f && Hurt("吸入太多濃煙", null)) smoke = 0f;
         if (player == null) return;
 
         // 3) Customers / coworkers running for the exit.
@@ -445,7 +493,7 @@ public class GameManager : MonoBehaviour
         if (!InBriefing || transitioning) return;
         if (!DifficultyChosen && FindFirstObjectByType<DifficultyButton>() != null)
         {
-            ShowNotice("先選擇難度：按門兩旁的【簡單】或【困難】按鈕", 3f);
+            ShowNotice("先選擇難度：按門兩旁的【簡單】【中等】或【困難】按鈕", 3f);
             return;
         }
         StartCoroutine(EnterRestaurant());
@@ -530,7 +578,7 @@ public class GameManager : MonoBehaviour
         {
             Objective = DifficultyChosen
                 ? $"準備室：已選【{DifficultyName}】模式，走到綠色的「開始訓練」門前按 E"
-                : "準備室：看完牆上的說明，先按門兩旁的按鈕選擇【簡單】或【困難】，再到綠色的門前按 E";
+                : "準備室：看完牆上的說明，先按門兩旁的按鈕選擇【簡單】【中等】或【困難】，再到綠色的門前按 E";
             return;
         }
         if (CurrentPhase == Phase.Shift)
