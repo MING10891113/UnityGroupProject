@@ -1,18 +1,23 @@
 using UnityEngine;
 
 /// <summary>
-/// A pet cat that keeps the player company during the shift (營業中): it trots along beside the
-/// player, sits down when they stop and now and then gives a little meow (real meows recorded by the
+/// A pet cat that keeps the player company during the shift (營業中): it stays in front of the
+/// player, on the left or right side of the view (where you can see it without looking down),
+/// now and then wanders to another spot in that area, sits down and gives a little meow (real meows recorded by the
 /// team, Resources/CatMeows). When the fire alarm goes off it gets scared and runs away.
 /// Added by GameManager at start; its body is a copy of one of the scene's cats (CatAI and colliders
 /// removed, so it is not one of the cats to rescue, does not block anything and is not on the map).
 /// </summary>
 public class CompanionCat : MonoBehaviour
 {
-    [Tooltip("跟在玩家的右後方：x = 往右，y = 往後（公尺，會乘上場景比例）")]
-    public Vector2 followOffset = new Vector2(0.85f, 0.55f);
+    [Tooltip("貓咪在玩家前方多遠（公尺，最小～最大，會乘上場景比例）")]
+    public Vector2 aheadRange = new Vector2(2.2f, 3.6f);
+    [Tooltip("貓咪在視線左邊或右邊多遠（公尺，最小～最大，會乘上場景比例）")]
+    public Vector2 sideRange = new Vector2(1.0f, 1.8f);
+    [Tooltip("每隔幾秒在視野範圍內換個位置（秒，最小～最大）")]
+    public Vector2 repositionGap = new Vector2(4f, 8f);
     public float walkSpeed = 1.3f;
-    public float runSpeed = 4.2f;
+    public float runSpeed = 6f;
     [Tooltip("離玩家超過這個距離（或卡住）就直接跳到玩家旁邊")]
     public float teleportDistance = 9f;
     public Vector2 meowGap = new Vector2(7f, 14f);
@@ -26,7 +31,8 @@ public class CompanionCat : MonoBehaviour
     AudioSource voice;
     AudioClip[] meows;
     float k = 1.4f, feetOffset, nextMeow, stuckTime, fleeUntil, lastTarget;
-    bool shown, fled;
+    bool shown, fled, settled;
+    float spotSide = 1f, spotAhead, spotOut, nextSpot;
     int animState;
 
     static readonly int IdleHash = Animator.StringToHash("Idle");
@@ -128,18 +134,22 @@ public class CompanionCat : MonoBehaviour
         float playerDist = Flat(player.position - body.position).magnitude;
         if (playerDist > teleportDistance * k || stuckTime > 1.5f) { Teleport(target); stuckTime = 0f; return; }
 
-        if (dist > 0.25f * k)
+        // Once it has sat down it only gets up again when the spot moved a fair bit (no shuffling on every small turn).
+        if (dist > (settled ? 0.9f : 0.25f) * k)
         {
             float speed = dist > 2.2f * k ? runSpeed * k : Mathf.Lerp(walkSpeed * 0.6f, walkSpeed, dist / (1.5f * k)) * k;
             if (!MoveTowards(target, speed)) stuckTime += Time.deltaTime; else stuckTime = 0f;
             PlayAnim(speed > walkSpeed * k * 1.2f ? RunHash : WalkHash, WalkHash);
             lastTarget = Time.time;
+            settled = false;
         }
         else
         {
             stuckTime = 0f;
+            settled = true;
             // Stopped next to the player: face the way they look, sit after a moment.
-            Vector3 f = Flat(player.forward);
+            // Stopped in front of the player: turn to look at them.
+            Vector3 f = Flat(player.position - body.position);
             if (f.sqrMagnitude > 0.01f)
                 body.rotation = Quaternion.Slerp(body.rotation, Quaternion.LookRotation(f), Time.deltaTime * 3f);
             PlayAnim(Time.time - lastTarget > 2f ? SitHash : IdleHash, IdleHash);
@@ -148,15 +158,33 @@ public class CompanionCat : MonoBehaviour
         if (Time.time >= nextMeow) Meow(1f);
     }
 
+    void PickSpot()
+    {
+        spotSide = Random.value < 0.5f ? -1f : 1f;
+        spotAhead = Random.Range(aheadRange.x, aheadRange.y);
+        spotOut = Random.Range(sideRange.x, sideRange.y);
+        nextSpot = Time.time + Random.Range(repositionGap.x, repositionGap.y);
+    }
+
+    /// <summary>Where the cat should be: ahead of the player, left or right of where they look.</summary>
     Vector3 FollowPoint()
     {
-        Vector3 fwd = Flat(player.forward).normalized, right = Flat(player.right).normalized;
-        if (fwd.sqrMagnitude < 0.01f) { fwd = Vector3.forward; right = Vector3.right; }
-        Vector3 p = player.position + (right * followOffset.x - fwd * followOffset.y) * k;
-        // Not inside a wall: if the side spot is blocked, stay right behind the player.
-        if (Blocked(player.position, p)) p = player.position - fwd * followOffset.y * k;
-        if (Blocked(player.position, p)) p = player.position;
-        return p;
+        if (spotAhead <= 0f || Time.time >= nextSpot) PickSpot();
+        Vector3 look = eye != null ? eye.forward : player.forward;
+        Vector3 fwd = Flat(look);
+        if (fwd.sqrMagnitude < 0.01f) fwd = Flat(player.forward);
+        if (fwd.sqrMagnitude < 0.01f) fwd = Vector3.forward;
+        fwd.Normalize();
+        Vector3 right = new Vector3(fwd.z, 0f, -fwd.x);
+        // Try the chosen side, then the other side, then closer in (narrow corridors), then straight ahead.
+        foreach (float scale in new[] { 1f, 0.7f, 0.45f })
+            foreach (float side in new[] { spotSide, -spotSide })
+            {
+                Vector3 p = player.position + (fwd * spotAhead * scale + right * side * spotOut * scale) * k;
+                if (!Blocked(player.position, p)) { spotSide = side; return p; }
+            }
+        Vector3 ahead = player.position + fwd * aheadRange.x * 0.6f * k;
+        return Blocked(player.position, ahead) ? player.position : ahead;
     }
 
     /// <summary>Walk towards p; false if a wall or furniture is in the way.</summary>
