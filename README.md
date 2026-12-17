@@ -197,12 +197,13 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：ccalice07；時間：2026-12-17 22:20:37 +08:00。
+最近上傳者：ccalice07；時間：2026-12-17 22:23:58 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-17 22:23:58 +08:00 | ccalice07 | [更新準備室：中等難度按鈕與看板](docs/team-activity/pushes/50075024174.md) |
 | 2026-12-17 22:20:37 +08:00 | ccalice07 | [移除第 1 段貓叫聲（是人聲），只保留 CatMeow_2、_3](docs/team-activity/pushes/50074326817.md) |
 | 2026-12-17 22:18:44 +08:00 | ccalice07 | [營業中陪伴貓咪、困難模式蟑螂到處跑、起火點遠離出餐台、濃煙條半滿變慢滿了扣心、新增中等難度](docs/team-activity/pushes/50073931230.md) |
 | 2026-12-17 21:48:12 +08:00 | ccalice07 | [補地板空隙、大門可推開、盆栽擋塊、更新看板；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place](docs/team-activity/pushes/50067810700.md) |
