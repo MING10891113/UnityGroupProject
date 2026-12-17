@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-17 23:05:18 +08:00 | ccalice07 | feature/gravity-hitbox-crouch-place | 修正陪伴貓咪毛色沒換到：覆蓋全身的毛片材質（名為 Whiskers）也要換色 | [查看](pushes/50083703855.md) |
 | 2026-12-17 23:01:11 +08:00 | ccalice07 | feature/gravity-hitbox-crouch-place | 陪伴貓咪；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place；Update group.unity；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place | [查看](pushes/50082794744.md) |
 | 2026-12-17 22:55:53 +08:00 | ccalice07 | feature/gravity-hitbox-crouch-place | 陪伴貓咪換成組員家藍灰色英短的毛色（只改陪伴貓的材質複本） | [查看](pushes/50081680394.md) |
 | 2026-12-17 22:46:53 +08:00 | ccalice07 | feature/gravity-hitbox-crouch-place | 陪伴貓咪改用有骨架動畫的貓模型：走路、跑步、坐下都有動作，腳步速度配合移動速度 | [查看](pushes/50079818619.md) |
