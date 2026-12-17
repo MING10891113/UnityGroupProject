@@ -197,12 +197,13 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：ccalice07；時間：2026-12-17 22:55:53 +08:00。
+最近上傳者：ccalice07；時間：2026-12-17 23:01:11 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-17 23:01:11 +08:00 | ccalice07 | [陪伴貓咪；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place；Update group.unity；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place](docs/team-activity/pushes/50082794744.md) |
 | 2026-12-17 22:55:53 +08:00 | ccalice07 | [陪伴貓咪換成組員家藍灰色英短的毛色（只改陪伴貓的材質複本）](docs/team-activity/pushes/50081680394.md) |
 | 2026-12-17 22:46:53 +08:00 | ccalice07 | [陪伴貓咪改用有骨架動畫的貓模型：走路、跑步、坐下都有動作，腳步速度配合移動速度](docs/team-activity/pushes/50079818619.md) |
 | 2026-12-17 22:44:24 +08:00 | ccalice07 | [陪伴貓咪不再穿過出餐台、爐子與桌子（整個身體檢查空間，卡住會換位置）](docs/team-activity/pushes/50079298038.md) |
