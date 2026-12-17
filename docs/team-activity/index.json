@@ -1,5 +1,27 @@
 [
   {
+    "id": "50077949320",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "e6f17cfcbb1ab4063f5aa07c360a704f31c965b2",
+    "after": "50f4e14d7d45ccd6394b9280a27272a2a976bb99",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 22:37:54 +08:00",
+    "recorded_at_taipei": "2026-12-17 22:38:13 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50077949320",
+    "commits": [
+      {
+        "sha": "50f4e14d7d45ccd6394b9280a27272a2a976bb99",
+        "message": "陪伴貓咪改到前方視野左右兩側並隨機換位置；修正貓咪掙脫後浮在空中",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50077949320.md"
+  },
+  {
     "id": "50075024174",
     "branch": "feature/gravity-hitbox-crouch-place",
     "actor": "ccalice07",
