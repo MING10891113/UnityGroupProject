@@ -1,5 +1,32 @@
 [
   {
+    "id": "50078586381",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "5404de28cee3c2fe326130170b1947da47bf5a42",
+    "after": "fde0a0a92cdd37cbad01c9f82a6c546649ac368b",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 22:40:58 +08:00",
+    "recorded_at_taipei": "2026-12-17 22:41:18 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50078586381",
+    "commits": [
+      {
+        "sha": "9fcb76509e1da7c53cf4a4487d6322673e68eb8a",
+        "message": "貓咪",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "fde0a0a92cdd37cbad01c9f82a6c546649ac368b",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50078586381.md"
+  },
+  {
     "id": "50077949320",
     "branch": "feature/gravity-hitbox-crouch-place",
     "actor": "ccalice07",
