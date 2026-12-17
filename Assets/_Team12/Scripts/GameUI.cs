@@ -81,10 +81,10 @@ public class GameUI : MonoBehaviour
         sr.anchorMin = sr.anchorMax = sr.pivot = Vector2.zero;
         sr.anchoredPosition = Vector2.zero; sr.sizeDelta = new Vector2(520f, 40f);
         MakeBar(sr, any.font, "濃煙", SmokeColor, 0f, out smokeFill, out smokeFillImg, out smokePct);
-        // The line where you lose a life.
+        // The line where you start walking slower (a full bar costs a life).
         var gm = gameManager != null ? gameManager : GameManager.Instance;
-        float lifeAt = gm != null ? gm.smokeLifeAt : 0.5f;
-        var tick = Box(sr, "LifeLine", Vector2.zero, Vector2.zero, new Vector2(80f + 330f * lifeAt, 20f), new Vector2(4f, 34f), new Color(1f, 0.25f, 0.25f));
+        float slowAt = gm != null ? gm.smokeSlowAt : 0.5f;
+        var tick = Box(sr, "SlowLine", Vector2.zero, Vector2.zero, new Vector2(80f + 330f * slowAt, 20f), new Vector2(4f, 34f), new Color(1f, 0.7f, 0.15f));
         tick.rectTransform.pivot = new Vector2(0.5f, 0.5f);
         barsRoot.SetActive(false);
 
@@ -415,8 +415,8 @@ public class GameUI : MonoBehaviour
                 }
                 bool smokeOn = gm.FireStarted;
                 if (smokeRoot.activeSelf != smokeOn) smokeRoot.SetActive(smokeOn);
-                // The bar costs a life at gm.smokeLifeAt, so start flashing well before that.
-                if (smokeOn) UpdateBar(smokeFill, smokeFillImg, smokePct, gm.Smoke01, SmokeColor, gm.smokeLifeAt * 0.66f);
+                // From the slow line you walk slower; a full bar costs a life. Flash once you're slowed.
+                if (smokeOn) UpdateBar(smokeFill, smokeFillImg, smokePct, gm.Smoke01, SmokeColor, gm.smokeSlowAt);
             }
         }
 
@@ -441,6 +441,7 @@ public class GameUI : MonoBehaviour
             {
                 if (gm.SuitProtecting) w = "防火裝保護中，盡快離開火源";
                 else if (gm.InFireRadius) w = "被火燒到了！快離開火源";
+                else if (gm.SmokeSlowed) w = gm.InSmoke ? "被濃煙嗆到，走不快了！按 C 蹲低，濃煙條滿了會少一顆心" : "被濃煙嗆到，走不快了！先待在濃煙下方喘口氣";
                 else if (gm.InSmoke) w = "吸入濃煙！按 C 蹲低前進";
                 else if (gm.FireTooBig && interaction != null && interaction.HeldItem is FireExtinguisher)
                     w = "火勢太大，請放棄滅火、立即疏散";

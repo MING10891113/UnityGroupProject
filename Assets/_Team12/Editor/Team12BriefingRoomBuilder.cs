@@ -483,18 +483,21 @@ public static class Team12BriefingRoomBuilder
         Label(doorSign, "開始訓練", 96, FontStyle.Bold, new Color(1f, 0.85f, 0.5f), TextAnchor.MiddleCenter, new Vector2(0f, 0.4f), new Vector2(1f, 1f));
         Label(doorSign, "按 E 進入餐廳", 44, FontStyle.Normal, new Color(0.85f, 0.95f, 0.88f), TextAnchor.MiddleCenter, new Vector2(0f, 0f), new Vector2(1f, 0.4f));
 
-        // ---- difficulty buttons either side of the door: 簡單 (left) / 困難 (right) ----
+        // ---- difficulty buttons beside the door: 簡單 and 中等 (left), 困難 (right) ----
         var buttons = new[]
         {
-            (Difficulty.Easy, -1f, new Color(0.25f, 0.85f, 0.4f), "簡單",
+            (Difficulty.Easy, -2.85f, new Color(0.25f, 0.85f, 0.4f), "簡單",
              "地上有發光路線帶路\n地圖標出貓咪位置\n救 {cats_easy} 隻・限時 {fire_easy} 秒\n火勢、濃煙比較慢"),
-            (Difficulty.Hard, 1f, new Color(0.95f, 0.28f, 0.2f), "困難",
+            (Difficulty.Medium, -1.6f, new Color(1f, 0.72f, 0.15f), "中等",
+             "有路線，但不帶你找貓\n地圖不標貓、預設關閉\n救 {cats_medium} 隻・限時 {fire_medium} 秒\n沒關瓦斯火會變大"),
+            (Difficulty.Hard, 1.6f, new Color(0.95f, 0.28f, 0.2f), "困難",
              "沒有路線、地圖預設關閉\n失火後不顯示步驟清單\n救 {cats_hard} 隻・限時 {fire_hard} 秒\n火與濃煙快、沒關瓦斯火變大"),
         };
         foreach (var (mode, sx, btnCol, modeName, lines) in buttons)
         {
-            var b = Child(root, mode == Difficulty.Easy ? "DifficultyButton_Easy" : "DifficultyButton_Hard");
-            b.localPosition = new Vector3(sx * 1.6f * k, 0f, D * 0.5f - 1.0f * k);
+            string id = mode == Difficulty.Easy ? "Easy" : mode == Difficulty.Medium ? "Medium" : "Hard";
+            var b = Child(root, "DifficultyButton_" + id);
+            b.localPosition = new Vector3(sx * k, 0f, D * 0.5f - 1.0f * k);
             var btn = b.gameObject.AddComponent<DifficultyButton>();
             btn.mode = mode;
             btn.color = btnCol;
@@ -502,7 +505,7 @@ public static class Team12BriefingRoomBuilder
             Prim(PrimitiveType.Cube, "Pedestal", b, new Vector3(0f, pedH * 0.5f, 0f), new Vector3(0.5f * k, pedH, 0.5f * k), walnutMat, true);
             Prim(PrimitiveType.Cube, "Top", b, new Vector3(0f, pedH + 0.02f * k, 0f), new Vector3(0.58f * k, 0.04f * k, 0.58f * k), brassMat, true);
             Prim(PrimitiveType.Cylinder, "CapRing", b, new Vector3(0f, pedH + 0.05f * k, 0f), new Vector3(0.4f * k, 0.015f * k, 0.4f * k), brassMat, false);
-            var capMat = Solid(mode == Difficulty.Easy ? "Briefing_ButtonEasy.mat" : "Briefing_ButtonHard.mat", btnCol, 0f, 0.7f);
+            var capMat = Solid("Briefing_Button" + id + ".mat", btnCol, 0f, 0.7f);
             var cap = Prim(PrimitiveType.Cylinder, "Cap", b, new Vector3(0f, pedH + 0.09f * k, 0f), new Vector3(0.32f * k, 0.035f * k, 0.32f * k), capMat, true);
             btn.cap = cap.GetComponent<Renderer>();
             btn.glow = AddLight(b, "Glow", new Vector3(0f, pedH + 0.5f * k, -0.4f * k), 2.5f * k, 1.2f, btnCol);
@@ -514,7 +517,7 @@ public static class Team12BriefingRoomBuilder
             var body = Label(sign, lines, 38, FontStyle.Normal, new Color(0.92f, 0.93f, 0.95f), TextAnchor.UpperCenter, new Vector2(0f, 0f), new Vector2(1f, 0.7f));
             BindRuleText(body.GetComponent<Text>());
         }
-        log.Add("難度按鈕：門的左邊【簡單】、右邊【困難】（對著按鈕按 E 選擇）");
+        log.Add("難度按鈕：門的左邊【簡單】【中等】、右邊【困難】（對著按鈕按 E 選擇）");
 
         // ---- the two cats you'll rescue, large, sitting on velvet cushions beside the rug ----
         var catAsset = AssetDatabase.LoadAssetAtPath<GameObject>(CatPrefab);
@@ -562,14 +565,16 @@ public static class Team12BriefingRoomBuilder
               "<color=#FFD36B><b>貓咪</b></color>救出餐廳。\n\n" +
               "<b>開始前先在門兩旁選擇難度</b>\n" +
               "<color=#6BE38C>簡單</color>：救 {cats_easy} 隻、限時 {fire_easy} 秒\n" +
+              "<color=#FFB833>中等</color>：救 {cats_medium} 隻、限時 {fire_medium} 秒\n" +
               "<color=#FF7A5C>困難</color>：救 {cats_hard} 隻、限時 {fire_hard} 秒");
 
         Board(root, "Board_Tips", new Vector3(sideX, boardY, D * 0.5f - boardOff), 0f, frontW, 2.1f * k, k,
               Amber, "注意事項", 38,
               "• 準心（畫面中央的 +）對準物品，靠近一點才會出現按鍵提示\n" +
               "• 起火後有 <color=#FF7A5C><b>{lives} 顆心</b></color>，以下情況各少一顆：\n" +
-              "   碰到火、濃煙條到一半、被逃跑的客人或員工撞到、碰到廚房蟑螂\n" +
+              "   碰到火、濃煙條滿了、被逃跑的客人或員工撞到、碰到蟑螂\n" +
               "• 濃煙會從天花板往下降，<b>頭在煙裡濃煙條會上升 → 按 C 蹲低（再按一次站起來）</b>\n" +
+              "   濃煙條過一半會嗆到、走路變慢；滿了少一顆心\n" +
               "• <b>防火裝</b>在<b>櫃檯區</b>（火災警報旁的衣架），對準按 E 拿進背包，再按 <b>B</b> → <b>1</b> 穿上：被火燒到不扣心（濃煙還是會）\n" +
               "• 按住 <b>Shift</b> 疾走，體力用完會比平常慢一半，要休息一下\n" +
               "• 抱貓需要兩隻手；貓咪掙扎時看中間的平衡條，碰到兩端貓咪會跑掉\n" +
@@ -579,19 +584,21 @@ public static class Team12BriefingRoomBuilder
         Board(root, "Board_Flow", new Vector3(-W * 0.5f + boardOff, 2.0f * k, 0.4f * k), -90f, 6.2f * k, 3.1f * k, k,
               SkyBlue, "遊戲流程", 50,
               "<color=#7FB8FF><b>第一階段　營業（{shift} 秒）</b></color>\n" +
+              "   店長的貓咪會跟在你旁邊陪你上班（喵～），火警一響牠會嚇跑\n" +
               "   1. 廚房出餐台的<b>餐點</b> → 送到<b>用餐區</b>的桌上\n" +
               "   2. VIP 區的<b>空盤</b> → 收回廚房出餐台\n" +
               "   地上的<color=#6BE38C>綠色標記</color>是目的地，拿著盤子時桌上會出現<color=#6BE38C>綠框</color>，準星對準綠框按 <b>E</b> 放進去才算完成（按 Q 是直接放手，可能掉到地上）。\n" +
               "   完成 {tasks} 項，或 {shift} 秒後就會起火。\n\n" +
-              "<color=#FF7A5C><b>第二階段　火災（限時 簡單 {fire_easy} 秒／困難 {fire_hard} 秒，{lives} 顆心）</b></color>\n" +
+              "<color=#FF7A5C><b>第二階段　火災（限時 簡單 {fire_easy}／中等 {fire_medium}／困難 {fire_hard} 秒，{lives} 顆心）</b></color>\n" +
               "   1. 到<b>櫃檯</b>按下<b>火災警報</b>　<color=#FFD36B>← 一定要先做！按了客人才會開始逃生</color>\n" +
               "      警報旁的衣架有<b>防火裝</b>，按 E 拿進背包，B → 1 穿上（可選）\n" +
-              "   2. 到<b>廚房</b>關閉<b>瓦斯總開關</b>（困難模式沒關的話火勢會變大）\n" +
+              "   2. 到<b>廚房</b>關閉<b>瓦斯總開關</b>（中等、困難模式沒關的話火勢會變大）\n" +
               "   3. 火還小時可以拿<b>滅火器</b>撲滅；燃燒點 {bigfire} 個以上就放棄，立即疏散\n" +
-              "   4. 找到<b>躲起來的貓咪</b>（簡單 {cats_easy} 隻／困難 {cats_hard} 隻；受驚的貓會大叫，<b>跟著叫聲找</b>），右上角會顯示還沒找到幾隻，一次抱一隻，走到<b>大門</b>就算救出\n      抱著時貓咪會掙扎，按住滑鼠<b>左/右鍵</b>保持平衡，失衡貓咪會掙脫\n\n" +
+              "   4. 找到<b>躲起來的貓咪</b>（簡單 {cats_easy}／中等 {cats_medium}／困難 {cats_hard} 隻；受驚的貓會大叫，<b>跟著叫聲找</b>），右上角會顯示還沒找到幾隻，一次抱一隻，走到<b>大門</b>就算救出\n      抱著時貓咪會掙扎，按住滑鼠<b>左/右鍵</b>保持平衡，失衡貓咪會掙脫\n\n" +
               "<color=#6BE38C><b>過關條件</b></color>　貓咪全部救出 ＋ 客人全部離開 ＋ 你到<b>大門按 E 開門</b>出去\n" +
               "簡單模式：地上的<color=#6BE38C>發光路線</color>帶你走到下一個目標，左上角有檢查清單，拿盤子、放盤子的範圍比較大。\n" +
-              "困難模式：沒有路線和清單，失火後只顯示「失火了！」，要自己記得步驟；廚房的蟑螂變超大隻、到處亂竄還會衝向你。");
+              "中等模式：有路線和清單，但不帶你找貓、地圖不標貓；蟑螂比較大隻、跑得比較快。\n" +
+              "困難模式：沒有路線和清單，失火後只顯示「失火了！」，要自己記得步驟；蟑螂變超大隻、會跑出廚房到處亂竄，還會衝向你。");
 
         ControlsBoard(root, new Vector3(W * 0.5f - boardOff, 2.0f * k, 0.4f * k), 90f, 5.2f * k, 3.1f * k, k);
 
@@ -857,14 +864,15 @@ public static class Team12BriefingRoomBuilder
 
         var right = ScreenText(panel, "Flow", font,
             "<color=#7FB8FF><b>營業（{shift} 秒）</b></color>\n" +
-            "餐點送到用餐區、空盤收回廚房（綠色標記；準星對準桌上綠框按 E）\n\n" +
+            "餐點送到用餐區、空盤收回廚房（綠色標記；準星對準桌上綠框按 E）\n" +
+            "店長的貓咪會跟著你，火警響了會嚇跑\n\n" +
             "<color=#FF7A5C><b>火災（{mode}模式：限時 {fire} 秒，{lives} 顆心）</b></color>\n" +
             "1. 櫃檯按火災警報（客人才會逃生），旁邊衣架可拿防火裝\n" +
             "2. 廚房關瓦斯總開關\n" +
             "3. 火小可滅火，燃燒點 {bigfire} 個以上就放棄\n" +
             "4. 跟著叫聲找貓，一次抱一隻到大門\n   （貓咪掙扎時按住左/右鍵保持平衡）\n\n" +
             "<color=#6BE38C><b>過關</b></color>　貓咪全救出 ＋ 客人全離開 ＋ 到大門按 E 開門出去\n" +
-            "<color=#FFD36B><b>少一顆心</b></color>　碰到火（穿防火裝就不會）、濃煙條到一半、被逃跑的人撞到、碰到蟑螂；心用完或時間到還沒救出全部貓咪就失敗", 30, TextAnchor.UpperLeft, Color.white);
+            "<color=#FFD36B><b>少一顆心</b></color>　碰到火（穿防火裝就不會）、濃煙條滿了（過一半會走不快）、被逃跑的人撞到、碰到蟑螂；心用完或時間到還沒救出全部貓咪就失敗", 30, TextAnchor.UpperLeft, Color.white);
         right.anchorMin = new Vector2(0.4f, 0f); right.anchorMax = new Vector2(1f, 1f);
         right.offsetMin = new Vector2(20f, 40f); right.offsetMax = new Vector2(-50f, -120f);
         panel.gameObject.SetActive(false);

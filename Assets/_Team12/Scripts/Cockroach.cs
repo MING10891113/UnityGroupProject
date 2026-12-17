@@ -7,6 +7,8 @@ using UnityEngine;
 /// no longer keep away from the player. Touching one costs the player a life (checked by GameManager).
 /// Hard mode (SizeScale / SpeedScale set by GameManager): they are giant, scuttle wildly all over the
 /// kitchen from the start (staying out of walls and counters), and now and then dash at the player.
+/// With RoamAnywhere (hard mode) they also leave the kitchen: they run along the walkable map
+/// (EvacNavMesh) to random spots all over the restaurant — dining room, corridors, the counter.
 /// </summary>
 public class Cockroach : MonoBehaviour
 {
@@ -28,6 +30,13 @@ public class Cockroach : MonoBehaviour
     /// <summary>Speed multiplier for every roach; above 1 they also scuttle wildly from the start (hard).</summary>
     public static float SpeedScale = 1f;
     static bool Frantic => SpeedScale > 1.01f;
+    /// <summary>Hard mode: roam the whole restaurant, not only the kitchen corner they start in.</summary>
+    public static bool RoamAnywhere = false;
+    [Tooltip("可以到處跑時，每次挑新目標有多少機率跑去別的區域")]
+    [Range(0f, 1f)] public float farTripChance = 0.6f;
+
+    readonly System.Collections.Generic.List<Vector3> route = new System.Collections.Generic.List<Vector3>();
+    int routeIndex;
 
     public static readonly System.Collections.Generic.List<Cockroach> All = new System.Collections.Generic.List<Cockroach>();
     void OnEnable() => All.Add(this);
@@ -62,6 +71,7 @@ public class Cockroach : MonoBehaviour
 
     void PickTarget()
     {
+        route.Clear();
         float radius = roamRadius * (Panicking || Frantic ? panicRoamScale : 1f) * (Frantic ? franticRoamScale : 1f);
         // Hard mode: sometimes run straight at the player.
         if (Frantic && player != null)
@@ -74,6 +84,8 @@ public class Cockroach : MonoBehaviour
                 return;
             }
         }
+        // Hard mode: run off to some other part of the restaurant along the walkable map.
+        if (RoamAnywhere && Random.value < farTripChance && TryFarTrip()) return;
         // A spot it can actually reach in a straight line (not through a wall or a counter).
         for (int i = 0; i < 8; i++)
         {
@@ -82,6 +94,26 @@ public class Cockroach : MonoBehaviour
             if (radius <= roamRadius * 1.01f || Reachable(t)) { target = t; return; }
         }
         target = home;
+    }
+
+    bool TryFarTrip()
+    {
+        var nav = EvacNavMesh.Instance;
+        if (nav == null || !nav.Ready) return false;
+        Bounds a = nav.area;
+        for (int i = 0; i < 6; i++)
+        {
+            var p = new Vector3(Random.Range(a.min.x, a.max.x), transform.position.y, Random.Range(a.min.z, a.max.z));
+            if (!UnityEngine.AI.NavMesh.SamplePosition(p, out var hit, 4f, UnityEngine.AI.NavMesh.AllAreas)) continue;
+            if (Mathf.Abs(hit.position.y - floorY) > 1f) continue;                       // same floor only
+            if ((hit.position - transform.position).sqrMagnitude < 9f) continue;          // somewhere else
+            if (!nav.TryGetPath(transform.position, hit.position, route) || route.Count < 2) continue;
+            routeIndex = 1;
+            target = route[routeIndex];
+            return true;
+        }
+        route.Clear();
+        return false;
     }
 
     bool Reachable(Vector3 t)
@@ -116,11 +148,13 @@ public class Cockroach : MonoBehaviour
         }
         if (wait > 0f) { wait -= Time.deltaTime; return; }
         // Frantic: if the straight way became blocked (it moved, or ran at the player), pick again.
-        if (Frantic && Random.value < 0.02f && !Reachable(target)) PickTarget();
+        if (Frantic && route.Count == 0 && Random.value < 0.02f && !Reachable(target)) PickTarget();
 
         Vector3 to = target - transform.position; to.y = 0f;
         if (to.magnitude < 0.03f)
         {
+            if (route.Count > 0 && routeIndex < route.Count - 1) { target = route[++routeIndex]; return; } // next corner
+            if (route.Count > 0) home = new Vector3(transform.position.x, home.y, transform.position.z); // arrived: new corner to scuttle around
             PickTarget();
             wait = Frantic ? Random.Range(0.05f, 0.4f) : Random.Range(0.2f, 1.5f);
             return;

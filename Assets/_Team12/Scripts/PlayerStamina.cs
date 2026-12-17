@@ -71,6 +71,7 @@ public class PlayerStamina : MonoBehaviour
         {
             float m = IsSprinting ? sprintMultiplier : Exhausted ? exhaustedMultiplier : 1f;
             if (dressing) m *= dressingMultiplier;
+            if (gm != null && gm.SmokeSlowed) m *= gm.smokeSlowMultiplier;   // choking on the smoke
             move.speedMultiplier = m;
         }
     }
