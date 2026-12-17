@@ -1,5 +1,32 @@
 [
   {
+    "id": "50084678385",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "43687d584f9776374b71f51b0568a9e232088be4",
+    "after": "f404f9f8693bae810116fc3957710b1ab46533c8",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 23:09:49 +08:00",
+    "recorded_at_taipei": "2026-12-17 23:10:08 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50084678385",
+    "commits": [
+      {
+        "sha": "5cb655e4771be60eb22e7b5f984d27de09f6739a",
+        "message": "陪伴貓咪毛色修正",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "f404f9f8693bae810116fc3957710b1ab46533c8",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50084678385.md"
+  },
+  {
     "id": "50083703855",
     "branch": "feature/gravity-hitbox-crouch-place",
     "actor": "ccalice07",
