@@ -6,10 +6,11 @@ using UnityEngine.SceneManagement;
 /// Scenario flow:
 ///   Briefing room (read the rules, press E at the start door) -> Shift (normal work: 2 tasks or 60 s) -> Fire (alarm, gas, extinguisher, evacuation,
 ///   find both cats) -> Won / Lost.
-/// Win: every cat has been carried to the exit, every customer has left, and the player
-/// is standing at the exit. Lose: the timer runs out (cats still missing), or all lives are gone.
+/// Win: every cat has been carried to the exit, every customer has left, and the player opens the
+/// front door (E at the exit) and goes out. Lose: the timer runs out (cats still missing), or all lives are gone.
+/// The fire suit is not in the backpack at the start: pick it up from the stand next to the fire alarm.
 /// Lives (fire phase only, 3 hearts): one is lost when you touch a fire (unless wearing the fire
-/// suit from the backpack), when the smoke bar reaches half, when an evacuating customer / coworker
+/// suit, picked up at the counter area and put on from the backpack), when the smoke bar reaches half, when an evacuating customer / coworker
 /// runs into you, or when a kitchen cockroach touches you. After a hit you are safe for a moment.
 /// </summary>
 public class GameManager : MonoBehaviour
@@ -27,6 +28,8 @@ public class GameManager : MonoBehaviour
     public Transform player;
     public Transform exitPoint;
     public float exitRadius = 2.5f;
+    [Tooltip("Seconds the front door takes to swing open before the win screen.")]
+    public float doorOpenSeconds = 1.2f;
     public SmokeLayer smokeLayer;
 
     [Header("Shift (before the fire)")]
@@ -113,6 +116,11 @@ public class GameManager : MonoBehaviour
     public float ShiftTimeRemaining => Mathf.Max(0f, shiftMaxDuration - shiftTimer);
     public bool AlarmRaised { get; private set; }
     public bool GasClosed { get; private set; }
+    /// <summary>"按 E 開門逃生" while standing at the exit with everything done, else null (shown by GameUI).</summary>
+    public string DoorPrompt { get; private set; }
+    /// <summary>The fire suit stand (in the counter area), or null once taken / if missing.</summary>
+    public FireSuitPickup SuitPickup { get; private set; }
+    bool doorOpening;
     public int TotalCats { get; private set; }
     public int CatsRescued { get; private set; }
     public int PeopleRemaining => CustomersRemaining + StaffRemaining;
@@ -185,6 +193,17 @@ public class GameManager : MonoBehaviour
             if (cam != null) eye = cam.transform;
         }
 
+        // Fire suit stand next to the fire alarm (counter area), unless one was placed in the scene.
+        SuitPickup = FindFirstObjectByType<FireSuitPickup>();
+        if (SuitPickup == null)
+        {
+            var alarm = FindFirstObjectByType<FireAlarm>();
+            float k = 1.4f;
+            if (player != null && eye != null && player.TryGetComponent<Collider>(out var pcol))
+                k = Mathf.Clamp((eye.position.y - pcol.bounds.min.y) / 1.6f, 0.6f, 3f);
+            if (alarm != null) SuitPickup = FireSuitPickup.Spawn(alarm.transform, k);
+        }
+
         if (hidePlayerBody && player != null && player.TryGetComponent<Renderer>(out var body))
             body.enabled = false;
 
@@ -220,6 +239,8 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+        if (doorOpening) return; // walking out of the front door: the win screen follows
+
         timer += Time.deltaTime;
         if (timer >= timeLimit)
         {
@@ -245,10 +266,17 @@ public class GameManager : MonoBehaviour
             else if (CatsRescued < TotalCats) ShowNotice($"救出 {CatsRescued} 隻貓咪，還有 {TotalCats - CatsRescued} 隻");
         }
 
+        // Everything done and standing at the exit: open the front door (E) to get out.
+        DoorPrompt = null;
         if (atExit && CatsRescued >= TotalCats && PeopleRemaining <= 0)
         {
-            End(true, TotalCats > 1 ? $"成功帶著 {TotalCats} 隻貓咪逃出！" : "成功帶著貓咪逃出！");
-            return;
+            DoorPrompt = "按 E 開門逃生";
+            bool eFree = interaction == null || string.IsNullOrEmpty(interaction.CurrentPrompt);
+            if (eFree && Input.GetKeyDown(KeyCode.E))
+            {
+                StartCoroutine(OpenDoorAndWin());
+                return;
+            }
         }
         if (atExit && CatsRescued >= TotalCats && PeopleRemaining > 0)
             ShowNotice(AlarmRaised ? "店裡還有人，等他們離開" : "店裡還有人！先按下火災警報");
@@ -285,8 +313,12 @@ public class GameManager : MonoBehaviour
 
     void ApplyDifficulty()
     {
+        easy.ResolveAuto(false);
+        hard.ResolveAuto(true);
         var s = Settings;
         timeLimit = s.timeLimit;
+        Cockroach.SizeScale = s.roachScale;
+        Cockroach.SpeedScale = s.roachSpeedScale;
         if (smokeLayer != null && baseSinkDuration > 0f) smokeLayer.sinkDuration = baseSinkDuration * s.smokeSinkScale;
         if (fireManager != null)
         {
@@ -358,7 +390,8 @@ public class GameManager : MonoBehaviour
             if (roach == null) continue;
             Vector3 rp = roach.transform.position;
             if (Mathf.Abs(rp.y - feetY) > 0.5f) continue;
-            if ((me - Flat(rp)).magnitude > playerRadius + roachTouchDistance) continue;
+            // Giant hard-mode roaches reach further.
+            if ((me - Flat(rp)).magnitude > playerRadius + roachTouchDistance * Mathf.Max(1f, Cockroach.SizeScale)) continue;
             Hurt("被蟑螂爬到", rp);
             break;
         }
@@ -509,11 +542,35 @@ public class GameManager : MonoBehaviour
         }
 
         if (!Settings.fullChecklist) Objective = "失火了！";   // hard mode: remember the steps yourself
-        else if (!AlarmRaised) Objective = "失火了！先到櫃檯按下火災警報（E）";
+        else if (!AlarmRaised) Objective = "失火了！先到櫃檯按下火災警報（E），旁邊的衣架有防火裝";
         else if (CarryingCat) Objective = "抱著貓咪，從大門逃生（掙扎時按住左/右鍵保持平衡）";
         else if (CatsRescued < TotalCats) Objective = $"跟著叫聲找到躲起來的貓咪（還有 {CatsNotFound} 隻沒找到），一次抱一隻到大門";
         else if (PeopleRemaining > 0) Objective = "等客人和員工全部離開，再從大門逃生（別擋在門口，會被撞到）";
-        else Objective = "從大門逃生！";
+        else Objective = "走到大門按 E 開門逃生！";
+    }
+
+    /// <summary>Swing the front door leaves (DoorLeaf_L / DoorLeaf_R from the decoration) open, then win.</summary>
+    IEnumerator OpenDoorAndWin()
+    {
+        doorOpening = true;
+        DoorPrompt = null;
+        ShowNotice("推開大門…", doorOpenSeconds + 0.5f);
+        var leaves = new System.Collections.Generic.List<(Transform t, Quaternion from, Quaternion to)>();
+        foreach (var t in FindObjectsByType<Transform>(FindObjectsSortMode.None))
+        {
+            float sgn = t.name == "DoorLeaf_L" ? 1f : t.name == "DoorLeaf_R" ? -1f : 0f;
+            if (sgn == 0f) continue;
+            // +z of the shopfront is into the room; turning L by +80 and R by -80 swings both outwards.
+            leaves.Add((t, t.localRotation, t.localRotation * Quaternion.Euler(0f, 80f * sgn, 0f)));
+        }
+        for (float t = 0f; t < 1f; t += Time.deltaTime / Mathf.Max(0.1f, doorOpenSeconds))
+        {
+            float e = Mathf.SmoothStep(0f, 1f, t);
+            foreach (var l in leaves) l.t.localRotation = Quaternion.Slerp(l.from, l.to, e);
+            yield return null;
+        }
+        foreach (var l in leaves) l.t.localRotation = l.to;
+        End(true, TotalCats > 1 ? $"打開大門，成功帶著 {TotalCats} 隻貓咪逃出！" : "打開大門，成功帶著貓咪逃出！");
     }
 
     void End(bool won, string msg)

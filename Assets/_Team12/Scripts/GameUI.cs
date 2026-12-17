@@ -242,7 +242,9 @@ public class GameUI : MonoBehaviour
             if (show)
             {
                 string key = backpack.suitKey == KeyCode.Alpha1 ? "1" : backpack.suitKey.ToString();
-                backpackText.text = backpack.IsDressing
+                backpackText.text = !backpack.HasSuit
+                    ? "<b>防火裝</b>　<color=#FF7A5C>還沒拿</color>\n到<b>櫃檯區</b>（火災警報旁）的衣架\n對準按 E 拿進背包"
+                    : backpack.IsDressing
                     ? (backpack.WearingSuit ? "<b>防火裝</b>\n脫下中…" : "<b>防火裝</b>\n穿上中…（走路會變很慢）")
                     : backpack.WearingSuit
                         ? $"<b>防火裝</b>　<color=#6BE38C>已穿上</color>\n被火燒到不會少一顆心\n按 <b>{key}</b> 脫下"
@@ -380,6 +382,7 @@ public class GameUI : MonoBehaviour
         if (promptText)
         {
             string p = interaction != null ? interaction.CurrentPrompt : null;
+            if (string.IsNullOrEmpty(p) && !string.IsNullOrEmpty(gm.DoorPrompt)) p = gm.DoorPrompt;
             if (string.IsNullOrEmpty(p) && interaction != null)
             {
                 if (interaction.CarriedCat != null)
@@ -464,13 +467,16 @@ public class GameUI : MonoBehaviour
         }
         if (!gm.Settings.fullChecklist) return "";   // hard mode: no step list once the fire starts
         sb.Append(Mark(gm.AlarmRaised)).Append(" 按下火災警報\n");
+        bool suit = backpack != null && backpack.HasSuit;
+        sb.Append(Mark(suit && backpack.WearingSuit)).Append(suit ? (backpack.WearingSuit ? " 已穿上防火裝\n" : " 穿上防火裝（B → 1）\n") : " 拿防火裝（可選：櫃檯區警報旁）\n");
         sb.Append(Mark(gm.GasClosed)).Append(" 關閉瓦斯總開關\n");
         sb.Append(Mark(gm.AlarmRaised && gm.PeopleRemaining == 0))
           .Append(gm.PeopleRemaining > 0
               ? $" 疏散人員（店內還有客人 {gm.CustomersRemaining} 位、員工 {gm.StaffRemaining} 位）\n"
               : " 疏散客人與員工\n");
         sb.Append(Mark(gm.TotalCats > 0 && gm.CatsRescued >= gm.TotalCats))
-          .Append($" 救出貓咪 {gm.CatsRescued}/{gm.TotalCats}");
+          .Append($" 救出貓咪 {gm.CatsRescued}/{gm.TotalCats}\n");
+        sb.Append(Mark(gm.State == GameManager.GameState.Won)).Append(" 到大門按 E 開門逃生");
         return sb.ToString();
     }
 
