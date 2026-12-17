@@ -2,6 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// 背包：按 B 打開 / 關上；打開時按 1 穿上（或脫下）防火裝，要花 dressSeconds 秒，穿的時候走很慢。
+/// 防火裝一開始不在背包裡，要先到櫃檯區（火災警報旁）的衣架拿（FireSuitPickup）。
 /// 穿著防火裝被火燒到不會少一顆心（濃煙還是會）。
 /// GameManager 會在遊戲開始時自動把這個元件加到玩家身上；畫面由 GameUI 畫。
 /// </summary>
@@ -14,6 +15,11 @@ public class PlayerBackpack : MonoBehaviour
 
     public bool IsOpen { get; private set; }
     public bool WearingSuit { get; private set; }
+    /// <summary>Picked up the fire suit from the counter area (it's in the backpack or being worn).</summary>
+    public bool HasSuit { get; private set; }
+
+    /// <summary>Called by FireSuitPickup.</summary>
+    public void GiveSuit() => HasSuit = true;
     public bool IsDressing { get; private set; }
     /// <summary>0..1 progress of putting on / taking off the suit.</summary>
     public float Dressing01 { get; private set; }
@@ -46,6 +52,11 @@ public class PlayerBackpack : MonoBehaviour
 
         if (IsOpen && Input.GetKeyDown(suitKey))
         {
+            if (!HasSuit)
+            {
+                if (gm != null) gm.ShowNotice("背包裡沒有防火裝，先到櫃檯區（火災警報旁）拿", 3f);
+                return;
+            }
             IsDressing = true;
             Dressing01 = 0f;
         }

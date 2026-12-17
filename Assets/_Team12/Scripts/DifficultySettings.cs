@@ -48,6 +48,27 @@ public class DifficultySettings
     [Tooltip("玩家靠太近或火燒過來時，貓咪會跑到別的藏身處")]
     public bool catsRelocate = false;
 
+    [Header("操作手感")]
+    [Tooltip("拿盤子 / 放進綠框的距離與綠框判定範圍倍率（-1 = 自動：簡單 1.6、困難 1）")]
+    public float handReach = -1f;
+
+    [Header("蟑螂")]
+    [Tooltip("蟑螂大小倍率（-1 = 自動：簡單 1、困難 3）")]
+    public float roachScale = -1f;
+    [Tooltip("蟑螂速度倍率，大於 1 時一開始就在廚房裡亂竄、會衝向玩家（-1 = 自動：簡單 1、困難 2）")]
+    public float roachSpeedScale = -1f;
+
+    /// <summary>
+    /// Fill the "-1 = automatic" fields with this mode's defaults. Needed because a scene saved before
+    /// these fields existed loads them with the field initialiser, which would be the easy value for hard.
+    /// </summary>
+    public void ResolveAuto(bool hardMode)
+    {
+        if (handReach <= 0f) handReach = hardMode ? 1f : 1.6f;
+        if (roachScale <= 0f) roachScale = hardMode ? 3f : 1f;
+        if (roachSpeedScale <= 0f) roachSpeedScale = hardMode ? 2f : 1f;
+    }
+
     public static DifficultySettings DefaultEasy() => new DifficultySettings();
 
     public static DifficultySettings DefaultHard() => new DifficultySettings

@@ -168,6 +168,9 @@ public class GroundGuide : MonoBehaviour
         }
 
         if (!gm.AlarmRaised && alarm != null) return alarm.position;
+        // Fire suit stand next to the alarm (counter area), while it hasn't been picked up.
+        if (gm.SuitPickup != null && gm.SuitPickup.gameObject.activeInHierarchy && !PlayerBackpack.SuitOn)
+            return gm.SuitPickup.transform.position;
         if (!gm.GasClosed && gas != null) return gas.position;
         if (gm.CarryingCat) return gm.exitPoint != null ? gm.exitPoint.position : (Vector3?)null;
         if (gm.Settings.guideToCats && gm.CatsRescued < gm.TotalCats)
