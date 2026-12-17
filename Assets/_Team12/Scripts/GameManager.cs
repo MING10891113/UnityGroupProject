@@ -72,6 +72,8 @@ public class GameManager : MonoBehaviour
     public bool startInBriefing = true;
     [Tooltip("營業中有一隻貓咪跟在玩家旁邊（火警響了會被嚇跑）")]
     public bool companionCat = true;
+    [Tooltip("陪伴貓咪的毛色倍率（白色 = 不變）；自訂花紋貼圖放在 Resources/CompanionCat/CoatBaseColor")]
+    public Color companionCoatTint = Color.white;
     public Transform briefingSpawn;
     [Tooltip("Where the player appears in the restaurant when training starts.")]
     public Transform restaurantSpawn;
@@ -229,7 +231,7 @@ public class GameManager : MonoBehaviour
                 var a = bc.GetComponentInChildren<Animator>(true);
                 if (a != null && a.runtimeAnimatorController != null) { animated = bc.gameObject; break; }
             }
-            CompanionCat.Create(animated, allCats[0], k);
+            CompanionCat.Create(animated, allCats[0], k, companionCoatTint);
         }
 
         if (hidePlayerBody && player != null && player.TryGetComponent<Renderer>(out var body))
