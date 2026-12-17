@@ -1,5 +1,27 @@
 [
   {
+    "id": "50079818619",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "a4a7848c4f87850e9a817dfaf1746d5a70149975",
+    "after": "b155ebfe4c4334de06ae8dc55ec8d8d4fd9b4ea8",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 22:46:53 +08:00",
+    "recorded_at_taipei": "2026-12-17 22:47:10 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50079818619",
+    "commits": [
+      {
+        "sha": "b155ebfe4c4334de06ae8dc55ec8d8d4fd9b4ea8",
+        "message": "陪伴貓咪改用有骨架動畫的貓模型：走路、跑步、坐下都有動作，腳步速度配合移動速度",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50079818619.md"
+  },
+  {
     "id": "50079298038",
     "branch": "feature/gravity-hitbox-crouch-place",
     "actor": "ccalice07",
