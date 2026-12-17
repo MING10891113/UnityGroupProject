@@ -121,7 +121,7 @@ Assets/
 | `SmokeLayer.cs` | 下降的濃煙層與霧效 |
 | `EvacNavMesh.cs` | 遊戲開始時自動建立可行走地圖，讓客人繞過牆壁走到出口（不需手動烘焙） |
 | `PlayerCrouch.cs` | 按 C 切換蹲下／站起（頭上有東西時站不起來） |
-| `CompanionCat.cs` | 營業中待在玩家前方視野左右兩側、會隨機換位置的貓咪（複製準備室有骨架動畫的貓、縮成一般大小，會走路、跑步、坐下並播放對應動作、喵喵叫，火警響了嚇跑）；叫聲在 `Resources/CatMeows/` |
+| `CompanionCat.cs` | 營業中待在玩家前方視野左右兩側、會隨機換位置的貓咪（複製準備室有骨架動畫的貓、縮成一般大小，會走路、跑步、坐下並播放對應動作、喵喵叫，火警響了嚇跑）；叫聲在 `Resources/CatMeows/`；毛色換成組員家的藍灰色英國短毛貓（`Resources/CompanionCat/CoatBaseColor.jpg`，GameManager 的 Companion Coat Tint 可再微調顏色） |
 | `Cockroach.cs` | 廚房蟑螂：平常會躲玩家，起火後在廚房地上亂竄，碰到玩家少一顆心；困難模式超大隻、一開始就亂竄、會跑出廚房並衝向玩家 |
 | `SitPose.cs` | 讓客人坐在座位上（程式調整下半身），上半身繼續吃東西、喝飲料 |
 | `MiniMap.cs` | 隨身地圖：區域名稱、目前位置與面向、出口、警報器、瓦斯開關、滅火器、起火點 |
@@ -197,12 +197,13 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：ccalice07；時間：2026-12-17 22:46:53 +08:00。
+最近上傳者：ccalice07；時間：2026-12-17 22:55:53 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-17 22:55:53 +08:00 | ccalice07 | [陪伴貓咪換成組員家藍灰色英短的毛色（只改陪伴貓的材質複本）](docs/team-activity/pushes/50081680394.md) |
 | 2026-12-17 22:46:53 +08:00 | ccalice07 | [陪伴貓咪改用有骨架動畫的貓模型：走路、跑步、坐下都有動作，腳步速度配合移動速度](docs/team-activity/pushes/50079818619.md) |
 | 2026-12-17 22:44:24 +08:00 | ccalice07 | [陪伴貓咪不再穿過出餐台、爐子與桌子（整個身體檢查空間，卡住會換位置）](docs/team-activity/pushes/50079298038.md) |
 | 2026-12-17 22:40:58 +08:00 | ccalice07 | [貓咪；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place](docs/team-activity/pushes/50078586381.md) |
