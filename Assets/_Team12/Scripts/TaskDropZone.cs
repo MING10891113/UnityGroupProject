@@ -224,6 +224,8 @@ public class TaskDropZone : MonoBehaviour
     }
 
     /// <summary>The zone whose table the player is standing at with this item (for the hint), or null.</summary>
+    static float Reach => Mathf.Max(1f, GameManager.Instance != null ? GameManager.Instance.Settings.handReach : 1f);
+
     public static TaskDropZone NearZoneFor(HoldableItem item, InteractionController user)
     {
         if (item == null || user == null) return null;
@@ -231,7 +233,7 @@ public class TaskDropZone : MonoBehaviour
         {
             if (z == null || !z.enabled || z.Done || z.frame == null || z.requiredItem != item) continue;
             Vector3 d = z.surface - user.transform.position; d.y = 0f;
-            if (d.magnitude <= z.snapRadius) return z;
+            if (d.magnitude <= z.snapRadius * Reach) return z;
         }
         return null;
     }
@@ -244,7 +246,8 @@ public class TaskDropZone : MonoBehaviour
     {
         var z = NearZoneFor(item, user);
         if (z == null) return null;
-        float tol = z.half + 0.08f * z.k;
+        // Easy mode (reach > 1): a bigger catch area around the frame.
+        float tol = z.half + 0.08f * z.k + (Reach - 1f) * z.half * 0.8f;
         // Item held over the frame?
         Vector3 li = z.frame.InverseTransformPoint(item.transform.position);
         if (Mathf.Abs(li.x) <= tol && Mathf.Abs(li.z) <= tol && li.y > -0.05f * z.k) return z;
@@ -254,7 +257,7 @@ public class TaskDropZone : MonoBehaviour
             Transform e = user.eye.transform;
             var plane = new Plane(Vector3.up, z.surface);
             var ray = new Ray(e.position, e.forward);
-            if (plane.Raycast(ray, out float t) && t <= user.interactRange + 0.5f * z.k)
+            if (plane.Raycast(ray, out float t) && t <= user.Reach + 0.5f * z.k)
             {
                 Vector3 lp = z.frame.InverseTransformPoint(ray.GetPoint(t));
                 if (Mathf.Abs(lp.x) <= tol && Mathf.Abs(lp.z) <= tol) return z;

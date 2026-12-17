@@ -16,7 +16,8 @@
 - Build Briefing Room：開場準備室（看板、開始門、門兩旁的簡單／困難按鈕、進入餐廳的位置 RestaurantSpawn）
 - 難度的數值在 GameManager 的 Easy / Hard（`DifficultySettings`），選了難度才套用到限時、火勢、濃煙、貓咪
 - Decorate Restaurant (Phase 1)：牆面/地板材質、天花板、燈具、壁畫、鏡子、雕像、盆栽；Remove Restaurant Decoration 可還原
-- Fix Walls And Furniture Clipping：補牆角縫隙、剪掉門口多出來的牆、把穿進牆的桌椅（連同座位上的客人、桌上的盤子）推出來，並自動重跑裝潢；可重複執行
+- Fix Walls And Furniture Clipping：補牆角縫隙、剪掉門口多出來的牆、把穿進牆的桌椅（連同座位上的客人、桌上的盤子）推出來、補地板和牆之間的空隙（FloorFill），並自動重跑裝潢；可重複執行
+- 防火裝衣架（`FireSuitPickup`）：場景裡沒有就在遊戲開始時自動放在火災警報旁；大門的兩扇門（`DoorLeaf_L/R`，裝潢工具產生）在過關時由 GameManager 推開
 - Move Serving Counter Beside Stove：把出餐台（連同餐點、收空盤綠圈）從廚房門口移到爐子旁的空地，並自動重跑裝潢
 - 素材：Poly Haven（CC0）用 `Tools/polyhaven_fetch.py` 下載轉檔到 `Assets/_Team12/PolyHaven/`；新增素材時改腳本裡的清單再重跑
 - 裝潢後玩家攝影機是 Deferred 渲染，霧由 `DeferredFog`（影像效果）畫出；新增燈光不用擔心數量，但要關陰影

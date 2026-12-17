@@ -18,6 +18,9 @@ public class InteractionController : MonoBehaviour
     public float interactRange = 2.5f;
     public LayerMask interactMask = ~0;
 
+    /// <summary>Interact distance after the difficulty's reach (easy mode reaches further).</summary>
+    public float Reach => interactRange * Mathf.Max(1f, GameManager.Instance != null ? GameManager.Instance.Settings.handReach : 1f);
+
     public HoldableItem HeldItem { get; private set; }
     public CatAI CarriedCat { get; private set; }
     IInteractable focused;
@@ -56,13 +59,15 @@ public class InteractionController : MonoBehaviour
         if (eye == null) return;
 
         // Nearest hit that isn't the player's own body (the camera sits above its collider).
+        // Plates are easier to grab in easy mode; everything else keeps the normal range.
         var hits = Physics.RaycastAll(eye.transform.position, eye.transform.forward,
-                                      interactRange, interactMask, QueryTriggerInteraction.Collide);
+                                      Reach, interactMask, QueryTriggerInteraction.Collide);
         float best = float.MaxValue;
         Collider nearest = null;
         foreach (var h in hits)
         {
             if (h.collider.transform.IsChildOf(transform)) continue;
+            if (h.distance > interactRange && h.collider.GetComponentInParent<HoldableItem>() == null) continue;
             if (h.distance < best) { best = h.distance; nearest = h.collider; }
         }
         if (nearest != null)

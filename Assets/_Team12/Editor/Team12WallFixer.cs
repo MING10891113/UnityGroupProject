@@ -15,6 +15,9 @@ using UnityEngine;
 ///      into an opening (the one beside the VIP doorway) is cut back to the junction.
 ///   3. Furniture in walls: each table set (booths + table + what's on it, and a customer seated
 ///      there) that sticks into a wall is pushed straight out of it.
+///   4. Floor gaps: where a floor slab (SeatArea, VIPArea…) stops short of a wall, a strip of floor
+///      ("FloorFill", a child of that slab, same height and material) fills the gap up to the wall's
+///      centre line. Only the stretch along the wall that no other floor covers, so floors don't overlap.
 /// Then it rebuilds the restaurant decoration (if present) so wall finishes, ceiling and table
 /// lamps follow. Safe to run again: once everything fits, nothing changes.
 /// </summary>
@@ -50,13 +53,14 @@ public static class Team12WallFixer
         int stubs = TrimDoorwayStubs(walls, log);
         walls = CollectWalls(env.transform);   // fresh bounds after the changes
         int moved = PushFurnitureOutOfWalls(walls, log);
+        int floors = FillFloorGaps(env.transform, walls, log);
 
         EditorSceneManager.MarkSceneDirty(env.scene);
-        string msg = $"牆壁與家具整理完成：\n補上牆角縫隙 {gaps} 處、修掉門口多出來的牆 {stubs} 段、把穿進牆的桌椅推出來 {moved} 組。";
-        if (gaps + stubs + moved == 0) msg = "沒有發現需要修正的牆角縫隙、門口多出來的牆或穿進牆的桌椅。";
+        string msg = $"牆壁與家具整理完成：\n補上牆角縫隙 {gaps} 處、修掉門口多出來的牆 {stubs} 段、把穿進牆的桌椅推出來 {moved} 組、補上地板和牆之間的空隙 {floors} 段。";
+        if (gaps + stubs + moved + floors == 0) msg = "沒有發現需要修正的牆角縫隙、門口多出來的牆、穿進牆的桌椅或地板空隙。";
         Debug.Log("[Team12WallFixer]\n" + msg + "\n" + log);
 
-        if (gaps + stubs + moved > 0 && GameObject.Find("Team12_Decor") != null)
+        if (gaps + stubs + moved + floors > 0 && GameObject.Find("Team12_Decor") != null)
         {
             Team12DecorBuilder.BuildMenu();     // wall finishes / table lamps follow the new layout
             msg += "\n裝潢已自動重跑。";
@@ -284,6 +288,121 @@ public static class Team12WallFixer
     }
 
     static string Path(Transform t) => t.parent != null ? t.parent.name + "/" + t.name : t.name;
+
+    // ---------------- floor gaps ----------------
+
+    const float MaxFloorGap = 0.6f;
+    public const string FloorFillName = "FloorFill";
+
+    /// <summary>
+    /// Fill strips of missing floor between floor slabs and the walls they should reach.
+    /// Old fills are removed first, so running it again gives the same result.
+    /// </summary>
+    static int FillFloorGaps(Transform env, List<Wall> walls, StringBuilder log)
+    {
+        // Old fills from an earlier run.
+        var old = new List<GameObject>();
+        foreach (var t in env.GetComponentsInChildren<Transform>(true))
+            if (t.name.StartsWith(FloorFillName)) old.Add(t.gameObject);
+        foreach (var go in old) Undo.DestroyObjectImmediate(go);
+        Physics.SyncTransforms();
+
+        // Floor slabs: flat, wide boxes under Enviroment.
+        var slabs = new List<(BoxCollider col, Bounds b)>();
+        foreach (var col in env.GetComponentsInChildren<BoxCollider>())
+        {
+            Bounds b = col.bounds;
+            if (b.size.y > 0.5f || b.size.x < 3f || b.size.z < 3f) continue;
+            slabs.Add((col, b));
+        }
+
+        int made = 0;
+        foreach (var (col, b) in slabs)
+        {
+            for (int axis = 0; axis <= 2; axis += 2)          // the slab edge's normal: x or z
+            {
+                int along = axis == 0 ? 2 : 0;
+                foreach (int side in new[] { -1, 1 })
+                {
+                    float edge = side < 0 ? b.min[axis] : b.max[axis];
+                    foreach (var w in walls)
+                    {
+                        if (w.axis != along) continue;           // wall must run along this edge
+                        float nearFace = side < 0 ? w.b.max[axis] : w.b.min[axis];
+                        float gap = side < 0 ? edge - nearFace : nearFace - edge;
+                        if (gap <= 0.005f || gap > MaxFloorGap) continue;
+                        float lo = Mathf.Max(b.min[along], w.b.min[along]), hi = Mathf.Min(b.max[along], w.b.max[along]);
+                        if (hi - lo < 0.05f) continue;
+                        // Run on a little past the slab's corner (still along the wall) so the corner square
+                        // between two fills, under the meeting walls, is covered too.
+                        lo = Mathf.Max(lo - MaxFloorGap, w.b.min[along]);
+                        hi = Mathf.Min(hi + MaxFloorGap, w.b.max[along]);
+                        float wallMid = (w.b.min[axis] + w.b.max[axis]) * 0.5f;
+                        float g0 = Mathf.Min(edge, wallMid), g1 = Mathf.Max(edge, wallMid);
+
+                        // Leave out the parts another floor already covers.
+                        var pieces = new List<Vector2> { new Vector2(lo, hi) };
+                        foreach (var (oc, ob) in slabs)
+                        {
+                            if (oc == col) continue;
+                            if (ob.max[axis] <= g0 + 0.01f || ob.min[axis] >= g1 - 0.01f) continue;
+                            pieces = Subtract(pieces, ob.min[along], ob.max[along]);
+                        }
+                        foreach (var piece in pieces)
+                        {
+                            if (piece.y - piece.x < 0.05f) continue;
+                            Vector3 c = b.center, size = b.size;
+                            c[axis] = (g0 + g1) * 0.5f; size[axis] = g1 - g0;
+                            c[along] = (piece.x + piece.y) * 0.5f; size[along] = piece.y - piece.x;
+                            MakeFill(col, c, size, made);
+                            made++;
+                            log.AppendLine($"地板空隙：{col.name} 旁 {w.t.name}，寬 {gap * 100f:0} cm、長 {piece.y - piece.x:0.0} m");
+                        }
+                    }
+                }
+            }
+        }
+        return made;
+    }
+
+    static List<Vector2> Subtract(List<Vector2> pieces, float cutLo, float cutHi)
+    {
+        var res = new List<Vector2>();
+        foreach (var p in pieces)
+        {
+            if (cutHi <= p.x || cutLo >= p.y) { res.Add(p); continue; }
+            if (cutLo > p.x) res.Add(new Vector2(p.x, cutLo));
+            if (cutHi < p.y) res.Add(new Vector2(cutHi, p.y));
+        }
+        return res;
+    }
+
+    /// <summary>A floor box under the slab (same material, collider and layer) with this world centre and size.</summary>
+    static void MakeFill(BoxCollider slab, Vector3 worldCenter, Vector3 worldSize, int index)
+    {
+        var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        go.name = FloorFillName + "_" + index;
+        Undo.RegisterCreatedObjectUndo(go, "Fix floor gaps");
+        go.layer = slab.gameObject.layer;
+        var t = go.transform;
+        t.SetParent(slab.transform, false);
+        t.localRotation = Quaternion.identity;
+        // The slab may be scaled (and its parent too): pick each local scale so the world size comes out right.
+        Vector3 ls = Vector3.one;
+        for (int i = 0; i < 3; i++)
+        {
+            Vector3 e = Vector3.zero; e[i] = 1f;
+            Vector3 wv = slab.transform.TransformVector(e);
+            int worldAxis = Mathf.Abs(wv.x) > Mathf.Abs(wv.y) ? (Mathf.Abs(wv.x) > Mathf.Abs(wv.z) ? 0 : 2) : (Mathf.Abs(wv.y) > Mathf.Abs(wv.z) ? 1 : 2);
+            ls[i] = worldSize[worldAxis] / Mathf.Max(0.0001f, wv.magnitude);
+        }
+        t.localScale = ls;
+        t.position = worldCenter;
+        var sr = slab.GetComponent<Renderer>();
+        var r = go.GetComponent<Renderer>();
+        if (sr != null) { r.sharedMaterials = sr.sharedMaterials; r.shadowCastingMode = sr.shadowCastingMode; }
+        go.isStatic = slab.gameObject.isStatic;
+    }
 
     static void Say(string msg) => EditorUtility.DisplayDialog("Team12", msg, "OK");
 }
