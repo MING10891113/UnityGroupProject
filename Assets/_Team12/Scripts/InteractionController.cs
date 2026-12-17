@@ -2,7 +2,8 @@ using UnityEngine;
 
 /// <summary>
 /// Matches the control scheme from the team's slide:
-/// E = pick up / interact, Q = drop held item (or put the cat down),
+/// E = pick up / interact, and with a plate in hand E puts it into the table's green frame
+/// (crosshair on the frame); Q = drop held item (or put the cat down),
 /// Left/Right click = use held item.
 /// A cat needs both hands: picking one up drops whatever you were holding,
 /// and you carry one cat at a time.
@@ -28,7 +29,12 @@ public class InteractionController : MonoBehaviour
     {
         UpdateFocus();
 
-        if (Input.GetKeyDown(KeyCode.E)) TryInteract();
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            // Holding a plate and aiming at its green frame: E sets it down there.
+            if (HeldItem != null && TaskDropZone.SnapZoneFor(HeldItem, this) != null) PlaceHeldItem();
+            else TryInteract();
+        }
         if (Input.GetKeyDown(KeyCode.Q))
         {
             if (CarriedCat != null) PutDownCat();
@@ -88,6 +94,16 @@ public class InteractionController : MonoBehaviour
         // Near a task's table frame: set the plate down neatly in it; otherwise just let go.
         if (!TaskDropZone.TrySnap(HeldItem, this)) HeldItem.OnDropped();
         HeldItem = null;
+    }
+
+    /// <summary>Put the held plate into the green frame it is aimed at (E). Returns false if not aimed at one.</summary>
+    public bool PlaceHeldItem()
+    {
+        if (HeldItem == null || TaskDropZone.SnapZoneFor(HeldItem, this) == null) return false;
+        HeldItem.OnUseUp(this);
+        if (!TaskDropZone.TrySnap(HeldItem, this)) return false;
+        HeldItem = null;
+        return true;
     }
 
     /// <summary>Called by CatAI when the player picks it up.</summary>

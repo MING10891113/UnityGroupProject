@@ -386,9 +386,9 @@ public class GameUI : MonoBehaviour
                     p = interaction.CarriedCat.IsStruggling ? "" : "抱著貓咪（走到大門 / Q 放下）";
                 else if (interaction.HeldItem != null)
                     p = TaskDropZone.SnapZoneFor(interaction.HeldItem, interaction) != null
-                        ? $"按 Q 把{interaction.HeldItem.itemName}放進綠框"
+                        ? $"按 E 把{interaction.HeldItem.itemName}放進綠框"
                         : TaskDropZone.NearZoneFor(interaction.HeldItem, interaction) != null
-                            ? $"準星對準桌上的綠框再按 Q（沒對準會掉到地上）"
+                            ? $"準星對準桌上的綠框再按 E 放進去"
                             : $"手持：{interaction.HeldItem.itemName}（左鍵使用 / Q 放下）";
             }
             promptText.text = p ?? "";
@@ -438,7 +438,7 @@ public class GameUI : MonoBehaviour
             {
                 if (gm.SuitProtecting) w = "防火裝保護中，盡快離開火源";
                 else if (gm.InFireRadius) w = "被火燒到了！快離開火源";
-                else if (gm.InSmoke) w = "吸入濃煙！按住 C 蹲低前進";
+                else if (gm.InSmoke) w = "吸入濃煙！按 C 蹲低前進";
                 else if (gm.FireTooBig && interaction != null && interaction.HeldItem is FireExtinguisher)
                     w = "火勢太大，請放棄滅火、立即疏散";
             }

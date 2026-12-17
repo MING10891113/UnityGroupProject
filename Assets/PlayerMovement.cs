@@ -3,6 +3,12 @@ using UnityEngine;
 /// <summary>
 /// 第一人稱移動：WASD 移動、Space 跳躍、滑鼠轉動視角。
 ///
+/// 重力：Unity 預設重力在放大 1.4 倍的場景裡感覺太飄，這裡額外加上 gravityScale 倍的重力，
+/// 落下時再加重（fallMultiplier），跳躍高度改用 jumpHeight（公尺）直接算出起跳速度。
+///
+/// 碰撞體：場景裡的玩家原本是一顆半徑 0.5 的球（只到腰），頭和攝影機會穿進桌面、花盆。
+/// 開始遊戲時換成從腳到頭頂的膠囊（不改場景檔，編輯器工具量比例時仍看到原本的球）。
+///
 /// 為了讓轉動視角不抖動：
 /// - Rigidbody 鎖住旋轉（球形碰撞體不會滾動、身體不會傾斜）。
 /// - 滑鼠角度只記在變數裡，攝影機在 LateUpdate 直接設定最終角度，
@@ -12,7 +18,16 @@ using UnityEngine;
 public class PlayerMovement : MonoBehaviour
 {
     public float moveSpeed = 5f;
-    public float jumpForce = 5f;
+    [Tooltip("跳躍高度（公尺）")]
+    public float jumpHeight = 0.9f;
+    [Tooltip("重力倍數（1 = Unity 預設的 9.81）")]
+    public float gravityScale = 2.2f;
+    [Tooltip("往下掉時再乘上的倍數，落地比較俐落")]
+    public float fallMultiplier = 1.4f;
+    [Tooltip("膠囊碰撞體的半徑")]
+    public float bodyRadius = 0.4f;
+    [Tooltip("膠囊頂端比攝影機高多少")]
+    public float headClearance = 0.15f;
     public float mouseSensitivity = 2f;
     [Tooltip("上下看的最大角度")]
     public float maxPitch = 85f;
@@ -23,6 +38,7 @@ public class PlayerMovement : MonoBehaviour
 
     Rigidbody body;
     Camera cam;
+    Collider bodyCollider;
 
     bool isGrounded;
     bool jumpQueued;
@@ -30,11 +46,47 @@ public class PlayerMovement : MonoBehaviour
     float pitch; // 上下（只有攝影機）
     Vector3 moveInput;
 
-    void Start()
+    void Awake()
     {
         body = GetComponent<Rigidbody>();
         cam = GetComponentInChildren<Camera>();
+        bodyCollider = SetUpBodyCollider();
+    }
 
+    /// <summary>
+    /// Replace the small sphere with a capsule from the feet to just above the camera, so the head
+    /// can't go into table tops or plants. Runs in Awake, before PlayerCrouch reads the collider.
+    /// </summary>
+    Collider SetUpBodyCollider()
+    {
+        var capsule = GetComponent<CapsuleCollider>();
+        if (capsule != null) return capsule;
+        var sphere = GetComponent<SphereCollider>();
+        if (sphere == null || cam == null) return GetComponent<Collider>();
+
+        float scaleY = Mathf.Max(Mathf.Abs(transform.lossyScale.y), 0.0001f);
+        float feet = sphere.center.y - sphere.radius;                       // local
+        float head = transform.InverseTransformPoint(cam.transform.position).y + headClearance / scaleY;
+        float radius = Mathf.Min(bodyRadius / Mathf.Max(Mathf.Abs(transform.lossyScale.x), 0.0001f), sphere.radius);
+        float height = Mathf.Max(head - feet, radius * 2f + 0.1f);
+
+        capsule = gameObject.AddComponent<CapsuleCollider>();
+        capsule.direction = 1;
+        capsule.radius = radius;
+        capsule.height = height;
+        capsule.center = new Vector3(sphere.center.x, feet + height * 0.5f, sphere.center.z);
+        // No friction, so the player slides along walls and table edges instead of sticking to them mid-jump.
+        capsule.sharedMaterial = new PhysicMaterial("PlayerBody")
+        {
+            dynamicFriction = 0f, staticFriction = 0f,
+            frictionCombine = PhysicMaterialCombine.Minimum, bounceCombine = PhysicMaterialCombine.Minimum,
+        };
+        DestroyImmediate(sphere); // gone now, so GetComponent<Collider>() finds the capsule everywhere
+        return capsule;
+    }
+
+    void Start()
+    {
         body.freezeRotation = true; // 不讓物理把玩家轉倒或滾動
         yaw = transform.eulerAngles.y;
         if (cam != null)
@@ -67,9 +119,17 @@ public class PlayerMovement : MonoBehaviour
         body.velocity = new Vector3(moveInput.x * speed + knock.x, body.velocity.y, moveInput.z * speed + knock.z);
         knock = Vector3.MoveTowards(knock, Vector3.zero, Time.fixedDeltaTime * 25f);
 
+        // Extra gravity on top of Unity's own, heavier when falling.
+        float extra = gravityScale - 1f;
+        if (body.velocity.y < 0f && !isGrounded) extra = gravityScale * fallMultiplier - 1f;
+        if (extra > 0f) body.AddForce(Physics.gravity * extra, ForceMode.Acceleration);
+
         if (jumpQueued)
         {
-            body.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+            float g = Physics.gravity.magnitude * Mathf.Max(gravityScale, 0.1f);
+            var v = body.velocity;
+            v.y = Mathf.Sqrt(2f * g * Mathf.Max(jumpHeight, 0f));
+            body.velocity = v;
             jumpQueued = false;
         }
     }
@@ -115,7 +175,7 @@ public class PlayerMovement : MonoBehaviour
     /// </summary>
     bool CheckGround()
     {
-        var col = GetComponent<Collider>();
+        var col = bodyCollider != null ? bodyCollider : GetComponent<Collider>();
         if (col == null) return true;
         Bounds b = col.bounds;
         float r = Mathf.Min(b.extents.x, b.extents.z) * 0.6f;
