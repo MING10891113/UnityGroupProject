@@ -1,5 +1,27 @@
 [
   {
+    "id": "50061089321",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "0000000000000000000000000000000000000000",
+    "after": "4b3f649869dcc6b9b3e7f811cd02327fc1316e1c",
+    "created": true,
+    "forced": false,
+    "scope": "建立新分支：收錄 push payload 提供的提交（無 before 可比較）；不補登既有歷史。",
+    "workflow_created_at_taipei": "2026-12-17 21:13:07 +08:00",
+    "recorded_at_taipei": "2026-12-17 21:13:24 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50061089321",
+    "commits": [
+      {
+        "sha": "4b3f649869dcc6b9b3e7f811cd02327fc1316e1c",
+        "message": "玩家重力加重、膠囊碰撞體（不再穿桌面/花盆）、盆栽加擋塊、蹲下改切換、盤子改按 E 放進綠框",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50061089321.md"
+  },
+  {
     "id": "49088380149",
     "branch": "main",
     "actor": "ccalice07",
