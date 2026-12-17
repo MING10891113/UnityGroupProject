@@ -6,6 +6,8 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-17 22:37:54 +08:00 | ccalice07 | feature/gravity-hitbox-crouch-place | 陪伴貓咪改到前方視野左右兩側並隨機換位置；修正貓咪掙脫後浮在空中 | [查看](pushes/50077949320.md) |
+| 2026-12-17 22:23:58 +08:00 | ccalice07 | feature/gravity-hitbox-crouch-place | 更新準備室：中等難度按鈕與看板 | [查看](pushes/50075024174.md) |
 | 2026-12-17 22:20:37 +08:00 | ccalice07 | feature/gravity-hitbox-crouch-place | 移除第 1 段貓叫聲（是人聲），只保留 CatMeow_2、_3 | [查看](pushes/50074326817.md) |
 | 2026-12-17 22:18:44 +08:00 | ccalice07 | feature/gravity-hitbox-crouch-place | 營業中陪伴貓咪、困難模式蟑螂到處跑、起火點遠離出餐台、濃煙條半滿變慢滿了扣心、新增中等難度 | [查看](pushes/50073931230.md) |
 | 2026-12-17 21:48:12 +08:00 | ccalice07 | feature/gravity-hitbox-crouch-place | 補地板空隙、大門可推開、盆栽擋塊、更新看板；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place | [查看](pushes/50067810700.md) |
