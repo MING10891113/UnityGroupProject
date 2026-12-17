@@ -1244,7 +1244,7 @@ public static class Team12DecorBuilder
         grinder.localPosition = new Vector3(len * 0.02f, 0.94f * k, wallZ + 0.3f * k);
         Cube("Base", grinder, new Vector3(0f, 0.12f * k, 0f), new Vector3(0.16f * k, 0.24f * k, 0.2f * k), black);
         Team12MeshKit.Place("Hopper", grinder, Team12MeshKit.Lathe("Decor_Hopper", ProfileOf(0f, 0f, 0.03f, 0f, 0.09f, 0.18f, 0.095f, 0.2f, 0f, 0.2f), 20), glass, new Vector3(0f, 0.24f * k, 0f), k);
-        Put("tea_set_01", new Vector3(len * 0.42f, 0.94f * k, wallZ + 0.3f * k), 0.16f * k, 180f);
+        ArrangeTeaSet(Put("tea_set_01", new Vector3(len * 0.42f, 0.94f * k, wallZ + 0.3f * k), 0.16f * k, 180f), bar.forward);   // bar +z: towards the room
 
         // Neon "MEOW =^.^=" sign on the wall above the shelves.
         var neon = new GameObject("NeonSign", typeof(RectTransform));
@@ -1274,6 +1274,79 @@ public static class Team12DecorBuilder
     /// cockroaches in one corner. Keeps clear of the fire points, oven, gas valve, cook, serving counter,
     /// task spots and extinguisher, so the training still works.
     /// </summary>
+    /// <summary>
+    /// The Poly Haven tea set comes laid out as a display grid (cups in one row, their saucers in the
+    /// next). Set it like a tea service: each cup on a saucer, one plate on the other, the teapot and
+    /// the sugar bowl behind the cups. Lids move with their pot. Keeps the set where it was put.
+    /// </summary>
+    static void ArrangeTeaSet(GameObject set, Vector3 toRoom)
+    {
+        if (set == null) return;
+        var root = set.transform;
+        Transform Find(string part)
+        {
+            foreach (var t in root.GetComponentsInChildren<Transform>(true))
+                if (t.name.EndsWith(part)) return t;
+            return null;
+        }
+        var teapot = Find("teapot_01"); var teapotLid = Find("teapot_01_lid");
+        var sugar = Find("sugar_cup_01"); var sugarLid = Find("sugar_cup_01_lid");
+        var cup1 = Find("cup_small_01"); var cup2 = Find("cup_small_02");
+        var saucer1 = Find("saucer_circular_04"); var saucer2 = Find("saucer_circular_03");
+        var plateLow = Find("plate_large_square_01"); var plateTop = Find("plate_large_circular_03");
+        if (teapot == null || sugar == null || cup1 == null || cup2 == null || saucer1 == null || saucer2 == null ||
+            plateLow == null || plateTop == null) { Debug.LogWarning("[Team12Decor] 茶具的零件名稱跟預期不同，維持原本擺法"); return; }
+
+        Bounds B(Transform t)
+        {
+            var rs = t.GetComponentsInChildren<Renderer>(true);
+            Bounds b = rs.Length > 0 ? rs[0].bounds : new Bounds(t.position, Vector3.zero);
+            foreach (var r in rs) b.Encapsulate(r.bounds);
+            return b;
+        }
+        Bounds All()
+        {
+            var rs = root.GetComponentsInChildren<Renderer>(true);
+            Bounds b = rs[0].bounds;
+            foreach (var r in rs) b.Encapsulate(r.bounds);
+            return b;
+        }
+        Vector3 before = All().center;
+        Vector3 o = root.position, right = root.right, fwd = root.forward;
+        float X(Transform t) => Vector3.Dot(B(t).center - o, right);
+        float Z(Transform t) => Vector3.Dot(B(t).center - o, fwd);
+        // The grid: columns teapot / sugar / cup 1 / cup 2, rows "back" (pots, cups) and "front" (plates, saucers).
+        float c0 = X(teapot), c1 = X(sugar), c2 = X(cup1), g = c1 - c0;
+        float back = Z(teapot), front = Z(saucer1), row = back - front;
+        void MoveTo(Transform t, Transform lid, float x, float z, float? bottomY = null)
+        {
+            Bounds b = B(t);
+            Vector3 d = right * (x - Vector3.Dot(b.center - o, right)) + fwd * (z - Vector3.Dot(b.center - o, fwd));
+            if (bottomY.HasValue) d.y = bottomY.Value - b.min.y;
+            t.position += d;
+            if (lid != null) lid.position += d;
+        }
+        // Left: the two big plates stacked. Middle and right: a cup on each saucer, teapot and sugar bowl behind.
+        float xl = c0 + 0.35f * g, xm = c0 + 1.45f * g, xr = c0 + 2.45f * g;
+        MoveTo(plateLow, null, xl, front + 0.5f * row);
+        Bounds pl = B(plateLow);
+        MoveTo(plateTop, null, xl, front + 0.5f * row, pl.min.y + 0.45f * pl.size.y);
+        MoveTo(saucer1, null, xm, front);
+        MoveTo(saucer2, null, xr, front);
+        Bounds s1 = B(saucer1), s2 = B(saucer2);
+        MoveTo(cup1, null, xm, front, s1.min.y + 0.45f * s1.size.y);
+        MoveTo(cup2, null, xr, front, s2.min.y + 0.45f * s2.size.y);
+        MoveTo(teapot, teapotLid, xm, back);
+        MoveTo(sugar, sugarLid, xr, back);
+        // Teapot and sugar bowl at the back (wall side), cups towards the room: else turn the set round.
+        Vector3 pc = All().center;
+        if (Vector3.Dot(B(teapot).center - B(cup1).center, toRoom) > 0f)
+            root.RotateAround(new Vector3(pc.x, root.position.y, pc.z), Vector3.up, 180f);
+        // Keep the whole set centred where it was placed.
+        Vector3 shift = before - All().center; shift.y = 0f;
+        root.position += shift;
+    }
+
     /// <summary>Do two kitchen units (each halfW wide and halfD deep around c, facing rot) overlap on the floor?</summary>
     static bool FootprintsOverlap(Vector3 a, Quaternion ra, Vector3 b, Quaternion rb, float halfW, float halfD)
     {
