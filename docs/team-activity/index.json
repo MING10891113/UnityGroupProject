@@ -1,5 +1,76 @@
 [
   {
+    "id": "50079818619",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "a4a7848c4f87850e9a817dfaf1746d5a70149975",
+    "after": "b155ebfe4c4334de06ae8dc55ec8d8d4fd9b4ea8",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 22:46:53 +08:00",
+    "recorded_at_taipei": "2026-12-17 22:47:10 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50079818619",
+    "commits": [
+      {
+        "sha": "b155ebfe4c4334de06ae8dc55ec8d8d4fd9b4ea8",
+        "message": "陪伴貓咪改用有骨架動畫的貓模型：走路、跑步、坐下都有動作，腳步速度配合移動速度",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50079818619.md"
+  },
+  {
+    "id": "50079298038",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "1c500a46fe4a3268aab5f84524facb1933152f66",
+    "after": "ebab5aa0a304facb61be97fdc7b97725613b7254",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 22:44:24 +08:00",
+    "recorded_at_taipei": "2026-12-17 22:44:40 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50079298038",
+    "commits": [
+      {
+        "sha": "ebab5aa0a304facb61be97fdc7b97725613b7254",
+        "message": "陪伴貓咪不再穿過出餐台、爐子與桌子（整個身體檢查空間，卡住會換位置）",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50079298038.md"
+  },
+  {
+    "id": "50078586381",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "5404de28cee3c2fe326130170b1947da47bf5a42",
+    "after": "fde0a0a92cdd37cbad01c9f82a6c546649ac368b",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 22:40:58 +08:00",
+    "recorded_at_taipei": "2026-12-17 22:41:18 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50078586381",
+    "commits": [
+      {
+        "sha": "9fcb76509e1da7c53cf4a4487d6322673e68eb8a",
+        "message": "貓咪",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "fde0a0a92cdd37cbad01c9f82a6c546649ac368b",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50078586381.md"
+  },
+  {
     "id": "50077949320",
     "branch": "feature/gravity-hitbox-crouch-place",
     "actor": "ccalice07",

@@ -5,8 +5,10 @@ using UnityEngine;
 /// player, on the left or right side of the view (where you can see it without looking down),
 /// now and then wanders to another spot in that area, sits down and gives a little meow (real meows recorded by the
 /// team, Resources/CatMeows). When the fire alarm goes off it gets scared and runs away.
-/// Added by GameManager at start; its body is a copy of one of the scene's cats (CatAI and colliders
-/// removed, so it is not one of the cats to rescue, does not block anything and is not on the map).
+/// Added by GameManager at start; its body is a copy of the briefing-room DisplayCat (the cat model with
+/// bones and Walk / Run / Idle / Sitting_Idle animations), shrunk to the size of the rescue cats; scripts
+/// and colliders removed, so it is not one of the cats to rescue, does not block anything and is not on the map.
+/// It keeps its whole body out of walls, counters, stoves and tables (colliders and visible meshes).
 /// </summary>
 public class CompanionCat : MonoBehaviour
 {
@@ -31,6 +33,9 @@ public class CompanionCat : MonoBehaviour
     AudioSource voice;
     AudioClip[] meows;
     float k = 1.4f, feetOffset, nextMeow, stuckTime, fleeUntil, lastTarget;
+    float bodyLen = 0.6f, bodyH = 0.4f;
+    int stuckCount;
+    Vector3 cachedSpot; float cachedUntil;
     bool shown, fled, settled;
     float spotSide = 1f, spotAhead, spotOut, nextSpot;
     int animState;
@@ -40,14 +45,19 @@ public class CompanionCat : MonoBehaviour
     static readonly int RunHash = Animator.StringToHash("Run");
     static readonly int SitHash = Animator.StringToHash("Sitting_Idle");
 
-    /// <summary>Make the companion from a copy of <paramref name="source"/>'s body.</summary>
-    public static CompanionCat Create(CatAI source, float sceneScale)
+    /// <summary>
+    /// Make the companion. Its body is a copy of <paramref name="animatedSource"/> (a cat with bones and
+    /// an Animator, e.g. the briefing-room DisplayCat, so it really walks, runs and sits), scaled to the
+    /// size of <paramref name="sizeRef"/> (a rescue cat). Without an animated cat it copies sizeRef itself.
+    /// </summary>
+    public static CompanionCat Create(GameObject animatedSource, CatAI sizeRef, float sceneScale)
     {
+        GameObject source = animatedSource != null ? animatedSource : (sizeRef != null ? sizeRef.gameObject : null);
         if (source == null) return null;
         // Copy it under an inactive holder so none of the copy's scripts wake up, then strip them.
         var holder = new GameObject("CompanionCat_Holder");
         holder.SetActive(false);
-        var copy = Instantiate(source.gameObject, holder.transform);
+        var copy = Instantiate(source, holder.transform);
         copy.name = "CompanionCat";
         foreach (var mb in copy.GetComponentsInChildren<MonoBehaviour>(true)) DestroyImmediate(mb);
         foreach (var rb in copy.GetComponentsInChildren<Rigidbody>(true)) DestroyImmediate(rb);
@@ -55,11 +65,30 @@ public class CompanionCat : MonoBehaviour
         foreach (var a in copy.GetComponentsInChildren<AudioSource>(true)) DestroyImmediate(a);
         copy.transform.SetParent(null, true);
         Destroy(holder);
+
+        // Same size as the cats you rescue (the display cats in the briefing room are giant).
+        if (animatedSource != null && sizeRef != null)
+        {
+            float want = HeightOf(sizeRef.gameObject), have = HeightOf(copy);
+            if (want > 0.01f && have > 0.01f) copy.transform.localScale *= want / have;
+        }
+        var anim = copy.GetComponentInChildren<Animator>();
+        if (anim != null) anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+        foreach (var smr in copy.GetComponentsInChildren<SkinnedMeshRenderer>(true)) smr.updateWhenOffscreen = true;
+
         copy.AddComponent<HideFromMiniMap>();
         var cc = copy.AddComponent<CompanionCat>();
         cc.k = sceneScale;
-        copy.SetActive(true);
         return cc;
+    }
+
+    static float HeightOf(GameObject go)
+    {
+        var rs = go.GetComponentsInChildren<Renderer>(true);
+        if (rs.Length == 0) return 0f;
+        Bounds b = rs[0].bounds;
+        foreach (var r in rs) b.Encapsulate(r.bounds);
+        return b.size.y;
     }
 
     void Awake()
@@ -70,9 +99,11 @@ public class CompanionCat : MonoBehaviour
         var rs = GetComponentsInChildren<Renderer>();
         if (rs.Length > 0)
         {
-            float minY = float.MaxValue;
-            foreach (var r in rs) minY = Mathf.Min(minY, r.bounds.min.y);
-            feetOffset = transform.position.y - minY;
+            Bounds b = rs[0].bounds;
+            foreach (var r in rs) b.Encapsulate(r.bounds);
+            feetOffset = transform.position.y - b.min.y;
+            bodyLen = Mathf.Max(0.1f, Mathf.Max(b.size.x, b.size.z));
+            bodyH = Mathf.Max(0.1f, b.size.y);
         }
         voice = gameObject.AddComponent<AudioSource>();
         voice.playOnAwake = false;
@@ -100,7 +131,6 @@ public class CompanionCat : MonoBehaviour
     void SetVisible(bool on)
     {
         foreach (var r in GetComponentsInChildren<Renderer>(true)) r.enabled = on;
-        if (anim != null) anim.enabled = on;
     }
 
     void Update()
@@ -125,6 +155,8 @@ public class CompanionCat : MonoBehaviour
             Vector3 away = Flat(body.position - player.position);
             if (away.sqrMagnitude < 0.01f) away = -player.forward;
             MoveTowards(body.position + away.normalized * 3f * k, runSpeed * 1.3f * k);
+            PlayAnim(RunHash, WalkHash);
+            if (anim != null) anim.speed = 1.5f;
             if (Time.time >= fleeUntil) { fled = true; SetVisible(false); }
             return;
         }
@@ -132,14 +164,25 @@ public class CompanionCat : MonoBehaviour
         Vector3 target = FollowPoint();
         float dist = Flat(target - body.position).magnitude;
         float playerDist = Flat(player.position - body.position).magnitude;
-        if (playerDist > teleportDistance * k || stuckTime > 1.5f) { Teleport(target); stuckTime = 0f; return; }
+        if (playerDist > teleportDistance * k) { Teleport(target); return; }
+        if (stuckTime > 0.8f)
+        {
+            // Something is in the way (counter, stove, table): try another spot; if that fails too, hop over.
+            stuckTime = 0f;
+            if (++stuckCount >= 3) { Teleport(target); stuckCount = 0; }
+            else { PickSpot(); cachedUntil = 0f; }
+            return;
+        }
 
         // Once it has sat down it only gets up again when the spot moved a fair bit (no shuffling on every small turn).
         if (dist > (settled ? 0.9f : 0.25f) * k)
         {
             float speed = dist > 2.2f * k ? runSpeed * k : Mathf.Lerp(walkSpeed * 0.6f, walkSpeed, dist / (1.5f * k)) * k;
-            if (!MoveTowards(target, speed)) stuckTime += Time.deltaTime; else stuckTime = 0f;
-            PlayAnim(speed > walkSpeed * k * 1.2f ? RunHash : WalkHash, WalkHash);
+            if (!MoveTowards(target, speed)) stuckTime += Time.deltaTime; else { stuckTime = 0f; if (dist < 0.5f * k) stuckCount = 0; }
+            bool running = speed > walkSpeed * k * 1.2f;
+            PlayAnim(running ? RunHash : WalkHash, WalkHash);
+            // Legs keep pace with how fast it actually moves (no sliding / moonwalking).
+            if (anim != null) anim.speed = Mathf.Clamp(speed / ((running ? runSpeed * 0.75f : walkSpeed) * k), 0.6f, 1.8f);
             lastTarget = Time.time;
             settled = false;
         }
@@ -152,6 +195,7 @@ public class CompanionCat : MonoBehaviour
             Vector3 f = Flat(player.position - body.position);
             if (f.sqrMagnitude > 0.01f)
                 body.rotation = Quaternion.Slerp(body.rotation, Quaternion.LookRotation(f), Time.deltaTime * 3f);
+            if (anim != null) anim.speed = 1f;
             PlayAnim(Time.time - lastTarget > 2f ? SitHash : IdleHash, IdleHash);
         }
 
@@ -169,6 +213,15 @@ public class CompanionCat : MonoBehaviour
     /// <summary>Where the cat should be: ahead of the player, left or right of where they look.</summary>
     Vector3 FollowPoint()
     {
+        // The free-space checks are not free: work the spot out a few times a second.
+        if (Time.time < cachedUntil && spotAhead > 0f && Time.time < nextSpot) return cachedSpot;
+        cachedSpot = FindFollowPoint();
+        cachedUntil = Time.time + 0.2f;
+        return cachedSpot;
+    }
+
+    Vector3 FindFollowPoint()
+    {
         if (spotAhead <= 0f || Time.time >= nextSpot) PickSpot();
         Vector3 look = eye != null ? eye.forward : player.forward;
         Vector3 fwd = Flat(look);
@@ -181,10 +234,36 @@ public class CompanionCat : MonoBehaviour
             foreach (float side in new[] { spotSide, -spotSide })
             {
                 Vector3 p = player.position + (fwd * spotAhead * scale + right * side * spotOut * scale) * k;
-                if (!Blocked(player.position, p)) { spotSide = side; return p; }
+                if (!Blocked(player.position, p) && SpotFree(p, PlayerFeetY())) { spotSide = side; return p; }
             }
         Vector3 ahead = player.position + fwd * aheadRange.x * 0.6f * k;
-        return Blocked(player.position, ahead) ? player.position : ahead;
+        if (!Blocked(player.position, ahead) && SpotFree(ahead, PlayerFeetY())) return ahead;
+        return body.position; // nowhere free in view: stay where it is
+    }
+
+    /// <summary>
+    /// Is there room for the whole cat standing at p (on the floor near height refY)? Checks colliders
+    /// and also visible meshes without colliders (counter tops, stoves, table tops, decoration).
+    /// </summary>
+    bool SpotFree(Vector3 p, float refY)
+    {
+        if (!FloorAt(p, refY, out float floor)) return false;
+        Vector3 feet = new Vector3(p.x, floor, p.z);
+        float r = bodyLen * 0.5f;
+        float lift = Mathf.Max(0.03f, bodyH * 0.12f);   // ignore the floor itself and rugs
+        Vector3 a = feet + Vector3.up * (r + lift), b = feet + Vector3.up * Mathf.Max(r + lift + 0.01f, bodyH * 1.1f - r);
+        foreach (var c in Physics.OverlapCapsule(a, b, r, ~0, QueryTriggerInteraction.Ignore))
+            if (!IsPlayer(c) && c.attachedRigidbody == null) return false;
+        var box = new Bounds(feet + Vector3.up * (lift + bodyH * 0.55f), new Vector3(r * 2f, bodyH * 1.1f, r * 2f));
+        foreach (var rr in CatAI.ObstacleRenderers())
+        {
+            if (rr == null || !rr.enabled || !rr.gameObject.activeInHierarchy || !rr.bounds.Intersects(box)) continue;
+            Transform t = rr.transform;
+            if (t.IsChildOf(transform) || t.IsChildOf(player) || t.GetComponentInParent<CatAI>() != null) continue;
+            if (t.GetComponentInParent<Rigidbody>() != null) continue; // plates and things you carry
+            return false;
+        }
+        return true;
     }
 
     /// <summary>Walk towards p; false if a wall or furniture is in the way.</summary>
@@ -198,6 +277,8 @@ public class CompanionCat : MonoBehaviour
         if (Blocked(body.position, next + step.normalized * 0.2f * k)) return false;
         float floor;
         if (!FloorAt(next, CatFeetY(), out floor)) return false;
+        // The whole body must fit there (but let it walk out if it is already squeezed in somewhere).
+        if (!SpotFree(next, CatFeetY()) && SpotFree(body.position, CatFeetY())) return false;
         next.y = floor + feetOffset;
         body.position = next;
         return true;
@@ -205,7 +286,24 @@ public class CompanionCat : MonoBehaviour
 
     void Teleport(Vector3 p)
     {
-        if (FloorAt(p, PlayerFeetY(), out float floor)) p.y = floor + feetOffset;
+        // Never land inside a counter or a table: look for a free spot around p (then around the player).
+        float refY = PlayerFeetY();
+        if (!SpotFree(p, refY))
+        {
+            bool found = false;
+            foreach (var center in new[] { p, player.position })
+            {
+                for (float rad = 0.4f * k; rad <= 2.5f * k && !found; rad += 0.4f * k)
+                    for (int i = 0; i < 10 && !found; i++)
+                    {
+                        Vector3 q = center + Quaternion.Euler(0f, i * 36f, 0f) * Vector3.forward * rad;
+                        if (SpotFree(q, refY) && !Blocked(player.position, q)) { p = q; found = true; }
+                    }
+                if (found) break;
+            }
+            if (!found) return; // nowhere to go: stay put
+        }
+        if (FloorAt(p, refY, out float floor)) p.y = floor + feetOffset;
         else p.y = body.position.y;
         Vector3 f = Flat(player.forward);
         body.SetPositionAndRotation(p, f.sqrMagnitude > 0.01f ? Quaternion.LookRotation(f) : body.rotation);
