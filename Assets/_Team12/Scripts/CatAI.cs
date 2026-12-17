@@ -685,7 +685,8 @@ public class CatAI : MonoBehaviour, IInteractable
         return true;
     }
 
-    static List<Renderer> ObstacleRenderers()
+    /// <summary>Meshes that block a cat (also used by CompanionCat).</summary>
+    internal static List<Renderer> ObstacleRenderers()
     {
         if (obstacleRenderers != null) return obstacleRenderers;
         obstacleRenderers = new List<Renderer>();
