@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -102,29 +103,78 @@ public class CompanionCat : MonoBehaviour
     {
         bool tinted = tint != Color.white;
         if (coat == null && !tinted) return;
-        int swapped = 0;
-        foreach (var r in cat.GetComponentsInChildren<Renderer>(true))
+        int swapped = 0, total = 0;
+        Texture original = null; // the body atlas; every body material shares it
+        var log = new System.Text.StringBuilder();
+        var renderers = cat.GetComponentsInChildren<Renderer>(true);
+        var all = new List<(Renderer r, Material[] mats)>();
+        foreach (var r in renderers) all.Add((r, r.materials)); // instances: only this cat changes
+        if (coat != null)
+            foreach (var (r, mats) in all)
+                foreach (var m in mats)
+                {
+                    if (original != null) break;
+                    if (m == null || IsEye(m, r)) continue;
+                    var t = BaseTex(m, out _);
+                    if (t != null && IsBodyAtlas(t)) original = t;
+                }
+
+        foreach (var (r, mats) in all)
         {
-            var mats = r.materials; // instances: only this cat changes
             foreach (var m in mats)
             {
                 if (m == null) continue;
-                string n = (m.name + " " + r.name).ToLowerInvariant();
-                if (n.Contains("eye") || n.Contains("sclera") || n.Contains("iris")) continue;
-                if (coat != null)
-                    foreach (var prop in new[] { "_BaseMap", "_MainTex" })
-                    {
-                        if (!m.HasProperty(prop)) continue;
-                        var t = m.GetTexture(prop);
-                        if (t != null && (t.name.Contains("Base_color") || t.name.Contains("Albedo"))) { m.SetTexture(prop, coat); swapped++; }
-                    }
-                if (tinted)
-                    foreach (var prop in new[] { "_BaseColor", "_Color", "_RootColor", "_TipColor" })
-                        if (m.HasProperty(prop)) m.SetColor(prop, m.GetColor(prop) * tint);
+                total++;
+                var t = BaseTex(m, out string prop);
+                log.Append($"\n  {r.name} / {m.name} / {(t != null ? t.name : "-")}");
+                if (IsEye(m, r)) { log.Append("（眼睛，不換）"); continue; }
+                if (coat != null && t != null && (t == original || IsBodyAtlas(t)))
+                {
+                    m.SetTexture(prop, coat); swapped++; log.Append(" → 換");
+                }
+                if (tinted) MulColors(m, tint);
             }
             r.materials = mats;
         }
-        Debug.Log(coat != null ? $"[CompanionCat] 陪伴貓咪換毛色：{swapped} 個材質換成 {coat.name}" : "[CompanionCat] 陪伴貓咪只套用毛色倍率");
+        if (coat != null && swapped == 0)
+        {
+            // Couldn't find the body atlas: at least turn the coat blue-grey with a colour multiplier.
+            var fallback = new Color(0.62f, 0.68f, 0.78f);
+            foreach (var (r, mats) in all)
+            {
+                foreach (var m in mats) if (m != null && !IsEye(m, r)) MulColors(m, fallback);
+                r.materials = mats;
+            }
+            Debug.LogWarning($"[CompanionCat] 找不到原本的毛色貼圖，改用藍灰色倍率。材質清單：{log}");
+        }
+        else
+            Debug.Log($"[CompanionCat] 陪伴貓咪換毛色：{swapped}/{total} 個材質換成 {(coat != null ? coat.name : "（只套倍率）")}{log}");
+    }
+
+    static bool IsEye(Material m, Renderer r)
+    {
+        string n = (m.name + " " + r.name).ToLowerInvariant();
+        return n.Contains("eye") || n.Contains("sclera") || n.Contains("iris");
+    }
+
+    static Texture BaseTex(Material m, out string prop)
+    {
+        foreach (var p in new[] { "_BaseMap", "_MainTex" })
+            if (m.HasProperty(p) && m.GetTexture(p) != null) { prop = p; return m.GetTexture(p); }
+        prop = null;
+        return null;
+    }
+
+    static bool IsBodyAtlas(Texture t)
+    {
+        string n = t.name.ToLowerInvariant();
+        return n.Contains("base_color") || n.Contains("basecolor") || n.Contains("albedo");
+    }
+
+    static void MulColors(Material m, Color c)
+    {
+        foreach (var prop in new[] { "_BaseColor", "_Color", "_RootColor", "_TipColor" })
+            if (m.HasProperty(prop)) m.SetColor(prop, m.GetColor(prop) * c);
     }
 
     static float HeightOf(GameObject go)
