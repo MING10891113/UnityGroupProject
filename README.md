@@ -121,7 +121,7 @@ Assets/
 | `SmokeLayer.cs` | 下降的濃煙層與霧效 |
 | `EvacNavMesh.cs` | 遊戲開始時自動建立可行走地圖，讓客人繞過牆壁走到出口（不需手動烘焙） |
 | `PlayerCrouch.cs` | 按 C 切換蹲下／站起（頭上有東西時站不起來） |
-| `CompanionCat.cs` | 營業中待在玩家前方視野左右兩側、會隨機換位置的貓咪（複製場景裡的貓，會走、坐下、喵喵叫，火警響了嚇跑）；叫聲在 `Resources/CatMeows/` |
+| `CompanionCat.cs` | 營業中待在玩家前方視野左右兩側、會隨機換位置的貓咪（複製準備室有骨架動畫的貓、縮成一般大小，會走路、跑步、坐下並播放對應動作、喵喵叫，火警響了嚇跑）；叫聲在 `Resources/CatMeows/` |
 | `Cockroach.cs` | 廚房蟑螂：平常會躲玩家，起火後在廚房地上亂竄，碰到玩家少一顆心；困難模式超大隻、一開始就亂竄、會跑出廚房並衝向玩家 |
 | `SitPose.cs` | 讓客人坐在座位上（程式調整下半身），上半身繼續吃東西、喝飲料 |
 | `MiniMap.cs` | 隨身地圖：區域名稱、目前位置與面向、出口、警報器、瓦斯開關、滅火器、起火點 |
@@ -197,12 +197,15 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：ccalice07；時間：2026-12-17 22:37:54 +08:00。
+最近上傳者：ccalice07；時間：2026-12-17 22:46:53 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-17 22:46:53 +08:00 | ccalice07 | [陪伴貓咪改用有骨架動畫的貓模型：走路、跑步、坐下都有動作，腳步速度配合移動速度](docs/team-activity/pushes/50079818619.md) |
+| 2026-12-17 22:44:24 +08:00 | ccalice07 | [陪伴貓咪不再穿過出餐台、爐子與桌子（整個身體檢查空間，卡住會換位置）](docs/team-activity/pushes/50079298038.md) |
+| 2026-12-17 22:40:58 +08:00 | ccalice07 | [貓咪；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place](docs/team-activity/pushes/50078586381.md) |
 | 2026-12-17 22:37:54 +08:00 | ccalice07 | [陪伴貓咪改到前方視野左右兩側並隨機換位置；修正貓咪掙脫後浮在空中](docs/team-activity/pushes/50077949320.md) |
 | 2026-12-17 22:23:58 +08:00 | ccalice07 | [更新準備室：中等難度按鈕與看板](docs/team-activity/pushes/50075024174.md) |
 | 2026-12-17 22:20:37 +08:00 | ccalice07 | [移除第 1 段貓叫聲（是人聲），只保留 CatMeow_2、_3](docs/team-activity/pushes/50074326817.md) |

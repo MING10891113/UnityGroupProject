@@ -221,7 +221,16 @@ public class GameManager : MonoBehaviour
 
         // A pet cat that walks beside the player during the shift (a copy of one of the scene's cats).
         if (companionCat && allCats.Length > 0 && FindFirstObjectByType<CompanionCat>() == null)
-            CompanionCat.Create(allCats[0], k);
+        {
+            // Prefer a cat with bones and an Animator (the briefing-room display cats) so it really walks.
+            GameObject animated = null;
+            foreach (var bc in FindObjectsByType<BriefingCat>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                var a = bc.GetComponentInChildren<Animator>(true);
+                if (a != null && a.runtimeAnimatorController != null) { animated = bc.gameObject; break; }
+            }
+            CompanionCat.Create(animated, allCats[0], k);
+        }
 
         if (hidePlayerBody && player != null && player.TryGetComponent<Renderer>(out var body))
             body.enabled = false;
