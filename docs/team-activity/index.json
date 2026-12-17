@@ -1,5 +1,32 @@
 [
   {
+    "id": "50092483111",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "350352179578d3ee818eddf4302b8e48397e8f64",
+    "after": "fed1a24d346bc24f1d8e9dde29c6b26791e0502b",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 23:45:49 +08:00",
+    "recorded_at_taipei": "2026-12-17 23:46:08 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50092483111",
+    "commits": [
+      {
+        "sha": "4bdf53cad40f51d906c652eb73b813869d113f98",
+        "message": "Fix Walls修牆角、廚房模具重疊、茶具擺放",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "fed1a24d346bc24f1d8e9dde29c6b26791e0502b",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50092483111.md"
+  },
+  {
     "id": "50089698814",
     "branch": "feature/gravity-hitbox-crouch-place",
     "actor": "ccalice07",
