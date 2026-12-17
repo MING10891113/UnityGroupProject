@@ -20,7 +20,7 @@
 - Move Serving Counter Beside Stove：把出餐台（連同餐點、收空盤綠圈）從廚房門口移到爐子旁的空地，並自動重跑裝潢
 - 素材：Poly Haven（CC0）用 `Tools/polyhaven_fetch.py` 下載轉檔到 `Assets/_Team12/PolyHaven/`；新增素材時改腳本裡的清單再重跑
 - 裝潢後玩家攝影機是 Deferred 渲染，霧由 `DeferredFog`（影像效果）畫出；新增燈光不用擔心數量，但要關陰影
-- 裝潢物件不要加碰撞體（客人找路的 NavMesh 只看碰撞體）；天花板等會擋住地圖拍照的東西放在有 `HideFromMiniMap` 的物件底下
+- 裝潢物件不要加碰撞體（客人找路的 NavMesh 只看碰撞體），要擋玩家的大型物件（書架、盆栽、廚房設備）只加一個世界軸向的 BoxCollider「Blocker」；天花板等會擋住地圖拍照的東西放在有 `HideFromMiniMap` 的物件底下
 
 ## 工作方式
 - 雲端沒有 Unity：改程式後用 dotnet 編譯檢查，再請使用者 Pull、在 Unity 執行選單工具、存場景、Play 測試並截圖。

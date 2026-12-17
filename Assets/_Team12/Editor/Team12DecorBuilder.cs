@@ -546,6 +546,15 @@ public static class Team12DecorBuilder
                 FitHeight(plant, (id == "potted_plant_02" ? 1.4f : 1.1f) * k);
                 PlaceBottomAt(plant, floorY);
                 ApplyMaterials(plant, manifest, id);
+                // A plain box around the pot and the middle of the leaves, so the player can't walk
+                // through the plant (the leaves spread wider than the pot, so the box is narrower).
+                var pb = Encapsulate(plant.GetComponentsInChildren<Renderer>());
+                var plantBlocker = new GameObject("PlantBlocker", typeof(BoxCollider));
+                // (World-aligned, under Props like the bookshelf blocker: the model's own import rotation/scale
+                // would tilt or mirror a child box.)
+                plantBlocker.transform.SetParent(props, false);
+                plantBlocker.transform.position = pb.center;
+                plantBlocker.GetComponent<BoxCollider>().size = new Vector3(pb.size.x * 0.6f, pb.size.y, pb.size.z * 0.6f);
                 plants++;
             }
         }

@@ -7,7 +7,7 @@ using UnityEngine;
 ///   "收桌" : the dirty plate from the VIP table  -> the kitchen return zone.
 /// The green floor marker shows where to go. While the player carries the item, a glowing
 /// square frame shows the spot on the table. Aiming at the frame (or holding the plate over it)
-/// and pressing Q sets the plate down neatly in it; dropped anywhere else it just falls (and may
+/// and pressing E (or Q) sets the plate down neatly in it; dropped anywhere else it just falls (and may
 /// land on the floor). Only a plate inside the frame counts.
 /// Everything hides once the task is done or the fire starts.
 /// </summary>
@@ -264,7 +264,7 @@ public class TaskDropZone : MonoBehaviour
     }
 
     /// <summary>
-    /// Called when the player presses Q. If the item belongs to a zone whose frame is close by,
+    /// Called when the player presses E or Q. If the item belongs to a zone whose frame is close by,
     /// set it down in the frame and return true; otherwise return false (a normal drop).
     /// </summary>
     public static bool TrySnap(HoldableItem item, InteractionController user)
