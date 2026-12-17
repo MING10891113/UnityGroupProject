@@ -537,6 +537,10 @@ public class CatAI : MonoBehaviour, IInteractable
         Vector3 fwd = eye.forward; fwd.y = 0f;
         if (fwd.sqrMagnitude < 0.001f) fwd = Vector3.forward;
         Vector3 start = (who != null ? who.transform.position : transform.position) + fwd.normalized * bodyLen * 1.5f;
+        // The player's pivot is not at their feet: start from the floor the player stands on,
+        // otherwise the cat lands at waist height and floats in the air.
+        var playerBody = GameManager.Instance != null && GameManager.Instance.player != null ? GameManager.Instance.player : (who != null ? who.transform : null);
+        if (playerBody != null) start.y = FeetOf(playerBody);
         Vector3 feet = FindClearSpot(start, bodyLen * 4f);
         transform.SetPositionAndRotation(feet + Vector3.up * feetOffset, Quaternion.LookRotation(fwd));
         StartPanic();
@@ -633,9 +637,28 @@ public class CatAI : MonoBehaviour, IInteractable
 
     Vector3 SnapToGround(Vector3 p)
     {
-        if (Physics.Raycast(p + Vector3.up * bodyH, Vector3.down, out RaycastHit hit, bodyH * 2.5f, ~0, QueryTriggerInteraction.Ignore))
-            return hit.point;
-        return p;
+        // Nearest walkable surface under p, not counting the player, cats or the cat itself.
+        float best = float.MaxValue; Vector3 point = p;
+        foreach (var hit in Physics.RaycastAll(p + Vector3.up * bodyH, Vector3.down, bodyH * 2.5f, ~0, QueryTriggerInteraction.Ignore))
+        {
+            if (IsOwnOrCat(hit.collider.transform) || hit.normal.y < 0.5f) continue;
+            var gm = GameManager.Instance;
+            if (gm != null && gm.player != null && hit.collider.transform.IsChildOf(gm.player)) continue;
+            if (hit.distance < best) { best = hit.distance; point = hit.point; }
+        }
+        return point;
+    }
+
+    /// <summary>Height of the floor under someone (lowest point of their solid colliders, else a ray down).</summary>
+    float FeetOf(Transform who)
+    {
+        float y = float.MaxValue;
+        foreach (var c in who.GetComponentsInChildren<Collider>())
+            if (c.enabled && !c.isTrigger) y = Mathf.Min(y, c.bounds.min.y);
+        if (y < float.MaxValue) return y;
+        foreach (var hit in Physics.RaycastAll(who.position + Vector3.up * 0.1f, Vector3.down, 5f, ~0, QueryTriggerInteraction.Ignore))
+            if (!IsOwnOrCat(hit.collider.transform) && !hit.collider.transform.IsChildOf(who)) y = Mathf.Min(y, who.position.y - hit.distance + 0.1f);
+        return y < float.MaxValue ? y : who.position.y;
     }
 
     bool IsOwnOrCat(Transform t) => t.IsChildOf(transform) || t.GetComponentInParent<CatAI>() != null ||
