@@ -1,5 +1,27 @@
 [
   {
+    "id": "50081680394",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "9e8a9110b1eaca61fff2de68ec997f7fb8fd8dad",
+    "after": "71ddb742fe6ad077b280216c26093b21bc6a922f",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 22:55:53 +08:00",
+    "recorded_at_taipei": "2026-12-17 22:56:16 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50081680394",
+    "commits": [
+      {
+        "sha": "71ddb742fe6ad077b280216c26093b21bc6a922f",
+        "message": "陪伴貓咪換成組員家藍灰色英短的毛色（只改陪伴貓的材質複本）",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50081680394.md"
+  },
+  {
     "id": "50079818619",
     "branch": "feature/gravity-hitbox-crouch-place",
     "actor": "ccalice07",
