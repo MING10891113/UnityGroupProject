@@ -1,5 +1,27 @@
 [
   {
+    "id": "50088670211",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "19be943bd5b7c31ee280ff547faa5571aa8dfd89",
+    "after": "ea464c1f61d18738c81d8dfb64eb072fbf0dda7a",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 23:28:13 +08:00",
+    "recorded_at_taipei": "2026-12-17 23:28:36 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50088670211",
+    "commits": [
+      {
+        "sha": "ea464c1f61d18738c81d8dfb64eb072fbf0dda7a",
+        "message": "吧台茶具重新擺放：杯子放在小碟上、兩個大盤疊起來、茶壺和糖罐放在杯子後面",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50088670211.md"
+  },
+  {
     "id": "50088165669",
     "branch": "feature/gravity-hitbox-crouch-place",
     "actor": "ccalice07",
