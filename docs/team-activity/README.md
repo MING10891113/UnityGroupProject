@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-17 23:45:49 +08:00 | ccalice07 | feature/gravity-hitbox-crouch-place | Fix Walls修牆角、廚房模具重疊、茶具擺放；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place | [查看](pushes/50092483111.md) |
 | 2026-12-17 23:32:58 +08:00 | ccalice07 | feature/gravity-hitbox-crouch-place | 修正找不到陪伴貓咪毛色貼圖：補完整的貼圖匯入設定，編輯器裡另外直接讀檔 | [查看](pushes/50089698814.md) |
 | 2026-12-17 23:28:13 +08:00 | ccalice07 | feature/gravity-hitbox-crouch-place | 吧台茶具重新擺放：杯子放在小碟上、兩個大盤疊起來、茶壺和糖罐放在杯子後面 | [查看](pushes/50088670211.md) |
 | 2026-12-17 23:25:53 +08:00 | ccalice07 | feature/gravity-hitbox-crouch-place | 修平穿過牆凸出幾公分的牆角（Fix Walls 工具），廚房牆角兩個設備不再重疊（裝潢工具） | [查看](pushes/50088165669.md) |
