@@ -5,8 +5,9 @@ using UnityEngine;
 /// player, on the left or right side of the view (where you can see it without looking down),
 /// now and then wanders to another spot in that area, sits down and gives a little meow (real meows recorded by the
 /// team, Resources/CatMeows). When the fire alarm goes off it gets scared and runs away.
-/// Added by GameManager at start; its body is a copy of one of the scene's cats (CatAI and colliders
-/// removed, so it is not one of the cats to rescue, does not block anything and is not on the map).
+/// Added by GameManager at start; its body is a copy of the briefing-room DisplayCat (the cat model with
+/// bones and Walk / Run / Idle / Sitting_Idle animations), shrunk to the size of the rescue cats; scripts
+/// and colliders removed, so it is not one of the cats to rescue, does not block anything and is not on the map.
 /// It keeps its whole body out of walls, counters, stoves and tables (colliders and visible meshes).
 /// </summary>
 public class CompanionCat : MonoBehaviour
@@ -44,14 +45,19 @@ public class CompanionCat : MonoBehaviour
     static readonly int RunHash = Animator.StringToHash("Run");
     static readonly int SitHash = Animator.StringToHash("Sitting_Idle");
 
-    /// <summary>Make the companion from a copy of <paramref name="source"/>'s body.</summary>
-    public static CompanionCat Create(CatAI source, float sceneScale)
+    /// <summary>
+    /// Make the companion. Its body is a copy of <paramref name="animatedSource"/> (a cat with bones and
+    /// an Animator, e.g. the briefing-room DisplayCat, so it really walks, runs and sits), scaled to the
+    /// size of <paramref name="sizeRef"/> (a rescue cat). Without an animated cat it copies sizeRef itself.
+    /// </summary>
+    public static CompanionCat Create(GameObject animatedSource, CatAI sizeRef, float sceneScale)
     {
+        GameObject source = animatedSource != null ? animatedSource : (sizeRef != null ? sizeRef.gameObject : null);
         if (source == null) return null;
         // Copy it under an inactive holder so none of the copy's scripts wake up, then strip them.
         var holder = new GameObject("CompanionCat_Holder");
         holder.SetActive(false);
-        var copy = Instantiate(source.gameObject, holder.transform);
+        var copy = Instantiate(source, holder.transform);
         copy.name = "CompanionCat";
         foreach (var mb in copy.GetComponentsInChildren<MonoBehaviour>(true)) DestroyImmediate(mb);
         foreach (var rb in copy.GetComponentsInChildren<Rigidbody>(true)) DestroyImmediate(rb);
@@ -59,11 +65,30 @@ public class CompanionCat : MonoBehaviour
         foreach (var a in copy.GetComponentsInChildren<AudioSource>(true)) DestroyImmediate(a);
         copy.transform.SetParent(null, true);
         Destroy(holder);
+
+        // Same size as the cats you rescue (the display cats in the briefing room are giant).
+        if (animatedSource != null && sizeRef != null)
+        {
+            float want = HeightOf(sizeRef.gameObject), have = HeightOf(copy);
+            if (want > 0.01f && have > 0.01f) copy.transform.localScale *= want / have;
+        }
+        var anim = copy.GetComponentInChildren<Animator>();
+        if (anim != null) anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+        foreach (var smr in copy.GetComponentsInChildren<SkinnedMeshRenderer>(true)) smr.updateWhenOffscreen = true;
+
         copy.AddComponent<HideFromMiniMap>();
         var cc = copy.AddComponent<CompanionCat>();
         cc.k = sceneScale;
-        copy.SetActive(true);
         return cc;
+    }
+
+    static float HeightOf(GameObject go)
+    {
+        var rs = go.GetComponentsInChildren<Renderer>(true);
+        if (rs.Length == 0) return 0f;
+        Bounds b = rs[0].bounds;
+        foreach (var r in rs) b.Encapsulate(r.bounds);
+        return b.size.y;
     }
 
     void Awake()
@@ -106,7 +131,6 @@ public class CompanionCat : MonoBehaviour
     void SetVisible(bool on)
     {
         foreach (var r in GetComponentsInChildren<Renderer>(true)) r.enabled = on;
-        if (anim != null) anim.enabled = on;
     }
 
     void Update()
@@ -131,6 +155,8 @@ public class CompanionCat : MonoBehaviour
             Vector3 away = Flat(body.position - player.position);
             if (away.sqrMagnitude < 0.01f) away = -player.forward;
             MoveTowards(body.position + away.normalized * 3f * k, runSpeed * 1.3f * k);
+            PlayAnim(RunHash, WalkHash);
+            if (anim != null) anim.speed = 1.5f;
             if (Time.time >= fleeUntil) { fled = true; SetVisible(false); }
             return;
         }
@@ -153,7 +179,10 @@ public class CompanionCat : MonoBehaviour
         {
             float speed = dist > 2.2f * k ? runSpeed * k : Mathf.Lerp(walkSpeed * 0.6f, walkSpeed, dist / (1.5f * k)) * k;
             if (!MoveTowards(target, speed)) stuckTime += Time.deltaTime; else { stuckTime = 0f; if (dist < 0.5f * k) stuckCount = 0; }
-            PlayAnim(speed > walkSpeed * k * 1.2f ? RunHash : WalkHash, WalkHash);
+            bool running = speed > walkSpeed * k * 1.2f;
+            PlayAnim(running ? RunHash : WalkHash, WalkHash);
+            // Legs keep pace with how fast it actually moves (no sliding / moonwalking).
+            if (anim != null) anim.speed = Mathf.Clamp(speed / ((running ? runSpeed * 0.75f : walkSpeed) * k), 0.6f, 1.8f);
             lastTarget = Time.time;
             settled = false;
         }
@@ -166,6 +195,7 @@ public class CompanionCat : MonoBehaviour
             Vector3 f = Flat(player.position - body.position);
             if (f.sqrMagnitude > 0.01f)
                 body.rotation = Quaternion.Slerp(body.rotation, Quaternion.LookRotation(f), Time.deltaTime * 3f);
+            if (anim != null) anim.speed = 1f;
             PlayAnim(Time.time - lastTarget > 2f ? SitHash : IdleHash, IdleHash);
         }
 
