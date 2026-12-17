@@ -1,5 +1,32 @@
 [
   {
+    "id": "50067810700",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "13363ac2052a3a7efb5917fa9af0dd704d7aa8b7",
+    "after": "606a726702e5532f99b830ae9ef75d8411d93773",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 21:48:12 +08:00",
+    "recorded_at_taipei": "2026-12-17 21:48:38 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50067810700",
+    "commits": [
+      {
+        "sha": "ccc551e7bd48ffaab07f9f06aef12c0f381c0dde",
+        "message": "補地板空隙、大門可推開、盆栽擋塊、更新看板",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "606a726702e5532f99b830ae9ef75d8411d93773",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50067810700.md"
+  },
+  {
     "id": "50067100702",
     "branch": "feature/gravity-hitbox-crouch-place",
     "actor": "ccalice07",
