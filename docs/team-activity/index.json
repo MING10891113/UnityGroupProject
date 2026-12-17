@@ -1,5 +1,27 @@
 [
   {
+    "id": "50089698814",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "d9a51359e2a0882fa0eb1eb3b0bd45dad6e94c4d",
+    "after": "33878e0c794abc5df950f7dae048d0132a07d4c5",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 23:32:58 +08:00",
+    "recorded_at_taipei": "2026-12-17 23:33:18 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50089698814",
+    "commits": [
+      {
+        "sha": "33878e0c794abc5df950f7dae048d0132a07d4c5",
+        "message": "修正找不到陪伴貓咪毛色貼圖：補完整的貼圖匯入設定，編輯器裡另外直接讀檔",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50089698814.md"
+  },
+  {
     "id": "50088670211",
     "branch": "feature/gravity-hitbox-crouch-place",
     "actor": "ccalice07",
