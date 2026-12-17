@@ -1,5 +1,27 @@
 [
   {
+    "id": "50074326817",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "c2e643105aa5139eb9b77e62f3cf779a01e6ba56",
+    "after": "2c76a8dc18afa2cf249f75cebada5634db5e6bb0",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 22:20:37 +08:00",
+    "recorded_at_taipei": "2026-12-17 22:21:06 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50074326817",
+    "commits": [
+      {
+        "sha": "2c76a8dc18afa2cf249f75cebada5634db5e6bb0",
+        "message": "移除第 1 段貓叫聲（是人聲），只保留 CatMeow_2、_3",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50074326817.md"
+  },
+  {
     "id": "50073931230",
     "branch": "feature/gravity-hitbox-crouch-place",
     "actor": "ccalice07",
