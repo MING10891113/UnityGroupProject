@@ -84,7 +84,13 @@ public class CompanionCat : MonoBehaviour
         foreach (var smr in copy.GetComponentsInChildren<SkinnedMeshRenderer>(true)) smr.updateWhenOffscreen = true;
 
         var coatTex = Resources.Load<Texture2D>(CoatTexturePath);
-        if (coatTex == null) Debug.LogWarning($"[CompanionCat] 找不到毛色貼圖 Resources/{CoatTexturePath}，用原本的毛色");
+#if UNITY_EDITOR
+        // In the editor, also try the file itself (in case Unity has not imported it as a Resources texture yet).
+        if (coatTex == null)
+            coatTex = UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/_Team12/Resources/" + CoatTexturePath + ".jpg");
+#endif
+        if (coatTex == null) Debug.LogWarning($"[CompanionCat] 找不到毛色貼圖 Resources/{CoatTexturePath}，用原本的毛色" +
+                                              "（在 Project 視窗找到 Assets/_Team12/Resources/CompanionCat/CoatBaseColor.jpg，按右鍵 Reimport）");
         ApplyCoat(copy, coatTex, coatTint);
 
         copy.AddComponent<HideFromMiniMap>();
