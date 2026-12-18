@@ -679,7 +679,7 @@ public static class Team12BriefingRoomBuilder
             { "B → 1", "打開背包 → 穿上 / 脫下防火裝（要先到櫃檯區拿）" },
             { "M", "開關地圖（進入餐廳後）" },
             { "H", "遊戲中隨時再看一次操作說明" },
-            { "Esc", "放開滑鼠游標" },
+            { "Esc", "暫停選單（繼續、重來、重新選難度、退出）" },
         };
         int n = rows.GetLength(0);
         for (int i = 0; i < n; i++)
@@ -858,7 +858,7 @@ public static class Team12BriefingRoomBuilder
             "<b>C（切換）</b>　蹲下 / 站起，躲濃煙\n" +
             "<b>B → 1</b>　背包：穿脫防火裝（櫃檯區拿）\n" +
             "<b>M</b>　地圖\n" +
-            "<b>Esc</b>　放開滑鼠", 30, TextAnchor.UpperLeft, Color.white);
+            "<b>Esc</b>　暫停選單", 30, TextAnchor.UpperLeft, Color.white);
         left.anchorMin = new Vector2(0f, 0f); left.anchorMax = new Vector2(0.4f, 1f);
         left.offsetMin = new Vector2(50f, 40f); left.offsetMax = new Vector2(0f, -120f);
 

@@ -57,6 +57,7 @@ public class PlayerCrouch : MonoBehaviour
 
     void Update()
     {
+        if (GameMenu.IsPaused) return;   // Esc pause menu is open
         if (Input.GetKeyDown(key)) SetCrouching(!IsCrouching);
         // Starting to sprint stands you up (when there's room), so you don't have to press C first.
         else if (IsCrouching && Input.GetKeyDown(KeyCode.LeftShift)) SetCrouching(false);

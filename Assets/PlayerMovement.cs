@@ -98,6 +98,7 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        if (GameMenu.IsPaused) return;   // Esc pause menu is open
         // 滑鼠控制左右、上下視角
         yaw += Input.GetAxis("Mouse X") * mouseSensitivity;
         pitch = Mathf.Clamp(pitch - Input.GetAxis("Mouse Y") * mouseSensitivity, -maxPitch, maxPitch);
