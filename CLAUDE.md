@@ -15,7 +15,7 @@
 - Setup Fire Scenario：火災情境（起火點、貓、NPC、警報、瓦斯、HUD…）
 - Build Briefing Room：開場準備室（看板、北牆前一排三個難度按鈕 DifficultyButton＝簡單／中等／困難，對著按 E 直接開始；北牆是完整的牆、沒有門；進入餐廳的位置 RestaurantSpawn）
 - 難度的數值在 GameManager 的 Easy / Medium / Hard（`DifficultySettings`；enum 值 Easy=0、Hard=1、Medium=2，不要改順序），選了難度才套用到限時、火勢、濃煙、貓咪
-- Decorate Restaurant (Phase 1)：牆面/地板材質、天花板、燈具、壁畫、鏡子、雕像、盆栽、廚房設備（沿牆排，牆角兩面牆的位置重疊時只放一個）、倉庫（貨架、紙箱、塑膠箱）、廁所（洗手台、馬桶隔間、烘手機）、VIP 沙發區（`Team12DecorRooms.cs`，會避開貓的躲藏點、起火點、出口）；Remove Restaurant Decoration 可還原
+- Decorate Restaurant (Phase 1)：牆面/地板材質、天花板、燈具、壁畫、鏡子、雕像、盆栽、廚房設備（沿牆排，牆角兩面牆的位置重疊時只放一個）、倉庫（貨架、紙箱、塑膠箱）、廁所（洗手台、馬桶隔間、烘手機）、VIP 沙發區與香檳塔、方向指示牌（`Team12DecorRooms.cs`，會避開貓的躲藏點、起火點、出口）；Remove Restaurant Decoration 可還原
 - Fix Walls And Furniture Clipping：補牆角縫隙、剪掉門口多出來的牆、把穿過另一面牆凸出幾公分的牆角剪平、把穿進牆的桌椅（連同座位上的客人、桌上的盤子）推出來、補地板和牆之間的空隙（FloorFill），並自動重跑裝潢；可重複執行
 - 防火裝衣架（`FireSuitPickup`）：場景裡沒有就在遊戲開始時自動放在火災警報旁；大門的兩扇門（`DoorLeaf_L/R`，裝潢工具產生）在過關時由 GameManager 推開
 - 營業中陪玩家的貓（`CompanionCat`）在遊戲開始時由 GameManager 複製準備室的 DisplayCat（有骨架與走路／跑步／坐下動畫；救援用的 cat_5 是不會動的靜態模型）並縮成救援貓的大小（拿掉腳本與碰撞體），叫聲在 `Resources/CatMeows/`，毛色用 `Resources/CompanionCat/CoatBaseColor.jpg`（組員家藍灰色英短的毛色，版面同 cat_5_Atlas_4K_Base_color，只套在陪伴貓的材質複本上）；廚房起火點離放盤子的工作區太近時會在遊戲開始時往外推（`fireClearFromTaskZone`）

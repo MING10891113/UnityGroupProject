@@ -263,6 +263,7 @@ public static partial class Team12DecorBuilder
         Storage(root, faces, zones, floorY, k, manifest, used, log);
         Toilets(root, faces, zones, floorY, k, manifest, used, black, brass, log);
         VipLounge(root, faces, zones, floorY, k, manifest, used, black, brass, log);
+        Wayfinding(root, faces, zones, floorY, k, used, log);
     }
 
     // ============================== storage ==============================
@@ -981,6 +982,9 @@ public static partial class Team12DecorBuilder
                         var ch = OnFloor(g, manifest, "ArmChair_01", "ArmChair", cp, 0f, 0.85f * k);
                         if (ch == null) continue;
                         TurnBackTo(ch, f.normal);   // back to the room, facing the sofa
+                        // ArmChair_01's high arms fool the "tall part = back" test: it comes out the wrong way round.
+                        var cc = BoundsOf(ch).center;
+                        ch.transform.RotateAround(cc, Vector3.up, 180f);
                         FitFootprint(ch, 0.85f * k, floorY);
                         var cb = BoundsOf(ch);
                         if (Blocked(cb, null, k) || NearAvoid(cb, 0.9f * k)) { Object.DestroyImmediate(ch); continue; }
@@ -1007,6 +1011,9 @@ public static partial class Team12DecorBuilder
             }
         }
 
+        // Champagne tower, velvet ropes and a chandelier in the most open part of the floor.
+        extra += VipCentrepiece(g, vb, floorY, k, brass);
+
         // Wine barrel (as a standing table) in a free corner.
         float inset = 0.6f * k;
         foreach (var p in new[] { new Vector3(vb.min.x + inset, floorY, vb.min.z + inset), new Vector3(vb.max.x - inset, floorY, vb.min.z + inset),
@@ -1022,6 +1029,237 @@ public static partial class Team12DecorBuilder
             break;
         }
         log.Add($"VIP 區：{sofaLog}{(full && bestF != null ? "、紅地毯" : "")}、VIP LOUNGE 招牌{extra}（放在 VIP 區最空曠的牆邊）");
+    }
+
+    // ============================== VIP centrepiece ==============================
+
+    /// <summary>
+    /// In the most open part of the VIP floor: a marble pedestal table with a champagne tower and an
+    /// ice bucket, a ring of brass posts with red velvet ropes, and a crystal chandelier above.
+    /// </summary>
+    static string VipCentrepiece(Transform g, Bounds vb, float floorY, float k, Material brass)
+    {
+        // Find the spot with the most room around it.
+        Vector3 best = default; float bestR = 0f, bestD = float.MaxValue;
+        float inset = 1.2f * k;
+        for (float x = vb.min.x + inset; x <= vb.max.x - inset; x += 0.35f * k)
+            for (float z = vb.min.z + inset; z <= vb.max.z - inset; z += 0.35f * k)
+            {
+                var p = new Vector3(x, floorY, z);
+                foreach (float r in new[] { 2.3f, 1.9f, 1.5f, 1.2f })
+                {
+                    if (r * k < bestR) break;
+                    if (!FreeFloor(p, r * k, 1.9f * k, k)) continue;
+                    if (NearAvoid(new Bounds(p, new Vector3(1.6f * k, 0.1f, 1.6f * k)), 1.2f * k)) continue;
+                    float d = (new Vector2(p.x - vb.center.x, p.z - vb.center.z)).sqrMagnitude;
+                    if (r * k > bestR || d < bestD) { bestR = r * k; best = p; bestD = d; }
+                    break;
+                }
+            }
+        if (bestR <= 0f) return "";
+
+        var c = Child(g, "Centrepiece");
+        c.position = best;
+        var marble = Solid("Decor_WhiteMarble", new Color(0.93f, 0.92f, 0.9f), 0f, 0.85f);
+        var velvet = Solid("Decor_Velvet", new Color(0.55f, 0.05f, 0.1f), 0f, 0.25f);
+        var bottleMat = Solid("Decor_ChampagneBottle", new Color(0.08f, 0.22f, 0.12f), 0.2f, 0.9f);
+        var foil = Solid("Decor_GoldFoil", new Color(0.9f, 0.75f, 0.35f), 0.9f, 0.7f);
+
+        // Pedestal table.
+        float tableH = 0.78f * k, topR = 0.5f * k;
+        Cyl("Base", c, new Vector3(0f, 0.03f * k, 0f), new Vector3(0.6f * k, 0.03f * k, 0.6f * k), brass);
+        Cyl("Stem", c, new Vector3(0f, tableH * 0.5f, 0f), new Vector3(0.12f * k, tableH * 0.5f, 0.12f * k), brass);
+        Cyl("Top", c, new Vector3(0f, tableH, 0f), new Vector3(topR * 2f, 0.025f * k, topR * 2f), marble);
+        float top = tableH + 0.025f * k;
+
+        // Champagne tower: 3 levels of glasses (9, 4, 1).
+        var cupAsset = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/TMI - Kitchen/Prefabs/champagne_cup.prefab");
+        int glasses = 0;
+        if (cupAsset != null)
+        {
+            float cupH = 0.17f * k, step = 0.105f * k, y = top;
+            int[] sizes = { 3, 2, 1 };
+            foreach (int n in sizes)
+            {
+                for (int i = 0; i < n; i++)
+                    for (int j = 0; j < n; j++)
+                    {
+                        var cup = Instance(cupAsset, c);
+                        cup.name = "ChampagneGlass";
+                        cup.transform.position = c.TransformPoint(new Vector3((i - (n - 1) * 0.5f) * step, 0f, (j - (n - 1) * 0.5f) * step));
+                        FitHeight(cup, cupH);
+                        PlaceBottomAt(cup, floorY + y);
+                        glasses++;
+                    }
+                y += cupH * 0.92f;
+            }
+        }
+        // Ice bucket with a bottle.
+        var bucketMesh = Team12MeshKit.Lathe("Decor_IceBucket", ProfileOf(0f, 0f, 0.09f, 0f, 0.11f, 0.2f, 0.115f, 0.21f, 0.105f, 0.21f, 0.085f, 0.02f, 0f, 0.02f), 32);
+        Team12MeshKit.Place("IceBucket", c, bucketMesh, brass, new Vector3(0.32f * k, top, 0.18f * k), k);
+        var bottle = Child(c, "Champagne");
+        bottle.localPosition = new Vector3(0.32f * k, top + 0.05f * k, 0.18f * k);
+        bottle.localRotation = Quaternion.Euler(18f, 0f, -10f);
+        Cyl("Body", bottle, new Vector3(0f, 0.14f * k, 0f), new Vector3(0.09f * k, 0.14f * k, 0.09f * k), bottleMat);
+        Cyl("Neck", bottle, new Vector3(0f, 0.33f * k, 0f), new Vector3(0.035f * k, 0.06f * k, 0.035f * k), foil);
+
+        // Brass posts with red velvet ropes in a ring (only when there is room for it).
+        int posts = 0;
+        if (bestR >= 1.9f * k)
+        {
+            float ring = 1.25f * k;
+            int n = 8;
+            var tops = new List<Vector3>();
+            for (int i = 0; i < n; i++)
+            {
+                if (i == n / 2) { tops.Add(Vector3.zero); continue; }   // gap: the way in
+                float a = i * Mathf.PI * 2f / n;
+                Vector3 lp = new Vector3(Mathf.Cos(a) * ring, 0f, Mathf.Sin(a) * ring);
+                Cyl("PostBase", c, lp + Vector3.up * 0.02f * k, new Vector3(0.28f * k, 0.02f * k, 0.28f * k), brass);
+                Cyl("Post", c, lp + Vector3.up * 0.48f * k, new Vector3(0.05f * k, 0.46f * k, 0.05f * k), brass);
+                var knob = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                Object.DestroyImmediate(knob.GetComponent<Collider>());
+                knob.name = "PostTop"; knob.transform.SetParent(c, false);
+                knob.transform.localPosition = lp + Vector3.up * 0.96f * k;
+                knob.transform.localScale = Vector3.one * 0.08f * k;
+                knob.GetComponent<Renderer>().sharedMaterial = brass;
+                tops.Add(lp + Vector3.up * 0.88f * k);
+                posts++;
+            }
+            for (int i = 0; i < n; i++)
+            {
+                Vector3 a = tops[i], b = tops[(i + 1) % n];
+                if (a == Vector3.zero || b == Vector3.zero) continue;
+                Vector3 m = (a + b) * 0.5f - Vector3.up * 0.14f * k;   // the rope sags in the middle
+                foreach (var (p, q) in new[] { (a, m), (m, b) })
+                {
+                    Vector3 d = q - p;
+                    var seg = Cyl("Rope", c, (p + q) * 0.5f, new Vector3(0.035f * k, d.magnitude * 0.5f, 0.035f * k), velvet);
+                    seg.transform.localRotation = Quaternion.FromToRotation(Vector3.up, d);
+                }
+            }
+            var ringBlock = new GameObject("Blocker", typeof(BoxCollider));
+            ringBlock.transform.SetParent(g, false);
+            ringBlock.transform.position = best + Vector3.up * 0.5f * k;
+            ringBlock.GetComponent<BoxCollider>().size = new Vector3(ring * 1.6f, 1.0f * k, ring * 1.6f);
+        }
+        else
+        {
+            var tb = new GameObject("Blocker", typeof(BoxCollider));
+            tb.transform.SetParent(g, false);
+            tb.transform.position = best + Vector3.up * 0.5f * k;
+            tb.GetComponent<BoxCollider>().size = new Vector3(topR * 2f, 1.0f * k, topR * 2f);
+        }
+
+        // Crystal chandelier above (left out of the map photo, like the ceiling).
+        string chand = "";
+        if (sCeilY > floorY + 2.6f * k)
+        {
+            var hang = Child(g, "Chandelier");
+            hang.gameObject.AddComponent<HideFromMiniMap>();
+            float y = Mathf.Max(floorY + 2.7f * k, sCeilY - 1.1f * k);
+            hang.position = new Vector3(best.x, y, best.z);
+            var crystal = Glow("Decor_Crystal", new Color(1f, 0.93f, 0.8f), 2.5f);
+            var ringMesh = Team12MeshKit.Torus("Decor_ChandelierRing", 0.55f, 0.025f, 48, 8);
+            Team12MeshKit.Place("Ring", hang, ringMesh, brass, Vector3.zero, k);
+            Team12MeshKit.Place("RingSmall", hang, Team12MeshKit.Torus("Decor_ChandelierRingSmall", 0.3f, 0.02f, 36, 8), brass, Vector3.up * 0.25f * k, k);
+            Cyl("Chain", hang, new Vector3(0f, (sCeilY - y) * 0.5f, 0f), new Vector3(0.02f * k, (sCeilY - y) * 0.5f, 0.02f * k), brass);
+            for (int i = 0; i < 16; i++)
+            {
+                bool outer = i < 12;
+                float a = (outer ? i / 12f : (i - 12) / 4f) * Mathf.PI * 2f;
+                float r = (outer ? 0.55f : 0.3f) * k;
+                var cr = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                Object.DestroyImmediate(cr.GetComponent<Collider>());
+                cr.name = "Crystal"; cr.transform.SetParent(hang, false);
+                cr.transform.localPosition = new Vector3(Mathf.Cos(a) * r, (outer ? -0.14f : 0.1f) * k, Mathf.Sin(a) * r);
+                cr.transform.localScale = new Vector3(0.05f, 0.11f, 0.05f) * k;
+                cr.GetComponent<Renderer>().sharedMaterial = crystal;
+                cr.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                Cyl("Wire", hang, new Vector3(Mathf.Cos(a) * r, (outer ? -0.05f : 0.18f) * k, Mathf.Sin(a) * r), new Vector3(0.005f * k, 0.05f * k, 0.005f * k), brass);
+            }
+            AddPoint(hang, "ChandelierLight", hang.position - Vector3.up * 0.2f * k, 5f * k, 1.4f, new Color(1f, 0.88f, 0.7f));
+            chand = "、水晶吊燈";
+        }
+        return $"、中央香檳塔（{glasses} 個杯子、冰桶）{(posts > 0 ? "、紅絨繩圍欄" : "")}{chand}";
+    }
+
+    // ============================== wayfinding signs ==============================
+
+    /// <summary>
+    /// Direction signs on the long walls of the dining and counter areas: each place is listed with an
+    /// arrow pointing the way it lies from the sign (left or right as you face the wall).
+    /// </summary>
+    static void Wayfinding(Transform root, List<WallFace> faces, Dictionary<string, Bounds> zones, float floorY, float k,
+                           List<(WallFace face, float along)> used, List<string> log)
+    {
+        var places = new List<(string zone, string zh, string en)>
+        {
+            ("VIPArea", "VIP 區", "VIP"), ("BathroomArea", "廁所", "Toilets"), ("StorageArea", "倉庫", "Storage"),
+            ("Kichen", "廚房", "Kitchen"), ("PayArea", "櫃檯・出口", "Counter / Exit"),
+        };
+        var g = Child(root, "Wayfinding");
+        int signs = 0;
+        foreach (var zoneName in new[] { "SeatArea", "PayArea" })
+            foreach (var f in FacesOf(faces, zoneName))
+            {
+                if (signs >= 5) break;
+                if (f.length < 4f * k) continue;
+                foreach (float along in AlongSpots(f, 1.5f * k, 1.4f * k))
+                {
+                    if (UsedNear(used, f, along, 2.6f * k)) continue;
+                    float w = 2.3f * k, h = 0.95f * k, y = floorY + 2.35f * k;
+                    if (!FreeSpot(f, along, w, h, y, f.wall)) continue;
+                    Vector3 pos = new Vector3(f.center.x, y, f.center.z) + f.along * along;
+                    Vector3 right = Vector3.Cross(Vector3.up, -f.normal).normalized;   // the viewer's right, facing the wall
+                    var left = new List<string>(); var rightList = new List<string>();
+                    foreach (var pl in places)
+                    {
+                        if (pl.zone == zoneName || !zones.TryGetValue(pl.zone, out var zb)) continue;
+                        Vector3 d = zb.center - pos; d.y = 0f;
+                        if (Vector3.Dot(d, right) < 0f) left.Add($"← {pl.zh}  {pl.en}");
+                        else rightList.Add($"{pl.zh}  {pl.en} →");
+                    }
+                    if (left.Count + rightList.Count == 0) continue;
+                    SignWithTwoColumns(g, f, along, y, w, h, string.Join("\n", left), string.Join("\n", rightList), k);
+                    used.Add((f, along));
+                    signs++;
+                    break;
+                }
+            }
+        log.Add($"方向指示牌 {signs} 面（用餐區、櫃檯區的牆上，箭頭指向 VIP 區、廁所、倉庫、廚房、櫃檯出口）");
+    }
+
+    static void SignWithTwoColumns(Transform parent, WallFace f, float along, float y, float w, float h, string leftText, string rightText, float k)
+    {
+        var g = Child(parent, "DirectionSign");
+        Vector3 c = f.center + f.along * along; c.y = y;
+        g.position = c + f.normal * 0.025f * k;
+        g.rotation = Quaternion.LookRotation(f.normal);
+        Cube("Panel", g, Vector3.zero, new Vector3(w, h, 0.03f * k), Solid("Decor_WaySign", new Color(0.07f, 0.16f, 0.13f), 0.2f, 0.55f));
+        Cube("Frame", g, new Vector3(0f, 0f, -0.006f * k), new Vector3(w + 0.05f * k, h + 0.05f * k, 0.02f * k), Solid("Decor_Brass", new Color(0.83f, 0.65f, 0.36f), 0.85f, 0.75f));
+        var cgo = new GameObject("Text", typeof(RectTransform));
+        cgo.transform.SetParent(g, false);
+        var canvas = cgo.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.WorldSpace;
+        var rt = (RectTransform)cgo.transform;
+        float unit = 0.002f * k;
+        rt.localPosition = new Vector3(0f, 0f, 0.02f * k);
+        rt.localRotation = Quaternion.Euler(0f, 180f, 0f);
+        rt.localScale = Vector3.one * unit;
+        rt.sizeDelta = new Vector2(w / unit, h / unit);
+        foreach (var (text, align, x0, x1) in new[] { (leftText, TextAnchor.MiddleLeft, 0.04f, 0.5f), (rightText, TextAnchor.MiddleRight, 0.5f, 0.96f) })
+        {
+            if (string.IsNullOrEmpty(text)) continue;
+            var t = new GameObject("Column", typeof(RectTransform)).AddComponent<UnityEngine.UI.Text>();
+            t.transform.SetParent(cgo.transform, false);
+            var r = t.rectTransform;
+            r.anchorMin = new Vector2(x0, 0.06f); r.anchorMax = new Vector2(x1, 0.94f); r.offsetMin = r.offsetMax = Vector2.zero;
+            t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            t.text = text; t.fontSize = 64; t.fontStyle = FontStyle.Bold; t.lineSpacing = 1.05f;
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 24; t.resizeTextMaxSize = 64;
+            t.color = new Color(0.97f, 0.96f, 0.9f); t.alignment = align; t.raycastTarget = false;
+        }
     }
 
     // ============================== plates ==============================
