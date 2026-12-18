@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-19 00:24:32 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | VIP: sofa faces the room, armchairs face the sofa, upmarket wall sets; remove direction signs；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/50337573031.md) |
 | 2026-12-19 00:16:59 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | ^^；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/50336095261.md) |
 | 2026-12-19 00:15:24 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | VIP: armchairs face the sofa, champagne tower with velvet ropes and chandelier; direction signs；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/50335785390.md) |
 | 2026-12-18 23:38:45 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | Fuller storage and toilets, VIP lounge in the open, bigger plates, arms when holding items；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/50328803805.md) |
