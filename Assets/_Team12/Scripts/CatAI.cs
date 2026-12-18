@@ -365,7 +365,7 @@ public class CatAI : MonoBehaviour, IInteractable
         if (scaredByPlayer)
         {
             playerScares++;
-            if (GameManager.Instance != null) GameManager.Instance.ShowNotice("貓咪被你嚇跑了！跟著叫聲再找找", 3f);
+            if (GameManager.Instance != null) GameManager.Instance.ShowNotice(Loc.T("貓咪被你嚇跑了！跟著叫聲再找找", "You scared the cat away! Follow the meows again"), 3f);
         }
         nextRelocate = Time.time + relocateCooldown;
         StartPanic();
@@ -547,12 +547,12 @@ public class CatAI : MonoBehaviour, IInteractable
         pauseUntil = Time.time;   // dash off straight away
         Meow(PanicSet(), 1f);
         nextMeow = Time.time + Random.Range(minMeowInterval, maxMeowInterval);
-        if (GameManager.Instance != null) GameManager.Instance.ShowNotice("貓咪掙脫了！再把牠抱起來", 3f);
+        if (GameManager.Instance != null) GameManager.Instance.ShowNotice(Loc.T("貓咪掙脫了！再把牠抱起來", "The cat got away! Pick it up again"), 3f);
     }
 
     // ---------------- player interaction ----------------
 
-    public string InteractionPrompt => "按 E 抱起貓咪";
+    public string InteractionPrompt => Loc.T("按 E 抱起貓咪", "Press E to pick up the cat");
 
     /// <summary>Has the player picked this cat up at least once (used for the "cats not found yet" counter)?</summary>
     public bool Found { get; private set; }

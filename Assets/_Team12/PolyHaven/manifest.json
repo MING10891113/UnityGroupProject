@@ -270,6 +270,227 @@
           "ms": "hamburger_buns_ms.png"
         }
       ]
+    },
+    "cardboard_box_01": {
+      "fbx": "cardboard_box_01.fbx",
+      "materials": [
+        {
+          "name": "cardboard_box_01",
+          "match": "",
+          "cutout": false,
+          "albedo": "cardboard_box_01_albedo.jpg",
+          "normal": "cardboard_box_01_normal.jpg",
+          "ms": "cardboard_box_01_ms.png"
+        }
+      ]
+    },
+    "plastic_crate_01": {
+      "fbx": "plastic_crate_01.fbx",
+      "materials": [
+        {
+          "name": "plastic_crate_01",
+          "match": "",
+          "cutout": false,
+          "albedo": "plastic_crate_01_albedo.jpg",
+          "normal": "plastic_crate_01_normal.jpg",
+          "ms": "plastic_crate_01_ms.png"
+        }
+      ]
+    },
+    "russian_food_cans_01": {
+      "fbx": "russian_food_cans_01.fbx",
+      "materials": [
+        {
+          "name": "russian_food_cans_01",
+          "match": "",
+          "cutout": false,
+          "albedo": "russian_food_cans_01_albedo.jpg",
+          "normal": "russian_food_cans_01_normal.jpg",
+          "ms": "russian_food_cans_01_ms.png"
+        }
+      ]
+    },
+    "long_life_food": {
+      "fbx": "long_life_food.fbx",
+      "materials": [
+        {
+          "name": "long_life_food",
+          "match": "",
+          "cutout": false,
+          "albedo": "long_life_food_albedo.jpg",
+          "normal": "long_life_food_normal.jpg",
+          "ms": "long_life_food_ms.png"
+        }
+      ]
+    },
+    "sofa_02": {
+      "fbx": "sofa_02.fbx",
+      "materials": [
+        {
+          "name": "sofa_02",
+          "match": "",
+          "cutout": false,
+          "albedo": "sofa_02_albedo.jpg",
+          "normal": "sofa_02_normal.jpg",
+          "ms": "sofa_02_ms.png"
+        }
+      ]
+    },
+    "ArmChair_01": {
+      "fbx": "ArmChair_01.fbx",
+      "materials": [
+        {
+          "name": "ArmChair_01",
+          "match": "",
+          "cutout": false,
+          "albedo": "ArmChair_01_albedo.jpg",
+          "normal": "ArmChair_01_normal.jpg",
+          "ms": "ArmChair_01_ms.png"
+        }
+      ]
+    },
+    "side_table_01": {
+      "fbx": "side_table_01.fbx",
+      "materials": [
+        {
+          "name": "side_table_01",
+          "match": "",
+          "cutout": false,
+          "albedo": "side_table_01_albedo.jpg",
+          "normal": "side_table_01_normal.jpg",
+          "ms": "side_table_01_ms.png"
+        }
+      ]
+    },
+    "antique_ceramic_vase_01": {
+      "fbx": "antique_ceramic_vase_01.fbx",
+      "materials": [
+        {
+          "name": "antique_ceramic_vase_01",
+          "match": "",
+          "cutout": false,
+          "albedo": "antique_ceramic_vase_01_albedo.jpg",
+          "normal": "antique_ceramic_vase_01_normal.jpg",
+          "ms": "antique_ceramic_vase_01_ms.png"
+        }
+      ]
+    },
+    "wine_barrel_01": {
+      "fbx": "wine_barrel_01.fbx",
+      "materials": [
+        {
+          "name": "wine_barrel_01",
+          "match": "",
+          "cutout": false,
+          "albedo": "wine_barrel_01_albedo.jpg",
+          "normal": "wine_barrel_01_normal.jpg",
+          "ms": "wine_barrel_01_ms.png"
+        }
+      ]
+    },
+    "rubber_duck_toy": {
+      "fbx": "rubber_duck_toy.fbx",
+      "materials": [
+        {
+          "name": "rubber_duck_toy",
+          "match": "",
+          "cutout": false,
+          "albedo": "rubber_duck_toy_albedo.jpg",
+          "normal": "rubber_duck_toy_normal.jpg",
+          "ms": "rubber_duck_toy_ms.png"
+        }
+      ]
+    },
+    "plunger": {
+      "fbx": "plunger.fbx",
+      "materials": [
+        {
+          "name": "plunger",
+          "match": "",
+          "cutout": false,
+          "albedo": "plunger_albedo.jpg",
+          "normal": "plunger_normal.jpg",
+          "ms": "plunger_ms.png"
+        }
+      ]
+    },
+    "Barrel_02": {
+      "fbx": "Barrel_02.fbx",
+      "materials": [
+        {
+          "name": "Barrel_02",
+          "match": "",
+          "cutout": false,
+          "albedo": "Barrel_02_albedo.jpg",
+          "normal": "Barrel_02_normal.jpg",
+          "ms": "Barrel_02_ms.png"
+        }
+      ]
+    },
+    "plastic_crate_03": {
+      "fbx": "plastic_crate_03.fbx",
+      "materials": [
+        {
+          "name": "plastic_crate_03",
+          "match": "",
+          "cutout": false,
+          "albedo": "plastic_crate_03_albedo.jpg",
+          "normal": "plastic_crate_03_normal.jpg",
+          "ms": "plastic_crate_03_ms.png"
+        }
+      ]
+    },
+    "CheeseBox_01": {
+      "fbx": "CheeseBox_01.fbx",
+      "materials": [
+        {
+          "name": "CheeseBox_01",
+          "match": "",
+          "cutout": false,
+          "albedo": "CheeseBox_01_albedo.jpg",
+          "normal": "CheeseBox_01_normal.jpg",
+          "ms": "CheeseBox_01_ms.png"
+        }
+      ]
+    },
+    "drain_cleaner": {
+      "fbx": "drain_cleaner.fbx",
+      "materials": [
+        {
+          "name": "drain_cleaner",
+          "match": "",
+          "cutout": false,
+          "albedo": "drain_cleaner_albedo.jpg",
+          "normal": "drain_cleaner_normal.jpg",
+          "ms": "drain_cleaner_ms.png"
+        }
+      ]
+    },
+    "plastic_container": {
+      "fbx": "plastic_container.fbx",
+      "materials": [
+        {
+          "name": "plastic_container",
+          "match": "",
+          "cutout": false,
+          "albedo": "plastic_container_albedo.jpg",
+          "normal": "plastic_container_normal.jpg",
+          "ms": "plastic_container_ms.png"
+        }
+      ]
+    },
+    "medical_box": {
+      "fbx": "medical_box.fbx",
+      "materials": [
+        {
+          "name": "medical_box",
+          "match": "",
+          "cutout": false,
+          "albedo": "medical_box_albedo.jpg",
+          "normal": "medical_box_normal.jpg",
+          "ms": "medical_box_ms.png"
+        }
+      ]
     }
   },
   "textures": {

@@ -28,7 +28,7 @@ public class HoldableItem : MonoBehaviour, IInteractable
         }
     }
 
-    public string InteractionPrompt => $"按 E 拾取 {itemName}";
+    public string InteractionPrompt => Loc.T($"按 E 拾取 {itemName}", $"Press E to pick up the {Loc.Name(itemName)}");
 
     /// <summary>True while it is in the player's hand.</summary>
     public bool IsHeld { get; private set; }

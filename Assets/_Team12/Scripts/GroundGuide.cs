@@ -20,6 +20,15 @@ public class GroundGuide : MonoBehaviour
     public float hideWithin = 1.6f;
     public float repathInterval = 0.35f;
 
+    /// <summary>The guide in the scene (the map draws the same route).</summary>
+    public static GroundGuide Instance { get; private set; }
+    /// <summary>The route currently drawn on the floor (world points, player first).</summary>
+    public readonly List<Vector3> PathPoints = new List<Vector3>();
+    /// <summary>True while the route is shown on the floor.</summary>
+    public bool Showing => line != null && line.enabled;
+
+    void Awake() => Instance = this;
+
     LineRenderer line, halo, beacon;
     Material lineMat, haloMat;
     readonly List<Vector3> corners = new List<Vector3>();
@@ -134,6 +143,8 @@ public class GroundGuide : MonoBehaviour
             Vector3 d = pts[1] - pts[0]; d.y = 0f;
             if (d.magnitude > 0.8f) pts[0] += d.normalized * 0.5f;
         }
+        PathPoints.Clear();
+        PathPoints.AddRange(pts);
         line.positionCount = halo.positionCount = pts.Length;
         line.SetPositions(pts);
         halo.SetPositions(pts);

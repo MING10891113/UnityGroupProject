@@ -36,10 +36,11 @@ Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳
 | C（切換） | 按一下蹲下、再按一下站起來：在濃煙下方前進，移動速度減半；頭上有東西（例如在桌子底下）時站不起來；蹲著按 Shift 會站起來疾走 |
 | B | 打開／關上背包（準備室裡不能用） |
 | 1（背包打開時） | 穿上／脫下防火裝（約 1.5 秒，期間走得很慢）；穿著時被火燒到不會少一顆心。防火裝一開始不在背包裡，要先到櫃檯區火災警報旁的衣架按 E 拿 |
-| M | 開關隨身地圖：顯示目前位置與面向、各區域名稱（進入餐廳後才能用） |
+| M | 開關隨身地圖：顯示目前位置與面向、各區域名稱；簡單、中等模式會畫出和地上一樣的綠色路線（進入餐廳後才能用） |
 | H | 開關操作說明（遊戲中隨時可看） |
 | R | 過關或失敗後重新開始（也可以點結算畫面的按鈕：重來（同難度）、重新選難度、退出遊戲） |
-| Esc | 暫停遊戲並打開選單：繼續、重來（同難度，直接回餐廳）、重新選難度（回準備室）、退出遊戲 |
+| Esc | 暫停遊戲並打開選單：繼續、重來（同難度，直接回餐廳）、重新選難度（回準備室）、English／中文、退出遊戲 |
+| L | 切換語言：中文 / English（會記住，下次開也一樣） |
 | 滑鼠左鍵 | 使用手上的物品（滅火器：按住噴射） |
 | 滑鼠右鍵 | 使用物品（次要動作） |
 | 滑鼠左／右鍵（抱貓時） | 貓咪掙扎時按住左鍵或右鍵，把平衡條拉回中間；指標碰到兩端貓咪會掙脫 |
@@ -48,7 +49,7 @@ Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳
 
 ## 遊戲流程
 
-0. **開場準備室**：按 Play 後先出現在「訓練準備室」。牆上有任務簡報、遊戲流程、操作按鍵、注意事項四塊看板，看完後走到綠色的「開始訓練」門前按 E，畫面淡出後進入餐廳。進入餐廳時站在櫃檯，面向吧台（執行裝潢工具後；沒有吧台時面向用餐區）。開門前要先選擇難度：門的左邊是【簡單】【中等】按鈕、右邊是【困難】按鈕，對著按鈕按 E（沒選的話門打不開）。
+0. **開場準備室**：按 Play 後先出現在「訓練準備室」。牆上有任務簡報、遊戲流程、操作按鍵、注意事項四塊看板，看完後對著北牆前三個難度按鈕其中一個（綠＝簡單、黃＝中等、紅＝困難）按 E，就用那個難度直接開始，畫面淡出後進入餐廳。進入餐廳時站在櫃檯，面向吧台（執行裝潢工具後；沒有吧台時面向用餐區）。每個按鈕上方的看板寫著那個難度要救幾隻貓、限時幾秒。
 1. **營業階段**：店長的貓咪會陪著玩家，待在前方視野的左邊或右邊（不用低頭就看得到），每隔幾秒在這個範圍內換個位置，停下來時會坐著看你，不時發出可愛的喵叫聲，叫聲取自組員錄的家貓影片、已去除人聲）；火警一響牠會被嚇跑。把廚房出餐台的餐點送到用餐區、把 VIP 區的空盤收回廚房（地上有綠色標記，按 E 拿起；拿著盤子時目標桌上會出現綠框，準星對準綠框（或把盤子拿到綠框正上方）按 **E** 就會把盤子穩穩放進框內；按 Q 是直接放手，會掉下去（可能掉到地上）。放進框內才算完成，放下與掉落時有瓷器碰撞聲）。完成兩項工作，或營業 180 秒後**起火**。
    - **難度差別**（數值可在 GameManager 的 Easy / Medium / Hard 欄位調整）：
 
@@ -107,7 +108,9 @@ Assets/
 | --- | --- |
 | `GameManager.cs` | 營業／起火兩個階段、倒數計時、3 顆心（火、濃煙、被人撞、蟑螂）、過關條件；遊戲開始時幫玩家加上體力與背包；設定目標幀率 |
 | `DifficultySettings.cs` | 簡單／中等／困難的所有差別（路線、地圖、清單、限時、火勢、濃煙、貓咪、瓦斯） |
-| `DifficultyButton.cs` | 準備室門兩旁的難度按鈕 |
+| `Loc.cs` | 語言切換（中文／English），`Loc.T("中文", "English")` |
+| `GameMenu.cs` | Esc 暫停選單、結算畫面按鈕、L 切換語言 |
+| `DifficultyButton.cs` | 準備室北牆前的三個難度按鈕：對著按 E 直接開始 |
 | `GroundGuide.cs` | 地面發光路線：沿可走的路從玩家連到下一個目標 |
 | `PlayerStamina.cs` | 按住 Shift 疾走與體力值；體力用完移動速度減半 |
 | `PlayerBackpack.cs` | B 背包，按 1 穿脫防火裝（穿著時火燒不扣心；要先拿到防火裝） |
@@ -127,15 +130,20 @@ Assets/
 | `CompanionCat.cs` | 營業中待在玩家前方視野左右兩側、會隨機換位置的貓咪（複製準備室有骨架動畫的貓、縮成一般大小，會走路、跑步、坐下並播放對應動作、喵喵叫，火警響了嚇跑）；叫聲在 `Resources/CatMeows/`；毛色換成組員家的藍灰色英國短毛貓（`Resources/CompanionCat/CoatBaseColor.jpg`，GameManager 的 Companion Coat Tint 可再微調顏色） |
 | `Cockroach.cs` | 廚房蟑螂：平常會躲玩家，起火後在廚房地上亂竄，碰到玩家少一顆心；困難模式超大隻、一開始就亂竄、會跑出廚房並衝向玩家 |
 | `SitPose.cs` | 讓客人坐在座位上（程式調整下半身），上半身繼續吃東西、喝飲料 |
-| `MiniMap.cs` | 隨身地圖：區域名稱、目前位置與面向、出口、警報器、瓦斯開關、滅火器、起火點 |
+| `HeldItemArms.cs` | 手上拿東西（盤子、滅火器）時畫出兩隻手臂托著（抱貓的手臂在 CatAI 裡） |
+| `MiniMap.cs` | 隨身地圖：區域名稱、目前位置與面向、出口、警報器、瓦斯開關、滅火器、起火點、到下一個目標的綠色路線（跟地面路線同一條） |
 | `InteractionController.cs` | 處理 E / Q / 左鍵 / 右鍵互動，以及抱貓 |
 | `HoldableItem.cs`、`IInteractable.cs` | 可手持物品與可互動物件的介面 |
 | `GameUI.cs` | 畫面上的提示與狀態顯示、H 操作說明、進入餐廳的淡出 |
-| `BriefingStartDoor.cs` | 開場準備室的「開始訓練」門：按 E 進入餐廳 |
+| `BriefingStartDoor.cs` | （舊）開場準備室的「開始訓練」門，已拿掉，改成按難度按鈕直接開始 |
 
 ### 場景快速設定工具
 
 **餐廳裝潢（第一階段）**：選單 **Tools → Team12 → Decorate Restaurant (Phase 1…)**。工業風 Loft 貓咪咖啡廳：清水模混凝土牆配黑鐵踢腳板、磨石水泥地板（廁所大理石）、天花板加高 1.5 倍並外露水泥橫樑、通風管與水管；每張桌子上方一組琥珀色愛迪生燈泡、VIP 區一大群燈泡、櫃檯上方一排；卡座與桌子重新上色為橡木桌面、黑鐵桌腳、黑皮革坐墊；櫃檯區有黑大理石吧台兼收銀檯（收銀機、甜點玻璃櫃、招財貓、小費罐、後方黑鐵酒架、咖啡機、磨豆機、咖啡豆、黑板菜單、粉紅霓虹招牌、高腳椅、檯面下暖光燈條）；廚房依出餐動線分區：離出餐台最近是回收與洗碗（收碗盆、洗碗機、雙槽水槽、濕滑警示牌），接著是烹飪線（爐台、油炸機、煎台，上方整排抽油煙機），再來是備料（砧板、蔬果、刀架、香料架、水槽），最遠是冷藏與倉儲（冰箱、烤盤推車、乾貨架），出餐台上有保溫燈與出單夾，白磁磚牆、吊鍋架，廚房深處角落（遠離廚房門口）放一組垃圾桶，旁邊有會躲玩家的蟑螂；櫃檯區靠牆有貓咪休息區（貓跳台、牆面攀爬跳板、牆上招牌、貓床、碗、玩具、客人軟墊）；用餐區與 VIP 有黑鐵書架；大門改成落地黑鐵玻璃門面並加上綠色出口標示；加上貓咪海報、大面鏡子、貓咪雕像與盆栽。可以重複執行；**Tools → Team12 → Remove Restaurant Decoration** 會移除裝潢並還原牆面與地板的材質。裝潢物件大多沒有碰撞體；書架、盆栽、廚房設備、貓跳台另外放了一個簡單方塊（Blocker）擋住玩家，客人找路時也會繞開。
+
+**倉庫、廁所、VIP**（同一個 Decorate Restaurant 工具一起做）：倉庫四周是放滿貨的鐵架（紙箱、塑膠箱、罐頭、乾糧、清潔劑），中間一排排棧板（紙箱、塑膠箱、米袋麵粉袋、瓶裝水），靠牆有冷凍櫃、油桶、拖把水桶、梯子、推車，牆上有急救箱和門牌；廁所有白磁磚牆、鏡子下的雙洗手台（兩側燈、擦手紙、垃圾桶、烘手機、小黃鴨）、馬桶隔間、小便斗、盆栽、貓咪小海報；VIP 區在最空曠的牆邊放沙發、邊桌（花瓶、檯燈）、茶几、兩張單人沙發、紅地毯、「VIP LOUNGE」招牌，角落一個酒桶，最空曠的地方放香檳塔（大理石圓桌、冰桶）、紅絨繩圍欄和水晶吊燈，空著的牆邊輪流放紅酒展示櫃（玻璃門、亮燈）、大理石邊桌（花瓶、燭台）、大理石柱貓雕像、大盆栽。會避開貓的躲藏點、起火點、出口與警報器，放不下就不放。
+
+**盤子**：選單 **Tools → Team12 → Restyle Plates (nicer plates + food)** 把餐點和空盤換成白瓷盤（深藍盤緣），餐點是兩個可頌加果醬，空盤上有刀叉、麵包屑和醬汁痕（盤子比真的大一點，比較好看清楚）。
 
 **出餐台位置**：選單 **Tools → Team12 → Move Serving Counter Beside Stove** 會把出餐台從廚房門口移到爐子旁邊的空地（餐點、收空盤的綠圈一起移動，爐子與起火點不動），並自動重跑裝潢讓保溫燈跟著移動；跑完記得 Ctrl+S。
 
@@ -200,12 +208,23 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-18 22:44:02 +08:00。
+最近上傳者：xym0116；時間：2026-12-19 00:33:08 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-19 00:33:08 +08:00 | xym0116 | [VIP 擺設、香檳塔材質+更多^^](docs/team-activity/pushes/50339245356.md) |
+| 2026-12-19 00:24:32 +08:00 | xym0116 | [VIP: sofa faces the room, armchairs face the sofa, upmarket wall sets; remove direction signs；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50337573031.md) |
+| 2026-12-19 00:16:59 +08:00 | xym0116 | [^^；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50336095261.md) |
+| 2026-12-19 00:15:24 +08:00 | xym0116 | [VIP: armchairs face the sofa, champagne tower with velvet ropes and chandelier; direction signs；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50335785390.md) |
+| 2026-12-18 23:38:45 +08:00 | xym0116 | [Fuller storage and toilets, VIP lounge in the open, bigger plates, arms when holding items；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50328803805.md) |
+| 2026-12-18 23:25:09 +08:00 | xym0116 | [Map guide line, nicer plates, decorate storage / toilets / VIP；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50326205324.md) |
+| 2026-12-18 23:15:03 +08:00 | xym0116 | [Fit English text on screen: shorter objectives, wrap + move checklist, short map names；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50324266659.md) |
+| 2026-12-18 23:08:46 +08:00 | xym0116 | [Add Chinese / English language switch (L key or Esc menu)；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50323067244.md) |
+| 2026-12-18 22:59:53 +08:00 | xym0116 | [準備室改回原本的難度按鈕（不要發光平台），按下去直接開始，排在北牆前](docs/team-activity/pushes/50321350761.md) |
+| 2026-12-18 22:54:20 +08:00 | xym0116 | [準備室改成三個高科技發光平台（取代開始門與難度按鈕）、中英文切換的底層；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50320374124.md) |
+| 2026-12-18 22:45:00 +08:00 | xym0116 | [Merge pull request #10 from MING10891113/claude/dreamy-feynman-ubd950；docs: record team upload 50318480109](docs/team-activity/pushes/50318652248.md) |
 | 2026-12-18 22:44:02 +08:00 | xym0116 | [docs: record team upload 48754936279；同步 main（衝突只在自動上傳紀錄，採用 main 的版本）；docs: record team upload 49471357197；同步 main（分支只是落後，保留 main 的內容）；docs: record team upload 50313130345；Esc 暫停選單、結算畫面按鈕、準備室按 B 不開背包；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 50314720528；測試快捷鍵：F9 立刻起火、F10 直接失敗（只在 Unity 編輯器）；docs: record team upload 50317351529；Merge pull request #10 from MING10891113/claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50318480109.md) |
 | 2026-12-18 22:37:50 +08:00 | xym0116 | [測試快捷鍵：F9 立刻起火、F10 直接失敗（只在 Unity 編輯器）](docs/team-activity/pushes/50317351529.md) |
 | 2026-12-18 22:23:35 +08:00 | xym0116 | [Esc 暫停選單、結算畫面按鈕、準備室按 B 不開背包；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50314720528.md) |
