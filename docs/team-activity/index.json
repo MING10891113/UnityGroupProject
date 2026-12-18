@@ -1,5 +1,32 @@
 [
   {
+    "id": "50320374124",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "e16f2f5b54928987db6e0722bcc71906387f0619",
+    "after": "aa9a2128562f71983ddf8c14fb05dc6a0d1d3c70",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-18 22:54:20 +08:00",
+    "recorded_at_taipei": "2026-12-18 22:54:46 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50320374124",
+    "commits": [
+      {
+        "sha": "35e18001dbf482c8b188114f982e8e62dbbd5f5a",
+        "message": "準備室改成三個高科技發光平台（取代開始門與難度按鈕）、中英文切換的底層",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "aa9a2128562f71983ddf8c14fb05dc6a0d1d3c70",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50320374124.md"
+  },
+  {
     "id": "50318652248",
     "branch": "claude/dreamy-feynman-ubd950",
     "actor": "xym0116",
