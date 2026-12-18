@@ -13,7 +13,7 @@
 
 ## 場景工具（Tools → Team12）
 - Setup Fire Scenario：火災情境（起火點、貓、NPC、警報、瓦斯、HUD…）
-- Build Briefing Room：開場準備室（看板、前方三個發光平台 PortalPad＝簡單／中等／困難，站上去按 E 開始；北牆是完整的牆、沒有門；進入餐廳的位置 RestaurantSpawn）
+- Build Briefing Room：開場準備室（看板、北牆前一排三個難度按鈕 DifficultyButton＝簡單／中等／困難，對著按 E 直接開始；北牆是完整的牆、沒有門；進入餐廳的位置 RestaurantSpawn）
 - 難度的數值在 GameManager 的 Easy / Medium / Hard（`DifficultySettings`；enum 值 Easy=0、Hard=1、Medium=2，不要改順序），選了難度才套用到限時、火勢、濃煙、貓咪
 - Decorate Restaurant (Phase 1)：牆面/地板材質、天花板、燈具、壁畫、鏡子、雕像、盆栽、廚房設備（沿牆排，牆角兩面牆的位置重疊時只放一個）；Remove Restaurant Decoration 可還原
 - Fix Walls And Furniture Clipping：補牆角縫隙、剪掉門口多出來的牆、把穿過另一面牆凸出幾公分的牆角剪平、把穿進牆的桌椅（連同座位上的客人、桌上的盤子）推出來、補地板和牆之間的空隙（FloorFill），並自動重跑裝潢；可重複執行

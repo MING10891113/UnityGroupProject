@@ -623,9 +623,9 @@ public class GameManager : MonoBehaviour
         if (InBriefing)
         {
             Objective = DifficultyChosen
-                ? Loc.T($"準備室：已選【{DifficultyName}】模式，站在發光平台上按 E 開始", $"Briefing room: {DifficultyName} mode. Stand on a glowing pad and press E to start")
-                : Loc.T("準備室：看完牆上的說明，走上前方三個發光平台其中一個（簡單／中等／困難），按 E 開始訓練",
-                        "Briefing room: read the boards, then step on one of the 3 glowing pads (Easy / Medium / Hard) and press E to start");
+                ? Loc.T($"準備室：【{DifficultyName}】模式，準備進入餐廳…", $"Briefing room: {DifficultyName} mode, going in…")
+                : Loc.T("準備室：看完牆上的說明，對著前方的難度按鈕（簡單／中等／困難）按 E 開始訓練",
+                        "Briefing room: read the boards, then look at a mode button (Easy / Medium / Hard) and press E to start");
             return;
         }
         if (CurrentPhase == Phase.Shift)
