@@ -48,6 +48,12 @@ public class MiniMap : MonoBehaviour
     bool wasInBriefing = true;
     Font font;
 
+    // Route to the next goal: the same path as the glowing line on the floor (easy / medium).
+    readonly List<RectTransform> routeSegs = new List<RectTransform>();
+    readonly List<Image> routeImgs = new List<Image>();
+    RectTransform routeEnd;
+    static readonly Color RouteColor = new Color(0.25f, 1f, 0.55f);
+
     readonly List<(Text text, string zh)> nameLabels = new List<(Text, string)>();
     Text catLetter;
 
@@ -225,6 +231,63 @@ public class MiniMap : MonoBehaviour
             if (cam != null) f = cam.transform.forward;
             float yaw = Mathf.Atan2(f.x, f.z) * Mathf.Rad2Deg;
             arrow.localRotation = Quaternion.Euler(0f, 0f, -yaw);
+        }
+        UpdateRoute();
+    }
+
+    /// <summary>Draws the floor guide's route on the map as a glowing line with a dot at the goal.</summary>
+    void UpdateRoute()
+    {
+        if (mapRect == null) return;
+        var g = GroundGuide.Instance;
+        int used = 0;
+        Vector2 last = Vector2.zero;
+        bool show = g != null && g.Showing && g.PathPoints.Count >= 2 && panel.gameObject.activeInHierarchy;
+        float pulse = 0.65f + 0.35f * Mathf.Sin(Time.unscaledTime * 4f);
+        if (show)
+        {
+            float thick = large ? 6f : 4f;
+            for (int i = 0; i + 1 < g.PathPoints.Count; i++)
+            {
+                Vector2 a = ToMap(g.PathPoints[i]), b = ToMap(g.PathPoints[i + 1]);
+                Vector2 d = b - a;
+                float len = d.magnitude;
+                last = b;
+                if (len < 0.5f) continue;
+                if (used == routeSegs.Count)
+                {
+                    var seg = NewRect("Route", mapRect);
+                    seg.SetSiblingIndex(0);   // under the names, fires and the player arrow
+                    seg.pivot = new Vector2(0f, 0.5f);
+                    var img = seg.gameObject.AddComponent<Image>();
+                    img.raycastTarget = false;
+                    routeSegs.Add(seg); routeImgs.Add(img);
+                }
+                var r = routeSegs[used];
+                r.gameObject.SetActive(true);
+                r.anchoredPosition = a;
+                r.sizeDelta = new Vector2(len + thick * 0.5f, thick);
+                r.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg);
+                routeImgs[used].color = new Color(RouteColor.r, RouteColor.g, RouteColor.b, 0.55f + 0.4f * pulse);
+                used++;
+            }
+        }
+        for (int i = used; i < routeSegs.Count; i++)
+            if (routeSegs[i].gameObject.activeSelf) routeSegs[i].gameObject.SetActive(false);
+
+        if (routeEnd == null)
+        {
+            var t = NewText("RouteGoal", mapRect, "◎", 30, TextAnchor.MiddleCenter);
+            t.color = RouteColor;
+            routeEnd = t.rectTransform;
+            routeEnd.sizeDelta = new Vector2(40f, 40f);
+        }
+        bool endOn = show && used > 0;
+        if (routeEnd.gameObject.activeSelf != endOn) routeEnd.gameObject.SetActive(endOn);
+        if (endOn)
+        {
+            routeEnd.anchoredPosition = last;
+            routeEnd.localScale = Vector3.one * (large ? 1f : 0.7f) * (0.9f + 0.2f * pulse);
         }
     }
 

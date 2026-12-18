@@ -25,7 +25,7 @@ using UnityEngine.Rendering;
 /// player or the customers' path finding.
 /// Models and textures: Poly Haven (CC0), fetched by Tools/polyhaven_fetch.py into Assets/_Team12/PolyHaven.
 /// </summary>
-public static class Team12DecorBuilder
+public static partial class Team12DecorBuilder
 {
     public const string RootName = "Team12_Decor";
     const string PH = "Assets/_Team12/PolyHaven";
@@ -467,6 +467,9 @@ public static class Team12DecorBuilder
                 }
             }
         }
+
+        // ---------- storage room, toilets, VIP lounge ----------
+        DecorateBackRooms(root.transform, faces, zones, floorY, k, manifest, used, black, brass, log);
 
         var posterTex = new List<Texture2D>();
         for (int i = 1; i <= 6; i++)
@@ -920,7 +923,7 @@ public static class Team12DecorBuilder
     }
 
     /// <summary>Steel-frame shelving unit against a wall, with books and small plants on its shelves.</summary>
-    static bool Bookshelf(Transform root, WallFace f, float along, float floorY, float k, Dictionary<string, ModelEntry> manifest, string id)
+    static bool Bookshelf(Transform root, WallFace f, float along, float floorY, float k, Dictionary<string, ModelEntry> manifest, string id, bool stock = false)
     {
         var model = Model(manifest, id);
         if (model == null) return false;
@@ -932,7 +935,7 @@ public static class Team12DecorBuilder
             if (col.gameObject != f.wall.gameObject) return false;
 
         var shelf = Instance(model, root);
-        shelf.name = "Bookshelf";
+        shelf.name = stock ? "StorageShelf" : "Bookshelf";
         shelf.transform.position = basePos;
         shelf.transform.rotation = rot * shelf.transform.rotation;
         // Long side along the wall.
@@ -978,6 +981,26 @@ public static class Team12DecorBuilder
             for (int s = -1; s <= 1; s += 2)
             {
                 Vector3 p = b.center + f.along * (s * width * 0.22f); p.y = y;
+                if (stock)
+                {
+                    // Storage shelf: boxes, crates, cans and dry food instead of books.
+                    string[] ids = { "cardboard_box_01", "russian_food_cans_01", "plastic_crate_01", "long_life_food" };
+                    float[] hs = { 0.28f, 0.14f, 0.22f, 0.2f };
+                    int pick = (n + levels.Count) % ids.Length;
+                    n++;
+                    var sm = Model(manifest, ids[pick]);
+                    if (sm == null) continue;
+                    var st = Instance(sm, shelf.transform);
+                    st.transform.position = p;
+                    st.transform.rotation = Quaternion.LookRotation(f.along) * st.transform.rotation;
+                    FitHeight(st, hs[pick] * k);
+                    var sb2 = Encapsulate(st.GetComponentsInChildren<Renderer>());
+                    float lim = Mathf.Min(width * 0.42f, Mathf.Abs(Vector3.Dot(b.size, f.normal)) * 0.95f);
+                    if (Mathf.Max(sb2.size.x, sb2.size.z) > lim) st.transform.localScale *= lim / Mathf.Max(sb2.size.x, sb2.size.z);
+                    PlaceBottomAt(st, y);
+                    ApplyMaterials(st, manifest, ids[pick]);
+                    continue;
+                }
                 bool usePlant = (n % 3 == 2) && pot != null;
                 var item = usePlant ? Instance(pot, shelf.transform) : (books != null ? Instance(books, shelf.transform) : null);
                 n++;

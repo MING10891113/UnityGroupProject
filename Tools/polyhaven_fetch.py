@@ -8,6 +8,7 @@ and converts them for Unity's Built-in "Standard" shader:
 Output: Assets/_Team12/PolyHaven/<asset>/...  plus manifest.json describing each asset.
 
 Usage:  python3 Tools/polyhaven_fetch.py            (run from the repository root)
+        python3 Tools/polyhaven_fetch.py name ...   only these assets; the rest of manifest.json is kept
 Needs:  Python 3 + Pillow.  All Poly Haven assets are CC0 (no attribution required).
 """
 import io, json, os, sys, urllib.request
@@ -37,6 +38,20 @@ MODELS = {
     "food_avocado_01": [""],
     "wooden_cutting_board": [""],
     "hamburger_buns": [""],
+    # storage room
+    "cardboard_box_01": [""],
+    "plastic_crate_01": [""],
+    "russian_food_cans_01": [""],
+    "long_life_food": [""],
+    # VIP lounge
+    "sofa_02": [""],
+    "ArmChair_01": [""],
+    "side_table_01": [""],
+    "antique_ceramic_vase_01": [""],
+    "wine_barrel_01": [""],
+    # toilets
+    "rubber_duck_toy": [""],
+    "plunger": [""],
 }
 # Surface textures (albedo only + roughness for smoothness): used by the world-space wall/floor shader.
 TEXTURES = ["concrete_wall_008", "brushed_concrete", "concrete", "concrete_wall_006", "marble_01", "long_white_tiles"]
@@ -96,8 +111,15 @@ def convert_set(files, asset, prefix, outdir):
 
 
 def main():
+    only = set(sys.argv[1:])
     manifest = {"models": {}, "textures": {}}
+    mpath = os.path.join(ROOT, "manifest.json")
+    if only and os.path.exists(mpath):
+        with open(mpath) as f:
+            manifest = json.load(f)
     for asset, prefixes in MODELS.items():
+        if only and asset not in only:
+            continue
         print("model", asset)
         files = api(asset)
         outdir = os.path.join(ROOT, asset); os.makedirs(outdir, exist_ok=True)
@@ -105,6 +127,8 @@ def main():
             f.write(get(files["fbx"][RES]["fbx"]["url"]))
         manifest["models"][asset] = {"fbx": asset + ".fbx", "materials": [convert_set(files, asset, p, outdir) for p in prefixes]}
     for asset in TEXTURES:
+        if only and asset not in only:
+            continue
         print("texture", asset)
         files = api(asset)
         outdir = os.path.join(ROOT, "Surfaces"); os.makedirs(outdir, exist_ok=True)

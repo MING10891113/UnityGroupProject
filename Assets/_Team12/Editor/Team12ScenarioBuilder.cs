@@ -945,19 +945,8 @@ public static class Team12ScenarioBuilder
         var box = go.GetComponent<BoxCollider>();
         if (box != null) box.size = new Vector3(box.size.x, Mathf.Max(box.size.y, 0.03f), box.size.z);
 
-        if (withFood)
-        {
-            var food = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            food.name = "Food";
-            Object.DestroyImmediate(food.GetComponent<Collider>());
-            food.GetComponent<Renderer>().sharedMaterial = Solid("Food_Orange.mat", new Color(0.9f, 0.45f, 0.1f));
-            var rs = go.GetComponentsInChildren<Renderer>();
-            Bounds b = rs.Length > 0 ? rs[0].bounds : new Bounds(pos, Vector3.one * 0.25f);
-            foreach (var r in rs) b.Encapsulate(r.bounds);
-            food.transform.position = new Vector3(b.center.x, b.max.y + 0.03f, b.center.z);
-            food.transform.localScale = new Vector3(b.size.x * 0.5f, 0.06f, b.size.z * 0.5f);
-            food.transform.SetParent(go.transform, true);
-        }
+        // Ceramic plate with a navy rim; croissants and jam on the food plate, knife, fork and crumbs on the empty one.
+        Team12DecorBuilder.StylePlate(go, withFood, k);
 
         var rb = go.GetComponent<Rigidbody>();
         if (rb == null) rb = go.AddComponent<Rigidbody>();

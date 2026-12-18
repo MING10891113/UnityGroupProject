@@ -429,7 +429,7 @@ public static class Team12BriefingRoomBuilder
         var buttons = new[]
         {
             (Difficulty.Easy, -1.15f, new Color(0.25f, 0.85f, 0.4f), "簡單模式", "EASY",
-             "地上有發光路線帶路\n地圖標出貓咪位置\n救 {cats_easy} 隻・限時 {fire_easy} 秒\n火勢、濃煙比較慢",
+             "地上和地圖上有路線帶路\n地圖標出貓咪位置\n救 {cats_easy} 隻・限時 {fire_easy} 秒\n火勢、濃煙比較慢",
              "Glowing path on the floor\nCats shown on the map\nSave {cats_easy} cat(s) in {fire_easy} s\nSlow fire and smoke"),
             (Difficulty.Medium, 0f, new Color(1f, 0.72f, 0.15f), "中等模式", "MEDIUM",
              "有路線，但不帶你找貓\n地圖不標貓、預設關閉\n救 {cats_medium} 隻・限時 {fire_medium} 秒\n沒關瓦斯火會變大",
@@ -536,7 +536,7 @@ public static class Team12BriefingRoomBuilder
               "• <b>防火裝</b>在<b>櫃檯區</b>（火災警報旁的衣架），對準按 E 拿進背包，再按 <b>B</b> → <b>1</b> 穿上：被火燒到不扣心（濃煙還是會）\n" +
               "• 按住 <b>Shift</b> 疾走，體力用完會比平常慢一半，要休息一下\n" +
               "• 抱貓需要兩隻手；貓咪掙扎時看中間的平衡條，碰到兩端貓咪會跑掉\n" +
-              "• 迷路時按 M 看地圖（簡單模式地上還有發光路線帶路）\n" +
+              "• 迷路時按 M 看地圖（簡單、中等模式的地上和地圖上都有綠色路線帶路）\n" +
               "• <color=#FF7A5C>失敗：限時內沒救出全部貓咪，或 {lives} 顆心用完</color>",
               "• Aim the dot (+ in the middle) at things. Get close to see the key to press\n" +
               "• In the fire you have <color=#FF7A5C><b>{lives} hearts</b></color>. You lose one when you:\n" +
@@ -546,7 +546,7 @@ public static class Team12BriefingRoomBuilder
               "• The <b>fire suit</b> is on the rack at the <b>counter</b> (by the fire alarm). Press E to take it, then <b>B</b> → <b>1</b> to put it on: fire won't take hearts (smoke still does)\n" +
               "• Hold <b>Shift</b> to run. With no stamina you are slow, so rest\n" +
               "• Carrying a cat takes both hands. If it fights, keep the balance bar in the middle or it gets away\n" +
-              "• Lost? Press M for the map (Easy mode also has a glowing path)\n" +
+              "• Lost? Press M for the map (Easy and Medium show a green path on the floor and on the map)\n" +
               "• <color=#FF7A5C>You fail if time runs out before all cats are saved, or all {lives} hearts are gone</color>");
 
         Board(root, "Board_Flow", new Vector3(-W * 0.5f + boardOff, 2.0f * k, 0.4f * k), -90f, 6.2f * k, 3.1f * k, k,
