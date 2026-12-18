@@ -1,5 +1,32 @@
 [
   {
+    "id": "50335785390",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "c4c5827eb0532003f146154a03123197bcb18761",
+    "after": "99b92b82901875e2f7a37b0612b0bacc211e5aea",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 00:15:24 +08:00",
+    "recorded_at_taipei": "2026-12-19 00:15:53 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50335785390",
+    "commits": [
+      {
+        "sha": "0b9b35210571f4f755c707d7ca072e82b2ac043c",
+        "message": "VIP: armchairs face the sofa, champagne tower with velvet ropes and chandelier; direction signs",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "99b92b82901875e2f7a37b0612b0bacc211e5aea",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50335785390.md"
+  },
+  {
     "id": "50328803805",
     "branch": "claude/dreamy-feynman-ubd950",
     "actor": "xym0116",
