@@ -116,7 +116,7 @@ public static partial class Team12DecorBuilder
     /// Returns null (and removes it) if it would touch anything or come near a place that must stay free.
     /// </summary>
     static GameObject AgainstWall(Transform parent, Dictionary<string, ModelEntry> manifest, string id, string name, WallFace f, float along,
-                                  float floorY, float height, float k, bool seat = false, float maxDepth = 0f)
+                                  float floorY, float height, float k, bool seat = false, float maxDepth = 0f, bool flip = false)
     {
         var model = Model(manifest, id);
         if (model == null) return null;
@@ -127,6 +127,7 @@ public static partial class Team12DecorBuilder
         FitHeight(go, height);
         PlaceBottomAt(go, floorY);
         if (seat) TurnBackTo(go, -f.normal);   // turn first, then measure the depth
+        if (flip) go.transform.RotateAround(BoundsOf(go).center, Vector3.up, 180f);
         if (maxDepth > 0f)
         {
             var bb = BoundsOf(go);
@@ -263,7 +264,6 @@ public static partial class Team12DecorBuilder
         Storage(root, faces, zones, floorY, k, manifest, used, log);
         Toilets(root, faces, zones, floorY, k, manifest, used, black, brass, log);
         VipLounge(root, faces, zones, floorY, k, manifest, used, black, brass, log);
-        Wayfinding(root, faces, zones, floorY, k, used, log);
     }
 
     // ============================== storage ==============================
@@ -933,7 +933,8 @@ public static partial class Team12DecorBuilder
         if (bestF != null)
         {
             var f = bestF; float along = bestAlong;
-            var sofa = AgainstWall(g, manifest, "sofa_02", "Sofa", f, along, floorY, 0.85f * k, k, seat: true, maxDepth: 0.95f * k);
+            var sofa = AgainstWall(g, manifest, "sofa_02", "Sofa", f, along, floorY, 0.85f * k, k, seat: true, maxDepth: 0.95f * k,
+                                    flip: true);   // sofa_02's rolled arms are as high as its back, so the test turns it to face the wall
             if (sofa != null)
             {
                 var sb = BoundsOf(sofa);
@@ -982,9 +983,6 @@ public static partial class Team12DecorBuilder
                         var ch = OnFloor(g, manifest, "ArmChair_01", "ArmChair", cp, 0f, 0.85f * k);
                         if (ch == null) continue;
                         TurnBackTo(ch, f.normal);   // back to the room, facing the sofa
-                        // ArmChair_01's high arms fool the "tall part = back" test: it comes out the wrong way round.
-                        var cc = BoundsOf(ch).center;
-                        ch.transform.RotateAround(cc, Vector3.up, 180f);
                         FitFootprint(ch, 0.85f * k, floorY);
                         var cb = BoundsOf(ch);
                         if (Blocked(cb, null, k) || NearAvoid(cb, 0.9f * k)) { Object.DestroyImmediate(ch); continue; }
@@ -1013,6 +1011,7 @@ public static partial class Team12DecorBuilder
 
         // Champagne tower, velvet ropes and a chandelier in the most open part of the floor.
         extra += VipCentrepiece(g, vb, floorY, k, brass);
+        extra += VipWallSets(g, faces, floorY, k, manifest, used, brass);
 
         // Wine barrel (as a standing table) in a free corner.
         float inset = 0.6f * k;
@@ -1184,82 +1183,136 @@ public static partial class Team12DecorBuilder
         return $"、中央香檳塔（{glasses} 個杯子、冰桶）{(posts > 0 ? "、紅絨繩圍欄" : "")}{chand}";
     }
 
-    // ============================== wayfinding signs ==============================
+    // ============================== VIP wall sets ==============================
 
     /// <summary>
-    /// Direction signs on the long walls of the dining and counter areas: each place is listed with an
-    /// arrow pointing the way it lies from the sign (left or right as you face the wall).
+    /// Fills the VIP area's free walls with upmarket pieces, taking turns: a lit wine display cabinet,
+    /// a marble-and-brass console table with a vase and candlesticks, a cat statue on a marble column,
+    /// and a tall plant. Each keeps a walkway clear in front of it.
     /// </summary>
-    static void Wayfinding(Transform root, List<WallFace> faces, Dictionary<string, Bounds> zones, float floorY, float k,
-                           List<(WallFace face, float along)> used, List<string> log)
+    static string VipWallSets(Transform g, List<WallFace> faces, float floorY, float k, Dictionary<string, ModelEntry> manifest,
+                              List<(WallFace face, float along)> used, Material brass)
     {
-        var places = new List<(string zone, string zh, string en)>
-        {
-            ("VIPArea", "VIP 區", "VIP"), ("BathroomArea", "廁所", "Toilets"), ("StorageArea", "倉庫", "Storage"),
-            ("Kichen", "廚房", "Kitchen"), ("PayArea", "櫃檯・出口", "Counter / Exit"),
-        };
-        var g = Child(root, "Wayfinding");
-        int signs = 0;
-        foreach (var zoneName in new[] { "SeatArea", "PayArea" })
-            foreach (var f in FacesOf(faces, zoneName))
+        var walnut = Solid("Decor_Walnut", new Color(0.3f, 0.18f, 0.1f), 0f, 0.55f);
+        var marble = Solid("Decor_WhiteMarble", new Color(0.93f, 0.92f, 0.9f), 0f, 0.85f);
+        var glass = GlassMat();
+        var wineColors = new[] { new Color(0.25f, 0.03f, 0.06f), new Color(0.12f, 0.2f, 0.08f), new Color(0.55f, 0.45f, 0.15f) };
+        var counts = new int[4];
+        int kind = 0, sets = 0;
+        foreach (var f in FacesOf(faces, "VIPArea"))
+            foreach (float along in AlongSpots(f, 1.0f * k, 0.8f * k))
             {
-                if (signs >= 5) break;
-                if (f.length < 4f * k) continue;
-                foreach (float along in AlongSpots(f, 1.5f * k, 1.4f * k))
-                {
-                    if (UsedNear(used, f, along, 2.6f * k)) continue;
-                    float w = 2.3f * k, h = 0.95f * k, y = floorY + 2.35f * k;
-                    if (!FreeSpot(f, along, w, h, y, f.wall)) continue;
-                    Vector3 pos = new Vector3(f.center.x, y, f.center.z) + f.along * along;
-                    Vector3 right = Vector3.Cross(Vector3.up, -f.normal).normalized;   // the viewer's right, facing the wall
-                    var left = new List<string>(); var rightList = new List<string>();
-                    foreach (var pl in places)
-                    {
-                        if (pl.zone == zoneName || !zones.TryGetValue(pl.zone, out var zb)) continue;
-                        Vector3 d = zb.center - pos; d.y = 0f;
-                        if (Vector3.Dot(d, right) < 0f) left.Add($"← {pl.zh}  {pl.en}");
-                        else rightList.Add($"{pl.zh}  {pl.en} →");
-                    }
-                    if (left.Count + rightList.Count == 0) continue;
-                    SignWithTwoColumns(g, f, along, y, w, h, string.Join("\n", left), string.Join("\n", rightList), k);
-                    used.Add((f, along));
-                    signs++;
-                    break;
-                }
-            }
-        log.Add($"方向指示牌 {signs} 面（用餐區、櫃檯區的牆上，箭頭指向 VIP 區、廁所、倉庫、廚房、櫃檯出口）");
-    }
+                if (sets >= 7) break;
+                if (UsedNear(used, f, along, 1.7f * k)) continue;
+                // A walkway must stay free in front.
+                var rot = Quaternion.LookRotation(f.normal);
+                Vector3 o = new Vector3(f.center.x, floorY, f.center.z) + f.along * along;
+                var front = new Bounds(o + rot * new Vector3(0f, 1.0f * k, 1.15f * k), Vector3.zero);
+                front.Encapsulate(o + rot * new Vector3(0.75f * k, 0.15f * k, 0.6f * k));
+                front.Encapsulate(o + rot * new Vector3(-0.75f * k, 1.8f * k, 1.7f * k));
+                if (Blocked(front, null, k)) continue;
 
-    static void SignWithTwoColumns(Transform parent, WallFace f, float along, float y, float w, float h, string leftText, string rightText, float k)
-    {
-        var g = Child(parent, "DirectionSign");
-        Vector3 c = f.center + f.along * along; c.y = y;
-        g.position = c + f.normal * 0.025f * k;
-        g.rotation = Quaternion.LookRotation(f.normal);
-        Cube("Panel", g, Vector3.zero, new Vector3(w, h, 0.03f * k), Solid("Decor_WaySign", new Color(0.07f, 0.16f, 0.13f), 0.2f, 0.55f));
-        Cube("Frame", g, new Vector3(0f, 0f, -0.006f * k), new Vector3(w + 0.05f * k, h + 0.05f * k, 0.02f * k), Solid("Decor_Brass", new Color(0.83f, 0.65f, 0.36f), 0.85f, 0.75f));
-        var cgo = new GameObject("Text", typeof(RectTransform));
-        cgo.transform.SetParent(g, false);
-        var canvas = cgo.AddComponent<Canvas>();
-        canvas.renderMode = RenderMode.WorldSpace;
-        var rt = (RectTransform)cgo.transform;
-        float unit = 0.002f * k;
-        rt.localPosition = new Vector3(0f, 0f, 0.02f * k);
-        rt.localRotation = Quaternion.Euler(0f, 180f, 0f);
-        rt.localScale = Vector3.one * unit;
-        rt.sizeDelta = new Vector2(w / unit, h / unit);
-        foreach (var (text, align, x0, x1) in new[] { (leftText, TextAnchor.MiddleLeft, 0.04f, 0.5f), (rightText, TextAnchor.MiddleRight, 0.5f, 0.96f) })
-        {
-            if (string.IsNullOrEmpty(text)) continue;
-            var t = new GameObject("Column", typeof(RectTransform)).AddComponent<UnityEngine.UI.Text>();
-            t.transform.SetParent(cgo.transform, false);
-            var r = t.rectTransform;
-            r.anchorMin = new Vector2(x0, 0.06f); r.anchorMax = new Vector2(x1, 0.94f); r.offsetMin = r.offsetMax = Vector2.zero;
-            t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            t.text = text; t.fontSize = 64; t.fontStyle = FontStyle.Bold; t.lineSpacing = 1.05f;
-            t.resizeTextForBestFit = true; t.resizeTextMinSize = 24; t.resizeTextMaxSize = 64;
-            t.color = new Color(0.97f, 0.96f, 0.9f); t.alignment = align; t.raycastTarget = false;
-        }
+                bool placed = false;
+                for (int attempt = 0; attempt < 4 && !placed; attempt++)
+                {
+                    int type = (kind + attempt) % 4;
+                    var t = Child(g, "VipWallSet");
+                    t.position = o; t.rotation = rot;   // +z into the room
+                    switch (type)
+                    {
+                        case 0:   // wine display cabinet with glass door and warm light
+                            {
+                                float W = 1.1f * k, H = 2.0f * k, D = 0.42f * k;
+                                Cube("Back", t, new Vector3(0f, H * 0.5f, 0.03f * k), new Vector3(W, H, 0.04f * k), walnut);
+                                foreach (float s in new[] { -1f, 1f })
+                                    Cube("Side", t, new Vector3(s * (W * 0.5f - 0.025f * k), H * 0.5f, D * 0.5f), new Vector3(0.05f * k, H, D), walnut);
+                                Cube("Top", t, new Vector3(0f, H - 0.03f * k, D * 0.5f), new Vector3(W, 0.06f * k, D), walnut);
+                                Cube("Plinth", t, new Vector3(0f, 0.06f * k, D * 0.5f), new Vector3(W, 0.12f * k, D), walnut);
+                                Cube("Crown", t, new Vector3(0f, H + 0.02f * k, D * 0.5f + 0.02f * k), new Vector3(W + 0.08f * k, 0.04f * k, D + 0.04f * k), brass);
+                                Cube("Glass", t, new Vector3(0f, H * 0.5f + 0.03f * k, D - 0.01f * k), new Vector3(W - 0.1f * k, H - 0.2f * k, 0.01f * k), glass);
+                                Cube("Handle", t, new Vector3(W * 0.4f, H * 0.5f, D + 0.01f * k), new Vector3(0.02f * k, 0.35f * k, 0.02f * k), brass);
+                                var glow = Glow("Decor_CabinetLight", new Color(1f, 0.8f, 0.5f), 2f);
+                                for (int shelf = 0; shelf < 5; shelf++)
+                                {
+                                    float y = (0.25f + shelf * 0.36f) * k;
+                                    Cube("Shelf", t, new Vector3(0f, y, D * 0.5f), new Vector3(W - 0.1f * k, 0.02f * k, D - 0.06f * k), walnut);
+                                    Cube("LightStrip", t, new Vector3(0f, y + 0.33f * k, D * 0.8f), new Vector3(W - 0.14f * k, 0.01f * k, 0.015f * k), glow);
+                                    for (int b = 0; b < 5; b++)
+                                    {
+                                        // Bottles lying with their bases to the front.
+                                        float x = (-0.4f + b * 0.2f) * (W - 0.15f * k);
+                                        var mat = Solid("Decor_Wine" + ((b + shelf) % 3), wineColors[(b + shelf) % 3], 0.2f, 0.9f);
+                                        Cyl("Bottle", t, new Vector3(x, y + 0.05f * k, D * 0.45f), new Vector3(0.075f * k, 0.13f * k, 0.075f * k), mat, Quaternion.Euler(90f, 0f, 0f));
+                                        Cyl("Neck", t, new Vector3(x, y + 0.05f * k, D * 0.45f - 0.17f * k), new Vector3(0.028f * k, 0.05f * k, 0.028f * k), mat, Quaternion.Euler(90f, 0f, 0f));
+                                    }
+                                }
+                                AddPoint(t, "CabinetLight", t.TransformPoint(new Vector3(0f, H * 0.6f, D + 0.4f * k)), 2.2f * k, 0.7f, new Color(1f, 0.78f, 0.5f));
+                            }
+                            break;
+                        case 1:   // console table: marble top, brass legs, vase and two candlesticks
+                            {
+                                float W = 1.4f * k, D = 0.42f * k, H = 0.85f * k;
+                                Cube("Top", t, new Vector3(0f, H, D * 0.5f + 0.02f * k), new Vector3(W, 0.04f * k, D), marble);
+                                Cube("Apron", t, new Vector3(0f, H - 0.06f * k, D * 0.5f + 0.02f * k), new Vector3(W - 0.06f * k, 0.08f * k, D - 0.06f * k), brass);
+                                foreach (float sx in new[] { -1f, 1f })
+                                    foreach (float sz in new[] { 0.1f, 0.9f })
+                                        Cyl("Leg", t, new Vector3(sx * (W * 0.5f - 0.06f * k), H * 0.5f - 0.02f * k, D * sz + 0.02f * k), new Vector3(0.035f * k, H * 0.48f, 0.035f * k), brass);
+                                Cube("Stretcher", t, new Vector3(0f, 0.12f * k, D * 0.5f + 0.02f * k), new Vector3(W - 0.12f * k, 0.02f * k, 0.03f * k), brass);
+                                var vase = OnFloor(t, manifest, "antique_ceramic_vase_01", "Vase", t.TransformPoint(new Vector3(0f, H + 0.02f * k, D * 0.5f)), 0f, 0.5f * k);
+                                if (vase != null) FitFootprint(vase, 0.32f * k, floorY + H + 0.02f * k);
+                                var flame = Glow("Decor_CandleFlame", new Color(1f, 0.7f, 0.3f), 3f);
+                                var wax = Solid("Decor_CandleWax", new Color(0.96f, 0.94f, 0.88f), 0f, 0.3f);
+                                foreach (float sx in new[] { -1f, 1f })
+                                {
+                                    float x = sx * W * 0.33f;
+                                    Cyl("CandleBase", t, new Vector3(x, H + 0.03f * k, D * 0.5f), new Vector3(0.1f * k, 0.01f * k, 0.1f * k), brass);
+                                    Cyl("Candlestick", t, new Vector3(x, H + 0.15f * k, D * 0.5f), new Vector3(0.03f * k, 0.12f * k, 0.03f * k), brass);
+                                    Cyl("Candle", t, new Vector3(x, H + 0.33f * k, D * 0.5f), new Vector3(0.035f * k, 0.07f * k, 0.035f * k), wax);
+                                    var fl = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                                    Object.DestroyImmediate(fl.GetComponent<Collider>());
+                                    fl.name = "Flame"; fl.transform.SetParent(t, false);
+                                    fl.transform.localPosition = new Vector3(x, H + 0.43f * k, D * 0.5f);
+                                    fl.transform.localScale = new Vector3(0.025f, 0.05f, 0.025f) * k;
+                                    fl.GetComponent<Renderer>().sharedMaterial = flame;
+                                    fl.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                                }
+                                AddPoint(t, "CandleLight", t.TransformPoint(new Vector3(0f, H + 0.5f * k, D + 0.3f * k)), 2f * k, 0.6f, new Color(1f, 0.7f, 0.4f));
+                            }
+                            break;
+                        case 2:   // cat statue on a marble column
+                            {
+                                Cube("ColumnBase", t, new Vector3(0f, 0.05f * k, 0.35f * k), new Vector3(0.5f * k, 0.1f * k, 0.5f * k), marble);
+                                Cyl("Column", t, new Vector3(0f, 0.55f * k, 0.35f * k), new Vector3(0.36f * k, 0.45f * k, 0.36f * k), marble);
+                                Cube("ColumnTop", t, new Vector3(0f, 1.03f * k, 0.35f * k), new Vector3(0.5f * k, 0.06f * k, 0.5f * k), marble);
+                                Cube("BrassBand", t, new Vector3(0f, 0.96f * k, 0.35f * k), new Vector3(0.4f * k, 0.03f * k, 0.4f * k), brass);
+                                var cat = OnFloor(t, manifest, "concrete_cat_statue", "CatStatue", t.TransformPoint(new Vector3(0f, 1.06f * k, 0.35f * k)), 0f, 0.6f * k);
+                                if (cat != null)
+                                {
+                                    cat.transform.rotation = Quaternion.LookRotation(f.normal) * cat.transform.rotation;
+                                    FitFootprint(cat, 0.45f * k, floorY + 1.06f * k);
+                                }
+                                AddPoint(t, "Spotlight", t.TransformPoint(new Vector3(0f, 2.2f * k, 0.6f * k)), 2f * k, 0.8f, new Color(1f, 0.9f, 0.75f));
+                            }
+                            break;
+                        default:  // tall plant in a brass planter
+                            {
+                                var pl = OnFloor(t, manifest, "potted_plant_02", "Plant", t.TransformPoint(new Vector3(0f, 0f, 0.45f * k)), along * 30f, 1.6f * k);
+                                if (pl != null) FitFootprint(pl, 0.9f * k, floorY);
+                            }
+                            break;
+                    }
+                    if (t.childCount == 0) { Object.DestroyImmediate(t.gameObject); continue; }
+                    if (KeepIfFree(t, g, f.wall.gameObject, k, 1.0f)) { placed = true; counts[type]++; }
+                }
+                kind++;
+                if (placed) { used.Add((f, along)); sets++; }
+            }
+        var parts = new List<string>();
+        if (counts[0] > 0) parts.Add($"紅酒展示櫃 {counts[0]}");
+        if (counts[1] > 0) parts.Add($"大理石邊桌（花瓶、燭台）{counts[1]}");
+        if (counts[2] > 0) parts.Add($"大理石柱貓雕像 {counts[2]}");
+        if (counts[3] > 0) parts.Add($"大盆栽 {counts[3]}");
+        return parts.Count > 0 ? "、靠牆擺設：" + string.Join("、", parts) : "";
     }
 
     // ============================== plates ==============================
