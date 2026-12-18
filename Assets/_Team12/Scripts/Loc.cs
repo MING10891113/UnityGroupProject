@@ -52,6 +52,18 @@ public static class Loc
         return Names.TryGetValue(zh.Trim(), out var en) ? en : zh;
     }
 
+    /// <summary>Short names for the small map, where long English words would overlap.</summary>
+    public static string MapName(string zh)
+    {
+        if (English && !string.IsNullOrEmpty(zh) && MapNames.TryGetValue(zh.Trim(), out var en)) return en;
+        return Name(zh);
+    }
+
+    static readonly System.Collections.Generic.Dictionary<string, string> MapNames = new System.Collections.Generic.Dictionary<string, string>
+    {
+        { "滅火器", "Ext." }, { "防火裝", "Suit" }, { "防火裝衣架", "Suit" }, { "警報器", "Alarm" }, { "瓦斯開關", "Gas" },
+    };
+
     static readonly System.Collections.Generic.Dictionary<string, string> Names = new System.Collections.Generic.Dictionary<string, string>
     {
         { "餐點", "food" }, { "空盤", "empty plate" }, { "滅火器", "fire extinguisher" }, { "防火裝", "fire suit" },

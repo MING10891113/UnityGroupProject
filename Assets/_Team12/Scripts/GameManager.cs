@@ -627,23 +627,23 @@ public class GameManager : MonoBehaviour
             Objective = DifficultyChosen
                 ? Loc.T($"準備室：【{DifficultyName}】模式，準備進入餐廳…", $"Briefing room: {DifficultyName} mode, going in…")
                 : Loc.T("準備室：看完牆上的說明，對著前方的難度按鈕（簡單／中等／困難）按 E 開始訓練",
-                        "Briefing room: read the boards, then look at a mode button (Easy / Medium / Hard) and press E to start");
+                        "Read the boards, then look at a mode button and press E to start");
             return;
         }
         if (CurrentPhase == Phase.Shift)
         {
             Objective = useShiftPhase
                 ? Loc.T("營業中：把廚房的餐點送到用餐區、把 VIP 區的空盤收回廚房（到綠色標記處，準星對準桌上的綠框按 E）",
-                        "Cafe open: take the food from the kitchen to the dining area, and bring the empty plate from VIP back to the kitchen (aim at the green box on the table, press E)")
+                        "Cafe open: food to the dining area, empty plate from VIP back to the kitchen (aim at the green box, press E)")
                 : Loc.T("營業中：熟悉餐廳環境", "Cafe open: look around the restaurant");
             return;
         }
 
         if (!Settings.fullChecklist) Objective = Loc.T("失火了！", "Fire!");   // hard mode: remember the steps yourself
-        else if (!AlarmRaised) Objective = Loc.T("失火了！先到櫃檯按下火災警報（E），旁邊的衣架有防火裝", "Fire! Go to the counter and press the fire alarm (E). The fire suit is on the rack next to it");
-        else if (CarryingCat) Objective = Loc.T("抱著貓咪，從大門逃生（掙扎時按住左/右鍵保持平衡）", "Carry the cat out the front door (if it fights, hold left/right mouse to keep balance)");
-        else if (CatsRescued < TotalCats) Objective = Loc.T($"跟著叫聲找到躲起來的貓咪（還有 {CatsNotFound} 隻沒找到），一次抱一隻到大門", $"Follow the meows to find the hiding cats ({CatsNotFound} not found yet). Carry one at a time to the front door");
-        else if (PeopleRemaining > 0) Objective = Loc.T("等客人和員工全部離開，再從大門逃生（別擋在門口，會被撞到）", "Wait until all guests and workers are out, then leave by the front door (don't block the door)");
+        else if (!AlarmRaised) Objective = Loc.T("失火了！先到櫃檯按下火災警報（E），旁邊的衣架有防火裝", "Fire! Press the fire alarm at the counter (E). Fire suit on the rack next to it");
+        else if (CarryingCat) Objective = Loc.T("抱著貓咪，從大門逃生（掙扎時按住左/右鍵保持平衡）", "Take the cat out the front door (if it fights, hold left/right click)");
+        else if (CatsRescued < TotalCats) Objective = Loc.T($"跟著叫聲找到躲起來的貓咪（還有 {CatsNotFound} 隻沒找到），一次抱一隻到大門", $"Follow the meows to find the cats ({CatsNotFound} left). Take one at a time to the front door");
+        else if (PeopleRemaining > 0) Objective = Loc.T("等客人和員工全部離開，再從大門逃生（別擋在門口，會被撞到）", "Wait until everyone is out, then leave by the front door (don't block it)");
         else Objective = Loc.T("走到大門按 E 開門逃生！", "Go to the front door and press E to get out!");
     }
 
