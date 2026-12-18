@@ -50,7 +50,7 @@ public static class Team12BriefingRoomBuilder
         EditorSceneManager.MarkSceneDirty(room.gameObject.scene);
         Selection.activeGameObject = room.gameObject;
 
-        string msg = "開場準備室已建立。按 Play 會先出現在準備室，站上前方三個發光平台其中一個按 E 進入餐廳。\n\n" + string.Join("\n", log);
+        string msg = "開場準備室已建立。按 Play 會先出現在準備室，對著北牆前的難度按鈕按 E 就直接進入餐廳。\n\n" + string.Join("\n", log);
         Debug.Log("[Team12] " + msg);
         EditorUtility.DisplayDialog("Team12", msg, "OK");
     }
@@ -349,11 +349,11 @@ public static class Team12BriefingRoomBuilder
             AddLight(pend, "PendantLight", new Vector3(0f, -1.3f * k, 0f), 6.5f * k, 1.05f, new Color(1f, 0.82f, 0.6f));
         }
 
-        // ---- high-tech dais for the launch pads: dark glossy disc with a glowing cyan rim ----
+        // ---- rug in front of the difficulty buttons, with a big glowing paw ----
         float rugZ = D * 0.5f - 2.4f * k;
-        var daisMat = Solid("Briefing_Dais.mat", new Color(0.05f, 0.06f, 0.08f), 0.6f, 0.9f);
-        Team12MeshKit.Place("Dais", shell, mRug, daisMat, new Vector3(0f, 0.01f * k, rugZ), k * 1.05f);
-        Team12MeshKit.Place("DaisRim", shell, mRugRim, Glowing("Briefing_DaisRim.mat", new Color(0.3f, 0.85f, 1f), 1.8f), new Vector3(0f, 0.02f * k, rugZ), k * 1.05f);
+        Team12MeshKit.Place("Rug", shell, mRug, velvetMat, new Vector3(0f, 0.01f * k, rugZ), k);
+        Team12MeshKit.Place("RugRim", shell, mRugRim, brassMat, new Vector3(0f, 0.02f * k, rugZ), k);
+        Paw(shell, "Rug_Paw", new Vector3(0f, 0.028f * k, rugZ), Quaternion.identity, 1.5f * k, pawMat);
 
         // Glowing paw prints leading from the spawn point to the rug.
         float spawnZ = -D * 0.5f + 1.8f * k;
@@ -424,77 +424,46 @@ public static class Team12BriefingRoomBuilder
         probe.boxProjection = true;
         probe.resolution = 128;
 
-        // ---- three glowing launch pads (簡單 / 中等 / 困難): step on one and press E to start ----
-        // Beams of light rise from the pads into the ceiling; a hologram above each pad tells you
-        // what that mode is like. Replaces the old start door and difficulty buttons.
-        var padRoot = Child(root, "LaunchPads");
-        float padR = 0.6f * k;
-        var mPadRing = Team12MeshKit.Torus("Briefing_PadRing", 1f, 0.06f, 64, 10);
-        var mPadCore = Team12MeshKit.Lathe("Briefing_PadCore", Profile(p =>
+        // ---- difficulty buttons in a row against the north wall: 簡單 / 中等 / 困難 ----
+        // Look at a button and press E: the training starts right away in that difficulty (no door).
+        var buttons = new[]
         {
-            p.Add(new Vector2(0f, 0f)); p.Add(new Vector2(0.92f, 0f)); p.Add(new Vector2(0.92f, 0.02f)); p.Add(new Vector2(0f, 0.03f));
-        }), 48);
-        var pads = new[]
-        {
-            (Difficulty.Easy, -1.35f, new Color(0.25f, 1f, 0.45f), "簡單", "EASY",
+            (Difficulty.Easy, -1.15f, new Color(0.25f, 0.85f, 0.4f), "簡單模式", "EASY",
              "地上有發光路線帶路\n地圖標出貓咪位置\n救 {cats_easy} 隻・限時 {fire_easy} 秒\n火勢、濃煙比較慢",
              "Glowing path on the floor\nCats shown on the map\nSave {cats_easy} cat(s) in {fire_easy} s\nSlow fire and smoke"),
-            (Difficulty.Medium, 0f, new Color(1f, 0.78f, 0.2f), "中等", "MEDIUM",
+            (Difficulty.Medium, 0f, new Color(1f, 0.72f, 0.15f), "中等模式", "MEDIUM",
              "有路線，但不帶你找貓\n地圖不標貓、預設關閉\n救 {cats_medium} 隻・限時 {fire_medium} 秒\n沒關瓦斯火會變大",
-             "Path on the floor, but not to the cats\nMap is off at first, no cats on it\nSave {cats_medium} cats in {fire_medium} s\nFire grows if the gas is on"),
-            (Difficulty.Hard, 1.35f, new Color(1f, 0.3f, 0.25f), "困難", "HARD",
+             "A path, but not to the cats\nMap is off, no cats on it\nSave {cats_medium} cats in {fire_medium} s\nFire grows if gas is on"),
+            (Difficulty.Hard, 1.15f, new Color(0.95f, 0.28f, 0.2f), "困難模式", "HARD",
              "沒有路線、地圖預設關閉\n失火後不顯示步驟清單\n救 {cats_hard} 隻・限時 {fire_hard} 秒\n火與濃煙快、沒關瓦斯火變大",
-             "No path, map is off at first\nNo step list after the fire starts\nSave {cats_hard} cats in {fire_hard} s\nFast fire and smoke"),
+             "No path, map is off\nNo step list in the fire\nSave {cats_hard} cats in {fire_hard} s\nFast fire and smoke"),
         };
-        foreach (var (mode, px, padCol, zhName, enName, zhLines, enLines) in pads)
+        foreach (var (mode, sx, btnCol, zhName, enName, zhLines, enLines) in buttons)
         {
             string id = mode == Difficulty.Easy ? "Easy" : mode == Difficulty.Medium ? "Medium" : "Hard";
-            var pad = Child(padRoot, "Pad_" + id);
-            pad.localPosition = new Vector3(px * k, 0.03f * k, rugZ);
-            var pp = pad.gameObject.AddComponent<PortalPad>();
-            pp.mode = mode; pp.color = padCol; pp.radius = padR; pp.beamHeight = H;
+            var b = Child(root, "DifficultyButton_" + id);
+            b.localPosition = new Vector3(sx * k, 0f, D * 0.5f - 0.5f * k);   // close to the wall
+            var btn = b.gameObject.AddComponent<DifficultyButton>();
+            btn.mode = mode;
+            btn.color = btnCol;
+            float pedH = 0.95f * k;
+            Prim(PrimitiveType.Cube, "Pedestal", b, new Vector3(0f, pedH * 0.5f, 0f), new Vector3(0.5f * k, pedH, 0.5f * k), walnutMat, true);
+            Prim(PrimitiveType.Cube, "Top", b, new Vector3(0f, pedH + 0.02f * k, 0f), new Vector3(0.58f * k, 0.04f * k, 0.58f * k), brassMat, true);
+            Prim(PrimitiveType.Cylinder, "CapRing", b, new Vector3(0f, pedH + 0.05f * k, 0f), new Vector3(0.4f * k, 0.015f * k, 0.4f * k), brassMat, false);
+            var capMat = Solid("Briefing_Button" + id + ".mat", btnCol, 0f, 0.7f);
+            var cap = Prim(PrimitiveType.Cylinder, "Cap", b, new Vector3(0f, pedH + 0.09f * k, 0f), new Vector3(0.32f * k, 0.035f * k, 0.32f * k), capMat, true);
+            btn.cap = cap.GetComponent<Renderer>();
+            btn.glow = AddLight(b, "Glow", new Vector3(0f, pedH + 0.5f * k, -0.4f * k), 2.5f * k, 1.2f, btnCol);
 
-            var ringMat = Glowing("Briefing_Pad" + id + "Ring.mat", padCol, 2f);
-            var coreMat = Glowing("Briefing_Pad" + id + "Core.mat", padCol * 0.6f, 0.6f);
-            pp.floorRing = Team12MeshKit.Place("FloorRing", pad, mPadRing, ringMat, Vector3.zero, padR).GetComponent<Renderer>();
-            pp.core = Team12MeshKit.Place("Core", pad, mPadCore, coreMat, new Vector3(0f, -0.01f * k, 0f), padR).GetComponent<Renderer>();
-            // Beam of light up to the ceiling (additive, see-through), with a glowing ring where it meets the ceiling.
-            var beam = Prim(PrimitiveType.Cylinder, "Beam", pad, new Vector3(0f, H * 0.5f, 0f), new Vector3(padR * 1.7f, H * 0.5f, padR * 1.7f), BeamMat("Briefing_Pad" + id + "Beam.mat", padCol), false);
-            beam.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            pp.beam = beam.GetComponent<Renderer>();
-            Team12MeshKit.Place("CeilingRing", pad, mPadRing, ringMat, new Vector3(0f, H - 0.04f * k, 0f), padR);
-            pp.risingRings = new Transform[3];
-            for (int i = 0; i < 3; i++)
-                pp.risingRings[i] = Team12MeshKit.Place("RisingRing", pad, mPadRing, ringMat, Vector3.zero, padR).transform;
-            pp.glow = AddLight(pad, "Glow", new Vector3(0f, 0.5f * k, 0f), 3f * k, 1.4f, padCol);
-
-            // Hologram label above the pad, facing the player's start point.
-            var holo = Canvas3D(pad, "Hologram", new Vector3(0f, 2.25f * k, 0f), 0f, 1.2f * k, 0.95f * k, k);
-            var holoBg = holo.gameObject.AddComponent<Image>();
-            holoBg.color = new Color(padCol.r * 0.12f, padCol.g * 0.12f, padCol.b * 0.12f, 0.55f);
-            holoBg.raycastTarget = false;
-            var nameT = Label(holo, zhName, 96, FontStyle.Bold, padCol, TextAnchor.MiddleCenter, new Vector2(0f, 0.66f), new Vector2(1f, 1f));
+            var sign = Canvas3D(b, "Sign", new Vector3(0f, pedH + 0.75f * k, 0f), 0f, 1.05f * k, 0.85f * k, k);
+            var signBg = sign.gameObject.AddComponent<Image>();
+            signBg.color = Ink; signBg.raycastTarget = false;
+            var nameT = Label(sign, zhName, 80, FontStyle.Bold, btnCol, TextAnchor.MiddleCenter, new Vector2(0f, 0.7f), new Vector2(1f, 1f));
             RuleText.Bind(nameT.GetComponent<Text>(), zhName, enName);
-            var body = Label(holo, zhLines, 34, FontStyle.Normal, new Color(0.92f, 0.96f, 1f), TextAnchor.UpperCenter, new Vector2(0.03f, 0f), new Vector2(0.97f, 0.66f));
+            var body = Label(sign, zhLines, 36, FontStyle.Normal, new Color(0.92f, 0.93f, 0.95f), TextAnchor.UpperCenter, new Vector2(0f, 0f), new Vector2(1f, 0.7f));
             RuleText.Bind(body.GetComponent<Text>(), zhLines, enLines);
-            pp.hologram = holo;
         }
-
-        // Hologram screen on the wall behind the pads: how to start, and the language key.
-        var screen = Canvas3D(root, "StartScreen", new Vector3(0f, 1.75f * k, D * 0.5f - 0.05f * k), 0f, 2.6f * k, 1.25f * k, k);
-        var screenBg = screen.gameObject.AddComponent<Image>();
-        screenBg.color = new Color(0.02f, 0.06f, 0.1f, 0.85f);
-        screenBg.raycastTarget = false;
-        var screenFrame = Prim(PrimitiveType.Cube, "StartScreenFrame", root.transform, Vector3.zero, Vector3.one, Glowing("Briefing_ScreenFrame.mat", new Color(0.3f, 0.85f, 1f), 1.6f), false);
-        screenFrame.transform.localPosition = new Vector3(0f, 1.75f * k, D * 0.5f - 0.03f * k);
-        screenFrame.transform.localScale = new Vector3(2.68f * k, 1.33f * k, 0.02f * k);
-        var sTitle = Label(screen, "選擇難度", 110, FontStyle.Bold, new Color(0.55f, 0.92f, 1f), TextAnchor.MiddleCenter, new Vector2(0f, 0.6f), new Vector2(1f, 1f));
-        RuleText.Bind(sTitle.GetComponent<Text>(), "選擇難度", "CHOOSE YOUR MODE");
-        var sBody = Label(screen, "", 50, FontStyle.Normal, Color.white, TextAnchor.MiddleCenter, new Vector2(0f, 0.18f), new Vector2(1f, 0.6f));
-        RuleText.Bind(sBody.GetComponent<Text>(), "走上前面任一個發光平台，按 E 開始訓練", "Step on a glowing pad, then press E to start");
-        var sLang = Label(screen, "", 36, FontStyle.Normal, new Color(0.7f, 0.85f, 0.95f), TextAnchor.MiddleCenter, new Vector2(0f, 0f), new Vector2(1f, 0.2f));
-        RuleText.Bind(sLang.GetComponent<Text>(), "按 L 切換語言：English", "Press L for language: 中文");
-        log.Add("開始方式：前方三個發光平台【簡單】【中等】【困難】，站上去按 E（取代原本的開始門和難度按鈕）");
+        log.Add("難度按鈕：北牆前一排【簡單】【中等】【困難】，對著按鈕按 E 直接開始");
 
         // ---- the two cats you'll rescue, large, sitting on velvet cushions beside the rug ----
         var catAsset = AssetDatabase.LoadAssetAtPath<GameObject>(CatPrefab);
@@ -540,7 +509,7 @@ public static class Team12BriefingRoomBuilder
               "請做出正確的火災應變：通報、關瓦斯、\n" +
               "疏散客人，最後把嚇得躲起來的\n" +
               "<color=#FFD36B><b>貓咪</b></color>救出餐廳。\n\n" +
-              "<b>站上前方的發光平台選擇難度，按 E 開始</b>\n" +
+              "<b>對著前方的難度按鈕按 E，直接開始</b>\n" +
               "<color=#6BE38C>簡單</color>：救 {cats_easy} 隻、限時 {fire_easy} 秒\n" +
               "<color=#FFB833>中等</color>：救 {cats_medium} 隻、限時 {fire_medium} 秒\n" +
               "<color=#FF7A5C>困難</color>：救 {cats_hard} 隻、限時 {fire_hard} 秒");
@@ -935,15 +904,6 @@ public static class Team12BriefingRoomBuilder
     }
 
     /// <summary>Standard material that glows (no real light: looks lit, costs nothing).</summary>
-    /// <summary>See-through additive material for light beams (_TintColor alpha = strength).</summary>
-    static Material BeamMat(string file, Color c)
-    {
-        var m = GetMat(file, () => new Material(Shader.Find("Legacy Shaders/Particles/Additive")));
-        m.SetColor("_TintColor", new Color(c.r, c.g, c.b, 0.15f));
-        EditorUtility.SetDirty(m);
-        return m;
-    }
-
     static Material Glowing(string file, Color c, float intensity)
     {
         var m = Solid(file, c, 0f, 0.3f);
