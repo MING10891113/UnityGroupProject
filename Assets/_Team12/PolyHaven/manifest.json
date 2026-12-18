@@ -413,6 +413,84 @@
           "ms": "plunger_ms.png"
         }
       ]
+    },
+    "Barrel_02": {
+      "fbx": "Barrel_02.fbx",
+      "materials": [
+        {
+          "name": "Barrel_02",
+          "match": "",
+          "cutout": false,
+          "albedo": "Barrel_02_albedo.jpg",
+          "normal": "Barrel_02_normal.jpg",
+          "ms": "Barrel_02_ms.png"
+        }
+      ]
+    },
+    "plastic_crate_03": {
+      "fbx": "plastic_crate_03.fbx",
+      "materials": [
+        {
+          "name": "plastic_crate_03",
+          "match": "",
+          "cutout": false,
+          "albedo": "plastic_crate_03_albedo.jpg",
+          "normal": "plastic_crate_03_normal.jpg",
+          "ms": "plastic_crate_03_ms.png"
+        }
+      ]
+    },
+    "CheeseBox_01": {
+      "fbx": "CheeseBox_01.fbx",
+      "materials": [
+        {
+          "name": "CheeseBox_01",
+          "match": "",
+          "cutout": false,
+          "albedo": "CheeseBox_01_albedo.jpg",
+          "normal": "CheeseBox_01_normal.jpg",
+          "ms": "CheeseBox_01_ms.png"
+        }
+      ]
+    },
+    "drain_cleaner": {
+      "fbx": "drain_cleaner.fbx",
+      "materials": [
+        {
+          "name": "drain_cleaner",
+          "match": "",
+          "cutout": false,
+          "albedo": "drain_cleaner_albedo.jpg",
+          "normal": "drain_cleaner_normal.jpg",
+          "ms": "drain_cleaner_ms.png"
+        }
+      ]
+    },
+    "plastic_container": {
+      "fbx": "plastic_container.fbx",
+      "materials": [
+        {
+          "name": "plastic_container",
+          "match": "",
+          "cutout": false,
+          "albedo": "plastic_container_albedo.jpg",
+          "normal": "plastic_container_normal.jpg",
+          "ms": "plastic_container_ms.png"
+        }
+      ]
+    },
+    "medical_box": {
+      "fbx": "medical_box.fbx",
+      "materials": [
+        {
+          "name": "medical_box",
+          "match": "",
+          "cutout": false,
+          "albedo": "medical_box_albedo.jpg",
+          "normal": "medical_box_normal.jpg",
+          "ms": "medical_box_ms.png"
+        }
+      ]
     }
   },
   "textures": {

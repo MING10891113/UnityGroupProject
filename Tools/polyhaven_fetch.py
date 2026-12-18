@@ -43,6 +43,12 @@ MODELS = {
     "plastic_crate_01": [""],
     "russian_food_cans_01": [""],
     "long_life_food": [""],
+    "Barrel_02": [""],
+    "plastic_crate_03": [""],
+    "CheeseBox_01": [""],
+    "drain_cleaner": [""],
+    "plastic_container": [""],
+    "medical_box": [""],
     # VIP lounge
     "sofa_02": [""],
     "ArmChair_01": [""],

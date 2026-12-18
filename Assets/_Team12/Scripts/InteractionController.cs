@@ -28,6 +28,12 @@ public class InteractionController : MonoBehaviour
     /// <summary>Current prompt text for UI (e.g. "按 E 拾取 滅火器"), or null.</summary>
     public string CurrentPrompt => focused?.InteractionPrompt;
 
+    void Start()
+    {
+        // Arms holding the item in your hand (the cat has its own carrying arms).
+        if (GetComponent<HeldItemArms>() == null) gameObject.AddComponent<HeldItemArms>();
+    }
+
     void Update()
     {
         if (GameMenu.IsPaused) return;   // Esc pause menu is open

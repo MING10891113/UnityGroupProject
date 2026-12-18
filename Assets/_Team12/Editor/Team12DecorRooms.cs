@@ -211,6 +211,49 @@ public static partial class Team12DecorBuilder
         return false;
     }
 
+    /// <summary>
+    /// Heights of a shelf unit's boards, read from its mesh: a board is a height where many vertices
+    /// spread across most of the unit's width and depth. Falls back to evenly spaced levels.
+    /// </summary>
+    static List<float> ShelfLevels(GameObject shelf, Bounds b, float floorY, float k)
+    {
+        float bin = 0.02f * k;
+        var bins = new Dictionary<int, (float minX, float maxX, float minZ, float maxZ, int n)>();
+        foreach (var mf in shelf.GetComponentsInChildren<MeshFilter>())
+        {
+            if (mf.sharedMesh == null) continue;
+            Vector3[] verts;
+            try { verts = mf.sharedMesh.vertices; } catch { continue; }
+            foreach (var v in verts)
+            {
+                Vector3 w = mf.transform.TransformPoint(v);
+                int key = Mathf.RoundToInt(w.y / bin);
+                if (!bins.TryGetValue(key, out var e)) e = (w.x, w.x, w.z, w.z, 0);
+                bins[key] = (Mathf.Min(e.minX, w.x), Mathf.Max(e.maxX, w.x), Mathf.Min(e.minZ, w.z), Mathf.Max(e.maxZ, w.z), e.n + 1);
+            }
+        }
+        var levels = new List<float>();
+        var keys = new List<int>(bins.Keys);
+        keys.Sort();
+        foreach (var key in keys)
+        {
+            var e = bins[key];
+            float y = key * bin;
+            if (y < floorY + 0.15f * k || y > b.max.y - 0.05f * k) continue;
+            if (e.maxX - e.minX < b.size.x * 0.7f || e.maxZ - e.minZ < b.size.z * 0.7f) continue;
+            // Keep the top of each board (the highest bin of a group close together).
+            if (levels.Count > 0 && y - levels[levels.Count - 1] < 0.15f * k) levels[levels.Count - 1] = y;
+            else levels.Add(y);
+        }
+        if (levels.Count < 2)
+        {
+            levels.Clear();
+            float h = b.max.y - floorY;
+            foreach (float t in new[] { 0.04f, 0.28f, 0.52f, 0.76f }) levels.Add(floorY + h * t);
+        }
+        return levels;
+    }
+
     /// <summary>Storage, toilets and VIP lounge. Called by Build after the bar, kitchen and bookshelves.</summary>
     static void DecorateBackRooms(Transform root, List<WallFace> faces, Dictionary<string, Bounds> zones, float floorY, float k,
                                   Dictionary<string, ModelEntry> manifest, List<(WallFace face, float along)> used, Material black, Material brass,
@@ -224,78 +267,265 @@ public static partial class Team12DecorBuilder
 
     // ============================== storage ==============================
 
+    /// <summary>Scales a piece down (never up) so it is at most `maxW` wide, and sets it back on `y`.</summary>
+    static void FitFootprint(GameObject go, float maxW, float y)
+    {
+        var b = BoundsOf(go);
+        float w = Mathf.Max(b.size.x, b.size.z);
+        if (w > maxW && w > 0.0001f) go.transform.localScale *= maxW / w;
+        PlaceBottomAt(go, y);
+    }
+
+    /// <summary>Keeps a finished group if it touches nothing and leaves the special places free; adds its blocker.</summary>
+    static bool KeepIfFree(Transform group, Transform blockerParent, GameObject ignore, float k, float avoidMargin = 1.1f)
+    {
+        var b = BoundsOf(group.gameObject);
+        if (b.size == Vector3.zero || Blocked(b, ignore, k) || NearAvoid(b, avoidMargin * k))
+        {
+            Object.DestroyImmediate(group.gameObject);
+            return false;
+        }
+        AddBlocker(blockerParent, b, 0.92f);
+        return true;
+    }
+
+    /// <summary>Wooden pallet (slats on three runners), centred at `p`; returns the height of its top.</summary>
+    static float Pallet(Transform parent, Vector3 p, float yaw, float w, float d, float k)
+    {
+        var wood = Solid("Decor_PalletWood", new Color(0.66f, 0.52f, 0.34f), 0f, 0.2f);
+        var t = Child(parent, "Pallet");
+        t.position = p; t.rotation = Quaternion.Euler(0f, yaw, 0f);
+        foreach (float x in new[] { -0.45f, 0f, 0.45f })
+            Cube("Runner", t, new Vector3(x * w, 0.05f * k, 0f), new Vector3(0.09f * k, 0.1f * k, d), wood);
+        for (int i = 0; i < 5; i++)
+            Cube("Slat", t, new Vector3(0f, 0.12f * k, (-0.4f + i * 0.2f) * d), new Vector3(w, 0.025f * k, 0.13f * d), wood);
+        return p.y + 0.135f * k;
+    }
+
+    /// <summary>Sack of rice / flour lying flat.</summary>
+    static void Sack(Transform parent, Vector3 bottom, float yaw, bool flour, float k)
+    {
+        var mat = flour ? Solid("Decor_FlourSack", new Color(0.9f, 0.88f, 0.82f), 0f, 0.15f) : Solid("Decor_Burlap", new Color(0.72f, 0.6f, 0.42f), 0f, 0.1f);
+        var s = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        Object.DestroyImmediate(s.GetComponent<Collider>());
+        s.name = flour ? "FlourSack" : "RiceSack";
+        s.transform.SetParent(parent, true);
+        s.transform.position = bottom + Vector3.up * 0.1f * k;
+        s.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+        s.transform.localScale = new Vector3(0.36f, 0.2f, 0.56f) * k;
+        s.GetComponent<Renderer>().sharedMaterial = mat;
+        var band = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        Object.DestroyImmediate(band.GetComponent<Collider>());
+        band.name = "Print";
+        band.transform.SetParent(s.transform, false);
+        band.transform.localPosition = new Vector3(0f, 0.42f, 0f);
+        band.transform.localScale = new Vector3(0.6f, 0.08f, 0.35f);
+        band.GetComponent<Renderer>().sharedMaterial = Solid(flour ? "Decor_SackPrintBlue" : "Decor_SackPrintRed",
+            flour ? new Color(0.2f, 0.35f, 0.7f) : new Color(0.75f, 0.15f, 0.12f), 0f, 0.2f);
+    }
+
+    /// <summary>Pack of six water bottles; returns its top.</summary>
+    static float WaterPack(Transform parent, Vector3 bottom, float yaw, float k)
+    {
+        var plastic = Solid("Decor_WaterBottle", new Color(0.55f, 0.75f, 0.95f), 0f, 0.92f);
+        var cap = Solid("Decor_BottleCap", new Color(0.15f, 0.35f, 0.85f), 0f, 0.5f);
+        var t = Child(parent, "WaterPack");
+        t.position = bottom; t.rotation = Quaternion.Euler(0f, yaw, 0f);
+        for (int i = 0; i < 6; i++)
+        {
+            float x = (i % 3 - 1) * 0.085f * k, z = (i / 3 - 0.5f) * 0.085f * k;
+            Cyl("Bottle", t, new Vector3(x, 0.13f * k, z), new Vector3(0.075f * k, 0.13f * k, 0.075f * k), plastic);
+            Cyl("Cap", t, new Vector3(x, 0.275f * k, z), new Vector3(0.03f * k, 0.015f * k, 0.03f * k), cap);
+        }
+        Cube("Label", t, new Vector3(0f, 0.12f * k, 0f), new Vector3(0.27f * k, 0.06f * k, 0.18f * k), Solid("Decor_WaterLabel", new Color(0.1f, 0.3f, 0.75f), 0f, 0.4f));
+        return bottom.y + 0.29f * k;
+    }
+
     static void Storage(Transform root, List<WallFace> faces, Dictionary<string, Bounds> zones, float floorY, float k,
                         Dictionary<string, ModelEntry> manifest, List<(WallFace face, float along)> used, List<string> log)
     {
         if (!zones.TryGetValue("StorageArea", out var zb)) return;
         var g = Child(root, "Storage");
-        int shelves = 0, stacks = 0;
+        int shelves = 0, islands = 0, extras = 0;
 
-        // Steel shelves along the walls, stocked with boxes, crates and cans.
+        // ---------- 1. steel shelves along every wall, stocked full ----------
         foreach (var f in FacesOf(faces, "StorageArea"))
-            foreach (float along in AlongSpots(f, 1.7f * k, 0.8f * k))
+            foreach (float along in AlongSpots(f, 1.6f * k, 0.8f * k))
             {
-                if (shelves >= 5) break;
-                if (UsedNear(used, f, along, 1.6f * k)) continue;
+                if (shelves >= 14) break;
+                if (UsedNear(used, f, along, 1.5f * k)) continue;
                 Vector3 p = f.center + f.along * along + f.normal * 0.35f * k;
                 if (NearAvoid(new Bounds(new Vector3(p.x, floorY, p.z), new Vector3(1.6f * k, 0.1f, 0.7f * k)), 1.0f * k)) continue;
                 string id = shelves % 2 == 0 ? "steel_frame_shelves_02" : "steel_frame_shelves_01";
                 if (Bookshelf(g, f, along, floorY, k, manifest, id, stock: true)) { used.Add((f, along)); shelves++; }
             }
 
-        // Stacks of cardboard boxes and plastic crates on the floor: corners first, then along the walls.
-        var spots = new List<Vector3>();
-        float inset = 0.55f * k;
-        spots.Add(new Vector3(zb.min.x + inset, floorY, zb.min.z + inset));
-        spots.Add(new Vector3(zb.max.x - inset, floorY, zb.min.z + inset));
-        spots.Add(new Vector3(zb.min.x + inset, floorY, zb.max.z - inset));
-        spots.Add(new Vector3(zb.max.x - inset, floorY, zb.max.z - inset));
-        for (float t = 0.3f; t < 0.8f; t += 0.4f)
-        {
-            spots.Add(new Vector3(Mathf.Lerp(zb.min.x, zb.max.x, t), floorY, zb.min.z + inset));
-            spots.Add(new Vector3(Mathf.Lerp(zb.min.x, zb.max.x, t), floorY, zb.max.z - inset));
-            spots.Add(new Vector3(zb.min.x + inset, floorY, Mathf.Lerp(zb.min.z, zb.max.z, t)));
-            spots.Add(new Vector3(zb.max.x - inset, floorY, Mathf.Lerp(zb.min.z, zb.max.z, t)));
-        }
-        foreach (var p in spots)
-        {
-            if (stacks >= 5) break;
-            if (!FreeFloor(p, 0.42f * k, 1.3f * k, k)) continue;
-            if (NearAvoid(new Bounds(p, new Vector3(0.9f * k, 0.1f, 0.9f * k)), 1.1f * k)) continue;
-            var stack = Child(g, "Stack");
-            stack.position = p;
-            bool crates = stacks % 3 == 1;
-            float y = floorY;
-            int layers = crates ? 3 : 2 + stacks % 2;
-            for (int i = 0; i < layers; i++)
+        // ---------- 2. pallets of goods in rows across the middle (aisles all round and between) ----------
+        float edge = 1.9f * k, stepX = 2.6f * k, stepZ = 2.4f * k;
+        int idx = 0;
+        for (float x = zb.min.x + edge + 0.65f * k; x <= zb.max.x - edge - 0.65f * k; x += stepX)
+            for (float z = zb.min.z + edge + 0.6f * k; z <= zb.max.z - edge - 0.6f * k; z += stepZ)
             {
-                string id = crates ? "plastic_crate_01" : "cardboard_box_01";
-                float h = crates ? 0.3f * k : (i == 0 ? 0.45f : 0.38f) * k;
-                var item = OnFloor(stack, manifest, id, crates ? "Crate" : "Box", new Vector3(p.x, y, p.z), stacks * 37f + i * 23f, h);
-                if (item == null) break;
-                // Keep each layer no wider than 0.75 m so the stack stays inside its spot.
-                var ib = BoundsOf(item);
-                float wide = Mathf.Max(ib.size.x, ib.size.z);
-                if (wide > 0.75f * k) { item.transform.localScale *= 0.75f * k / wide; PlaceBottomAt(item, y); }
-                y = BoundsOf(item).max.y;
+                var p = new Vector3(x, floorY, z);
+                var area = new Bounds(p + Vector3.up * 1.0f * k, new Vector3(1.4f * k, 2.0f * k, 1.25f * k));
+                if (Blocked(area, null, k) || NearAvoid(area, 1.4f * k)) continue;
+                var isl = Child(g, "PalletGoods");
+                isl.position = p;
+                float yaw = (idx % 2) * 90f;
+                float top = Pallet(isl, p, yaw, 1.2f * k, 1.0f * k, k);
+                var rot = Quaternion.Euler(0f, yaw, 0f);
+                int type = idx % 4, layers = 2 + (idx * 7) % 2;
+                for (int layer = 0; layer < layers; layer++)
+                {
+                    float nextTop = top;
+                    for (int c = 0; c < 4; c++)
+                    {
+                        Vector3 cell = p + rot * new Vector3((c % 2 - 0.5f) * 0.58f * k, 0f, (c / 2 - 0.5f) * 0.48f * k);
+                        cell.y = top;
+                        float cy = top;
+                        if (type == 0 || type == 1)
+                        {
+                            string id = type == 0 ? "cardboard_box_01" : (layer % 2 == 0 ? "plastic_crate_01" : "plastic_crate_03");
+                            var it = OnFloor(isl, manifest, id, "Goods", cell, yaw + (c * 13 + layer * 31) % 12 - 6f, type == 0 ? 0.38f * k : 0.3f * k);
+                            if (it == null) continue;
+                            FitFootprint(it, type == 0 ? 0.55f * k : 0.5f * k, top);
+                            cy = BoundsOf(it).max.y;
+                        }
+                        else if (type == 2)
+                        {
+                            Sack(isl, cell, yaw + (c % 2) * 90f + layer * 90f, (c + layer) % 3 == 0, k);
+                            cy = top + 0.2f * k;
+                        }
+                        else cy = WaterPack(isl, cell, yaw, k);
+                        nextTop = Mathf.Max(nextTop, cy);
+                    }
+                    top = nextTop;
+                }
+                // Something small on top.
+                if (type != 2)
+                {
+                    var cans = OnFloor(isl, manifest, idx % 2 == 0 ? "russian_food_cans_01" : "CheeseBox_01", "TopItem", new Vector3(p.x, top, p.z), idx * 40f, 0.14f * k);
+                    if (cans != null) FitFootprint(cans, 0.4f * k, top);
+                }
+                if (KeepIfFree(isl, g, null, k, 1.3f)) islands++;
+                idx++;
             }
-            if (stack.childCount == 0) { Object.DestroyImmediate(stack.gameObject); continue; }
-            // A tin of food on top of some box stacks.
-            if (!crates && stacks % 2 == 0)
-                OnFloor(stack, manifest, "russian_food_cans_01", "Cans", new Vector3(p.x, y, p.z), stacks * 50f, 0.14f * k);
-            AddBlocker(g, BoundsOf(stack.gameObject), 0.9f);
-            stacks++;
-        }
 
-        // Sign on the longest wall.
+        // ---------- 3. things on the floor along the walls, between the shelves ----------
+        var chrome = Solid("Decor_Chrome", new Color(0.85f, 0.86f, 0.88f), 1f, 0.9f);
+        var yellow = Solid("Decor_MopBucket", new Color(0.98f, 0.78f, 0.1f), 0f, 0.6f);
+        var white = Solid("Decor_FreezerWhite", new Color(0.93f, 0.94f, 0.95f), 0.1f, 0.7f);
+        var alu = Solid("Decor_Aluminium", new Color(0.75f, 0.76f, 0.78f), 0.8f, 0.5f);
+        var black = Solid("Decor_MatteBlack", new Color(0.06f, 0.06f, 0.065f), 0.35f, 0.45f);
+        int kind = 0;
+        foreach (var f in FacesOf(faces, "StorageArea"))
+            foreach (float along in AlongSpots(f, 1.1f * k, 0.6f * k))
+            {
+                if (extras >= 12) break;
+                if (UsedNear(used, f, along, 1.15f * k)) continue;
+                var t = Child(g, "WallSide");
+                t.position = new Vector3(f.center.x, floorY, f.center.z) + f.along * along;
+                t.rotation = Quaternion.LookRotation(f.normal);   // +z into the room
+                switch (kind % 7)
+                {
+                    case 0:   // chest freezer
+                        Cube("Body", t, new Vector3(0f, 0.42f * k, 0.38f * k), new Vector3(1.1f * k, 0.84f * k, 0.66f * k), white);
+                        Cube("Lid", t, new Vector3(0f, 0.86f * k, 0.38f * k), new Vector3(1.12f * k, 0.05f * k, 0.68f * k), white);
+                        Cube("Handle", t, new Vector3(0f, 0.8f * k, 0.72f * k), new Vector3(0.4f * k, 0.04f * k, 0.03f * k), chrome);
+                        Cube("Badge", t, new Vector3(0.38f * k, 0.6f * k, 0.715f * k), new Vector3(0.12f * k, 0.05f * k, 0.005f * k), Glow("Decor_FreezerLight", new Color(0.3f, 0.7f, 1f), 1.5f));
+                        break;
+                    case 1:   // two oil drums
+                        for (int i = 0; i < 2; i++)
+                        {
+                            var d = OnFloor(t, manifest, "Barrel_02", "Drum", t.TransformPoint(new Vector3((i - 0.5f) * 0.62f * k, 0f, 0.35f * k)), i * 70f, 0.88f * k);
+                            if (d != null) FitFootprint(d, 0.58f * k, floorY);
+                        }
+                        break;
+                    case 2:   // mop bucket and mop
+                        Cyl("Bucket", t, new Vector3(0f, 0.16f * k, 0.35f * k), new Vector3(0.38f * k, 0.16f * k, 0.38f * k), yellow);
+                        Cube("Wringer", t, new Vector3(0f, 0.36f * k, 0.35f * k), new Vector3(0.3f * k, 0.12f * k, 0.18f * k), yellow);
+                        var handle = Cyl("MopHandle", t, new Vector3(0.05f * k, 0.75f * k, 0.25f * k), new Vector3(0.03f * k, 0.65f * k, 0.03f * k), alu);
+                        handle.transform.localRotation = Quaternion.Euler(-12f, 0f, 8f);
+                        Cyl("MopHead", t, new Vector3(0f, 0.2f * k, 0.36f * k), new Vector3(0.22f * k, 0.08f * k, 0.22f * k), Solid("Decor_MopCloth", new Color(0.85f, 0.85f, 0.8f), 0f, 0.1f));
+                        break;
+                    case 3:   // step ladder leaning on the wall
+                        foreach (float x in new[] { -0.22f, 0.22f })
+                        {
+                            var rail = Cube("Rail", t, new Vector3(x * k, 0.95f * k, 0.28f * k), new Vector3(0.05f * k, 1.9f * k, 0.06f * k), alu);
+                            rail.transform.localRotation = Quaternion.Euler(-9f, 0f, 0f);
+                        }
+                        for (int i = 0; i < 6; i++)
+                        {
+                            float y = (0.25f + i * 0.3f) * k;
+                            Cube("Rung", t, new Vector3(0f, y, 0.28f * k + (0.95f * k - y) * Mathf.Tan(9f * Mathf.Deg2Rad)), new Vector3(0.44f * k, 0.035f * k, 0.07f * k), alu);
+                        }
+                        break;
+                    case 4:   // sacks piled on a pallet
+                        {
+                            float top = Pallet(t, t.TransformPoint(new Vector3(0f, 0f, 0.55f * k)), f.normal.x != 0f ? 90f : 0f, 1.1f * k, 0.9f * k, k);
+                            for (int i = 0; i < 5; i++)
+                                Sack(t, t.TransformPoint(new Vector3((i % 2 - 0.5f) * 0.42f * k, 0f, 0.55f * k)) + Vector3.up * (top - floorY + (i / 2) * 0.19f * k),
+                                     i * 90f, i % 3 == 1, k);
+                        }
+                        break;
+                    case 5:   // hand truck with boxes
+                        foreach (float x in new[] { -0.2f, 0.2f })
+                        {
+                            Cube("Frame", t, new Vector3(x * k, 0.65f * k, 0.18f * k), new Vector3(0.035f * k, 1.25f * k, 0.035f * k), black);
+                            Cyl("Wheel", t, new Vector3(x * 1.25f * k, 0.12f * k, 0.12f * k), new Vector3(0.24f * k, 0.03f * k, 0.24f * k), black, Quaternion.Euler(0f, 0f, 90f));
+                        }
+                        Cube("Nose", t, new Vector3(0f, 0.02f * k, 0.34f * k), new Vector3(0.44f * k, 0.02f * k, 0.3f * k), alu);
+                        for (int i = 0; i < 2; i++)
+                        {
+                            var bx = OnFloor(t, manifest, "cardboard_box_01", "Box", t.TransformPoint(new Vector3(0f, 0.03f * k, 0.36f * k)) + Vector3.up * i * 0.32f * k, i * 15f, 0.3f * k);
+                            if (bx != null) FitFootprint(bx, 0.42f * k, BoundsOf(bx).min.y);
+                        }
+                        break;
+                    default:  // tall stack of boxes
+                        {
+                            float y = floorY;
+                            for (int i = 0; i < 4; i++)
+                            {
+                                var bx = OnFloor(t, manifest, i % 2 == 0 ? "cardboard_box_01" : "plastic_crate_03", "Box", new Vector3(t.position.x, y, t.position.z) + f.normal * 0.4f * k, i * 23f, 0.36f * k);
+                                if (bx == null) break;
+                                FitFootprint(bx, 0.62f * k, y);
+                                y = BoundsOf(bx).max.y;
+                            }
+                        }
+                        break;
+                }
+                if (t.childCount == 0) { Object.DestroyImmediate(t.gameObject); continue; }
+                if (KeepIfFree(t, g, f.wall.gameObject, k)) { used.Add((f, along)); extras++; kind++; }
+                else kind++;
+            }
+
+        // ---------- 4. first-aid box on a wall, sign ----------
+        bool aid = false, sign = false;
         foreach (var f in FacesOf(faces, "StorageArea"))
         {
-            float sy = floorY + 2.35f * k;
-            if (!FreeSpot(f, 0f, 1.3f * k, 0.38f * k, sy, f.wall)) continue;
-            WallSign(g, "StorageSign", f, 0f, sy, 1.3f * k, 0.38f * k, "STORAGE  倉庫", 64, new Color(0.08f, 0.08f, 0.09f), new Color(1f, 0.78f, 0.25f), k);
-            break;
+            float sy = floorY + 2.45f * k;
+            if (!sign && FreeSpot(f, 0f, 1.8f * k, 0.5f * k, sy, f.wall))
+            {
+                WallSign(g, "StorageSign", f, 0f, sy, 1.8f * k, 0.5f * k, "STORAGE  倉庫", 80, new Color(0.08f, 0.08f, 0.09f), new Color(1f, 0.78f, 0.25f), k);
+                sign = true;
+            }
+            if (!aid)
+                foreach (float along in AlongSpots(f, 0.8f * k, 0.5f * k))
+                {
+                    float ay = floorY + 1.5f * k;
+                    if (!FreeSpot(f, along, 0.45f * k, 0.4f * k, ay, f.wall)) continue;
+                    var box = OnFloor(g, manifest, "medical_box", "FirstAidBox", new Vector3(f.center.x, ay - 0.18f * k, f.center.z) + f.along * along + f.normal * 0.15f * k, 0f, 0.36f * k);
+                    if (box == null) break;
+                    box.transform.rotation = Quaternion.LookRotation(f.normal) * box.transform.rotation;
+                    FitFootprint(box, 0.45f * k, ay - 0.18f * k);
+                    PushToWall(box, f, 0.01f * k);
+                    aid = true;
+                    break;
+                }
+            if (sign && aid) break;
         }
-        log.Add($"倉庫：鐵架 {shelves} 座（放紙箱、塑膠箱、罐頭、乾糧）、地上的箱子 {stacks} 堆、門牌");
+        log.Add($"倉庫：貨架 {shelves} 座（紙箱、塑膠箱、罐頭、乾糧、清潔劑）、中間棧板貨物 {islands} 堆（紙箱／塑膠箱／米袋麵粉袋／瓶裝水）、"
+              + $"靠牆的冷凍櫃、油桶、拖把水桶、梯子、推車等 {extras} 組{(aid ? "、急救箱" : "")}{(sign ? "、門牌" : "")}");
     }
 
     // ============================== toilets ==============================
@@ -399,6 +629,7 @@ public static partial class Team12DecorBuilder
         var bowlMesh = Team12MeshKit.Lathe("Decor_ToiletBowl", ProfileOf(0f, 0f, 0.12f, 0f, 0.13f, 0.14f, 0.185f, 0.34f, 0.19f, 0.39f, 0.165f, 0.40f, 0.08f, 0.22f, 0f, 0.2f), 36);
         var seatMesh = Team12MeshKit.Torus("Decor_ToiletSeat", 0.16f, 0.022f, 36, 10);
         bool built = false;
+        WallFace stallFace = null;
         foreach (var f in FacesOf(faces, "BathroomArea"))
         {
             if (built) break;
@@ -478,16 +709,186 @@ public static partial class Team12DecorBuilder
                         WallSign(g, "ToiletSign", f, along, sy, 1.2f * k, 0.36f * k, "TOILET  廁所", 60, new Color(0.08f, 0.08f, 0.09f), new Color(0.95f, 0.95f, 0.92f), k);
                     used.Add((f, along));
                     stallLog = $"{n} 間";
+                    stallFace = f;
                     built = true;
                     break;
                 }
             }
         }
-        log.Add($"廁所：洗手台（{vanityLog}，鏡子下方，含垃圾桶、烘手機、小黃鴨）、馬桶隔間 {stallLog}、門牌");
+        string more = ToiletExtras(g, faces, zones["BathroomArea"], floorY, k, manifest, mirror, mirrorFace, stallFace, used);
+        log.Add($"廁所：洗手台（{vanityLog}，鏡子下方，含垃圾桶、烘手機、小黃鴨）、馬桶隔間 {stallLog}、門牌{more}");
+    }
+
+    /// <summary>
+    /// More for the toilets: white tiles on the lower walls with a black trim, urinals with dividers,
+    /// lights either side of the mirror, a paper towel box, plants in the corners, small framed posters.
+    /// </summary>
+    static string ToiletExtras(Transform g, List<WallFace> faces, Bounds zb, float floorY, float k, Dictionary<string, ModelEntry> manifest,
+                               Transform mirror, WallFace mirrorFace, WallFace stallFace, List<(WallFace face, float along)> used)
+    {
+        var parts = new List<string>();
+        var ceramic = Solid("Decor_Ceramic", new Color(0.96f, 0.96f, 0.95f), 0f, 0.88f);
+        var chrome = Solid("Decor_Chrome", new Color(0.85f, 0.86f, 0.88f), 1f, 0.9f);
+        var black = Solid("Decor_MatteBlack", new Color(0.06f, 0.06f, 0.065f), 0.35f, 0.45f);
+        var tileTex = AssetDatabase.LoadAssetAtPath<Texture2D>($"{PH}/Surfaces/long_white_tiles_albedo.jpg");
+        var tile = Tri("Decor_BathTile", tileTex, new Color(0.86f, 0.94f, 0.95f), 1.4f * k, 0.8f);
+        var bathFaces = FacesOf(faces, "BathroomArea");
+
+        // ---------- tiles up to 1.25 m on every wall, clipped to the toilets ----------
+        int tiled = 0;
+        float tileH = 1.25f * k;
+        foreach (var f in bathFaces)
+        {
+            bool alongX = Mathf.Abs(f.along.x) > 0.5f;
+            float c0 = alongX ? f.center.x : f.center.z;
+            float lo = Mathf.Max(c0 - f.length * 0.5f, alongX ? zb.min.x : zb.min.z);
+            float hi = Mathf.Min(c0 + f.length * 0.5f, alongX ? zb.max.x : zb.max.z);
+            if (hi - lo < 0.3f * k) continue;
+            float mid = (lo + hi) * 0.5f - c0;
+            Vector3 basePos = f.center + f.along * mid + f.normal * 0.008f * k;
+            var panel = Prim(PrimitiveType.Cube, "WallTiles", g, new Vector3(basePos.x, floorY + tileH * 0.5f, basePos.z),
+                             Vector3.one, tile);
+            panel.transform.rotation = Quaternion.LookRotation(f.normal);
+            panel.transform.localScale = new Vector3(hi - lo, tileH, 0.016f * k);
+            var trim = Prim(PrimitiveType.Cube, "TileTrim", g, new Vector3(basePos.x, floorY + tileH + 0.015f * k, basePos.z) + f.normal * 0.006f * k,
+                            Vector3.one, black);
+            trim.transform.rotation = panel.transform.rotation;
+            trim.transform.localScale = new Vector3(hi - lo, 0.03f * k, 0.028f * k);
+            tiled++;
+        }
+        if (tiled > 0) parts.Add($"牆面白磁磚 {tiled} 面");
+
+        // ---------- lights either side of the mirror ----------
+        if (mirror != null && mirrorFace != null)
+        {
+            var faceQ = mirror.Find("Face");
+            float mw = faceQ != null ? faceQ.localScale.x : 1.3f * k;
+            float mAlong = Vector3.Dot(mirror.position - mirrorFace.center, mirrorFace.along);
+            int lamps = 0;
+            foreach (float s in new[] { -1f, 1f })
+            {
+                float a = mAlong + s * (mw * 0.5f + 0.18f * k);
+                if (!FreeSpot(mirrorFace, a, 0.1f * k, 0.5f * k, mirror.position.y, mirrorFace.wall)) continue;
+                var l = Child(g, "MirrorLight");
+                l.position = new Vector3(mirrorFace.center.x, mirror.position.y, mirrorFace.center.z) + mirrorFace.along * a + mirrorFace.normal * 0.04f * k;
+                l.rotation = Quaternion.LookRotation(mirrorFace.normal);
+                Cube("Plate", l, new Vector3(0f, 0f, -0.02f * k), new Vector3(0.08f * k, 0.55f * k, 0.02f * k), chrome);
+                Cyl("Tube", l, new Vector3(0f, 0f, 0.02f * k), new Vector3(0.06f * k, 0.24f * k, 0.06f * k), Glow("Decor_VanityTube", new Color(1f, 0.92f, 0.8f), 2.2f));
+                lamps++;
+            }
+            if (lamps > 0)
+            {
+                AddPoint(g, "VanityLight", mirror.position + mirrorFace.normal * 0.7f * k, 3f * k, 1.0f, new Color(1f, 0.9f, 0.78f));
+                parts.Add("鏡子兩側燈");
+            }
+            // Paper towel box beside the mirror, above the bin side.
+            float pa = mAlong + (mw * 0.5f + 0.55f * k);
+            float py = floorY + 1.45f * k;
+            if (FreeSpot(mirrorFace, pa, 0.32f * k, 0.4f * k, py, mirrorFace.wall))
+            {
+                var box = Child(g, "PaperTowels");
+                box.position = new Vector3(mirrorFace.center.x, py, mirrorFace.center.z) + mirrorFace.along * pa + mirrorFace.normal * 0.07f * k;
+                box.rotation = Quaternion.LookRotation(mirrorFace.normal);
+                Cube("Body", box, Vector3.zero, new Vector3(0.3f * k, 0.38f * k, 0.12f * k), chrome);
+                Cube("Slot", box, new Vector3(0f, -0.17f * k, 0.03f * k), new Vector3(0.22f * k, 0.03f * k, 0.07f * k), ceramic);
+                parts.Add("擦手紙");
+            }
+        }
+
+        // ---------- urinals with dividers on a free wall ----------
+        int urinals = 0;
+        foreach (var f in bathFaces)
+        {
+            if (urinals > 0) break;
+            if (mirrorFace != null && f.wall == mirrorFace.wall && f.normal == mirrorFace.normal) continue;
+            if (stallFace != null && f.wall == stallFace.wall && f.normal == stallFace.normal) continue;
+            for (int n = 3; n >= 2 && urinals == 0; n--)
+            {
+                float rowW = n * 0.75f * k;
+                if (rowW > f.length - 0.3f * k) continue;
+                foreach (float along in new[] { 0f, (f.length - rowW) * 0.5f - 0.15f * k, -((f.length - rowW) * 0.5f - 0.15f * k) })
+                {
+                    var rot = Quaternion.LookRotation(f.normal);
+                    Vector3 o = new Vector3(f.center.x, floorY, f.center.z) + f.along * along;
+                    var area = new Bounds(o + Vector3.up * 0.9f * k, Vector3.zero);
+                    area.Encapsulate(o + rot * new Vector3(rowW * 0.5f, 1.7f * k, 1.2f * k));
+                    area.Encapsulate(o + rot * new Vector3(-rowW * 0.5f, 0.1f * k, 0.02f * k));
+                    if (Blocked(area, f.wall.gameObject, k) || NearAvoid(area, 1.0f * k)) continue;
+                    var row = Child(g, "Urinals");
+                    row.position = o; row.rotation = rot;
+                    for (int i = 0; i < n; i++)
+                    {
+                        float x = (-rowW * 0.5f) + (i + 0.5f) * 0.75f * k;
+                        Cube("Back", row, new Vector3(x, 0.78f * k, 0.04f * k), new Vector3(0.36f * k, 0.66f * k, 0.06f * k), ceramic);
+                        var bowl = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                        Object.DestroyImmediate(bowl.GetComponent<Collider>());
+                        bowl.name = "Bowl"; bowl.transform.SetParent(row, false);
+                        bowl.transform.localPosition = new Vector3(x, 0.66f * k, 0.15f * k);
+                        bowl.transform.localScale = new Vector3(0.38f, 0.55f, 0.3f) * k;
+                        bowl.GetComponent<Renderer>().sharedMaterial = ceramic;
+                        Cyl("FlushPipe", row, new Vector3(x, 1.25f * k, 0.05f * k), new Vector3(0.03f * k, 0.15f * k, 0.03f * k), chrome);
+                        Cube("FlushValve", row, new Vector3(x, 1.4f * k, 0.06f * k), new Vector3(0.08f * k, 0.06f * k, 0.06f * k), chrome);
+                        if (i > 0)
+                            Cube("Divider", row, new Vector3(-rowW * 0.5f + i * 0.75f * k, 0.95f * k, 0.24f * k), new Vector3(0.025f * k, 0.85f * k, 0.46f * k),
+                                 Solid("Decor_StallPanel", new Color(0.16f, 0.27f, 0.24f), 0.1f, 0.55f));
+                    }
+                    AddBlocker(g, BoundsOf(row.gameObject));
+                    used.Add((f, along));
+                    urinals = n;
+                    break;
+                }
+            }
+        }
+        if (urinals > 0) parts.Add($"小便斗 {urinals} 個");
+
+        // ---------- plants in the corners ----------
+        int plants = 0;
+        float inset = 0.45f * k;
+        foreach (var c in new[] { new Vector3(zb.min.x + inset, floorY, zb.min.z + inset), new Vector3(zb.max.x - inset, floorY, zb.min.z + inset),
+                                  new Vector3(zb.min.x + inset, floorY, zb.max.z - inset), new Vector3(zb.max.x - inset, floorY, zb.max.z - inset) })
+        {
+            if (plants >= 2) break;
+            if (!FreeFloor(c, 0.35f * k, 1.1f * k, k) || NearAvoid(new Bounds(c, new Vector3(0.6f * k, 0.1f, 0.6f * k)), 1.0f * k)) continue;
+            var pl = OnFloor(g, manifest, "potted_plant_04", "Plant", c, plants * 80f, 1.0f * k);
+            if (pl == null) break;
+            FitFootprint(pl, 0.7f * k, floorY);
+            var pb = BoundsOf(pl);
+            AddBlocker(g, pb, 0.55f);
+            plants++;
+        }
+        if (plants > 0) parts.Add($"盆栽 {plants} 盆");
+
+        // ---------- small framed cat posters ----------
+        var posters = new List<Texture2D>();
+        for (int i = 1; i <= 6; i++)
+        {
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>($"{PosterDir}/cat_poster_{i}.png");
+            if (tex != null) posters.Add(tex);
+        }
+        int hung = 0;
+        if (posters.Count > 0)
+            foreach (var f in bathFaces)
+                foreach (float along in AlongSpots(f, 1.0f * k, 0.5f * k))
+                {
+                    if (hung >= 3) break;
+                    if (UsedNear(used, f, along, 1.3f * k)) continue;
+                    float py = floorY + 1.75f * k;
+                    if (!FreeSpot(f, along, 0.6f * k, 0.8f * k, py, f.wall)) continue;
+                    Framed(g, "ToiletPoster", f, along, 0.6f * k, 0.8f * k, py, PosterMat(posters[(hung + 3) % posters.Count]), black, k);
+                    used.Add((f, along));
+                    hung++;
+                }
+        if (hung > 0) parts.Add($"貓咪小海報 {hung} 幅");
+        return parts.Count > 0 ? "、" + string.Join("、", parts) : "";
     }
 
     // ============================== VIP lounge ==============================
 
+    /// <summary>
+    /// Sofa lounge in the most open part of the VIP area: every wall spot is tried, the lounge needs a
+    /// free 3.2 x 3.0 m patch in front of the wall, and the spot with the most room around it wins
+    /// (away from the VIP tables and the bulb cluster's tables).
+    /// </summary>
     static void VipLounge(Transform root, List<WallFace> faces, Dictionary<string, Bounds> zones, float floorY, float k,
                           Dictionary<string, ModelEntry> manifest, List<(WallFace face, float along)> used, Material black, Material brass, List<string> log)
     {
@@ -496,26 +897,55 @@ public static partial class Team12DecorBuilder
         string sofaLog = "沒有空位", extra = "";
         var rugMat = Solid("Decor_VipRug", new Color(0.42f, 0.09f, 0.12f), 0f, 0.1f);
 
-        bool sofaDone = false;
-        foreach (var f in FacesOf(faces, "VIPArea"))
+        Bounds Patch(WallFace f, float along, float w, float d, float grow)
         {
-            if (sofaDone) break;
-            foreach (float along in AlongSpots(f, 0.6f * k, 1.2f * k))
+            Vector3 o = new Vector3(f.center.x, floorY, f.center.z) + f.along * along;
+            var b = new Bounds(o + f.normal * (d * 0.5f + 0.02f * k) + Vector3.up * 0.9f * k, Vector3.zero);
+            Vector3 half = f.along * (w * 0.5f + grow) + f.normal * (d * 0.5f + grow);
+            b.Encapsulate(b.center + new Vector3(Mathf.Abs(half.x), 0.85f * k, Mathf.Abs(half.z)));
+            b.Encapsulate(b.center - new Vector3(Mathf.Abs(half.x), 0.85f * k, Mathf.Abs(half.z)));
+            return b;
+        }
+
+        WallFace bestF = null; float bestAlong = 0f, bestScore = -1f; bool full = true;
+        foreach (bool wantFull in new[] { true, false })
+        {
+            float w = wantFull ? 3.2f * k : 2.6f * k, d = wantFull ? 3.0f * k : 1.2f * k;
+            foreach (var f in FacesOf(faces, "VIPArea"))
+                foreach (float along in AlongSpots(f, 0.4f * k, w * 0.5f))
+                {
+                    if (UsedNear(used, f, along, 1.6f * k)) continue;
+                    var patch = Patch(f, along, w, d, 0f);
+                    if (Blocked(patch, f.wall.gameObject, k) || NearAvoid(patch, 0.8f * k)) continue;
+                    // How much free room around it (grow the patch until it touches something).
+                    float score = 0f;
+                    for (float m = 0.25f * k; m <= 2.5f * k; m += 0.25f * k)
+                    {
+                        if (Blocked(Patch(f, along, w, d, m), f.wall.gameObject, k)) break;
+                        score = m;
+                    }
+                    if (score > bestScore) { bestScore = score; bestF = f; bestAlong = along; }
+                }
+            if (bestF != null) { full = wantFull; break; }
+        }
+
+        if (bestF != null)
+        {
+            var f = bestF; float along = bestAlong;
+            var sofa = AgainstWall(g, manifest, "sofa_02", "Sofa", f, along, floorY, 0.85f * k, k, seat: true, maxDepth: 0.95f * k);
+            if (sofa != null)
             {
-                if (UsedNear(used, f, along, 1.6f * k)) continue;
-                var sofa = AgainstWall(g, manifest, "sofa_02", "Sofa", f, along, floorY, 0.85f * k, k, seat: true, maxDepth: 0.95f * k);
-                if (sofa == null) continue;
                 var sb = BoundsOf(sofa);
                 float half = Mathf.Abs(Vector3.Dot(sb.extents, f.along));
+                if (half > 1.15f * k) { sofa.transform.localScale *= 1.15f * k / half; PlaceBottomAt(sofa, floorY); PushToWall(sofa, f, 0.03f * k); sb = BoundsOf(sofa); half = 1.15f * k; }
                 AddBlocker(g, sb, 0.95f);
                 used.Add((f, along));
                 sofaLog = "沙發";
 
-                // Side tables at both ends, a vase on one.
                 int tables = 0;
                 foreach (float s in new[] { -1f, 1f })
                 {
-                    var t = AgainstWall(g, manifest, "side_table_01", "SideTable", f, along + s * (half + 0.32f * k), floorY, 0.55f * k, k, maxDepth: 0.5f * k);
+                    var t = AgainstWall(g, manifest, "side_table_01", "SideTable", f, along + s * (half + 0.3f * k), floorY, 0.55f * k, k, maxDepth: 0.5f * k);
                     if (t == null) continue;
                     var tb = BoundsOf(t);
                     AddBlocker(g, tb);
@@ -523,46 +953,57 @@ public static partial class Team12DecorBuilder
                     if (tables == 1)
                     {
                         var vase = OnFloor(g, manifest, "antique_ceramic_vase_01", "Vase", new Vector3(tb.center.x, tb.max.y, tb.center.z), 20f, 0.4f * k);
-                        if (vase != null) { var vbb = BoundsOf(vase); float w = Mathf.Max(vbb.size.x, vbb.size.z); if (w > 0.3f * k) { vase.transform.localScale *= 0.3f * k / w; PlaceBottomAt(vase, tb.max.y); } }
+                        if (vase != null) FitFootprint(vase, 0.3f * k, tb.max.y);
+                    }
+                    else
+                    {
+                        // Brass table lamp with a warm shade.
+                        var lamp = Child(g, "TableLamp");
+                        lamp.position = new Vector3(tb.center.x, tb.max.y, tb.center.z);
+                        Cyl("Base", lamp, new Vector3(0f, 0.015f * k, 0f), new Vector3(0.14f * k, 0.015f * k, 0.14f * k), brass);
+                        Cyl("Stem", lamp, new Vector3(0f, 0.2f * k, 0f), new Vector3(0.02f * k, 0.18f * k, 0.02f * k), brass);
+                        Cyl("Shade", lamp, new Vector3(0f, 0.42f * k, 0f), new Vector3(0.26f * k, 0.09f * k, 0.26f * k), Glow("Decor_LampShade", new Color(1f, 0.82f, 0.55f), 1.2f));
+                        AddPoint(lamp, "LampLight", lamp.position + Vector3.up * 0.42f * k, 2.2f * k, 0.8f, new Color(1f, 0.75f, 0.45f));
                     }
                 }
-                if (tables > 0) sofaLog += $"＋邊桌 {tables} 張（花瓶）";
+                if (tables > 0) sofaLog += $"＋邊桌 {tables} 張（花瓶、檯燈）";
 
-                // Rug and two armchairs facing the sofa, if the floor in front is free.
-                Vector3 mid = new Vector3(sb.center.x, floorY, sb.center.z) + f.normal * (Mathf.Abs(Vector3.Dot(sb.extents, f.normal)) + 0.85f * k);
-                int chairs = 0;
-                foreach (float s in new[] { -1f, 1f })
+                if (full)
                 {
-                    Vector3 cp = mid + f.normal * 0.75f * k + f.along * s * 0.55f * k;
-                    if (!FreeFloor(cp, 0.42f * k, 1.0f * k, k)) continue;
-                    var ch = OnFloor(g, manifest, "ArmChair_01", "ArmChair", cp, 0f, 0.85f * k);
-                    if (ch == null) continue;
-                    TurnBackTo(ch, f.normal);   // back to the room, facing the sofa
-                    var cb = BoundsOf(ch);
-                    if (Mathf.Max(cb.size.x, cb.size.z) > 0.9f * k) { ch.transform.localScale *= 0.9f * k / Mathf.Max(cb.size.x, cb.size.z); PlaceBottomAt(ch, floorY); cb = BoundsOf(ch); }
-                    if (Blocked(cb, null, k) || NearAvoid(cb, 1.0f * k)) { Object.DestroyImmediate(ch); continue; }
-                    AddBlocker(g, cb, 0.9f);
-                    chairs++;
+                    Vector3 mid = new Vector3(sb.center.x, floorY, sb.center.z) + f.normal * (Mathf.Abs(Vector3.Dot(sb.extents, f.normal)) + 0.85f * k);
+                    // Low coffee table on the rug, two armchairs facing the sofa.
+                    var ct = OnFloor(g, manifest, "side_table_01", "CoffeeTable", mid, 0f, 0.42f * k);
+                    if (ct != null) { FitFootprint(ct, 0.6f * k, floorY); AddBlocker(g, BoundsOf(ct)); }
+                    int chairs = 0;
+                    foreach (float s in new[] { -1f, 1f })
+                    {
+                        Vector3 cp = mid + f.normal * 0.95f * k + f.along * s * 0.6f * k;
+                        var ch = OnFloor(g, manifest, "ArmChair_01", "ArmChair", cp, 0f, 0.85f * k);
+                        if (ch == null) continue;
+                        TurnBackTo(ch, f.normal);   // back to the room, facing the sofa
+                        FitFootprint(ch, 0.85f * k, floorY);
+                        var cb = BoundsOf(ch);
+                        if (Blocked(cb, null, k) || NearAvoid(cb, 0.9f * k)) { Object.DestroyImmediate(ch); continue; }
+                        AddBlocker(g, cb, 0.9f);
+                        chairs++;
+                    }
+                    if (chairs > 0) sofaLog += $"＋單人沙發 {chairs} 張、茶几";
+                    var rug = Cube("Rug", g, Vector3.zero, Vector3.one, rugMat);
+                    rug.transform.position = mid + f.normal * 0.2f * k + Vector3.up * 0.006f * k;
+                    rug.transform.rotation = Quaternion.LookRotation(f.normal);
+                    rug.transform.localScale = new Vector3(2.6f * k, 0.012f * k, 2.2f * k);
+                    var border = Cube("RugBorder", g, Vector3.zero, Vector3.one, Solid("Decor_VipRugBorder", new Color(0.8f, 0.62f, 0.3f), 0.2f, 0.3f));
+                    border.transform.position = mid + f.normal * 0.2f * k + Vector3.up * 0.004f * k;
+                    border.transform.rotation = rug.transform.rotation;
+                    border.transform.localScale = new Vector3(2.75f * k, 0.008f * k, 2.35f * k);
                 }
-                if (chairs > 0) sofaLog += $"＋單人沙發 {chairs} 張";
-                var rug = Cube("Rug", g, Vector3.zero, Vector3.one, rugMat);
-                rug.transform.position = mid + Vector3.up * 0.006f * k;
-                rug.transform.rotation = Quaternion.LookRotation(f.normal);
-                rug.transform.localScale = new Vector3(2.4f * k, 0.012f * k, 1.6f * k);
-                var border = Cube("RugBorder", g, Vector3.zero, Vector3.one, Solid("Decor_VipRugBorder", new Color(0.8f, 0.62f, 0.3f), 0.2f, 0.3f));
-                border.transform.position = mid + Vector3.up * 0.004f * k;
-                border.transform.rotation = rug.transform.rotation;
-                border.transform.localScale = new Vector3(2.55f * k, 0.008f * k, 1.75f * k);
 
-                // Neon "VIP LOUNGE" sign above the sofa, with a warm light.
                 float sy = floorY + 2.15f * k;
                 if (FreeSpot(f, along, 1.8f * k, 0.45f * k, sy, f.wall))
                 {
                     WallSign(g, "VipSign", f, along, sy, 1.8f * k, 0.45f * k, "VIP LOUNGE", 80, new Color(0.05f, 0.05f, 0.06f), new Color(1f, 0.8f, 0.35f), k);
                     AddPoint(g, "VipSignLight", new Vector3(f.center.x, sy, f.center.z) + f.along * along + f.normal * 0.6f * k, 2.5f * k, 1.1f, new Color(1f, 0.75f, 0.4f));
                 }
-                sofaDone = true;
-                break;
             }
         }
 
@@ -575,13 +1016,12 @@ public static partial class Team12DecorBuilder
             if (NearAvoid(new Bounds(p, new Vector3(0.8f * k, 0.1f, 0.8f * k)), 1.1f * k)) continue;
             var barrel = OnFloor(g, manifest, "wine_barrel_01", "WineBarrel", p, 0f, 0.95f * k);
             if (barrel == null) break;
-            var bb = BoundsOf(barrel);
-            if (Mathf.Max(bb.size.x, bb.size.z) > 0.75f * k) { barrel.transform.localScale *= 0.75f * k / Mathf.Max(bb.size.x, bb.size.z); PlaceBottomAt(barrel, floorY); bb = BoundsOf(barrel); }
-            AddBlocker(g, bb);
+            FitFootprint(barrel, 0.75f * k, floorY);
+            AddBlocker(g, BoundsOf(barrel));
             extra = "、酒桶";
             break;
         }
-        log.Add($"VIP 區：{sofaLog}、紅地毯、VIP LOUNGE 招牌{extra}");
+        log.Add($"VIP 區：{sofaLog}{(full && bestF != null ? "、紅地毯" : "")}、VIP LOUNGE 招牌{extra}（放在 VIP 區最空曠的牆邊）");
     }
 
     // ============================== plates ==============================
@@ -605,6 +1045,9 @@ public static partial class Team12DecorBuilder
                                                    : "場景裡找不到餐點或空盤（先執行 Setup Fire Scenario）", "OK");
     }
 
+    /// <summary>How much bigger than a real 26 cm dinner plate (easier to see in the hand and on the table).</summary>
+    const float PlateSize = 1.45f;
+
     /// <summary>Scene scale: the player's eye height over 1.6 m (as the other tools measure it).</summary>
     static float SceneScale()
     {
@@ -621,6 +1064,7 @@ public static partial class Team12DecorBuilder
     /// </summary>
     public static void StylePlate(GameObject go, bool withFood, float k)
     {
+        k *= PlateSize;   // everything on the plate is sized from k, so this makes the whole plate bigger
         // Where the old plate sat: keep its middle and bottom.
         var oldRs = go.GetComponentsInChildren<Renderer>(true);
         Bounds ob = oldRs.Length > 0 ? Encapsulate(oldRs) : new Bounds(go.transform.position, Vector3.zero);
