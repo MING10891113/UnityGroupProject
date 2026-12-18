@@ -90,7 +90,7 @@ public class GameManager : MonoBehaviour
     public bool DifficultyChosen { get; private set; }
     public DifficultySettings Settings => CurrentDifficulty == Difficulty.Hard ? hard : CurrentDifficulty == Difficulty.Medium ? medium : easy;
     public string DifficultyName => NameOf(CurrentDifficulty);
-    public static string NameOf(Difficulty d) => d == Difficulty.Hard ? "困難" : d == Difficulty.Medium ? "中等" : "簡單";
+    public static string NameOf(Difficulty d) => d == Difficulty.Hard ? Loc.T("困難", "Hard") : d == Difficulty.Medium ? Loc.T("中等", "Medium") : Loc.T("簡單", "Easy");
     /// <summary>Raised when the difficulty changes (rule texts refresh their numbers).</summary>
     public static event System.Action DifficultyChanged;
 
@@ -254,7 +254,7 @@ public class GameManager : MonoBehaviour
                 TeleportPlayer(restaurantSpawn);
                 InBriefing = false;
             }
-            ShowNotice($"【{DifficultyName}模式】重新開始！先完成 {shiftTasksRequired} 項營業工作", 4f);
+            ShowNotice(Loc.T($"【{DifficultyName}模式】重新開始！先完成 {shiftTasksRequired} 項營業工作", $"{DifficultyName} mode: start again! First do {shiftTasksRequired} jobs"), 4f);
         }
 
         if (fireManager != null) fireManager.OnFireStarted += HandleFireStarted;
@@ -274,8 +274,8 @@ public class GameManager : MonoBehaviour
         //   F9 = start the fire now, F10 = lose right away (to check the end screen).
         if (!InBriefing && !GameMenu.IsPaused)
         {
-            if (Input.GetKeyDown(KeyCode.F9) && CurrentPhase == Phase.Shift) { StartFireNow(); ShowNotice("（測試）F9：立刻起火"); }
-            if (Input.GetKeyDown(KeyCode.F10)) { End(false, "（測試）F10：直接失敗"); return; }
+            if (Input.GetKeyDown(KeyCode.F9) && CurrentPhase == Phase.Shift) { StartFireNow(); ShowNotice(Loc.T("（測試）F9：立刻起火", "(Test) F9: fire now")); }
+            if (Input.GetKeyDown(KeyCode.F10)) { End(false, Loc.T("（測試）F10：直接失敗", "(Test) F10: lose now")); return; }
         }
 #endif
         if (InBriefing) { UpdateObjective(); return; }
@@ -298,7 +298,8 @@ public class GameManager : MonoBehaviour
         if (timer >= timeLimit)
         {
             int missing = TotalCats - CatsRescued;
-            End(false, missing > 0 ? $"時間到，還有 {missing} 隻貓咪沒有救出" : "時間到，火勢已無法控制");
+            End(false, missing > 0 ? Loc.T($"時間到，還有 {missing} 隻貓咪沒有救出", $"Time is up. {missing} cat(s) are still inside")
+                                   : Loc.T("時間到，火勢已無法控制", "Time is up. The fire is out of control"));
             return;
         }
 
@@ -315,15 +316,15 @@ public class GameManager : MonoBehaviour
             interaction.ReleaseCarriedCat();
             cat.Rescue(exitPoint.position + Random.insideUnitSphere.WithY(0f) * 1.2f);
             CatsRescued++;
-            if (PeopleRemaining > 0) ShowNotice("貓咪安全了！但店裡還有人");
-            else if (CatsRescued < TotalCats) ShowNotice($"救出 {CatsRescued} 隻貓咪，還有 {TotalCats - CatsRescued} 隻");
+            if (PeopleRemaining > 0) ShowNotice(Loc.T("貓咪安全了！但店裡還有人", "The cat is safe! But people are still inside"));
+            else if (CatsRescued < TotalCats) ShowNotice(Loc.T($"救出 {CatsRescued} 隻貓咪，還有 {TotalCats - CatsRescued} 隻", $"Saved {CatsRescued} cat(s), {TotalCats - CatsRescued} to go"));
         }
 
         // Everything done and standing at the exit: open the front door (E) to get out.
         DoorPrompt = null;
         if (atExit && CatsRescued >= TotalCats && PeopleRemaining <= 0)
         {
-            DoorPrompt = "按 E 開門逃生";
+            DoorPrompt = Loc.T("按 E 開門逃生", "Press E to open the door and get out");
             bool eFree = interaction == null || string.IsNullOrEmpty(interaction.CurrentPrompt);
             if (eFree && Input.GetKeyDown(KeyCode.E))
             {
@@ -332,7 +333,8 @@ public class GameManager : MonoBehaviour
             }
         }
         if (atExit && CatsRescued >= TotalCats && PeopleRemaining > 0)
-            ShowNotice(AlarmRaised ? "店裡還有人，等他們離開" : "店裡還有人！先按下火災警報");
+            ShowNotice(AlarmRaised ? Loc.T("店裡還有人，等他們離開", "People are still inside. Wait for them to leave")
+                                     : Loc.T("店裡還有人！先按下火災警報", "People are still inside! Press the fire alarm first"));
 
         UpdateObjective();
     }
@@ -345,7 +347,7 @@ public class GameManager : MonoBehaviour
         if (boost && !gasWarned && timer > 15f)
         {
             gasWarned = true;
-            ShowNotice("瓦斯沒關，火勢越來越大了！", 3.5f);
+            ShowNotice(Loc.T("瓦斯沒關，火勢越來越大了！", "The gas is still on. The fire is getting bigger!"), 3.5f);
         }
     }
 
@@ -358,10 +360,10 @@ public class GameManager : MonoBehaviour
         DifficultyChosen = true;
         ApplyDifficulty();
         ShowNotice(d == Difficulty.Hard
-            ? "已選擇【困難】模式：沒有路線引導、地圖預設關閉，自己記得步驟！"
+            ? Loc.T("已選擇【困難】模式：沒有路線引導、地圖預設關閉，自己記得步驟！", "Hard mode: no path, map is off. Remember the steps yourself!")
             : d == Difficulty.Medium
-                ? "已選擇【中等】模式：有路線引導和步驟清單，但貓咪要自己找"
-                : "已選擇【簡單】模式：地上有路線引導，地圖會標出貓咪", 4f);
+                ? Loc.T("已選擇【中等】模式：有路線引導和步驟清單，但貓咪要自己找", "Medium mode: path and step list, but find the cats yourself")
+                : Loc.T("已選擇【簡單】模式：地上有路線引導，地圖會標出貓咪", "Easy mode: a path on the floor, and the map shows the cats"), 4f);
         DifficultyChanged?.Invoke();
         UpdateObjective();
     }
@@ -446,10 +448,10 @@ public class GameManager : MonoBehaviour
 
         // 1) Fire: the fire suit protects you completely.
         SuitProtecting = InFireRadius && PlayerBackpack.SuitOn;
-        if (InFireRadius && !SuitProtecting) Hurt("被火燒到", touching.transform.position);
+        if (InFireRadius && !SuitProtecting) Hurt(Loc.T("被火燒到", "Burned by the fire"), touching.transform.position);
 
         // 2) Smoke: from half a bar you walk slower (PlayerStamina); a full bar costs a life, then it starts over.
-        if (Smoke01 >= smokeHurtAt - 0.0001f && Hurt("吸入太多濃煙", null)) smoke = 0f;
+        if (Smoke01 >= smokeHurtAt - 0.0001f && Hurt(Loc.T("吸入太多濃煙", "Too much smoke"), null)) smoke = 0f;
         if (player == null) return;
 
         // 3) Customers / coworkers running for the exit.
@@ -461,7 +463,7 @@ public class GameManager : MonoBehaviour
             Vector3 d = me - Flat(npc.transform.position);
             if (d.magnitude > playerRadius + npcBumpDistance) continue;
             if (Vector3.Dot(npc.transform.forward, d.normalized) < 0.2f) continue; // only when it runs into you
-            Hurt(npc.isStaff ? "被逃跑的員工撞到" : "被逃跑的客人撞到", npc.transform.position);
+            Hurt(npc.isStaff ? Loc.T("被逃跑的員工撞到", "Hit by a running worker") : Loc.T("被逃跑的客人撞到", "Hit by a running guest"), npc.transform.position);
             break;
         }
 
@@ -474,7 +476,7 @@ public class GameManager : MonoBehaviour
             if (Mathf.Abs(rp.y - feetY) > 0.5f) continue;
             // Giant hard-mode roaches reach further.
             if ((me - Flat(rp)).magnitude > playerRadius + roachTouchDistance * Mathf.Max(1f, Cockroach.SizeScale)) continue;
-            Hurt("被蟑螂爬到", rp);
+            Hurt(Loc.T("被蟑螂爬到", "A cockroach got you"), rp);
             break;
         }
     }
@@ -487,8 +489,8 @@ public class GameManager : MonoBehaviour
         LastHurtTime = Time.time;
         invulnerableUntil = Time.time + hurtInvulnerableSeconds;
         if (from.HasValue && playerMove != null) playerMove.Knockback(player.position - from.Value, 8f);
-        if (Lives <= 0) End(false, $"{reason}，{maxLives} 顆心都用完了，訓練失敗");
-        else ShowNotice($"{reason}！少一顆心（剩 {Lives} 顆）", 2.5f);
+        if (Lives <= 0) End(false, Loc.T($"{reason}，{maxLives} 顆心都用完了，訓練失敗", $"{reason}. All {maxLives} hearts are gone. Training failed"));
+        else ShowNotice(Loc.T($"{reason}！少一顆心（剩 {Lives} 顆）", $"{reason}! -1 heart ({Lives} left)"), 2.5f);
         return true;
     }
 
@@ -515,7 +517,7 @@ public class GameManager : MonoBehaviour
             npc.OnFireStarted();
         }
         if (smokeLayer != null) smokeLayer.Begin();
-        ShowNotice($"失火了！你有 {maxLives} 顆心：小心火焰、濃煙、逃跑的人和蟑螂", 4f);
+        ShowNotice(Loc.T($"失火了！你有 {maxLives} 顆心：小心火焰、濃煙、逃跑的人和蟑螂", $"Fire! You have {maxLives} hearts. Watch out for fire, smoke, running people and cockroaches"), 4f);
         UpdateObjective();
     }
 
@@ -527,7 +529,7 @@ public class GameManager : MonoBehaviour
         if (!InBriefing || transitioning) return;
         if (!DifficultyChosen && FindFirstObjectByType<DifficultyButton>() != null)
         {
-            ShowNotice("先選擇難度：按門兩旁的【簡單】【中等】或【困難】按鈕", 3f);
+            ShowNotice(Loc.T("先選擇難度：對著【簡單】【中等】或【困難】按鈕按 E", "Choose a mode first: look at Easy, Medium or Hard and press E"), 3f);
             return;
         }
         StartCoroutine(EnterRestaurant());
@@ -540,7 +542,7 @@ public class GameManager : MonoBehaviour
         FadeAlpha = 1f;
         TeleportPlayer(restaurantSpawn);
         InBriefing = false;
-        ShowNotice($"【{DifficultyName}模式】開始營業！先完成 {shiftTasksRequired} 項營業工作", 4f);
+        ShowNotice(Loc.T($"【{DifficultyName}模式】開始營業！先完成 {shiftTasksRequired} 項營業工作", $"{DifficultyName} mode: the cafe is open! First do {shiftTasksRequired} jobs"), 4f);
         UpdateObjective();
         yield return new WaitForSeconds(0.15f);
         for (float t = 1f; t > 0f; t -= Time.deltaTime / 0.6f) { FadeAlpha = t; yield return null; }
@@ -584,7 +586,7 @@ public class GameManager : MonoBehaviour
     {
         if (CurrentPhase != Phase.Shift) return;
         ShiftTasksDone++;
-        ShowNotice($"完成工作 {ShiftTasksDone}/{shiftTasksRequired}");
+        ShowNotice(Loc.T($"完成工作 {ShiftTasksDone}/{shiftTasksRequired}", $"Job done {ShiftTasksDone}/{shiftTasksRequired}"));
     }
 
     public void OnAlarmRaised()
@@ -592,21 +594,21 @@ public class GameManager : MonoBehaviour
         if (AlarmRaised) return;
         AlarmRaised = true;
         foreach (var npc in FindObjectsByType<NPCEvacuate>(FindObjectsSortMode.None)) npc.OnAlarm();
-        ShowNotice("已按下火災警報，客人開始疏散");
+        ShowNotice(Loc.T("已按下火災警報，客人開始疏散", "Fire alarm on. Guests are leaving"));
     }
 
     public void OnGasClosed()
     {
         if (GasClosed) return;
         GasClosed = true;
-        ShowNotice(Settings.gasMatters ? "已關閉瓦斯總開關，火勢不會再被瓦斯助長" : "已關閉瓦斯總開關");
+        ShowNotice(Settings.gasMatters ? Loc.T("已關閉瓦斯總開關，火勢不會再被瓦斯助長", "Gas is off. The fire won't grow from the gas now") : Loc.T("已關閉瓦斯總開關", "Gas is off"));
     }
 
     public void OnPersonEscaped(bool isStaff = false)
     {
         if (isStaff) StaffRemaining = Mathf.Max(0, StaffRemaining - 1);
         else CustomersRemaining = Mathf.Max(0, CustomersRemaining - 1);
-        if (PeopleRemaining == 0) ShowNotice("所有客人和員工都已離開");
+        if (PeopleRemaining == 0) ShowNotice(Loc.T("所有客人和員工都已離開", "All guests and workers are out"));
     }
 
     /// <summary>Kept for older scene setups; picking up a cat is now tracked by InteractionController.</summary>
@@ -623,24 +625,26 @@ public class GameManager : MonoBehaviour
         if (InBriefing)
         {
             Objective = DifficultyChosen
-                ? $"準備室：已選【{DifficultyName}】模式，走到綠色的「開始訓練」門前按 E"
-                : "準備室：看完牆上的說明，先按門兩旁的按鈕選擇【簡單】【中等】或【困難】，再到綠色的門前按 E";
+                ? Loc.T($"準備室：【{DifficultyName}】模式，準備進入餐廳…", $"Briefing room: {DifficultyName} mode, going in…")
+                : Loc.T("準備室：看完牆上的說明，對著前方的難度按鈕（簡單／中等／困難）按 E 開始訓練",
+                        "Read the boards, then look at a mode button and press E to start");
             return;
         }
         if (CurrentPhase == Phase.Shift)
         {
             Objective = useShiftPhase
-                ? "營業中：把廚房的餐點送到用餐區、把 VIP 區的空盤收回廚房（到綠色標記處，準星對準桌上的綠框按 E）"
-                : "營業中：熟悉餐廳環境";
+                ? Loc.T("營業中：把廚房的餐點送到用餐區、把 VIP 區的空盤收回廚房（到綠色標記處，準星對準桌上的綠框按 E）",
+                        "Cafe open: food to the dining area, empty plate from VIP back to the kitchen (aim at the green box, press E)")
+                : Loc.T("營業中：熟悉餐廳環境", "Cafe open: look around the restaurant");
             return;
         }
 
-        if (!Settings.fullChecklist) Objective = "失火了！";   // hard mode: remember the steps yourself
-        else if (!AlarmRaised) Objective = "失火了！先到櫃檯按下火災警報（E），旁邊的衣架有防火裝";
-        else if (CarryingCat) Objective = "抱著貓咪，從大門逃生（掙扎時按住左/右鍵保持平衡）";
-        else if (CatsRescued < TotalCats) Objective = $"跟著叫聲找到躲起來的貓咪（還有 {CatsNotFound} 隻沒找到），一次抱一隻到大門";
-        else if (PeopleRemaining > 0) Objective = "等客人和員工全部離開，再從大門逃生（別擋在門口，會被撞到）";
-        else Objective = "走到大門按 E 開門逃生！";
+        if (!Settings.fullChecklist) Objective = Loc.T("失火了！", "Fire!");   // hard mode: remember the steps yourself
+        else if (!AlarmRaised) Objective = Loc.T("失火了！先到櫃檯按下火災警報（E），旁邊的衣架有防火裝", "Fire! Press the fire alarm at the counter (E). Fire suit on the rack next to it");
+        else if (CarryingCat) Objective = Loc.T("抱著貓咪，從大門逃生（掙扎時按住左/右鍵保持平衡）", "Take the cat out the front door (if it fights, hold left/right click)");
+        else if (CatsRescued < TotalCats) Objective = Loc.T($"跟著叫聲找到躲起來的貓咪（還有 {CatsNotFound} 隻沒找到），一次抱一隻到大門", $"Follow the meows to find the cats ({CatsNotFound} left). Take one at a time to the front door");
+        else if (PeopleRemaining > 0) Objective = Loc.T("等客人和員工全部離開，再從大門逃生（別擋在門口，會被撞到）", "Wait until everyone is out, then leave by the front door (don't block it)");
+        else Objective = Loc.T("走到大門按 E 開門逃生！", "Go to the front door and press E to get out!");
     }
 
     /// <summary>Swing the front door leaves (DoorLeaf_L / DoorLeaf_R from the decoration) open, then win.</summary>
@@ -648,7 +652,7 @@ public class GameManager : MonoBehaviour
     {
         doorOpening = true;
         DoorPrompt = null;
-        ShowNotice("推開大門…", doorOpenSeconds + 0.5f);
+        ShowNotice(Loc.T("推開大門…", "Opening the door…"), doorOpenSeconds + 0.5f);
         var leaves = new System.Collections.Generic.List<(Transform t, Quaternion from, Quaternion to)>();
         foreach (var t in FindObjectsByType<Transform>(FindObjectsSortMode.None))
         {
@@ -664,7 +668,8 @@ public class GameManager : MonoBehaviour
             yield return null;
         }
         foreach (var l in leaves) l.t.localRotation = l.to;
-        End(true, TotalCats > 1 ? $"打開大門，成功帶著 {TotalCats} 隻貓咪逃出！" : "打開大門，成功帶著貓咪逃出！");
+        End(true, TotalCats > 1 ? Loc.T($"打開大門，成功帶著 {TotalCats} 隻貓咪逃出！", $"You opened the door and got out with {TotalCats} cats!")
+                                : Loc.T("打開大門，成功帶著貓咪逃出！", "You opened the door and got out with the cat!"));
     }
 
     void End(bool won, string msg)

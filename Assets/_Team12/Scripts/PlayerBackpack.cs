@@ -46,7 +46,7 @@ public class PlayerBackpack : MonoBehaviour
                 IsDressing = false;
                 Dressing01 = 0f;
                 WearingSuit = !WearingSuit;
-                if (gm != null) gm.ShowNotice(WearingSuit ? "已穿上防火裝：被火燒到不會少一顆心" : "已脫下防火裝", 3f);
+                if (gm != null) gm.ShowNotice(WearingSuit ? Loc.T("已穿上防火裝：被火燒到不會少一顆心", "Fire suit on: fire won't take your hearts") : Loc.T("已脫下防火裝", "Fire suit off"), 3f);
             }
             return;
         }
@@ -55,7 +55,7 @@ public class PlayerBackpack : MonoBehaviour
         {
             if (!HasSuit)
             {
-                if (gm != null) gm.ShowNotice("背包裡沒有防火裝，先到櫃檯區（火災警報旁）拿", 3f);
+                if (gm != null) gm.ShowNotice(Loc.T("背包裡沒有防火裝，先到櫃檯區（火災警報旁）拿", "No fire suit in your bag. Get it at the counter (by the fire alarm)"), 3f);
                 return;
             }
             IsDressing = true;

@@ -7,7 +7,7 @@ using UnityEngine;
 /// </summary>
 public class FireSuitPickup : MonoBehaviour, IInteractable
 {
-    public string InteractionPrompt => "按 E 拿防火裝（放進背包）";
+    public string InteractionPrompt => Loc.T("按 E 拿防火裝（放進背包）", "Press E to take the fire suit (into your bag)");
 
     public bool CanInteract(InteractionController interactor) => true;
 
@@ -18,7 +18,7 @@ public class FireSuitPickup : MonoBehaviour, IInteractable
         if (bag == null) return;
         bag.GiveSuit();
         var gm = GameManager.Instance;
-        if (gm != null) gm.ShowNotice("拿到防火裝！按 B 打開背包、按 1 穿上", 4f);
+        if (gm != null) gm.ShowNotice(Loc.T("拿到防火裝！按 B 打開背包、按 1 穿上", "Got the fire suit! Press B for your bag, then 1 to put it on"), 4f);
         gameObject.SetActive(false);
     }
 
