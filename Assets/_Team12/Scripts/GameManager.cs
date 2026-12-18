@@ -90,7 +90,7 @@ public class GameManager : MonoBehaviour
     public bool DifficultyChosen { get; private set; }
     public DifficultySettings Settings => CurrentDifficulty == Difficulty.Hard ? hard : CurrentDifficulty == Difficulty.Medium ? medium : easy;
     public string DifficultyName => NameOf(CurrentDifficulty);
-    public static string NameOf(Difficulty d) => d == Difficulty.Hard ? "困難" : d == Difficulty.Medium ? "中等" : "簡單";
+    public static string NameOf(Difficulty d) => d == Difficulty.Hard ? Loc.T("困難", "Hard") : d == Difficulty.Medium ? Loc.T("中等", "Medium") : Loc.T("簡單", "Easy");
     /// <summary>Raised when the difficulty changes (rule texts refresh their numbers).</summary>
     public static event System.Action DifficultyChanged;
 
@@ -623,8 +623,9 @@ public class GameManager : MonoBehaviour
         if (InBriefing)
         {
             Objective = DifficultyChosen
-                ? $"準備室：已選【{DifficultyName}】模式，走到綠色的「開始訓練」門前按 E"
-                : "準備室：看完牆上的說明，先按門兩旁的按鈕選擇【簡單】【中等】或【困難】，再到綠色的門前按 E";
+                ? Loc.T($"準備室：已選【{DifficultyName}】模式，站在發光平台上按 E 開始", $"Briefing room: {DifficultyName} mode. Stand on a glowing pad and press E to start")
+                : Loc.T("準備室：看完牆上的說明，走上前方三個發光平台其中一個（簡單／中等／困難），按 E 開始訓練",
+                        "Briefing room: read the boards, then step on one of the 3 glowing pads (Easy / Medium / Hard) and press E to start");
             return;
         }
         if (CurrentPhase == Phase.Shift)

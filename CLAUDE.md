@@ -13,7 +13,7 @@
 
 ## 場景工具（Tools → Team12）
 - Setup Fire Scenario：火災情境（起火點、貓、NPC、警報、瓦斯、HUD…）
-- Build Briefing Room：開場準備室（看板、開始門、門兩旁的簡單／中等／困難按鈕、進入餐廳的位置 RestaurantSpawn）
+- Build Briefing Room：開場準備室（看板、前方三個發光平台 PortalPad＝簡單／中等／困難，站上去按 E 開始；北牆是完整的牆、沒有門；進入餐廳的位置 RestaurantSpawn）
 - 難度的數值在 GameManager 的 Easy / Medium / Hard（`DifficultySettings`；enum 值 Easy=0、Hard=1、Medium=2，不要改順序），選了難度才套用到限時、火勢、濃煙、貓咪
 - Decorate Restaurant (Phase 1)：牆面/地板材質、天花板、燈具、壁畫、鏡子、雕像、盆栽、廚房設備（沿牆排，牆角兩面牆的位置重疊時只放一個）；Remove Restaurant Decoration 可還原
 - Fix Walls And Furniture Clipping：補牆角縫隙、剪掉門口多出來的牆、把穿過另一面牆凸出幾公分的牆角剪平、把穿進牆的桌椅（連同座位上的客人、桌上的盤子）推出來、補地板和牆之間的空隙（FloorFill），並自動重跑裝潢；可重複執行
@@ -23,6 +23,11 @@
 - 素材：Poly Haven（CC0）用 `Tools/polyhaven_fetch.py` 下載轉檔到 `Assets/_Team12/PolyHaven/`；新增素材時改腳本裡的清單再重跑
 - 裝潢後玩家攝影機是 Deferred 渲染，霧由 `DeferredFog`（影像效果）畫出；新增燈光不用擔心數量，但要關陰影
 - 裝潢物件不要加碰撞體（客人找路的 NavMesh 只看碰撞體），要擋玩家的大型物件（書架、盆栽、廚房設備）只加一個世界軸向的 BoxCollider「Blocker」；天花板等會擋住地圖拍照的東西放在有 `HideFromMiniMap` 的物件底下
+
+## 語言（中文 / English）
+- `Loc.T("中文", "English")`：程式裡會顯示在畫面上的文字都要這樣寫兩種語言，英文用簡單的英文
+- 一次建好的文字（看板、標籤）用 `RuleText.Bind(text, 中文, 英文)`，切換語言時自動更新；數字代號照常可用
+- L 鍵或 Esc 選單切換，會存在 PlayerPrefs
 
 ## 測試
 - Unity 編輯器裡（`#if UNITY_EDITOR`，正式遊戲沒有）進餐廳後：F9 立刻起火、F10 直接失敗（看結算畫面）

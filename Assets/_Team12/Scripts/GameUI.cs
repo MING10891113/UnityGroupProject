@@ -382,6 +382,7 @@ public class GameUI : MonoBehaviour
         if (promptText)
         {
             string p = interaction != null ? interaction.CurrentPrompt : null;
+            if (string.IsNullOrEmpty(p) && PortalPad.Current != null) p = PortalPad.Current.Prompt;   // briefing-room launch pads
             if (string.IsNullOrEmpty(p) && !string.IsNullOrEmpty(gm.DoorPrompt)) p = gm.DoorPrompt;
             if (string.IsNullOrEmpty(p) && interaction != null)
             {

@@ -50,7 +50,7 @@ public static class Team12BriefingRoomBuilder
         EditorSceneManager.MarkSceneDirty(room.gameObject.scene);
         Selection.activeGameObject = room.gameObject;
 
-        string msg = "開場準備室已建立。按 Play 會先出現在準備室，走到綠色的門前按 E 進入餐廳。\n\n" + string.Join("\n", log);
+        string msg = "開場準備室已建立。按 Play 會先出現在準備室，站上前方三個發光平台其中一個按 E 進入餐廳。\n\n" + string.Join("\n", log);
         Debug.Log("[Team12] " + msg);
         EditorUtility.DisplayDialog("Team12", msg, "OK");
     }
@@ -138,13 +138,9 @@ public static class Team12BriefingRoomBuilder
         Prim(PrimitiveType.Cube, "Wall_West", shell, new Vector3(-W * 0.5f - t * 0.5f, H * 0.5f, 0f), new Vector3(t, H, D), wallMat, true);
         Prim(PrimitiveType.Cube, "Wall_East", shell, new Vector3(W * 0.5f + t * 0.5f, H * 0.5f, 0f), new Vector3(t, H, D), wallMat, true);
 
-        // North wall with an opening for the start door.
-        float doorW = 1.8f * k, doorH = 2.7f * k;
-        float sideW = (W - doorW) * 0.5f;
+        // North wall: solid (the training starts from the launch pads in front of it, not a door).
         float nz = D * 0.5f + t * 0.5f;
-        Prim(PrimitiveType.Cube, "Wall_North_L", shell, new Vector3(-(doorW + sideW) * 0.5f, H * 0.5f, nz), new Vector3(sideW + t, H, t), wallMat, true);
-        Prim(PrimitiveType.Cube, "Wall_North_R", shell, new Vector3((doorW + sideW) * 0.5f, H * 0.5f, nz), new Vector3(sideW + t, H, t), wallMat, true);
-        Prim(PrimitiveType.Cube, "Wall_North_Top", shell, new Vector3(0f, (H + doorH) * 0.5f, nz), new Vector3(doorW, H - doorH, t), wallMat, true);
+        Prim(PrimitiveType.Cube, "Wall_North", shell, new Vector3(0f, H * 0.5f, nz), new Vector3(W + 2 * t, H, t), wallMat, true);
 
         // Wood plank floor in three tones.
         var planks = Child(shell, "FloorPlanks");
@@ -186,8 +182,7 @@ public static class Team12BriefingRoomBuilder
         Wainscot("South", new Vector3(0f, 0f, -D * 0.5f + wd * 0.5f), true, W);
         Wainscot("West", new Vector3(-W * 0.5f + wd * 0.5f, 0f, 0f), false, D);
         Wainscot("East", new Vector3(W * 0.5f - wd * 0.5f, 0f, 0f), false, D);
-        Wainscot("North_L", new Vector3(-(doorW + sideW) * 0.5f, 0f, D * 0.5f - wd * 0.5f), true, sideW);
-        Wainscot("North_R", new Vector3((doorW + sideW) * 0.5f, 0f, D * 0.5f - wd * 0.5f), true, sideW);
+        Wainscot("North", new Vector3(0f, 0f, D * 0.5f - wd * 0.5f), true, W);
 
         // Glowing cove strips along the ceiling edges.
         float ci = 0.1f * k, cs = 0.05f * k;
@@ -354,11 +349,11 @@ public static class Team12BriefingRoomBuilder
             AddLight(pend, "PendantLight", new Vector3(0f, -1.3f * k, 0f), 6.5f * k, 1.05f, new Color(1f, 0.82f, 0.6f));
         }
 
-        // ---- rug in front of the door, with a big glowing paw ----
+        // ---- high-tech dais for the launch pads: dark glossy disc with a glowing cyan rim ----
         float rugZ = D * 0.5f - 2.4f * k;
-        Team12MeshKit.Place("Rug", shell, mRug, velvetMat, new Vector3(0f, 0.01f * k, rugZ), k);
-        Team12MeshKit.Place("RugRim", shell, mRugRim, brassMat, new Vector3(0f, 0.02f * k, rugZ), k);
-        Paw(shell, "Rug_Paw", new Vector3(0f, 0.028f * k, rugZ), Quaternion.identity, 1.5f * k, pawMat);
+        var daisMat = Solid("Briefing_Dais.mat", new Color(0.05f, 0.06f, 0.08f), 0.6f, 0.9f);
+        Team12MeshKit.Place("Dais", shell, mRug, daisMat, new Vector3(0f, 0.01f * k, rugZ), k * 1.05f);
+        Team12MeshKit.Place("DaisRim", shell, mRugRim, Glowing("Briefing_DaisRim.mat", new Color(0.3f, 0.85f, 1f), 1.8f), new Vector3(0f, 0.02f * k, rugZ), k * 1.05f);
 
         // Glowing paw prints leading from the spawn point to the rug.
         float spawnZ = -D * 0.5f + 1.8f * k;
@@ -429,95 +424,77 @@ public static class Team12BriefingRoomBuilder
         probe.boxProjection = true;
         probe.resolution = 128;
 
-        // ---- start door: emerald lacquer, brass frame, cat ears, columns either side ----
-        var door = Child(root, "StartDoor");
-        door.localPosition = new Vector3(0f, 0f, D * 0.5f);
-        float ft = 0.14f * k, fd = t + 0.08f * k, fz = -0.03f * k;
-        Prim(PrimitiveType.Cube, "Frame_L", door, new Vector3(-doorW * 0.5f + ft * 0.5f, doorH * 0.5f, fz), new Vector3(ft, doorH, fd), brassMat, true);
-        Prim(PrimitiveType.Cube, "Frame_R", door, new Vector3(doorW * 0.5f - ft * 0.5f, doorH * 0.5f, fz), new Vector3(ft, doorH, fd), brassMat, true);
-        Prim(PrimitiveType.Cube, "Frame_Top", door, new Vector3(0f, doorH - ft * 0.5f, fz), new Vector3(doorW, ft, fd), brassMat, true);
-        // Cat ears: squares turned 45 degrees, their lower half hidden in the top of the frame.
-        float earS = 0.42f * k, earX = doorW * 0.5f - 0.33f * k, earY = doorH + 0.17f * k, earZ = -0.09f * k;
-        foreach (float sx in new[] { -1f, 1f })
+        // ---- three glowing launch pads (簡單 / 中等 / 困難): step on one and press E to start ----
+        // Beams of light rise from the pads into the ceiling; a hologram above each pad tells you
+        // what that mode is like. Replaces the old start door and difficulty buttons.
+        var padRoot = Child(root, "LaunchPads");
+        float padR = 0.6f * k;
+        var mPadRing = Team12MeshKit.Torus("Briefing_PadRing", 1f, 0.06f, 64, 10);
+        var mPadCore = Team12MeshKit.Lathe("Briefing_PadCore", Profile(p =>
         {
-            var ear = Prim(PrimitiveType.Cube, "Ear", door, new Vector3(sx * earX, earY, earZ), new Vector3(earS, earS, 0.12f * k), brassMat, false);
-            ear.transform.localRotation = Quaternion.Euler(0f, 0f, 45f);
-            var inner = Prim(PrimitiveType.Cube, "EarInner", door, new Vector3(sx * earX, earY - 0.03f * k, earZ - 0.065f * k), new Vector3(earS * 0.55f, earS * 0.55f, 0.01f * k), pinkMat, false);
-            inner.transform.localRotation = Quaternion.Euler(0f, 0f, 45f);
-        }
-        // Columns: brass base and capital, walnut shaft.
-        float colH = doorH + 0.35f * k;
-        foreach (float sx in new[] { -1f, 1f })
+            p.Add(new Vector2(0f, 0f)); p.Add(new Vector2(0.92f, 0f)); p.Add(new Vector2(0.92f, 0.02f)); p.Add(new Vector2(0f, 0.03f));
+        }), 48);
+        var pads = new[]
         {
-            var column = Child(door, sx < 0 ? "Column_L" : "Column_R");
-            column.localPosition = new Vector3(sx * (doorW * 0.5f + 0.3f * k), 0f, -0.2f * k);
-            Team12MeshKit.Place("Base", column, mColBase, brassMat, Vector3.zero, k, null, true);
-            var shaft = Team12MeshKit.Place("Shaft", column, mColShaft, walnutMat, new Vector3(0f, 0.2f * k, 0f), k, null, true);
-            shaft.transform.localScale = new Vector3(k, colH - 0.44f * k, k);
-            Team12MeshKit.Place("Capital", column, mColCap, brassMat, new Vector3(0f, colH - 0.24f * k, 0f), k);
-            // Flute rings on the shaft.
-            foreach (float fy in new[] { 0.35f, 0.65f })
-                Team12MeshKit.Place("Band", column, mPedRing, brassMat, new Vector3(0f, 0.2f * k + (colH - 0.44f * k) * fy, 0f), k * 0.21f);
-        }
-
-        float pw = doorW - 2 * ft, ph = doorH - ft;
-        var panel = Prim(PrimitiveType.Cube, "DoorPanel", door, new Vector3(0f, ph * 0.5f, 0f), new Vector3(pw, ph, 0.08f * k), emeraldMat, true);
-        var startDoor = panel.AddComponent<BriefingStartDoor>();
-        // Raised inset panels with brass edges, paw emblem and handle.
-        foreach (var (cy, hgt) in new[] { (0.72f, 0.38f), (0.24f, 0.3f) })
-        {
-            Prim(PrimitiveType.Cube, "Inset", door, new Vector3(0f, ph * cy, -0.045f * k), new Vector3(pw * 0.74f, ph * hgt, 0.01f * k), emerald2, false);
-            Prim(PrimitiveType.Cube, "InsetEdge_T", door, new Vector3(0f, ph * (cy + hgt * 0.5f), -0.05f * k), new Vector3(pw * 0.76f, 0.02f * k, 0.012f * k), brassMat, false);
-            Prim(PrimitiveType.Cube, "InsetEdge_B", door, new Vector3(0f, ph * (cy - hgt * 0.5f), -0.05f * k), new Vector3(pw * 0.76f, 0.02f * k, 0.012f * k), brassMat, false);
-            Prim(PrimitiveType.Cube, "InsetEdge_L", door, new Vector3(-pw * 0.375f, ph * cy, -0.05f * k), new Vector3(0.02f * k, ph * hgt, 0.012f * k), brassMat, false);
-            Prim(PrimitiveType.Cube, "InsetEdge_R", door, new Vector3(pw * 0.375f, ph * cy, -0.05f * k), new Vector3(0.02f * k, ph * hgt, 0.012f * k), brassMat, false);
-        }
-        Paw(door, "Door_Paw", new Vector3(0f, ph * 0.74f, -0.058f * k), Quaternion.Euler(-90f, 0f, 0f), 0.55f * k, brassMat);
-        Prim(PrimitiveType.Cylinder, "Handle", door, new Vector3(pw * 0.4f, ph * 0.47f, -0.07f * k), new Vector3(0.05f * k, 0.09f * k, 0.05f * k), brassMat, false)
-            .transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
-
-        var glow = AddLight(door, "DoorGlow", new Vector3(0f, doorH * 0.85f, -1.0f * k), 4f * k, 1.4f, new Color(1f, 0.85f, 0.55f));
-        startDoor.glow = glow;
-
-        var doorSign = Canvas3D(door, "DoorSign", new Vector3(0f, ph * 0.45f, -0.06f * k), 0f, pw * 0.74f, 0.5f * k, k);
-        Label(doorSign, "開始訓練", 96, FontStyle.Bold, new Color(1f, 0.85f, 0.5f), TextAnchor.MiddleCenter, new Vector2(0f, 0.4f), new Vector2(1f, 1f));
-        Label(doorSign, "按 E 進入餐廳", 44, FontStyle.Normal, new Color(0.85f, 0.95f, 0.88f), TextAnchor.MiddleCenter, new Vector2(0f, 0f), new Vector2(1f, 0.4f));
-
-        // ---- difficulty buttons beside the door: 簡單 and 中等 (left), 困難 (right) ----
-        var buttons = new[]
-        {
-            (Difficulty.Easy, -2.85f, new Color(0.25f, 0.85f, 0.4f), "簡單",
-             "地上有發光路線帶路\n地圖標出貓咪位置\n救 {cats_easy} 隻・限時 {fire_easy} 秒\n火勢、濃煙比較慢"),
-            (Difficulty.Medium, -1.6f, new Color(1f, 0.72f, 0.15f), "中等",
-             "有路線，但不帶你找貓\n地圖不標貓、預設關閉\n救 {cats_medium} 隻・限時 {fire_medium} 秒\n沒關瓦斯火會變大"),
-            (Difficulty.Hard, 1.6f, new Color(0.95f, 0.28f, 0.2f), "困難",
-             "沒有路線、地圖預設關閉\n失火後不顯示步驟清單\n救 {cats_hard} 隻・限時 {fire_hard} 秒\n火與濃煙快、沒關瓦斯火變大"),
+            (Difficulty.Easy, -1.35f, new Color(0.25f, 1f, 0.45f), "簡單", "EASY",
+             "地上有發光路線帶路\n地圖標出貓咪位置\n救 {cats_easy} 隻・限時 {fire_easy} 秒\n火勢、濃煙比較慢",
+             "Glowing path on the floor\nCats shown on the map\nSave {cats_easy} cat(s) in {fire_easy} s\nSlow fire and smoke"),
+            (Difficulty.Medium, 0f, new Color(1f, 0.78f, 0.2f), "中等", "MEDIUM",
+             "有路線，但不帶你找貓\n地圖不標貓、預設關閉\n救 {cats_medium} 隻・限時 {fire_medium} 秒\n沒關瓦斯火會變大",
+             "Path on the floor, but not to the cats\nMap is off at first, no cats on it\nSave {cats_medium} cats in {fire_medium} s\nFire grows if the gas is on"),
+            (Difficulty.Hard, 1.35f, new Color(1f, 0.3f, 0.25f), "困難", "HARD",
+             "沒有路線、地圖預設關閉\n失火後不顯示步驟清單\n救 {cats_hard} 隻・限時 {fire_hard} 秒\n火與濃煙快、沒關瓦斯火變大",
+             "No path, map is off at first\nNo step list after the fire starts\nSave {cats_hard} cats in {fire_hard} s\nFast fire and smoke"),
         };
-        foreach (var (mode, sx, btnCol, modeName, lines) in buttons)
+        foreach (var (mode, px, padCol, zhName, enName, zhLines, enLines) in pads)
         {
             string id = mode == Difficulty.Easy ? "Easy" : mode == Difficulty.Medium ? "Medium" : "Hard";
-            var b = Child(root, "DifficultyButton_" + id);
-            b.localPosition = new Vector3(sx * k, 0f, D * 0.5f - 1.0f * k);
-            var btn = b.gameObject.AddComponent<DifficultyButton>();
-            btn.mode = mode;
-            btn.color = btnCol;
-            float pedH = 0.95f * k;
-            Prim(PrimitiveType.Cube, "Pedestal", b, new Vector3(0f, pedH * 0.5f, 0f), new Vector3(0.5f * k, pedH, 0.5f * k), walnutMat, true);
-            Prim(PrimitiveType.Cube, "Top", b, new Vector3(0f, pedH + 0.02f * k, 0f), new Vector3(0.58f * k, 0.04f * k, 0.58f * k), brassMat, true);
-            Prim(PrimitiveType.Cylinder, "CapRing", b, new Vector3(0f, pedH + 0.05f * k, 0f), new Vector3(0.4f * k, 0.015f * k, 0.4f * k), brassMat, false);
-            var capMat = Solid("Briefing_Button" + id + ".mat", btnCol, 0f, 0.7f);
-            var cap = Prim(PrimitiveType.Cylinder, "Cap", b, new Vector3(0f, pedH + 0.09f * k, 0f), new Vector3(0.32f * k, 0.035f * k, 0.32f * k), capMat, true);
-            btn.cap = cap.GetComponent<Renderer>();
-            btn.glow = AddLight(b, "Glow", new Vector3(0f, pedH + 0.5f * k, -0.4f * k), 2.5f * k, 1.2f, btnCol);
+            var pad = Child(padRoot, "Pad_" + id);
+            pad.localPosition = new Vector3(px * k, 0.03f * k, rugZ);
+            var pp = pad.gameObject.AddComponent<PortalPad>();
+            pp.mode = mode; pp.color = padCol; pp.radius = padR; pp.beamHeight = H;
 
-            var sign = Canvas3D(b, "Sign", new Vector3(0f, pedH + 0.75f * k, 0f), 0f, 1.1f * k, 0.85f * k, k);
-            var signBg = sign.gameObject.AddComponent<Image>();
-            signBg.color = Ink; signBg.raycastTarget = false;
-            Label(sign, modeName + "模式", 80, FontStyle.Bold, btnCol, TextAnchor.MiddleCenter, new Vector2(0f, 0.7f), new Vector2(1f, 1f));
-            var body = Label(sign, lines, 38, FontStyle.Normal, new Color(0.92f, 0.93f, 0.95f), TextAnchor.UpperCenter, new Vector2(0f, 0f), new Vector2(1f, 0.7f));
-            BindRuleText(body.GetComponent<Text>());
+            var ringMat = Glowing("Briefing_Pad" + id + "Ring.mat", padCol, 2f);
+            var coreMat = Glowing("Briefing_Pad" + id + "Core.mat", padCol * 0.6f, 0.6f);
+            pp.floorRing = Team12MeshKit.Place("FloorRing", pad, mPadRing, ringMat, Vector3.zero, padR).GetComponent<Renderer>();
+            pp.core = Team12MeshKit.Place("Core", pad, mPadCore, coreMat, new Vector3(0f, -0.01f * k, 0f), padR).GetComponent<Renderer>();
+            // Beam of light up to the ceiling (additive, see-through), with a glowing ring where it meets the ceiling.
+            var beam = Prim(PrimitiveType.Cylinder, "Beam", pad, new Vector3(0f, H * 0.5f, 0f), new Vector3(padR * 1.7f, H * 0.5f, padR * 1.7f), BeamMat("Briefing_Pad" + id + "Beam.mat", padCol), false);
+            beam.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            pp.beam = beam.GetComponent<Renderer>();
+            Team12MeshKit.Place("CeilingRing", pad, mPadRing, ringMat, new Vector3(0f, H - 0.04f * k, 0f), padR);
+            pp.risingRings = new Transform[3];
+            for (int i = 0; i < 3; i++)
+                pp.risingRings[i] = Team12MeshKit.Place("RisingRing", pad, mPadRing, ringMat, Vector3.zero, padR).transform;
+            pp.glow = AddLight(pad, "Glow", new Vector3(0f, 0.5f * k, 0f), 3f * k, 1.4f, padCol);
+
+            // Hologram label above the pad, facing the player's start point.
+            var holo = Canvas3D(pad, "Hologram", new Vector3(0f, 2.25f * k, 0f), 0f, 1.2f * k, 0.95f * k, k);
+            var holoBg = holo.gameObject.AddComponent<Image>();
+            holoBg.color = new Color(padCol.r * 0.12f, padCol.g * 0.12f, padCol.b * 0.12f, 0.55f);
+            holoBg.raycastTarget = false;
+            var nameT = Label(holo, zhName, 96, FontStyle.Bold, padCol, TextAnchor.MiddleCenter, new Vector2(0f, 0.66f), new Vector2(1f, 1f));
+            RuleText.Bind(nameT.GetComponent<Text>(), zhName, enName);
+            var body = Label(holo, zhLines, 34, FontStyle.Normal, new Color(0.92f, 0.96f, 1f), TextAnchor.UpperCenter, new Vector2(0.03f, 0f), new Vector2(0.97f, 0.66f));
+            RuleText.Bind(body.GetComponent<Text>(), zhLines, enLines);
+            pp.hologram = holo;
         }
-        log.Add("難度按鈕：門的左邊【簡單】【中等】、右邊【困難】（對著按鈕按 E 選擇）");
+
+        // Hologram screen on the wall behind the pads: how to start, and the language key.
+        var screen = Canvas3D(root, "StartScreen", new Vector3(0f, 1.75f * k, D * 0.5f - 0.05f * k), 0f, 2.6f * k, 1.25f * k, k);
+        var screenBg = screen.gameObject.AddComponent<Image>();
+        screenBg.color = new Color(0.02f, 0.06f, 0.1f, 0.85f);
+        screenBg.raycastTarget = false;
+        var screenFrame = Prim(PrimitiveType.Cube, "StartScreenFrame", root.transform, Vector3.zero, Vector3.one, Glowing("Briefing_ScreenFrame.mat", new Color(0.3f, 0.85f, 1f), 1.6f), false);
+        screenFrame.transform.localPosition = new Vector3(0f, 1.75f * k, D * 0.5f - 0.03f * k);
+        screenFrame.transform.localScale = new Vector3(2.68f * k, 1.33f * k, 0.02f * k);
+        var sTitle = Label(screen, "選擇難度", 110, FontStyle.Bold, new Color(0.55f, 0.92f, 1f), TextAnchor.MiddleCenter, new Vector2(0f, 0.6f), new Vector2(1f, 1f));
+        RuleText.Bind(sTitle.GetComponent<Text>(), "選擇難度", "CHOOSE YOUR MODE");
+        var sBody = Label(screen, "", 50, FontStyle.Normal, Color.white, TextAnchor.MiddleCenter, new Vector2(0f, 0.18f), new Vector2(1f, 0.6f));
+        RuleText.Bind(sBody.GetComponent<Text>(), "走上前面任一個發光平台，按 E 開始訓練", "Step on a glowing pad, then press E to start");
+        var sLang = Label(screen, "", 36, FontStyle.Normal, new Color(0.7f, 0.85f, 0.95f), TextAnchor.MiddleCenter, new Vector2(0f, 0f), new Vector2(1f, 0.2f));
+        RuleText.Bind(sLang.GetComponent<Text>(), "按 L 切換語言：English", "Press L for language: 中文");
+        log.Add("開始方式：前方三個發光平台【簡單】【中等】【困難】，站上去按 E（取代原本的開始門和難度按鈕）");
 
         // ---- the two cats you'll rescue, large, sitting on velvet cushions beside the rug ----
         var catAsset = AssetDatabase.LoadAssetAtPath<GameObject>(CatPrefab);
@@ -563,7 +540,7 @@ public static class Team12BriefingRoomBuilder
               "請做出正確的火災應變：通報、關瓦斯、\n" +
               "疏散客人，最後把嚇得躲起來的\n" +
               "<color=#FFD36B><b>貓咪</b></color>救出餐廳。\n\n" +
-              "<b>開始前先在門兩旁選擇難度</b>\n" +
+              "<b>站上前方的發光平台選擇難度，按 E 開始</b>\n" +
               "<color=#6BE38C>簡單</color>：救 {cats_easy} 隻、限時 {fire_easy} 秒\n" +
               "<color=#FFB833>中等</color>：救 {cats_medium} 隻、限時 {fire_medium} 秒\n" +
               "<color=#FF7A5C>困難</color>：救 {cats_hard} 隻、限時 {fire_hard} 秒");
@@ -679,7 +656,8 @@ public static class Team12BriefingRoomBuilder
             { "B → 1", "打開背包 → 穿上 / 脫下防火裝（要先到櫃檯區拿）" },
             { "M", "開關地圖（進入餐廳後）" },
             { "H", "遊戲中隨時再看一次操作說明" },
-            { "Esc", "暫停選單（繼續、重來、重新選難度、退出）" },
+            { "Esc", "暫停選單（繼續、重來、重新選難度、語言、退出）" },
+            { "L", "切換語言：中文 / English" },
         };
         int n = rows.GetLength(0);
         for (int i = 0; i < n; i++)
@@ -858,7 +836,8 @@ public static class Team12BriefingRoomBuilder
             "<b>C（切換）</b>　蹲下 / 站起，躲濃煙\n" +
             "<b>B → 1</b>　背包：穿脫防火裝（櫃檯區拿）\n" +
             "<b>M</b>　地圖\n" +
-            "<b>Esc</b>　暫停選單", 30, TextAnchor.UpperLeft, Color.white);
+            "<b>Esc</b>　暫停選單\n" +
+            "<b>L</b>　中文 / English", 30, TextAnchor.UpperLeft, Color.white);
         left.anchorMin = new Vector2(0f, 0f); left.anchorMax = new Vector2(0.4f, 1f);
         left.offsetMin = new Vector2(50f, 40f); left.offsetMax = new Vector2(0f, -120f);
 
@@ -956,6 +935,15 @@ public static class Team12BriefingRoomBuilder
     }
 
     /// <summary>Standard material that glows (no real light: looks lit, costs nothing).</summary>
+    /// <summary>See-through additive material for light beams (_TintColor alpha = strength).</summary>
+    static Material BeamMat(string file, Color c)
+    {
+        var m = GetMat(file, () => new Material(Shader.Find("Legacy Shaders/Particles/Additive")));
+        m.SetColor("_TintColor", new Color(c.r, c.g, c.b, 0.15f));
+        EditorUtility.SetDirty(m);
+        return m;
+    }
+
     static Material Glowing(string file, Color c, float intensity)
     {
         var m = Solid(file, c, 0f, 0.3f);
