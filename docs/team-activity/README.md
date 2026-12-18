@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-18 23:08:46 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | Add Chinese / English language switch (L key or Esc menu)；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/50323067244.md) |
 | 2026-12-18 22:59:53 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 準備室改回原本的難度按鈕（不要發光平台），按下去直接開始，排在北牆前 | [查看](pushes/50321350761.md) |
 | 2026-12-18 22:54:20 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 準備室改成三個高科技發光平台（取代開始門與難度按鈕）、中英文切換的底層；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/50320374124.md) |
 | 2026-12-18 22:45:00 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | Merge pull request #10 from MING10891113/claude/dreamy-feynman-ubd950；docs: record team upload 50318480109 | [查看](pushes/50318652248.md) |
