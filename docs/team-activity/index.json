@@ -1,5 +1,32 @@
 [
   {
+    "id": "50328803805",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "8bdeb47a8b9aa3849bfbed70a83890c731549cc7",
+    "after": "7ab71de20209853835d20873871609853e8d8af3",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-18 23:38:45 +08:00",
+    "recorded_at_taipei": "2026-12-18 23:39:12 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50328803805",
+    "commits": [
+      {
+        "sha": "d409a8c26d365c4d28083f4e577a676314f977e2",
+        "message": "Fuller storage and toilets, VIP lounge in the open, bigger plates, arms when holding items",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "7ab71de20209853835d20873871609853e8d8af3",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50328803805.md"
+  },
+  {
     "id": "50326205324",
     "branch": "claude/dreamy-feynman-ubd950",
     "actor": "xym0116",
