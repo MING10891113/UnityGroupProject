@@ -269,6 +269,15 @@ public class GameManager : MonoBehaviour
             if (Input.GetKeyDown(restartKey)) Restart();
             return;
         }
+#if UNITY_EDITOR
+        // Test shortcuts, only inside the Unity editor (never in a built game):
+        //   F9 = start the fire now, F10 = lose right away (to check the end screen).
+        if (!InBriefing && !GameMenu.IsPaused)
+        {
+            if (Input.GetKeyDown(KeyCode.F9) && CurrentPhase == Phase.Shift) { StartFireNow(); ShowNotice("（測試）F9：立刻起火"); }
+            if (Input.GetKeyDown(KeyCode.F10)) { End(false, "（測試）F10：直接失敗"); return; }
+        }
+#endif
         if (InBriefing) { UpdateObjective(); return; }
 
         if (CurrentPhase == Phase.Shift)
