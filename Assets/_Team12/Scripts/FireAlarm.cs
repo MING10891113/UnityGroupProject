@@ -15,7 +15,7 @@ public class FireAlarm : MonoBehaviour, IInteractable
 
     AudioSource siren;
 
-    public string InteractionPrompt => "按 E 按下火災警報";
+    public string InteractionPrompt => Loc.T("按 E 按下火災警報", "Press E to sound the fire alarm");
 
     public bool CanInteract(InteractionController interactor) =>
         !Raised && GameManager.Instance != null && GameManager.Instance.FireStarted;

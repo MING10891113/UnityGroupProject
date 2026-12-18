@@ -48,8 +48,21 @@ public class MiniMap : MonoBehaviour
     bool wasInBriefing = true;
     Font font;
 
+    readonly List<(Text text, string zh)> nameLabels = new List<(Text, string)>();
+    Text catLetter;
+
+    void OnLanguageChanged()
+    {
+        foreach (var (t, zh) in nameLabels) if (t != null) t.text = Loc.Name(zh);
+        if (catLetter != null) catLetter.text = Loc.T("貓", "Cat");
+        Layout();
+    }
+
+    void OnDestroy() => Loc.Changed -= OnLanguageChanged;
+
     void Start()
     {
+        Loc.Changed += OnLanguageChanged;
         font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         var tex = PhotographFloorPlan();
         BuildUI(tex);
@@ -128,7 +141,8 @@ public class MiniMap : MonoBehaviour
         // Cats (easy mode only, while they are still hiding)
         foreach (var cat in FindObjectsByType<CatAI>(FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
-            var t = NewText("Cat", mapRect, "貓", 22, TextAnchor.MiddleCenter);
+            var t = NewText("Cat", mapRect, Loc.T("貓", "Cat"), 22, TextAnchor.MiddleCenter);
+            catLetter = t;
             t.fontStyle = FontStyle.Bold;
             t.color = new Color(1f, 0.6f, 0.15f);
             t.rectTransform.sizeDelta = new Vector2(40f, 40f);
@@ -158,7 +172,7 @@ public class MiniMap : MonoBehaviour
         tipText.color = new Color(1f, 0.15f, 0.12f); tipText.text = "●";
         tip.gameObject.AddComponent<Outline>().effectColor = Color.black;
 
-        hint = NewText("Hint", panel, "M 放大地圖", 20, TextAnchor.LowerCenter);
+        hint = NewText("Hint", panel, Loc.T("M 放大地圖", "M: bigger map"), 20, TextAnchor.LowerCenter);
         var hr = hint.rectTransform;
         hr.anchorMin = new Vector2(0f, 0f); hr.anchorMax = new Vector2(1f, 0f);
         hr.pivot = new Vector2(0.5f, 1f); hr.anchoredPosition = new Vector2(0f, -4f); hr.sizeDelta = new Vector2(0f, 26f);
@@ -166,7 +180,8 @@ public class MiniMap : MonoBehaviour
 
     void AddLabel(Transform target, string text, Color color, int fontSize, bool bold)
     {
-        var t = NewText("Label_" + text, mapRect, text, fontSize, TextAnchor.MiddleCenter);
+        var t = NewText("Label_" + text, mapRect, Loc.Name(text), fontSize, TextAnchor.MiddleCenter);
+        nameLabels.Add((t, text));   // re-translated when the language changes
         t.color = color;
         if (bold) t.fontStyle = FontStyle.Bold;
         t.rectTransform.sizeDelta = new Vector2(220f, 40f);
@@ -184,7 +199,7 @@ public class MiniMap : MonoBehaviour
         wasInBriefing = inBriefing;
         if (Input.GetKeyDown(toggleKey))
         {
-            if (inBriefing) gm.ShowNotice("進入餐廳後才能使用地圖");
+            if (inBriefing) gm.ShowNotice(Loc.T("進入餐廳後才能使用地圖", "The map works in the restaurant"));
             else { large = !large; Layout(); }
         }
 
@@ -234,14 +249,14 @@ public class MiniMap : MonoBehaviour
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1f, 0f);
             panel.anchoredPosition = new Vector2(-30f, 60f);
             panel.sizeDelta = new Vector2(openSize, openSize);
-            hint.text = "▲ 你的位置（<color=#FF3A2E>●</color> 面向）　｜　按 M 關閉地圖";
+            hint.text = Loc.T("▲ 你的位置（<color=#FF3A2E>●</color> 面向）　｜　按 M 關閉地圖", "▲ You (<color=#FF3A2E>●</color> facing)　|　M: close map");
         }
         else
         {
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1f, 0f);
             panel.anchoredPosition = new Vector2(-30f, 50f);
             panel.sizeDelta = new Vector2(smallSize, smallSize);
-            hint.text = "按 M 放大地圖";
+            hint.text = Loc.T("按 M 放大地圖", "M: bigger map");
         }
         // Text scales with the map so names stay readable in both sizes.
         float s = large ? Mathf.Clamp(openSize / largeSize * 1.25f, 0.55f, 1f) : 0.6f;

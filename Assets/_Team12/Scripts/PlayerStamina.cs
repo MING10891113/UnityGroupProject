@@ -58,7 +58,7 @@ public class PlayerStamina : MonoBehaviour
                 Stamina01 = 0f;
                 Exhausted = true;
                 IsSprinting = false;
-                if (gm != null) gm.ShowNotice("體力用完了！走路變慢，休息一下", 2.5f);
+                if (gm != null) gm.ShowNotice(Loc.T("體力用完了！走路變慢，休息一下", "Out of stamina! You walk slowly. Rest a bit"), 2.5f);
             }
         }
         else if (Time.time - lastSprint > recoverDelay)

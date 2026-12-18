@@ -16,7 +16,7 @@ public class GasValve : MonoBehaviour, IInteractable
     Quaternion startRot, endRot;
     float turnT = -1f;
 
-    public string InteractionPrompt => "按 E 關閉瓦斯總開關";
+    public string InteractionPrompt => Loc.T("按 E 關閉瓦斯總開關", "Press E to turn off the gas");
 
     public bool CanInteract(InteractionController interactor) =>
         !Closed && GameManager.Instance != null && GameManager.Instance.FireStarted;
