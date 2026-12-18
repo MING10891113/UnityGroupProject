@@ -30,6 +30,7 @@ public class InteractionController : MonoBehaviour
 
     void Update()
     {
+        if (GameMenu.IsPaused) return;   // Esc pause menu is open
         UpdateFocus();
 
         if (Input.GetKeyDown(KeyCode.E))
