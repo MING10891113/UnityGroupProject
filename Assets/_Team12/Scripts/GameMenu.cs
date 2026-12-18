@@ -10,15 +10,18 @@ using UnityEngine.UI;
 ///   - After winning or losing: 重來（同難度） / 重新選難度 / 退出遊戲 under the result text.
 /// "重來（同難度）" restarts straight in the restaurant with the same difficulty; "重新選難度" goes back
 /// to the briefing room. Other scripts check <see cref="IsPaused"/> to ignore input while paused.
+/// Also the language switch: L at any time, or the "English / 中文" button in the pause menu.
 /// </summary>
 public class GameMenu : MonoBehaviour
 {
     public static bool IsPaused { get; private set; }
 
     public KeyCode pauseKey = KeyCode.Escape;
+    public KeyCode languageKey = KeyCode.L;
 
     GameObject pausePanel, endButtons;
     Font font;
+    readonly System.Collections.Generic.List<(Text text, string zh, string en)> labels = new System.Collections.Generic.List<(Text, string, string)>();
 
     void Awake()
     {
@@ -48,12 +51,14 @@ public class GameMenu : MonoBehaviour
         var card = Rect("Card", pausePanel.transform);
         card.sizeDelta = new Vector2(560f, 560f);
         card.gameObject.AddComponent<Image>().color = new Color(0.08f, 0.09f, 0.11f, 0.95f);
-        Label(card, "暫停", 56, new Vector2(0f, 200f));
-        Label(card, "按 Esc 繼續", 24, new Vector2(0f, 145f)).color = new Color(1f, 1f, 1f, 0.6f);
-        Button(card, "繼續", new Vector2(0f, 60f), Resume);
-        Button(card, "重來（同難度）", new Vector2(0f, -30f), RestartSame);
-        Button(card, "重新選難度", new Vector2(0f, -120f), ChooseDifficulty);
-        Button(card, "退出遊戲", new Vector2(0f, -210f), Quit);
+        card.sizeDelta = new Vector2(560f, 650f);
+        Label(card, "暫停", "Paused", 56, new Vector2(0f, 245f));
+        Label(card, "按 Esc 繼續", "Press Esc to go on", 24, new Vector2(0f, 190f)).color = new Color(1f, 1f, 1f, 0.6f);
+        Button(card, "繼續", "Continue", new Vector2(0f, 105f), Resume);
+        Button(card, "重來（同難度）", "Restart (same mode)", new Vector2(0f, 15f), RestartSame);
+        Button(card, "重新選難度", "Choose mode again", new Vector2(0f, -75f), ChooseDifficulty);
+        Button(card, "English", "中文", new Vector2(0f, -165f), Loc.Toggle);   // shows the other language
+        Button(card, "退出遊戲", "Quit game", new Vector2(0f, -255f), Quit);
         pausePanel.SetActive(false);
 
         // ---- end screen: a row of buttons below the result text (GameUI draws the text) ----
@@ -62,10 +67,17 @@ public class GameMenu : MonoBehaviour
         var row = (RectTransform)endButtons.transform;
         row.anchorMin = row.anchorMax = new Vector2(0.5f, 0.5f);
         row.anchoredPosition = new Vector2(0f, -250f);
-        Button(row, "重來（同難度）", new Vector2(-340f, 0f), RestartSame);
-        Button(row, "重新選難度", new Vector2(0f, 0f), ChooseDifficulty);
-        Button(row, "退出遊戲", new Vector2(340f, 0f), Quit);
+        Button(row, "重來（同難度）", "Restart (same mode)", new Vector2(-340f, 0f), RestartSame);
+        Button(row, "重新選難度", "Choose mode again", new Vector2(0f, 0f), ChooseDifficulty);
+        Button(row, "退出遊戲", "Quit game", new Vector2(340f, 0f), Quit);
         endButtons.SetActive(false);
+
+        Loc.Changed += RefreshLabels;
+    }
+
+    void RefreshLabels()
+    {
+        foreach (var (text, zh, en) in labels) if (text != null) text.text = Loc.T(zh, en);
     }
 
     void Update()
@@ -78,6 +90,7 @@ public class GameMenu : MonoBehaviour
             if (IsPaused) Resume();
             return;
         }
+        if (Input.GetKeyDown(languageKey)) Loc.Toggle();
         if (Input.GetKeyDown(pauseKey))
         {
             if (IsPaused) Resume(); else Pause();
@@ -133,7 +146,11 @@ public class GameMenu : MonoBehaviour
         AudioListener.pause = false;
     }
 
-    void OnDestroy() { if (IsPaused) Unfreeze(); }
+    void OnDestroy()
+    {
+        Loc.Changed -= RefreshLabels;
+        if (IsPaused) Unfreeze();
+    }
 
     // ---------------- UI helpers ----------------
 
@@ -153,20 +170,21 @@ public class GameMenu : MonoBehaviour
         return rt.gameObject;
     }
 
-    Text Label(Transform parent, string text, int size, Vector2 pos)
+    Text Label(Transform parent, string zh, string en, int size, Vector2 pos)
     {
         var rt = Rect("Label", parent);
         rt.anchoredPosition = pos;
         rt.sizeDelta = new Vector2(520f, 70f);
         var t = rt.gameObject.AddComponent<Text>();
-        t.font = font; t.text = text; t.fontSize = size; t.fontStyle = FontStyle.Bold;
+        t.font = font; t.text = Loc.T(zh, en); t.fontSize = size; t.fontStyle = FontStyle.Bold;
+        labels.Add((t, zh, en));
         t.alignment = TextAnchor.MiddleCenter; t.color = Color.white; t.raycastTarget = false;
         return t;
     }
 
-    void Button(Transform parent, string text, Vector2 pos, UnityEngine.Events.UnityAction onClick)
+    void Button(Transform parent, string zh, string en, Vector2 pos, UnityEngine.Events.UnityAction onClick)
     {
-        var rt = Rect("Button_" + text, parent);
+        var rt = Rect("Button_" + en, parent);
         rt.anchoredPosition = pos;
         rt.sizeDelta = new Vector2(320f, 70f);
         var img = rt.gameObject.AddComponent<Image>();
@@ -180,7 +198,7 @@ public class GameMenu : MonoBehaviour
         b.colors = colors;
         b.targetGraphic = img;
         b.onClick.AddListener(onClick);
-        var label = Label(rt, text, 30, Vector2.zero);
+        var label = Label(rt, zh, en, 30, Vector2.zero);
         label.rectTransform.sizeDelta = new Vector2(320f, 70f);
     }
 }
