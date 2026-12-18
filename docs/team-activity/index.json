@@ -1,5 +1,32 @@
 [
   {
+    "id": "50336095261",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "3eb933a55cbca95790c63734b1b7635042bc8237",
+    "after": "2a2b65d77144527fda13e69860a3e427db5e20b6",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 00:16:59 +08:00",
+    "recorded_at_taipei": "2026-12-19 00:17:31 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50336095261",
+    "commits": [
+      {
+        "sha": "621ef278e84793118b8ae6290fe1233fa4f1c055",
+        "message": "^^",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "2a2b65d77144527fda13e69860a3e427db5e20b6",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50336095261.md"
+  },
+  {
     "id": "50335785390",
     "branch": "claude/dreamy-feynman-ubd950",
     "actor": "xym0116",
