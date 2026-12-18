@@ -1,5 +1,27 @@
 [
   {
+    "id": "50317351529",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "cbc8388bed62534daa9bbe26c57a82f74cf0d1dd",
+    "after": "a8b8cd659001e8d25ec5e6c336b889e4d9789ee4",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-18 22:37:50 +08:00",
+    "recorded_at_taipei": "2026-12-18 22:38:12 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50317351529",
+    "commits": [
+      {
+        "sha": "a8b8cd659001e8d25ec5e6c336b889e4d9789ee4",
+        "message": "測試快捷鍵：F9 立刻起火、F10 直接失敗（只在 Unity 編輯器）",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50317351529.md"
+  },
+  {
     "id": "50314720528",
     "branch": "claude/dreamy-feynman-ubd950",
     "actor": "xym0116",
