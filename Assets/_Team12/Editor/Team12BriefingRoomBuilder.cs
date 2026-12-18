@@ -492,7 +492,8 @@ public static class Team12BriefingRoomBuilder
 
         // ---- title above the door ----
         var title = Canvas3D(root, "Title", new Vector3(0f, H - 0.55f * k, D * 0.5f - 0.03f * k), 0f, W - 0.6f * k, 0.8f * k, k);
-        Label(title, "餐廳火災應變訓練", 120, FontStyle.Bold, new Color(0.62f, 0.13f, 0.1f), TextAnchor.MiddleCenter, new Vector2(0f, 0.36f), new Vector2(1f, 1f));
+        var mainTitle = Label(title, "餐廳火災應變訓練", 120, FontStyle.Bold, new Color(0.62f, 0.13f, 0.1f), TextAnchor.MiddleCenter, new Vector2(0f, 0.36f), new Vector2(1f, 1f));
+        RuleText.Bind(mainTitle.GetComponent<Text>(), "餐廳火災應變訓練", "Restaurant Fire Drill");
         Label(title, "Find the Grumpy Cat in the Restaurant Fire", 50, FontStyle.Italic, new Color(0.45f, 0.33f, 0.18f), TextAnchor.MiddleCenter, new Vector2(0f, 0f), new Vector2(1f, 0.36f));
 
         // ---- boards ----
@@ -501,7 +502,7 @@ public static class Team12BriefingRoomBuilder
         float sideX = W * 0.5f - 0.3f * k - frontW * 0.5f;
 
         Board(root, "Board_Briefing", new Vector3(-sideX, boardY, D * 0.5f - boardOff), 0f, frontW, 2.1f * k, k,
-              FireRed, "任務簡報", 40,
+              FireRed, "任務簡報", "Your Mission", 40,
               "你是這間餐廳的員工。今天照常營業，\n" +
               "店裡有客人在用餐，店長養的貓咪\n" +
               "也在店裡走來走去。\n\n" +
@@ -512,10 +513,21 @@ public static class Team12BriefingRoomBuilder
               "<b>對著前方的難度按鈕按 E，直接開始</b>\n" +
               "<color=#6BE38C>簡單</color>：救 {cats_easy} 隻、限時 {fire_easy} 秒\n" +
               "<color=#FFB833>中等</color>：救 {cats_medium} 隻、限時 {fire_medium} 秒\n" +
-              "<color=#FF7A5C>困難</color>：救 {cats_hard} 隻、限時 {fire_hard} 秒");
+              "<color=#FF7A5C>困難</color>：救 {cats_hard} 隻、限時 {fire_hard} 秒",
+              "You work in this cafe. It is a normal day.\n" +
+              "Guests are eating, and the boss's cats\n" +
+              "walk around the cafe.\n\n" +
+              "Then <color=#FF7A5C><b>a fire starts in the kitchen</b></color>.\n" +
+              "Do the right things: sound the alarm,\n" +
+              "turn off the gas, get the guests out,\n" +
+              "and save the scared, hiding <color=#FFD36B><b>cats</b></color>.\n\n" +
+              "<b>Look at a mode button in front and press E to start</b>\n" +
+              "<color=#6BE38C>Easy</color>: save {cats_easy} cat(s) in {fire_easy} s\n" +
+              "<color=#FFB833>Medium</color>: save {cats_medium} cats in {fire_medium} s\n" +
+              "<color=#FF7A5C>Hard</color>: save {cats_hard} cats in {fire_hard} s");
 
         Board(root, "Board_Tips", new Vector3(sideX, boardY, D * 0.5f - boardOff), 0f, frontW, 2.1f * k, k,
-              Amber, "注意事項", 38,
+              Amber, "注意事項", "Good to Know", 38,
               "• 準心（畫面中央的 +）對準物品，靠近一點才會出現按鍵提示\n" +
               "• 起火後有 <color=#FF7A5C><b>{lives} 顆心</b></color>，以下情況各少一顆：\n" +
               "   碰到火、濃煙條滿了、被逃跑的客人或員工撞到、碰到蟑螂\n" +
@@ -525,10 +537,20 @@ public static class Team12BriefingRoomBuilder
               "• 按住 <b>Shift</b> 疾走，體力用完會比平常慢一半，要休息一下\n" +
               "• 抱貓需要兩隻手；貓咪掙扎時看中間的平衡條，碰到兩端貓咪會跑掉\n" +
               "• 迷路時按 M 看地圖（簡單模式地上還有發光路線帶路）\n" +
-              "• <color=#FF7A5C>失敗：限時內沒救出全部貓咪，或 {lives} 顆心用完</color>");
+              "• <color=#FF7A5C>失敗：限時內沒救出全部貓咪，或 {lives} 顆心用完</color>",
+              "• Aim the dot (+ in the middle) at things. Get close to see the key to press\n" +
+              "• In the fire you have <color=#FF7A5C><b>{lives} hearts</b></color>. You lose one when you:\n" +
+              "   touch fire, fill the smoke bar, get hit by running people, or touch a cockroach\n" +
+              "• Smoke comes down from the ceiling. <b>In smoke the smoke bar goes up → press C to get low (C again to stand)</b>\n" +
+              "   Over half: you cough and walk slowly. Full: -1 heart\n" +
+              "• The <b>fire suit</b> is on the rack at the <b>counter</b> (by the fire alarm). Press E to take it, then <b>B</b> → <b>1</b> to put it on: fire won't take hearts (smoke still does)\n" +
+              "• Hold <b>Shift</b> to run. With no stamina you are slow, so rest\n" +
+              "• Carrying a cat takes both hands. If it fights, keep the balance bar in the middle or it gets away\n" +
+              "• Lost? Press M for the map (Easy mode also has a glowing path)\n" +
+              "• <color=#FF7A5C>You fail if time runs out before all cats are saved, or all {lives} hearts are gone</color>");
 
         Board(root, "Board_Flow", new Vector3(-W * 0.5f + boardOff, 2.0f * k, 0.4f * k), -90f, 6.2f * k, 3.1f * k, k,
-              SkyBlue, "遊戲流程", 50,
+              SkyBlue, "遊戲流程", "How to Play", 50,
               "<color=#7FB8FF><b>第一階段　營業（{shift} 秒）</b></color>\n" +
               "   店長的貓咪會跟在你旁邊陪你上班（喵～），火警一響牠會嚇跑\n" +
               "   1. 廚房出餐台的<b>餐點</b> → 送到<b>用餐區</b>的桌上\n" +
@@ -544,7 +566,23 @@ public static class Team12BriefingRoomBuilder
               "<color=#6BE38C><b>過關條件</b></color>　貓咪全部救出 ＋ 客人全部離開 ＋ 你到<b>大門按 E 開門</b>出去\n" +
               "簡單模式：地上的<color=#6BE38C>發光路線</color>帶你走到下一個目標，左上角有檢查清單，拿盤子、放盤子的範圍比較大。\n" +
               "中等模式：有路線和清單，但不帶你找貓、地圖不標貓；蟑螂比較大隻、跑得比較快。\n" +
-              "困難模式：沒有路線和清單，失火後只顯示「失火了！」，要自己記得步驟；蟑螂變超大隻、會跑出廚房到處亂竄，還會衝向你。");
+              "困難模式：沒有路線和清單，失火後只顯示「失火了！」，要自己記得步驟；蟑螂變超大隻、會跑出廚房到處亂竄，還會衝向你。",
+              "<color=#7FB8FF><b>Part 1　Cafe open ({shift} s)</b></color>\n" +
+              "   The boss's cat walks with you at work (meow!). When the alarm rings, it runs away\n" +
+              "   1. Take the <b>food</b> from the kitchen pass → to a table in the <b>dining area</b>\n" +
+              "   2. Take the <b>empty plate</b> from the VIP area → back to the kitchen pass\n" +
+              "   <color=#6BE38C>Green marks</color> on the floor show where to go. With a plate in hand, a <color=#6BE38C>green box</color> shows on the table: aim at it and press <b>E</b> (Q just drops it, and it may fall).\n" +
+              "   After {tasks} jobs, or after {shift} s, the fire starts.\n\n" +
+              "<color=#FF7A5C><b>Part 2　Fire (Easy {fire_easy} / Medium {fire_medium} / Hard {fire_hard} s, {lives} hearts)</b></color>\n" +
+              "   1. Go to the <b>counter</b> and sound the <b>fire alarm</b>　<color=#FFD36B>← do this first! Then the guests leave</color>\n" +
+              "      The rack next to it has a <b>fire suit</b>: press E to take it, B → 1 to put it on (if you want)\n" +
+              "   2. Turn off the <b>gas</b> in the <b>kitchen</b> (in Medium and Hard, the fire grows if you don't)\n" +
+              "   3. If the fire is small, use the <b>fire extinguisher</b>. With {bigfire} or more fires, stop and get out\n" +
+              "   4. Find the <b>hiding cats</b> (Easy {cats_easy} / Medium {cats_medium} / Hard {cats_hard}; scared cats meow loudly, <b>follow the sound</b>). The top right shows how many are left. Carry one at a time to the <b>front door</b>\n      If the cat fights, hold the <b>left/right mouse button</b> to keep balance\n\n" +
+              "<color=#6BE38C><b>To win</b></color>　All cats saved + all guests out + you <b>press E at the front door</b> to get out\n" +
+              "Easy: a <color=#6BE38C>glowing path</color> on the floor leads you, there is a step list at the top left, and plates are easier to pick up and put down.\n" +
+              "Medium: path and step list, but no help finding cats, no cats on the map; cockroaches are bigger and faster.\n" +
+              "Hard: no path and no list. After the fire starts you only see \"Fire!\", so remember the steps. Giant cockroaches run all over and come at you.");
 
         ControlsBoard(root, new Vector3(W * 0.5f - boardOff, 2.0f * k, 0.4f * k), 90f, 5.2f * k, 3.1f * k, k);
 
@@ -610,23 +648,24 @@ public static class Team12BriefingRoomBuilder
 
     static void ControlsBoard(Transform root, Vector3 localPos, float yaw, float w, float h, float k)
     {
-        var body = Board(root, "Board_Controls", localPos, yaw, w, h, k, SafeGreen, "操作按鍵", 44, "");
+        var body = Board(root, "Board_Controls", localPos, yaw, w, h, k, SafeGreen, "操作按鍵", "Controls", 44, "");
+        // { key (中文), what it does (中文), key (English), what it does (English) }
         string[,] rows =
         {
-            { "W A S D", "移動" },
-            { "滑鼠", "轉動視角" },
-            { "Space", "跳躍" },
-            { "E", "撿起 / 互動（按警報、關瓦斯、拿防火裝、抱貓、開大門）/ 把盤子放進綠框" },
-            { "Q", "放下手上的東西 / 把貓咪放下" },
-            { "滑鼠左鍵", "按住：使用物品（噴滅火器）" },
-            { "左 / 右鍵", "抱貓時貓咪掙扎：按住左鍵或右鍵把平衡條拉回中間" },
-            { "Shift", "按住：疾走（消耗體力，用完會變慢）" },
-            { "C", "按一下蹲下、再按一下站起（躲在濃煙下方，移動變慢）" },
-            { "B → 1", "打開背包 → 穿上 / 脫下防火裝（要先到櫃檯區拿）" },
-            { "M", "開關地圖（進入餐廳後）" },
-            { "H", "遊戲中隨時再看一次操作說明" },
-            { "Esc", "暫停選單（繼續、重來、重新選難度、語言、退出）" },
-            { "L", "切換語言：中文 / English" },
+            { "W A S D", "移動", "W A S D", "Move" },
+            { "滑鼠", "轉動視角", "Mouse", "Look around" },
+            { "Space", "跳躍", "Space", "Jump" },
+            { "E", "撿起 / 互動（按警報、關瓦斯、拿防火裝、抱貓、開大門）/ 把盤子放進綠框", "E", "Pick up / use (alarm, gas, fire suit, cat, front door) / put a plate in the green box" },
+            { "Q", "放下手上的東西 / 把貓咪放下", "Q", "Drop what you hold / put the cat down" },
+            { "滑鼠左鍵", "按住：使用物品（噴滅火器）", "Left click", "Hold: use the item (spray the extinguisher)" },
+            { "左 / 右鍵", "抱貓時貓咪掙扎：按住左鍵或右鍵把平衡條拉回中間", "Left / Right", "Cat fights: hold left or right to bring the bar back to the middle" },
+            { "Shift", "按住：疾走（消耗體力，用完會變慢）", "Shift", "Hold: run (uses stamina; with none you are slow)" },
+            { "C", "按一下蹲下、再按一下站起（躲在濃煙下方，移動變慢）", "C", "Get low / stand up (stay under the smoke, you move slower)" },
+            { "B → 1", "打開背包 → 穿上 / 脫下防火裝（要先到櫃檯區拿）", "B → 1", "Open the bag → put on / take off the fire suit (get it at the counter first)" },
+            { "M", "開關地圖（進入餐廳後）", "M", "Map on / off (in the restaurant)" },
+            { "H", "遊戲中隨時再看一次操作說明", "H", "Show these controls any time" },
+            { "Esc", "暫停選單（繼續、重來、重新選難度、語言、退出）", "Esc", "Pause menu (continue, restart, mode, language, quit)" },
+            { "L", "切換語言：中文 / English", "L", "Language: 中文 / English" },
         };
         int n = rows.GetLength(0);
         for (int i = 0; i < n; i++)
@@ -642,14 +681,16 @@ public static class Team12BriefingRoomBuilder
             var capImg = cap.gameObject.AddComponent<Image>();
             capImg.color = new Color(0.22f, 0.27f, 0.34f);
             capImg.raycastTarget = false;
-            Label(cell, rows[i, 0], 46, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter, Vector2.zero, Vector2.one);
-            Label(body, rows[i, 1], 44, FontStyle.Normal, new Color(0.9f, 0.92f, 0.95f), TextAnchor.MiddleLeft, new Vector2(0.31f, bottom), new Vector2(1f, top));
+            var keyT = Label(cell, rows[i, 0], 46, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter, Vector2.zero, Vector2.one);
+            RuleText.Bind(keyT.GetComponent<Text>(), rows[i, 0], rows[i, 2]);
+            var descT = Label(body, rows[i, 1], 44, FontStyle.Normal, new Color(0.9f, 0.92f, 0.95f), TextAnchor.MiddleLeft, new Vector2(0.31f, bottom), new Vector2(1f, top));
+            RuleText.Bind(descT.GetComponent<Text>(), rows[i, 1], rows[i, 3]);
         }
     }
 
     /// <summary>A wall board: dark panel, coloured header with the title, body text. Returns the body area.</summary>
     static RectTransform Board(Transform parent, string name, Vector3 localPos, float yaw, float w, float h, float k,
-                               Color accent, string title, int bodySize, string body)
+                               Color accent, string title, string titleEn, int bodySize, string body, string bodyEn = "")
     {
         // Brass frame just behind the board (the board faces along +z of its rotation).
         var rot = Quaternion.Euler(0f, yaw, 0f);
@@ -674,8 +715,9 @@ public static class Team12BriefingRoomBuilder
         header.sizeDelta = new Vector2(0f, headerH);
         header.anchoredPosition = Vector2.zero;
         header.gameObject.AddComponent<Image>().color = accent;
-        Label(header, title, 70, FontStyle.Bold, Color.white, TextAnchor.MiddleLeft, Vector2.zero, Vector2.one)
-            .offsetMin = new Vector2(40f, 0f);
+        var titleRt = Label(header, title, 70, FontStyle.Bold, Color.white, TextAnchor.MiddleLeft, Vector2.zero, Vector2.one);
+        titleRt.offsetMin = new Vector2(40f, 0f);
+        RuleText.Bind(titleRt.GetComponent<Text>(), title, titleEn);
 
         var area = Rect("Body", canvas);
         area.anchorMin = Vector2.zero; area.anchorMax = Vector2.one;
@@ -685,6 +727,7 @@ public static class Team12BriefingRoomBuilder
         {
             var t = Label(area, body, bodySize, FontStyle.Normal, new Color(0.92f, 0.93f, 0.95f), TextAnchor.UpperLeft, Vector2.zero, Vector2.one);
             var text = t.GetComponent<Text>();
+            RuleText.Bind(text, body, bodyEn);
             text.lineSpacing = 1.15f;
             text.verticalOverflow = VerticalWrapMode.Overflow;
         }
@@ -776,6 +819,7 @@ public static class Team12BriefingRoomBuilder
 
         // Small hint in the bottom-left corner.
         var hint = ScreenText(hud, "HelpHint", font, "H：操作說明", 26, TextAnchor.LowerLeft, new Color(1f, 1f, 1f, 0.75f));
+        RuleText.Bind(hint.GetComponent<Text>(), "H：操作說明", "H: controls　L: 中文");
         hint.anchorMin = hint.anchorMax = hint.pivot = Vector2.zero;
         hint.anchoredPosition = new Vector2(40f, 30f);
         hint.sizeDelta = new Vector2(400f, 40f);
@@ -789,6 +833,7 @@ public static class Team12BriefingRoomBuilder
         pimg.raycastTarget = false;
 
         var head = ScreenText(panel, "Title", font, "操作說明　<size=26><color=#AAB4C0>（再按一次 H 關閉）</color></size>", 46, TextAnchor.UpperLeft, Color.white);
+        RuleText.Bind(head.GetComponent<Text>(), "操作說明　<size=26><color=#AAB4C0>（再按一次 H 關閉）</color></size>", "Controls　<size=26><color=#AAB4C0>(press H again to close)</color></size>");
         head.anchorMin = new Vector2(0f, 1f); head.anchorMax = new Vector2(1f, 1f); head.pivot = new Vector2(0.5f, 1f);
         head.sizeDelta = new Vector2(-80f, 70f); head.anchoredPosition = new Vector2(0f, -30f);
 
@@ -807,6 +852,21 @@ public static class Team12BriefingRoomBuilder
             "<b>M</b>　地圖\n" +
             "<b>Esc</b>　暫停選單\n" +
             "<b>L</b>　中文 / English", 30, TextAnchor.UpperLeft, Color.white);
+        RuleText.Bind(left.GetComponent<Text>(), left.GetComponent<Text>().text,
+            "<color=#6BE38C><b>Keys</b></color>\n" +
+            "<b>W A S D</b>　Move\n" +
+            "<b>Shift (hold)</b>　Run (uses stamina)\n" +
+            "<b>Mouse</b>　Look around\n" +
+            "<b>Space</b>　Jump\n" +
+            "<b>E</b>　Pick up / use / plate in green box\n" +
+            "<b>Q</b>　Drop\n" +
+            "<b>Left click (hold)</b>　Spray extinguisher\n" +
+            "<b>Left/Right (hold)</b>　Balance the cat\n" +
+            "<b>C</b>　Get low / stand up (smoke)\n" +
+            "<b>B → 1</b>　Bag: fire suit on / off\n" +
+            "<b>M</b>　Map\n" +
+            "<b>Esc</b>　Pause menu\n" +
+            "<b>L</b>　中文 / English");
         left.anchorMin = new Vector2(0f, 0f); left.anchorMax = new Vector2(0.4f, 1f);
         left.offsetMin = new Vector2(50f, 40f); left.offsetMax = new Vector2(0f, -120f);
 
@@ -821,6 +881,17 @@ public static class Team12BriefingRoomBuilder
             "4. 跟著叫聲找貓，一次抱一隻到大門\n   （貓咪掙扎時按住左/右鍵保持平衡）\n\n" +
             "<color=#6BE38C><b>過關</b></color>　貓咪全救出 ＋ 客人全離開 ＋ 到大門按 E 開門出去\n" +
             "<color=#FFD36B><b>少一顆心</b></color>　碰到火（穿防火裝就不會）、濃煙條滿了（過一半會走不快）、被逃跑的人撞到、碰到蟑螂；心用完或時間到還沒救出全部貓咪就失敗", 30, TextAnchor.UpperLeft, Color.white);
+        RuleText.Bind(right.GetComponent<Text>(), right.GetComponent<RuleText>() != null ? right.GetComponent<RuleText>().template : right.GetComponent<Text>().text,
+            "<color=#7FB8FF><b>Cafe open ({shift} s)</b></color>\n" +
+            "Food to the dining area, empty plate back to the kitchen (green marks; aim at the green box, press E)\n" +
+            "The boss's cat walks with you and runs away at the alarm\n\n" +
+            "<color=#FF7A5C><b>Fire ({mode}: {fire} s, {lives} hearts)</b></color>\n" +
+            "1. Fire alarm at the counter (then guests leave); fire suit on the rack next to it\n" +
+            "2. Turn off the gas in the kitchen\n" +
+            "3. Small fire: use the extinguisher. {bigfire}+ fires: stop\n" +
+            "4. Follow the meows, carry one cat at a time to the front door\n   (if it fights, hold left/right to balance)\n\n" +
+            "<color=#6BE38C><b>To win</b></color>　All cats saved + all guests out + press E at the front door\n" +
+            "<color=#FFD36B><b>-1 heart</b></color>　Fire (not with the fire suit), full smoke bar (half = slow), hit by running people, cockroaches. No hearts or no time with cats left = you fail");
         right.anchorMin = new Vector2(0.4f, 0f); right.anchorMax = new Vector2(1f, 1f);
         right.offsetMin = new Vector2(20f, 40f); right.offsetMax = new Vector2(-50f, -120f);
         panel.gameObject.SetActive(false);

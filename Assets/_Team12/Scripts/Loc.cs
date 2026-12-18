@@ -41,4 +41,22 @@ public static class Loc
     }
 
     public static void Toggle() => Set(English ? Lang.Chinese : Lang.English);
+
+    /// <summary>
+    /// Names that are stored in Chinese in the scene (item names, map labels, bar labels):
+    /// the English name when the language is English, else the name unchanged.
+    /// </summary>
+    public static string Name(string zh)
+    {
+        if (!English || string.IsNullOrEmpty(zh)) return zh;
+        return Names.TryGetValue(zh.Trim(), out var en) ? en : zh;
+    }
+
+    static readonly System.Collections.Generic.Dictionary<string, string> Names = new System.Collections.Generic.Dictionary<string, string>
+    {
+        { "餐點", "food" }, { "空盤", "empty plate" }, { "滅火器", "fire extinguisher" }, { "防火裝", "fire suit" },
+        { "廚房", "Kitchen" }, { "用餐區", "Dining" }, { "VIP 區", "VIP" }, { "VIP區", "VIP" }, { "倉庫", "Storage" },
+        { "廁所", "Toilets" }, { "櫃檯", "Counter" }, { "出口", "Exit" }, { "警報器", "Alarm" }, { "瓦斯開關", "Gas" },
+        { "出餐台", "Pass" }, { "體力", "Stamina" }, { "濃煙", "Smoke" }, { "貓咪", "Cat" }, { "防火裝衣架", "Fire suit" },
+    };
 }
