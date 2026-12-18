@@ -208,12 +208,13 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-18 23:15:03 +08:00。
+最近上傳者：xym0116；時間：2026-12-18 23:25:09 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-18 23:25:09 +08:00 | xym0116 | [Map guide line, nicer plates, decorate storage / toilets / VIP；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50326205324.md) |
 | 2026-12-18 23:15:03 +08:00 | xym0116 | [Fit English text on screen: shorter objectives, wrap + move checklist, short map names；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50324266659.md) |
 | 2026-12-18 23:08:46 +08:00 | xym0116 | [Add Chinese / English language switch (L key or Esc menu)；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50323067244.md) |
 | 2026-12-18 22:59:53 +08:00 | xym0116 | [準備室改回原本的難度按鈕（不要發光平台），按下去直接開始，排在北牆前](docs/team-activity/pushes/50321350761.md) |

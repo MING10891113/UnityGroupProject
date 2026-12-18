@@ -1,5 +1,32 @@
 [
   {
+    "id": "50326205324",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "15f7fc9449eae29e8c738f14588da5befc6615b5",
+    "after": "8721257cca7e7704653a69e323cac1ab53f69356",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-18 23:25:09 +08:00",
+    "recorded_at_taipei": "2026-12-18 23:25:37 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50326205324",
+    "commits": [
+      {
+        "sha": "6696c5e2a08c23eb0e6eb2bdb9e1c1971a219d57",
+        "message": "Map guide line, nicer plates, decorate storage / toilets / VIP",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "8721257cca7e7704653a69e323cac1ab53f69356",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50326205324.md"
+  },
+  {
     "id": "50324266659",
     "branch": "claude/dreamy-feynman-ubd950",
     "actor": "xym0116",
