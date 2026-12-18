@@ -58,7 +58,35 @@ public class GameUI : MonoBehaviour
     Image balanceMarkerImg;
     RectTransform struggleTimeFill;
 
-    void Start() => BuildBars();
+    RectTransform checklistRect;
+    float checklistBaseY;
+
+    void Start()
+    {
+        BuildBars();
+        // Long objectives (English is longer) wrap onto more lines and push the checklist down,
+        // and never run under the timer on the right.
+        if (objectiveText != null)
+        {
+            objectiveText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            objectiveText.verticalOverflow = VerticalWrapMode.Overflow;
+            var r = objectiveText.rectTransform;
+            if (r.anchorMin == r.anchorMax && r.sizeDelta.x > 1100f) r.sizeDelta = new Vector2(1100f, r.sizeDelta.y);
+        }
+        if (checklistText != null)
+        {
+            checklistRect = checklistText.rectTransform;
+            checklistBaseY = checklistRect.anchoredPosition.y;
+        }
+    }
+
+    void PlaceChecklist()
+    {
+        if (checklistRect == null || objectiveText == null) return;
+        var o = objectiveText.rectTransform;
+        float objBottom = o.anchoredPosition.y - Mathf.Max(o.sizeDelta.y, objectiveText.preferredHeight) - 10f;
+        checklistRect.anchoredPosition = new Vector2(checklistRect.anchoredPosition.x, Mathf.Min(checklistBaseY, objBottom));
+    }
 
     void BuildBars()
     {
@@ -322,7 +350,11 @@ public class GameUI : MonoBehaviour
             var o = go.AddComponent<Outline>(); o.effectColor = new Color(0f, 0f, 0f, 0.8f);
             return t;
         }
-        RuleText.Bind(MakeText(label + "Label", label, 0f, 80f, TextAnchor.MiddleLeft), label, label == "體力" ? "Stamina" : label == "濃煙" ? "Smoke" : label);
+        var labelText = MakeText(label + "Label", label, 0f, 76f, TextAnchor.MiddleLeft);
+        labelText.resizeTextForBestFit = true;   // English words are longer: shrink to fit instead of cutting off
+        labelText.resizeTextMinSize = 14;
+        labelText.resizeTextMaxSize = 28;
+        RuleText.Bind(labelText, label, label == "體力" ? "Stamina" : label == "濃煙" ? "Smoke" : label);
 
         var bg = new GameObject(label + "Bar", typeof(RectTransform));
         var br = (RectTransform)bg.transform;
@@ -344,6 +376,7 @@ public class GameUI : MonoBehaviour
         fillImg.raycastTarget = false;
 
         pct = MakeText(label + "Percent", "0%", 420f, 100f, TextAnchor.MiddleLeft);
+        pct.horizontalOverflow = HorizontalWrapMode.Overflow;   // "Shift: run" is wider than the box
     }
 
     void UpdateBar(RectTransform fill, Image img, Text pct, float v, Color baseColor, float flashFrom = 0.66f)
@@ -369,7 +402,7 @@ public class GameUI : MonoBehaviour
         }
         if (helpPanel && Input.GetKeyDown(helpKey)) helpPanel.SetActive(!helpPanel.activeSelf);
 
-        if (objectiveText) objectiveText.text = gm.Objective;
+        if (objectiveText && objectiveText.text != gm.Objective) { objectiveText.text = gm.Objective; PlaceChecklist(); }
         if (checklistText) checklistText.text = BuildChecklist(gm);
         if (noticeText) noticeText.text = gm.Notice;
 

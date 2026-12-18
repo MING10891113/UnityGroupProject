@@ -53,7 +53,7 @@ public class MiniMap : MonoBehaviour
 
     void OnLanguageChanged()
     {
-        foreach (var (t, zh) in nameLabels) if (t != null) t.text = Loc.Name(zh);
+        foreach (var (t, zh) in nameLabels) if (t != null) t.text = Loc.MapName(zh);
         if (catLetter != null) catLetter.text = Loc.T("貓", "Cat");
         Layout();
     }
@@ -180,7 +180,7 @@ public class MiniMap : MonoBehaviour
 
     void AddLabel(Transform target, string text, Color color, int fontSize, bool bold)
     {
-        var t = NewText("Label_" + text, mapRect, Loc.Name(text), fontSize, TextAnchor.MiddleCenter);
+        var t = NewText("Label_" + text, mapRect, Loc.MapName(text), fontSize, TextAnchor.MiddleCenter);
         nameLabels.Add((t, text));   // re-translated when the language changes
         t.color = color;
         if (bold) t.fontStyle = FontStyle.Bold;
