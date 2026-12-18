@@ -1,5 +1,172 @@
 [
   {
+    "id": "50339417760",
+    "branch": "main",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "21ca1c46fa790832acc5486bfddd52f3e9f09443",
+    "after": "7af395c528140eaae0d7888bed36619aff93e9c7",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 00:34:02 +08:00",
+    "recorded_at_taipei": "2026-12-19 00:34:39 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50339417760",
+    "commits": [
+      {
+        "sha": "e16f2f5b54928987db6e0722bcc71906387f0619",
+        "message": "docs: record team upload 50318652248",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "35e18001dbf482c8b188114f982e8e62dbbd5f5a",
+        "message": "準備室改成三個高科技發光平台（取代開始門與難度按鈕）、中英文切換的底層",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "aa9a2128562f71983ddf8c14fb05dc6a0d1d3c70",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "adbe81be1054506a3aa951c0df36ec04cdf8ec23",
+        "message": "docs: record team upload 50320374124",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "08e302b6e484872d8b97238562d78e080e677705",
+        "message": "準備室改回原本的難度按鈕（不要發光平台），按下去直接開始，排在北牆前",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "10bec3d0966a9e8ba21efbeee85cf3e32f9356c0",
+        "message": "docs: record team upload 50321350761",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "8a76b32dd2043a844c411c1b5c31b2cb03025e44",
+        "message": "Add Chinese / English language switch (L key or Esc menu)",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "1230cd17d5fed2198115582ac5d13fd63dbcdc75",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "claude"
+      },
+      {
+        "sha": "3c0d5e2b4441e2cfe0ccf8e95f12558e488cf88b",
+        "message": "docs: record team upload 50323067244",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "c00071907fa530db7719c3240dcc6c5730b866bf",
+        "message": "Fit English text on screen: shorter objectives, wrap + move checklist, short map names",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "952b1a196a2fee981b95449f0154e53252bcf567",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "claude"
+      },
+      {
+        "sha": "15f7fc9449eae29e8c738f14588da5befc6615b5",
+        "message": "docs: record team upload 50324266659",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "6696c5e2a08c23eb0e6eb2bdb9e1c1971a219d57",
+        "message": "Map guide line, nicer plates, decorate storage / toilets / VIP",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "8721257cca7e7704653a69e323cac1ab53f69356",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "claude"
+      },
+      {
+        "sha": "8bdeb47a8b9aa3849bfbed70a83890c731549cc7",
+        "message": "docs: record team upload 50326205324",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "d409a8c26d365c4d28083f4e577a676314f977e2",
+        "message": "Fuller storage and toilets, VIP lounge in the open, bigger plates, arms when holding items",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "7ab71de20209853835d20873871609853e8d8af3",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "claude"
+      },
+      {
+        "sha": "c4c5827eb0532003f146154a03123197bcb18761",
+        "message": "docs: record team upload 50328803805",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "0b9b35210571f4f755c707d7ca072e82b2ac043c",
+        "message": "VIP: armchairs face the sofa, champagne tower with velvet ropes and chandelier; direction signs",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "99b92b82901875e2f7a37b0612b0bacc211e5aea",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "claude"
+      },
+      {
+        "sha": "3eb933a55cbca95790c63734b1b7635042bc8237",
+        "message": "docs: record team upload 50335785390",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "621ef278e84793118b8ae6290fe1233fa4f1c055",
+        "message": "^^",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "2a2b65d77144527fda13e69860a3e427db5e20b6",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "48522c55d3ac2377da3bd8d91edd7c8f85c64dbc",
+        "message": "docs: record team upload 50336095261",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "1d34fa171fae1b832df13bf10b37cd163c9dc906",
+        "message": "VIP: sofa faces the room, armchairs face the sofa, upmarket wall sets; remove direction signs",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "5bc34aa708db147b72dd1dcd930c3bfe31909270",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "claude"
+      },
+      {
+        "sha": "4cd2e7702eaa0125762e3e67c4176db6e0691d92",
+        "message": "docs: record team upload 50337573031",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "d16922cc8c01fbf411202c258b0c0556179c0ce5",
+        "message": "VIP 擺設、香檳塔材質+更多^^",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "a41af4021f1fb8e3922efbacce9298fe18592f28",
+        "message": "docs: record team upload 50339245356",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "7af395c528140eaae0d7888bed36619aff93e9c7",
+        "message": "Merge pull request #11 from MING10891113/claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50339417760.md"
+  },
+  {
     "id": "50339245356",
     "branch": "claude/dreamy-feynman-ubd950",
     "actor": "xym0116",
