@@ -208,12 +208,14 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-18 23:38:45 +08:00。
+最近上傳者：xym0116；時間：2026-12-19 00:16:59 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-19 00:16:59 +08:00 | xym0116 | [^^；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50336095261.md) |
+| 2026-12-19 00:15:24 +08:00 | xym0116 | [VIP: armchairs face the sofa, champagne tower with velvet ropes and chandelier; direction signs；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50335785390.md) |
 | 2026-12-18 23:38:45 +08:00 | xym0116 | [Fuller storage and toilets, VIP lounge in the open, bigger plates, arms when holding items；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50328803805.md) |
 | 2026-12-18 23:25:09 +08:00 | xym0116 | [Map guide line, nicer plates, decorate storage / toilets / VIP；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50326205324.md) |
 | 2026-12-18 23:15:03 +08:00 | xym0116 | [Fit English text on screen: shorter objectives, wrap + move checklist, short map names；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50324266659.md) |
