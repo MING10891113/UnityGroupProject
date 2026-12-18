@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-18 22:45:00 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | Merge pull request #10 from MING10891113/claude/dreamy-feynman-ubd950；docs: record team upload 50318480109 | [查看](pushes/50318652248.md) |
 | 2026-12-18 22:44:02 +08:00 | xym0116 | main | docs: record team upload 48754936279；同步 main（衝突只在自動上傳紀錄，採用 main 的版本）；docs: record team upload 49471357197；同步 main（分支只是落後，保留 main 的內容）；docs: record team upload 50313130345；Esc 暫停選單、結算畫面按鈕、準備室按 B 不開背包；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 50314720528；測試快捷鍵：F9 立刻起火、F10 直接失敗（只在 Unity 編輯器）；docs: record team upload 50317351529；Merge pull request #10 from MING10891113/claude/dreamy-feynman-ubd950 | [查看](pushes/50318480109.md) |
 | 2026-12-18 22:37:50 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | 測試快捷鍵：F9 立刻起火、F10 直接失敗（只在 Unity 編輯器） | [查看](pushes/50317351529.md) |
 | 2026-12-18 22:23:35 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | Esc 暫停選單、結算畫面按鈕、準備室按 B 不開背包；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950 | [查看](pushes/50314720528.md) |
