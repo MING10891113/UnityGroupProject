@@ -188,6 +188,7 @@ public class GameManager : MonoBehaviour
         ApplyDifficulty(); // easy until the player picks one in the briefing room
         KeepFireAwayFromTaskZones();
         if (FindFirstObjectByType<GroundGuide>() == null) new GameObject("GroundGuide").AddComponent<GroundGuide>();
+        if (FindFirstObjectByType<GameMenu>() == null) new GameObject("GameMenu").AddComponent<GameMenu>();   // Esc pause menu + end-screen buttons
 
         if (player != null)
         {
@@ -241,6 +242,19 @@ public class GameManager : MonoBehaviour
         {
             InBriefing = true;
             TeleportPlayer(briefingSpawn);
+        }
+        // "重來（同難度）" from the pause menu / end screen: skip the briefing room, same difficulty.
+        if (restartWith.HasValue)
+        {
+            var d = restartWith.Value;
+            restartWith = null;
+            SetDifficulty(d);
+            if (InBriefing && restaurantSpawn != null)
+            {
+                TeleportPlayer(restaurantSpawn);
+                InBriefing = false;
+            }
+            ShowNotice($"【{DifficultyName}模式】重新開始！先完成 {shiftTasksRequired} 項營業工作", 4f);
         }
 
         if (fireManager != null) fireManager.OnFireStarted += HandleFireStarted;
@@ -532,9 +546,21 @@ public class GameManager : MonoBehaviour
         else player.SetPositionAndRotation(spot.position, Quaternion.Euler(0f, spot.eulerAngles.y, 0f));
     }
 
+    /// <summary>Difficulty to start the next load with, straight in the restaurant (null = normal start in the briefing room).</summary>
+    static Difficulty? restartWith;
+
+    /// <summary>Reload the scene and start again in the restaurant with the same difficulty.</summary>
+    public void RestartSameDifficulty()
+    {
+        restartWith = DifficultyChosen ? CurrentDifficulty : (Difficulty?)null;
+        Restart();
+    }
+
     /// <summary>Reload the scene (after winning or losing). Works even if the scene isn't in Build Settings.</summary>
     public void Restart()
     {
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
         var scene = SceneManager.GetActiveScene();
         if (scene.buildIndex >= 0) { SceneManager.LoadScene(scene.buildIndex); return; }
 #if UNITY_EDITOR

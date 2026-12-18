@@ -33,7 +33,8 @@ public class PlayerBackpack : MonoBehaviour
     void Update()
     {
         var gm = GameManager.Instance;
-        if (gm != null && gm.State != GameManager.GameState.Playing) { IsOpen = false; return; }
+        if (gm != null && (gm.State != GameManager.GameState.Playing || gm.InBriefing)) { IsOpen = false; return; }   // no backpack in the briefing room
+        if (GameMenu.IsPaused) return;
 
         if (Input.GetKeyDown(openKey)) IsOpen = !IsOpen;
 
