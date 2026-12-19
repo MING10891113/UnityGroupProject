@@ -7,8 +7,9 @@ using UnityEngine;
 /// no longer keep away from the player. Touching one costs the player a life (checked by GameManager).
 /// Hard mode (SizeScale / SpeedScale set by GameManager): they are giant, scuttle wildly all over the
 /// kitchen from the start (staying out of walls and counters), and now and then dash at the player.
-/// With RoamAnywhere (hard mode) they also leave the kitchen: they run along the walkable map
-/// (EvacNavMesh) to random spots all over the restaurant — dining room, corridors, the counter.
+/// While the café is open every roach stays inside the kitchen (the "Kichen" floor zone), in every mode.
+/// With RoamAnywhere (hard mode), once the fire starts they leave the kitchen: they run along the walkable
+/// map (EvacNavMesh) to random spots all over the restaurant — dining room, corridors, the counter.
 /// </summary>
 public class Cockroach : MonoBehaviour
 {
@@ -43,6 +44,26 @@ public class Cockroach : MonoBehaviour
     void OnDisable() => All.Remove(this);
     bool Panicking => GameManager.Instance != null && GameManager.Instance.FireStarted;
 
+    // The kitchen floor zone: before the fire the roaches never leave it.
+    static bool kitchenLooked, haveKitchen;
+    static Bounds kitchen;
+    static bool InKitchen(Vector3 p)
+    {
+        if (!kitchenLooked)
+        {
+            kitchenLooked = true;
+            foreach (var name in new[] { "Kichen", "Kitchen" })
+            {
+                var go = GameObject.Find(name);
+                if (go != null && go.TryGetComponent<Renderer>(out var r)) { kitchen = r.bounds; haveKitchen = true; break; }
+            }
+        }
+        if (!haveKitchen) return true;   // no zone in this scene: nothing to keep them in
+        const float inset = 0.2f;
+        return p.x > kitchen.min.x + inset && p.x < kitchen.max.x - inset && p.z > kitchen.min.z + inset && p.z < kitchen.max.z - inset;
+    }
+    void OnDestroy() { if (All.Count == 0) kitchenLooked = false; }   // next scene load looks again
+
     Vector3 home, target;
     float wait;
     Transform player;
@@ -73,24 +94,26 @@ public class Cockroach : MonoBehaviour
     {
         route.Clear();
         float radius = roamRadius * (Panicking || Frantic ? panicRoamScale : 1f) * (Frantic ? franticRoamScale : 1f);
+        bool confined = !Panicking;   // café open: kitchen only
         // Hard mode: sometimes run straight at the player.
         if (Frantic && player != null)
         {
             Vector3 d = player.position - transform.position; d.y = 0f;
             Vector3 at = new Vector3(player.position.x, transform.position.y, player.position.z);
-            if (d.magnitude < chargeDistance && Random.value < 0.45f && Reachable(at))
+            if (d.magnitude < chargeDistance && Random.value < 0.45f && (!confined || InKitchen(at)) && Reachable(at))
             {
                 target = at;
                 return;
             }
         }
-        // Hard mode: run off to some other part of the restaurant along the walkable map.
-        if (RoamAnywhere && Random.value < farTripChance && TryFarTrip()) return;
+        // Hard mode, after the fire starts: run off to some other part of the restaurant along the walkable map.
+        if (RoamAnywhere && !confined && Random.value < farTripChance && TryFarTrip()) return;
         // A spot it can actually reach in a straight line (not through a wall or a counter).
         for (int i = 0; i < 8; i++)
         {
             var r = Random.insideUnitCircle * radius;
             Vector3 t = home + new Vector3(r.x, 0f, r.y);
+            if (confined && !InKitchen(t)) continue;
             if (radius <= roamRadius * 1.01f || Reachable(t)) { target = t; return; }
         }
         target = home;

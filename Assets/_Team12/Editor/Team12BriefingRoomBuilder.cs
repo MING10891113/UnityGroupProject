@@ -566,7 +566,7 @@ public static class Team12BriefingRoomBuilder
               "<color=#6BE38C><b>過關條件</b></color>　貓咪全部救出 ＋ 客人全部離開 ＋ 你到<b>大門按 E 開門</b>出去\n" +
               "簡單模式：地上的<color=#6BE38C>發光路線</color>帶你走到下一個目標，左上角有檢查清單，拿盤子、放盤子的範圍比較大。\n" +
               "中等模式：有路線和清單，但不帶你找貓、地圖不標貓；蟑螂比較大隻、跑得比較快。\n" +
-              "困難模式：沒有路線和清單，失火後只顯示「失火了！」，要自己記得步驟；蟑螂變超大隻、會跑出廚房到處亂竄，還會衝向你。",
+              "困難模式：沒有路線和清單，失火後只顯示「失火了！」，要自己記得步驟；蟑螂變超大隻、在廚房裡亂竄還會衝向你；營業中牠們只待在廚房，失火後才會從廚房跑到餐廳各處。",
               "<color=#7FB8FF><b>Part 1　Cafe open ({shift} s)</b></color>\n" +
               "   The boss's cat walks with you at work (meow!). When the alarm rings, it runs away\n" +
               "   1. Take the <b>food</b> from the kitchen pass → to a table in the <b>dining area</b>\n" +
@@ -582,7 +582,7 @@ public static class Team12BriefingRoomBuilder
               "<color=#6BE38C><b>To win</b></color>　All cats saved + all guests out + you <b>press E at the front door</b> to get out\n" +
               "Easy: a <color=#6BE38C>glowing path</color> on the floor leads you, there is a step list at the top left, and plates are easier to pick up and put down.\n" +
               "Medium: path and step list, but no help finding cats, no cats on the map; cockroaches are bigger and faster.\n" +
-              "Hard: no path and no list. After the fire starts you only see \"Fire!\", so remember the steps. Giant cockroaches run all over and come at you.");
+              "Hard: no path and no list. After the fire starts you only see \"Fire!\", so remember the steps. Giant cockroaches run around the kitchen and come at you. They stay in the kitchen while the cafe is open, and run all over the restaurant after the fire starts.");
 
         ControlsBoard(root, new Vector3(W * 0.5f - boardOff, 2.0f * k, 0.4f * k), 90f, 5.2f * k, 3.1f * k, k);
 
