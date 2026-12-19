@@ -316,9 +316,30 @@ public static partial class Team12DecorBuilder
     static Vector3 Flat(Vector3 v) { v.y = 0f; return v.sqrMagnitude > 1e-6f ? v.normalized : Vector3.forward; }
 
     /// <summary>The café table in front of the NPC (the Leartes "SM_Table" pieces), as a world box.</summary>
-    static bool TableInFront(Transform npc, float k, out Bounds table)
+    static bool TableInFront(Transform npc, float k, out Bounds table) => TableInFront(npc, k, out table, out _);
+
+    static bool TableInFront(Transform npc, float k, out Bounds table, out Transform tableRoot)
     {
         table = default;
+        tableRoot = null;
+        var tables = FindCafeTables();
+        Vector3 probe = npc.position + Flat(npc.forward) * 0.6f * k;
+        float best = 1.5f * k;
+        bool found = false;
+        foreach (var kv in tables)
+        {
+            var b = kv.Value;
+            if (b.max.y < npc.position.y + 0.3f * k || b.max.y > npc.position.y + 1.3f * k) continue;   // a table, not a shelf
+            Vector3 c = b.ClosestPoint(new Vector3(probe.x, b.center.y, probe.z));
+            float d = Vector2.Distance(new Vector2(c.x, c.z), new Vector2(probe.x, probe.z));
+            if (d < best) { best = d; table = b; tableRoot = kv.Key; found = true; }
+        }
+        return found;
+    }
+
+    /// <summary>Every café table (the Leartes "SM_Table" pieces) and its world box.</summary>
+    static Dictionary<Transform, Bounds> FindCafeTables()
+    {
         var tables = new Dictionary<Transform, Bounds>();
         foreach (var r in Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
         {
@@ -329,18 +350,7 @@ public static partial class Team12DecorBuilder
             if (tables.TryGetValue(root, out var b)) { b.Encapsulate(r.bounds); tables[root] = b; }
             else tables[root] = r.bounds;
         }
-        Vector3 probe = npc.position + Flat(npc.forward) * 0.6f * k;
-        float best = 1.5f * k;
-        bool found = false;
-        foreach (var kv in tables)
-        {
-            var b = kv.Value;
-            if (b.max.y < npc.position.y + 0.3f * k || b.max.y > npc.position.y + 1.3f * k) continue;   // a table, not a shelf
-            Vector3 c = b.ClosestPoint(new Vector3(probe.x, b.center.y, probe.z));
-            float d = Vector2.Distance(new Vector2(c.x, c.z), new Vector2(probe.x, probe.z));
-            if (d < best) { best = d; table = b; found = true; }
-        }
-        return found;
+        return tables;
     }
 
     /// <summary>

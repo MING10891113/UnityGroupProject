@@ -84,6 +84,8 @@ public static class Team12NpcSkinner
             if (npc == null) { log.Add($"找不到 {role.npc}，略過"); continue; }
             if (Apply(npc, role, tableRoot, log)) n++;
         }
+        // Tables nobody sits at: two unused place settings each.
+        log.Add(Team12DecorBuilder.AddEmptyTableSettings(npcRoot, tableRoot));
         return n;
     }
 
