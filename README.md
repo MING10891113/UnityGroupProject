@@ -156,7 +156,7 @@ Assets/
 
 **規則數字會自動同步**：準備室看板與 H 操作說明裡的秒數、工作數量、放棄滅火的燃燒點數，是遊戲開始時從 `GameManager` 讀出來的（`RuleText.cs`）。在 Inspector 改 `Shift Max Duration`、`Time Limit` 等數值，看板會跟著變，不用重建準備室。改了玩法本身（步驟、按鍵、過關條件）時，請同步更新 `Team12BriefingRoomBuilder.cs` 裡的看板文字、H 說明和本 README。
 
-選單 **Tools → Team12 → Apply NPC Skins** 會把餐廳裡的 NPC 從紅色假人換成真人模型（Mixamo 人物，放在 `Assets/_Team12/Characters/`）：廚房員工 Ch03 在爐台前煮飯；客人 Remy、Ch22、Ch33 坐著吃飯，Ch13 站著喝水，Ch06 坐著喝水。只換身體，位置、驚慌動作與逃生路線都不變；頭髮改成透空材質，睫毛片隱藏。Setup Fire Scenario 重建 NPC 後也會自動套用。
+選單 **Tools → Team12 → Apply NPC Skins** 會把餐廳裡的 NPC 從紅色假人換成真人模型（Mixamo 人物，放在 `Assets/_Team12/Characters/`）：廚房員工 Ch13 在爐台前煮飯；客人 Remy、Ch22、Ch33 坐著吃飯，Ch03 站著喝水，Ch06 坐著喝水。只換身體，位置、驚慌動作與逃生路線都不變；頭髮改成透空材質，睫毛片隱藏，身體和衣服換成有貼圖的材質。Setup Fire Scenario 重建 NPC 後也會自動套用。
 
 選單 **Tools → Team12 → Fix Walls And Furniture Clipping** 會整理牆壁與家具：補上牆角的小縫隙（看得到外面天空的地方）、剪掉通往 VIP 區門口多出來的一段牆、把穿進牆裡的桌椅整組推出來（座位上的客人、桌上的盤子與工作標記一起移），補上地板和牆之間的空隙（地板沒有接到牆的地方加一條同材質的地板 FloorFill），最後自動重跑裝潢。可以重複執行，Console 會列出改了哪些。
 
@@ -210,12 +210,13 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：ccalice07；時間：2026-12-19 15:39:45 +08:00。
+最近上傳者：ccalice07；時間：2026-12-19 15:54:03 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-19 15:54:03 +08:00 | ccalice07 | [廚師改用 Ch13（白色廚師服），Ch03 改當站著喝水的客人；人物身體和衣服換成從 FBX 抽出的貼圖材質（原本在 Unity 全白）](docs/team-activity/pushes/50462209481.md) |
 | 2026-12-19 15:39:45 +08:00 | ccalice07 | [NPC 換上 Mixamo 人物：廚師 Ch03、客人 Remy/Ch13/Ch22/Ch33/Ch06（Tools → Team12 → Apply NPC Skins，Setup Fire Scenario 也會自動套用）](docs/team-activity/pushes/50460945619.md) |
 | 2026-12-19 12:52:45 +08:00 | xym0116 | [Medium mode: map open when entering the restaurant；docs: record team upload 50445562962；Merge pull request #12 from MING10891113/claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50445677130.md) |
 | 2026-12-19 12:51:29 +08:00 | xym0116 | [Merge pull request #11 from MING10891113/claude/dreamy-feynman-ubd950；docs: record team upload 50339417760；Medium mode: map open when entering the restaurant](docs/team-activity/pushes/50445562962.md) |

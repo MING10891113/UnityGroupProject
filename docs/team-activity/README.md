@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-19 15:54:03 +08:00 | ccalice07 | main | 廚師改用 Ch13（白色廚師服），Ch03 改當站著喝水的客人；人物身體和衣服換成從 FBX 抽出的貼圖材質（原本在 Unity 全白） | [查看](pushes/50462209481.md) |
 | 2026-12-19 15:39:45 +08:00 | ccalice07 | main | NPC 換上 Mixamo 人物：廚師 Ch03、客人 Remy/Ch13/Ch22/Ch33/Ch06（Tools → Team12 → Apply NPC Skins，Setup Fire Scenario 也會自動套用） | [查看](pushes/50460945619.md) |
 | 2026-12-19 12:52:45 +08:00 | xym0116 | main | Medium mode: map open when entering the restaurant；docs: record team upload 50445562962；Merge pull request #12 from MING10891113/claude/dreamy-feynman-ubd950 | [查看](pushes/50445677130.md) |
 | 2026-12-19 12:51:29 +08:00 | xym0116 | claude/dreamy-feynman-ubd950 | Merge pull request #11 from MING10891113/claude/dreamy-feynman-ubd950；docs: record team upload 50339417760；Medium mode: map open when entering the restaurant | [查看](pushes/50445562962.md) |

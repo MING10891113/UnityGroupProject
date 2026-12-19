@@ -11,9 +11,9 @@ using UnityEngine;
 ///
 /// Gives the restaurant's NPCs real people (Mixamo characters in Assets/_Team12/Characters) instead
 /// of the red test dummy, and gives each one its job:
-///   NPC_Staff_Cook   - Ch03, cooking with a pan
+///   NPC_Staff_Cook   - Ch13, cooking with a pan
 ///   NPC_Customer_1   - Remy, eating (sitting)
-///   NPC_Customer_2   - Ch13, drinking (standing)
+///   NPC_Customer_2   - Ch03, drinking (standing)
 ///   NPC_Customer_3   - Ch22, eating (sitting)
 ///   NPC_Customer_4   - Ch33, eating (sitting)
 ///   NPC_Customer_5   - Ch06, drinking (sitting)
@@ -36,9 +36,9 @@ public static class Team12NpcSkinner
 
     static readonly Role[] Roles =
     {
-        new Role("NPC_Staff_Cook", "Ch03", "cook using pan.controller", false),
+        new Role("NPC_Staff_Cook", "Ch13", "cook using pan.controller", false),
         new Role("NPC_Customer_1", "Remy", "eating food.controller", true),
-        new Role("NPC_Customer_2", "Ch13", "drinking.controller", false),
+        new Role("NPC_Customer_2", "Ch03", "drinking.controller", false),
         new Role("NPC_Customer_3", "Ch22", "eating food.controller", true),
         new Role("NPC_Customer_4", "Ch33", "eating food.controller", true),
         new Role("NPC_Customer_5", "Ch06", "drinking.controller", true),
@@ -139,7 +139,8 @@ public static class Team12NpcSkinner
         return AssetDatabase.LoadAllAssetsAtPath(path).OfType<Avatar>().FirstOrDefault();
     }
 
-    /// <summary>Hair: see-through cutout material made for that character. Eyelash cards: hidden.</summary>
+    /// <summary>Hair: see-through cutout material made for that character. Eyelash cards: hidden.
+    /// Everything else: the textured material of the same name in that character's folder.</summary>
     static void FixMaterials(GameObject skin, string model)
     {
         var hair = AssetDatabase.LoadAssetAtPath<Material>($"{CharDir}{model}/{model}_HairCutout.mat");
@@ -155,6 +156,13 @@ public static class Team12NpcSkinner
                 bool isHair = mats[i] != null && mats[i].name.ToLowerInvariant().Contains("hair");
                 if (lashes && !isHair && hidden != null) { mats[i] = hidden; changed = true; }
                 else if (isHair && hair != null) { mats[i] = hair; changed = true; }
+                else if (mats[i] != null)
+                {
+                    // Body / clothes: material with the textures pulled out of the FBX (the
+                    // embedded ones show up plain white in Unity).
+                    var own = AssetDatabase.LoadAssetAtPath<Material>($"{CharDir}{model}/{mats[i].name}.mat");
+                    if (own != null && own != mats[i]) { mats[i] = own; changed = true; }
+                }
             }
             if (changed) { Undo.RecordObject(r, "Apply NPC skin"); r.sharedMaterials = mats; }
         }
