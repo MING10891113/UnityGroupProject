@@ -157,13 +157,13 @@ public class CompanionCat : MonoBehaviour
             Debug.Log($"[CompanionCat] 陪伴貓咪換毛色：{swapped}/{total} 個材質換成 {(coat != null ? coat.name : "（只套倍率）")}{log}");
     }
 
-    static bool IsEye(Material m, Renderer r)
+    internal static bool IsEye(Material m, Renderer r)
     {
         string n = (m.name + " " + r.name).ToLowerInvariant();
         return n.Contains("eye") || n.Contains("sclera") || n.Contains("iris");
     }
 
-    static Texture BaseTex(Material m, out string prop)
+    internal static Texture BaseTex(Material m, out string prop)
     {
         foreach (var p in new[] { "_BaseMap", "_MainTex" })
             if (m.HasProperty(p) && m.GetTexture(p) != null) { prop = p; return m.GetTexture(p); }
@@ -171,7 +171,7 @@ public class CompanionCat : MonoBehaviour
         return null;
     }
 
-    static bool IsBodyAtlas(Texture t)
+    internal static bool IsBodyAtlas(Texture t)
     {
         string n = t.name.ToLowerInvariant();
         return n.Contains("base_color") || n.Contains("basecolor") || n.Contains("albedo");

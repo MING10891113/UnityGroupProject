@@ -18,6 +18,9 @@ public class EvacNavMesh : MonoBehaviour
     public float agentHeight = 2f;
     public float agentClimb = 0.5f;
 
+    [Tooltip("把沒有碰撞體的桌面、椅子等家具也當成障礙（不然客人逃生時會從桌子底下穿過去）")]
+    public bool avoidColliderlessFurniture = true;
+
     public bool Ready { get; private set; }
 
     NavMeshData data;
@@ -50,6 +53,8 @@ public class EvacNavMesh : MonoBehaviour
             }
         }
 
+        if (avoidColliderlessFurniture) AddFurnitureBlocks(sources);
+
         var settings = NavMesh.GetSettingsByID(0);
         settings.agentRadius = agentRadius;
         settings.agentHeight = agentHeight;
@@ -58,6 +63,51 @@ public class EvacNavMesh : MonoBehaviour
         data = new NavMeshData(settings.agentTypeID);
         instance = NavMesh.AddNavMeshData(data);
         op = NavMeshBuilder.UpdateNavMeshDataAsync(data, settings, sources, area);
+    }
+
+    /// <summary>
+    /// Decoration has no colliders (and the Leartes tables' collider is only the base), so the NavMesh
+    /// would lead people straight through table tops and chairs. Mark the floor under every piece of
+    /// low furniture without a full collider as not walkable. Tall things (door frames, shelves) and
+    /// things up on the walls or ceiling are left alone, so doorways stay open.
+    /// </summary>
+    void AddFurnitureBlocks(List<NavMeshBuildSource> sources)
+    {
+        int added = 0;
+        foreach (var r in FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+        {
+            if (!r.enabled || !r.gameObject.activeInHierarchy) continue;
+            if (r is ParticleSystemRenderer || r is TrailRenderer || r is LineRenderer || r is SkinnedMeshRenderer) continue;
+            Bounds b = r.bounds;
+            if (!area.Intersects(b)) continue;
+            if (b.size.y < 0.05f || b.size.y > agentHeight * 0.9f || b.size.x > 4f || b.size.z > 4f) continue;
+            if (r.GetComponentInParent<Rigidbody>() != null || r.GetComponentInParent<HideFromMiniMap>() != null) continue;
+            if (r.GetComponentInParent<NPCEvacuate>() != null || r.GetComponentInParent<CatAI>() != null ||
+                r.GetComponentInParent<CompanionCat>() != null || r.GetComponentInParent<Cockroach>() != null) continue;
+            var own = r.GetComponent<Collider>();
+            if (own != null && !own.isTrigger)
+            {
+                Bounds cb = own.bounds; cb.Expand(0.05f);
+                if (cb.Contains(b.min) && cb.Contains(b.max)) continue; // its collider already covers it
+            }
+            // The floor under it.
+            if (!Physics.Raycast(new Vector3(b.center.x, b.min.y + 0.02f, b.center.z), Vector3.down, out var hit, agentHeight * 2f,
+                                 ~0, QueryTriggerInteraction.Ignore)) continue;
+            float floorY = hit.point.y;
+            float top = b.max.y - floorY, bottom = b.min.y - floorY;
+            if (top < agentHeight * 0.12f || top > agentHeight * 0.9f || bottom > agentHeight * 0.6f) continue;
+
+            float y0 = floorY - 0.3f, y1 = b.max.y;
+            sources.Add(new NavMeshBuildSource
+            {
+                shape = NavMeshBuildSourceShape.ModifierBox,
+                area = 1, // Not Walkable
+                size = new Vector3(b.size.x, y1 - y0, b.size.z),
+                transform = Matrix4x4.Translate(new Vector3(b.center.x, (y0 + y1) * 0.5f, b.center.z)),
+            });
+            added++;
+        }
+        Debug.Log($"[EvacNavMesh] 沒有碰撞體的家具（桌面、椅子…）{added} 件當成障礙物");
     }
 
     void Update()
@@ -79,7 +129,14 @@ public class EvacNavMesh : MonoBehaviour
         if (!NavMesh.CalculatePath(a.position, b.position, NavMesh.AllAreas, path)) return false;
         if (path.status == NavMeshPathStatus.PathInvalid) return false;
         corners.AddRange(path.corners);
-        corners.Add(to); // finish exactly at the exit
+        // Finish exactly at the exit, but if the path only got part of the way, don't cut through a wall.
+        Vector3 last = corners.Count > 0 ? corners[corners.Count - 1] : a.position;
+        Vector3 up = Vector3.up * (agentHeight * 0.5f);
+        if (path.status == NavMeshPathStatus.PathComplete || Vector3.Distance(last, to) < 0.5f ||
+            !Physics.Linecast(last + up, to + up, ~0, QueryTriggerInteraction.Ignore))
+            corners.Add(to);
+        else
+            Debug.LogWarning($"[EvacNavMesh] 路線只到一半（{last}），不穿牆直接走到出口 {to}");
         return corners.Count > 1;
     }
 
