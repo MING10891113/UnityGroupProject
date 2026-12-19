@@ -1,5 +1,32 @@
 [
   {
+    "id": "50467581630",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "77aa189565f5a64cc4f153233aa863426bc5ca84",
+    "after": "8a28aa20c43941927063c9f3310cfa4723d8abf3",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 16:53:02 +08:00",
+    "recorded_at_taipei": "2026-12-19 16:53:33 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50467581630",
+    "commits": [
+      {
+        "sha": "3905faceeae38ff3a57dd7286de013dd0daca420",
+        "message": "Update group.unity",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "8a28aa20c43941927063c9f3310cfa4723d8abf3",
+        "message": "Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50467581630.md"
+  },
+  {
     "id": "50467447980",
     "branch": "main",
     "actor": "ccalice07",
