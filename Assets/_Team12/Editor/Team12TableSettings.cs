@@ -98,6 +98,23 @@ public static partial class Team12DecorBuilder
         return new List<Vector3> { across, -across };
     }
 
+    /// <summary>A water glass standing at <paramref name="at"/> (size unit a: 11 cm tall at a = 1); full or empty.</summary>
+    static GameObject WaterGlass(Transform parent, Vector3 at, float a, bool full)
+    {
+        var glassMesh = Team12MeshKit.Lathe("Decor_WaterGlass", ProfileOf(
+            0f, 0f, 0.03f, 0f, 0.036f, 0.11f, 0.033f, 0.11f, 0.028f, 0.006f, 0f, 0.006f), 32);
+        var glass = Team12MeshKit.Place("WaterGlass", parent, glassMesh, GlassMat(), Vector3.zero, a);
+        glass.transform.position = at;
+        if (full)
+        {
+            // Water about two thirds up (a pale blue disc for the surface, a faint body under it).
+            var water = Solid("Decor_Water", new Color(0.72f, 0.86f, 0.95f), 0f, 0.98f);
+            Cyl("Water", glass.transform, new Vector3(0f, 0.04f, 0f), new Vector3(0.062f, 0.034f, 0.062f), water);
+        }
+        NoShadows(glass.transform);
+        return glass;
+    }
+
     static float HalfAlong(Bounds b, Vector3 d) => Mathf.Abs(d.x) * b.extents.x + Mathf.Abs(d.z) * b.extents.z;
 
     /// <summary>One unused place setting at the edge of the table on side <paramref name="d"/>.</summary>
@@ -170,14 +187,11 @@ public static partial class Team12DecorBuilder
         Cube("KnifeBlade", root, new Vector3(rx - 0.002f * a, 0.0015f * a, 0.055f * a), new Vector3(0.018f, 0.0025f, 0.11f) * a, steel);
 
         // Empty water glass at the top right of the plate (kept on the table).
-        var glassMesh = Team12MeshKit.Lathe("Decor_WaterGlass", ProfileOf(
-            0f, 0f, 0.03f, 0f, 0.036f, 0.11f, 0.033f, 0.11f, 0.028f, 0.006f, 0f, 0.006f), 32);
         Vector3 gl = root.TransformPoint(new Vector3(rx + 0.02f * a, 0f, 0.111f * a));
         float gm = 0.04f * a;
         gl.x = Mathf.Clamp(gl.x, Mathf.Min(t.min.x + gm, t.center.x), Mathf.Max(t.max.x - gm, t.center.x));
         gl.z = Mathf.Clamp(gl.z, Mathf.Min(t.min.z + gm, t.center.z), Mathf.Max(t.max.z - gm, t.center.z));
-        var glass = Team12MeshKit.Place("WaterGlass", root, glassMesh, GlassMat(), Vector3.zero, a);
-        glass.transform.position = new Vector3(gl.x, c.y, gl.z);
+        WaterGlass(root, new Vector3(gl.x, c.y, gl.z), a, false);
 
         NoShadows(root);
         return true;

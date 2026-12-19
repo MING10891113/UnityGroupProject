@@ -156,7 +156,7 @@ Assets/
 
 **規則數字會自動同步**：準備室看板與 H 操作說明裡的秒數、工作數量、放棄滅火的燃燒點數，是遊戲開始時從 `GameManager` 讀出來的（`RuleText.cs`）。在 Inspector 改 `Shift Max Duration`、`Time Limit` 等數值，看板會跟著變，不用重建準備室。改了玩法本身（步驟、按鍵、過關條件）時，請同步更新 `Team12BriefingRoomBuilder.cs` 裡的看板文字、H 說明和本 README。
 
-選單 **Tools → Team12 → Apply NPC Skins** 會把餐廳裡的 NPC 從紅色假人換成真人模型（Mixamo 人物，放在 `Assets/_Team12/Characters/`）：廚房員工 Ch13 在爐台前煮飯（左手拿平底鍋）；客人 Remy、Ch22、Ch33 坐著吃飯（桌上一盤餐點，左手捧碗、右手拿湯匙），Ch03 坐著喝水（桌上有餐點和筆電），Ch06 坐著喝水；喝水的客人右手拿著杯子。沒有客人坐的空桌，每張擺兩份還沒用過的餐具（白瓷盤、餐巾和叉子、刀子、空水杯），放在有卡座的兩側。客人開始逃生時會放下手上的東西。只換身體，位置、驚慌動作與逃生路線都不變；頭髮改成透空材質，睫毛片隱藏，身體和衣服換成有貼圖的材質。Setup Fire Scenario 重建 NPC 後也會自動套用。
+選單 **Tools → Team12 → Apply NPC Skins** 會把餐廳裡的 NPC 從紅色假人換成真人模型（Mixamo 人物，放在 `Assets/_Team12/Characters/`）：廚房員工 Ch13 在爐台前煮飯（左手拿平底鍋）；客人 Remy、Ch22、Ch33 坐著吃飯（桌上一盤餐點，左手捧碗、右手拿湯匙），Ch03 坐著喝水（桌上有餐點和筆電），Ch06 坐著喝水；喝水的客人右手拿著杯子；每位客人的桌上都有一杯水。沒有客人坐的空桌，每張擺兩份還沒用過的餐具（白瓷盤、餐巾和叉子、刀子、空水杯），放在有卡座的兩側。客人開始逃生時會放下手上的東西。只換身體，位置、驚慌動作與逃生路線都不變；頭髮改成透空材質，睫毛片隱藏，身體和衣服換成有貼圖的材質。Setup Fire Scenario 重建 NPC 後也會自動套用。
 
 選單 **Tools → Team12 → Fix Walls And Furniture Clipping** 會整理牆壁與家具：補上牆角的小縫隙（看得到外面天空的地方）、剪掉通往 VIP 區門口多出來的一段牆、把穿進牆裡的桌椅整組推出來（座位上的客人、桌上的盤子與工作標記一起移），補上地板和牆之間的空隙（地板沒有接到牆的地方加一條同材質的地板 FloorFill），最後自動重跑裝潢。可以重複執行，Console 會列出改了哪些。
 
@@ -210,12 +210,13 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：ccalice07；時間：2026-12-19 17:02:08 +08:00。
+最近上傳者：ccalice07；時間：2026-12-19 17:06:08 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-19 17:06:08 +08:00 | ccalice07 | [Put a glass of water on every customer's table](docs/team-activity/pushes/50468759968.md) |
 | 2026-12-19 17:02:08 +08:00 | ccalice07 | [Lay two unused place settings on every empty café table](docs/team-activity/pushes/50468382345.md) |
 | 2026-12-19 16:53:02 +08:00 | ccalice07 | [Update group.unity；Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject](docs/team-activity/pushes/50467581630.md) |
 | 2026-12-19 16:51:29 +08:00 | ccalice07 | [Evacuating customers step out of the booth and avoid tables; rescue cats get an animated body](docs/team-activity/pushes/50467447980.md) |
@@ -315,5 +316,4 @@ Assets/
 | 2026-12-10 12:51:17 +08:00 | sesfinalend | [訓練流程：營業階段、警報、瓦斯、客人疏散、兩隻貓、濃煙蹲下、驚慌動作；docs: record team upload 48218158773；在 Unity 實際套用並擺好設備；修正場景比例、找路、互動射線；docs: record team upload 48221444197；修正轉動視角抖動：PlayerMovement 改用不衝突的轉向方式；docs: record team upload 48222440947；修正拿起的物品會越飄越遠、放下後消失；docs: record team upload 48223077356；5 位坐著的客人、隨身地圖、廚師檯面道具、客人與員工分開計算；docs: record team upload 48318886882；在 Unity 套用：5 位坐著的客人、M 鍵地圖、廚師檯面；修正找路錯誤訊息；docs: record team upload 48321443639；Merge pull request #3 from MING10891113/feature/training-flow](docs/team-activity/pushes/48475087286.md) |
 | 2026-12-09 22:14:30 +08:00 | MING10891113 | [在 Unity 套用：5 位坐著的客人、M 鍵地圖、廚師檯面；修正找路錯誤訊息](docs/team-activity/pushes/48321443639.md) |
 | 2026-12-09 22:01:31 +08:00 | MING10891113 | [5 位坐著的客人、隨身地圖、廚師檯面道具、客人與員工分開計算](docs/team-activity/pushes/48318886882.md) |
-| 2026-12-09 11:43:50 +08:00 | MING10891113 | [修正拿起的物品會越飄越遠、放下後消失](docs/team-activity/pushes/48223077356.md) |
 <!-- team-activity:end -->
