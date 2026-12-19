@@ -11,7 +11,7 @@ using UnityEngine;
 ///
 /// Gives the restaurant's NPCs real people (Mixamo characters in Assets/_Team12/Characters) instead
 /// of the red test dummy, and gives each one its job:
-///   NPC_Staff_Cook   - Ch13, cooking with a pan
+///   NPC_Staff_Cook   - Ch13, cooking with a frying pan in the left hand
 ///   NPC_Customer_1   - Remy, eating (sitting)
 ///   NPC_Customer_2   - Ch03, drinking (sitting) with a meal and a laptop on the table
 ///   NPC_Customer_3   - Ch22, eating (sitting)
@@ -39,7 +39,7 @@ public static class Team12NpcSkinner
 
     static readonly Role[] Roles =
     {
-        new Role("NPC_Staff_Cook", "Ch13", "cook using pan.controller", false, Team12DecorBuilder.NpcPropKind.None),
+        new Role("NPC_Staff_Cook", "Ch13", "cook using pan.controller", false, Team12DecorBuilder.NpcPropKind.Cook),
         new Role("NPC_Customer_1", "Remy", "eating food.controller", true, Team12DecorBuilder.NpcPropKind.Eat),
         // Sits too: standing, its legs went through the booth bench (there is no room between bench and table).
         new Role("NPC_Customer_2", "Ch03", "drinking.controller", true, Team12DecorBuilder.NpcPropKind.DrinkLaptop),

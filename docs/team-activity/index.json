@@ -1,5 +1,54 @@
 [
   {
+    "id": "50464500629",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "3c24df750da0d422cd25ca835325aa50507cebda",
+    "after": "7046b87cd18fd3b07c1943d06ac37bcf90b91b7b",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 16:18:57 +08:00",
+    "recorded_at_taipei": "2026-12-19 16:19:21 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50464500629",
+    "commits": [
+      {
+        "sha": "7046b87cd18fd3b07c1943d06ac37bcf90b91b7b",
+        "message": "廚師左手拿平底鍋；坐姿改成往後找座位前緣和椅背（Ch06 不再站在卡座裡穿模），腳踩地板、腳掌放平",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50464500629.md"
+  },
+  {
+    "id": "50463790698",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "0ad3032b4232693240c9c54f0b2a3ed4b189504e",
+    "after": "39f5e9b700f668ad71f7b26813790b6002445229",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 16:11:24 +08:00",
+    "recorded_at_taipei": "2026-12-19 16:11:52 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50463790698",
+    "commits": [
+      {
+        "sha": "f31def0bc7a334918966156d0c6fd10522662e9a",
+        "message": "加上人物道具、改善皮膚 人物穿模問題",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "39f5e9b700f668ad71f7b26813790b6002445229",
+        "message": "Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50463790698.md"
+  },
+  {
     "id": "50463524743",
     "branch": "main",
     "actor": "ccalice07",

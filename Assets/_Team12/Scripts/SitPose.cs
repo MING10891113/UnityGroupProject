@@ -4,8 +4,9 @@ using UnityEngine;
 /// Makes a standing humanoid NPC sit on the seat behind it (booth / chair), in code,
 /// so the upper body can keep playing its eating / drinking animation.
 ///   - The NPC's root (feet) stands in front of the seat, facing the table.
-///   - Each frame the hips are lowered onto the seat, thighs point forward, shins point down.
-/// It finds the seat height itself by looking down behind the NPC, so the layout team can
+///   - Each frame the hips are lowered onto the seat, thighs point forward, the shins reach down so
+///     the feet rest flat on the floor.
+/// It finds the seat (height, front edge, backrest) itself by looking down behind the NPC, so the layout team can
 /// move a customer to another seat. When the NPC starts evacuating it stands up.
 /// Runs after the Animator and after PanicMotion.
 /// </summary>
@@ -17,9 +18,9 @@ public class SitPose : MonoBehaviour
 
     NPCEvacuate npc;
     Animator anim;
-    Transform hips, lUpper, lLower, lFoot, rUpper, rLower, rFoot;
-    float thigh, shin;
-    float seatY;
+    Transform hips, lUpper, lLower, lFoot, lToes, rUpper, rLower, rFoot, rToes;
+    float thigh, shin, ankleH;
+    float seatY, hipBack;
     bool ready;
 
     void Start()
@@ -31,27 +32,46 @@ public class SitPose : MonoBehaviour
         lUpper = anim.GetBoneTransform(HumanBodyBones.LeftUpperLeg);
         lLower = anim.GetBoneTransform(HumanBodyBones.LeftLowerLeg);
         lFoot = anim.GetBoneTransform(HumanBodyBones.LeftFoot);
+        lToes = anim.GetBoneTransform(HumanBodyBones.LeftToes);
         rUpper = anim.GetBoneTransform(HumanBodyBones.RightUpperLeg);
         rLower = anim.GetBoneTransform(HumanBodyBones.RightLowerLeg);
         rFoot = anim.GetBoneTransform(HumanBodyBones.RightFoot);
+        rToes = anim.GetBoneTransform(HumanBodyBones.RightToes);
         if (hips == null || lUpper == null || lLower == null || lFoot == null) return;
 
         thigh = Vector3.Distance(lUpper.position, lLower.position);
         shin = Vector3.Distance(lLower.position, lFoot.position);
         float hipH = hips.position.y - transform.position.y; // standing hip height above the feet
+        ankleH = Mathf.Clamp(lFoot.position.y - transform.position.y, 0f, shin * 0.25f);
 
-        // Look for the seat surface under where the hips will be (one thigh-length behind the feet).
-        Vector3 hipXZ = transform.position - transform.forward * thigh;
-        float best = float.MinValue;
-        foreach (var h in Physics.RaycastAll(hipXZ + Vector3.up * hipH * 1.5f, Vector3.down, hipH * 2f,
-                                             ~0, QueryTriggerInteraction.Ignore))
+        // Walk backwards from the feet looking down for the seat: where it starts (front edge) and
+        // where it ends (the backrest). Booths stand at different distances from their tables.
+        float step = thigh * 0.04f, front = -1f, back = -1f, best = float.MinValue;
+        for (float d = thigh * 0.1f; d <= thigh * 2.2f; d += step)
         {
-            float above = h.point.y - transform.position.y;
-            if (h.normal.y < 0.7f || above < hipH * 0.25f || above > hipH * 0.9f) continue;
-            if (h.point.y > best) best = h.point.y;
+            Vector3 from = transform.position - transform.forward * d + Vector3.up * hipH * 1.5f;
+            float top = float.MinValue;
+            bool blocked = false;
+            foreach (var h in Physics.RaycastAll(from, Vector3.down, hipH * 2f, ~0, QueryTriggerInteraction.Ignore))
+            {
+                if (h.collider.transform.IsChildOf(transform)) continue;
+                float above = h.point.y - transform.position.y;
+                if (above > hipH * 0.9f) { blocked = true; continue; }   // backrest / wall
+                if (h.normal.y < 0.7f || above < hipH * 0.25f) continue;
+                top = Mathf.Max(top, h.point.y);
+            }
+            if (top > float.MinValue && !blocked)
+            {
+                if (front < 0f) front = d;
+                back = d;
+                best = Mathf.Max(best, top);
+            }
+            else if (front >= 0f) break;   // past the seat
         }
-        if (best == float.MinValue) { sitting = false; return; } // no seat found: keep standing
+        if (front < 0f) { sitting = false; return; } // no seat found: keep standing
         seatY = best;
+        // Hips a little in from the backrest, but never off the front of the seat.
+        hipBack = Mathf.Clamp(back - thigh * 0.3f, front + thigh * 0.25f, front + thigh * 0.9f);
         ready = true;
     }
 
@@ -65,16 +85,28 @@ public class SitPose : MonoBehaviour
         }
 
         Transform root = transform;
-        // Hips: down onto the seat and back over it.
-        Vector3 hipPos = root.position - root.forward * thigh * 0.9f;
+        Vector3 fwd = root.forward, up = Vector3.up;
+        // Hips: down onto the seat.
+        Vector3 hipPos = root.position - fwd * hipBack;
         hipPos.y = seatY + shin * 0.08f;
-        hips.position = new Vector3(hipPos.x, hipPos.y, hipPos.z);
+        hips.position = hipPos;
 
-        // Thighs forward along the seat, shins down to the floor.
-        Aim(lUpper, lLower, root.forward);
-        Aim(rUpper, rLower, root.forward);
-        Aim(lLower, lFoot, -root.up * 0.95f + root.forward * 0.2f);
-        Aim(rLower, rFoot, -root.up * 0.95f + root.forward * 0.2f);
+        // Thighs forward along the seat; shins reach down so the feet rest on the floor; feet flat.
+        float floorY = root.position.y + ankleH;
+        Leg(lUpper, lLower, lFoot, lToes, fwd, up, floorY);
+        Leg(rUpper, rLower, rFoot, rToes, fwd, up, floorY);
+    }
+
+    void Leg(Transform upper, Transform lower, Transform foot, Transform toes, Vector3 fwd, Vector3 up, float floorY)
+    {
+        if (upper == null || lower == null || foot == null) return;
+        Aim(upper, lower, fwd);
+        Vector3 knee = lower.position;
+        float dy = knee.y - floorY;
+        Vector3 shinDir = dy >= shin * 0.98f ? -up                                  // too high: feet hang
+                        : (-up * Mathf.Max(dy, 0f) + fwd * Mathf.Sqrt(Mathf.Max(0f, shin * shin - dy * dy)));
+        Aim(lower, foot, shinDir);
+        if (toes != null) Aim(foot, toes, fwd - up * 0.45f);   // ankle -> toes slopes down like this when the sole is flat
     }
 
     static void Aim(Transform bone, Transform child, Vector3 dir)
