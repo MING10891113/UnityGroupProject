@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-19 18:10:55 +08:00 | xym0116 | claude/readme-cleanup-1797674988 | README：修正過時內容、補上缺的腳本與工具、重建順序、素材來源 | [查看](pushes/50474710564.md) |
 | 2026-12-19 17:36:18 +08:00 | xym0116 | main | README: 待辦清單（12/19 更新）；HANDOFF 的舊待辦改成指向 README；docs: record team upload 50471495155；Merge pull request #13 from MING10891113/claude/todo-list-179767290027093 | [查看](pushes/50471568783.md) |
 | 2026-12-19 17:35:30 +08:00 | xym0116 | claude/todo-list-179767290027093 | README: 待辦清單（12/19 更新）；HANDOFF 的舊待辦改成指向 README | [查看](pushes/50471495155.md) |
 | 2026-12-19 17:07:15 +08:00 | ccalice07 | main | 修改桌面布置；Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject | [查看](pushes/50468864617.md) |

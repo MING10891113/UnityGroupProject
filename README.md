@@ -4,7 +4,7 @@
 
 Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳員工，先完成營業工作，餐廳起火後依序做出正確的應變動作：按警報、關瓦斯、初期滅火、疏散客人，最後找到兩隻躲起來的貓咪，帶牠們離開現場。
 
-目前為**桌面鍵盤／滑鼠測試版**，之後再移植到 VR 裝置。
+目前為**桌面鍵盤／滑鼠測試版**，之後再移植到 VR 裝置。畫面文字有中文和英文（按 L 切換），有簡單／中等／困難三種難度。
 
 ## 環境需求
 
@@ -68,7 +68,7 @@ Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳
      | 拿／放盤子 | 範圍較大（1.6 倍距離，綠框判定也比較寬） | 稍大（1.3 倍） | 一般範圍 |
      | 蟑螂 | 一般大小，平常會躲玩家 | 比較大（1.8 倍）、速度 1.4 倍，在廚房亂竄 | 超大隻（3 倍）、速度 2 倍，一開始就在廚房裡亂竄、玩家靠近時會衝過來；營業中只待在廚房，失火後才會從廚房跑到用餐區、走道等其他區域（沿著可走的路，不穿牆） |
 
-   - **地面路線引導**（簡單模式）：地上有一條發光、箭頭往前流動的線，沿著可走的路從腳下連到下一個目標，目標處有光柱。營業時指向要拿的餐點／空盤，拿著時指向要放的桌子；失火後依序指向警報器 → 防火裝（還沒拿時） → 瓦斯開關 → 還沒救的貓咪 → 大門。
+   - **地面路線引導**（簡單、中等模式；中等不會指向貓咪）：地上有一條發光、箭頭往前流動的線，沿著可走的路從腳下連到下一個目標，目標處有光柱。營業時指向要拿的餐點／空盤，拿著時指向要放的桌子；失火後依序指向警報器 → 防火裝（還沒拿時） → 瓦斯開關 → 還沒救的貓咪（只有簡單模式） → 大門。隨身地圖（M）上也會畫出同一條綠色路線。
 2. **起火**：火勢沿起火點（FireNode）蔓延（廚房起火點在遊戲開始時會自動移到離出餐台至少 4 公尺的地方，放完盤子不會一起火就被燒到），天花板下的白色濃煙會逐漸往下降（好幾層有厚度的煙，下緣有翻滾的煙團，跳起來或從旁邊看都不是一片平面）。5 位客人坐在座位上驚慌，廚師在廚房檯面前停下手邊工作。
 3. **應變步驟**（畫面左上角有檢查清單）：
    - 到櫃檯按下**火災警報**（E）：警報響起，客人自己走向出口。警報旁的衣架有**防火裝**，按 E 拿進背包，B → 1 穿上（可選）。
@@ -82,7 +82,7 @@ Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳
    - 被逃跑中的客人或員工迎面撞到（不要擋在走道和門口）。
    - 碰到廚房的蟑螂：起火後蟑螂會在廚房地上到處亂竄；困難模式的蟑螂超大隻，一開始就在廚房裡亂竄、會衝向玩家，失火後會從廚房跑到餐廳各處。營業中所有蟑螂都只待在廚房。
 7. **失敗**：
-   - 起火後超過 300 秒還沒救出全部貓咪（或還沒完成其他條件）。
+   - 起火後超過限時（簡單 300 秒、中等 220 秒、困難 150 秒）還沒救出全部貓咪（或還沒完成其他條件）。
    - 3 顆心都用完。
 ## 專案結構
 
@@ -90,16 +90,22 @@ Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳
 Assets/
 ├─ group.unity                 主場景
 ├─ PlayerMovement.cs           玩家移動
-├─ _Team12/
-│  ├─ Scripts/                 本組撰寫的遊戲腳本
-│  ├─ Editor/                  場景自動設定工具
-│  └─ Materials/               火焰、滅火器等材質
-├─ EEJANAI_Team/               機器人 NPC 素材
+├─ _Team12/                    本組自己的東西
+│  ├─ Scripts/                 遊戲腳本
+│  ├─ Editor/                  場景自動設定工具（Tools → Team12 選單）
+│  ├─ Characters/              NPC 的 Mixamo 人物（模型、貼圖、材質）
+│  ├─ PolyHaven/               Poly Haven 模型與牆面地板貼圖（CC0）
+│  ├─ Resources/               貓叫聲（CatMeows）、陪伴貓毛色（CompanionCat）
+│  ├─ Textures/                貓咪海報、裝潢用貼圖
+│  ├─ Materials/、Meshes/      工具產生的材質與模型
+│  └─ Shaders/                 牆面地板用的 WorldTriplanar、濃煙用的霧
+├─ EEJANAI_Team/               料理動作與 Unity Toon Shader
 ├─ kitchen_creation_kit/       廚房素材
-├─ TMI - Kitchen/              廚房道具（烤箱等）
-├─ Realistic Cat Demo/         貓咪模型
-├─ LeartesStudios/             餐廳場景素材
+├─ TMI - Kitchen/              廚房道具（烤箱、盤子、杯子等）
+├─ Realistic Cat Demo/         貓咪模型與動作
+├─ LeartesStudios/             咖啡店室內場景素材
 └─ msVFX_Free Smoke Effects Pack/  煙霧特效
+Tools/                         產生素材用的 Python 腳本（Poly Haven 下載、海報、貼圖）
 ```
 
 ### 主要腳本（`Assets/_Team12/Scripts`）
@@ -135,9 +141,35 @@ Assets/
 | `InteractionController.cs` | 處理 E / Q / 左鍵 / 右鍵互動，以及抱貓 |
 | `HoldableItem.cs`、`IInteractable.cs` | 可手持物品與可互動物件的介面 |
 | `GameUI.cs` | 畫面上的提示與狀態顯示、H 操作說明、進入餐廳的淡出 |
+| `RuleText.cs` | 看板和說明裡的 `{fire}`、`{cats_easy}` 等代號，在遊戲開始時換成 GameManager 的數值；切換語言時換成英文版 |
+| `NpcHandProps.cs` / `HeldLevel.cs` | 客人手上的碗、湯匙、杯子（逃生時放下）／廚師的平底鍋保持水平 |
+| `BriefingCat.cs` | 準備室裡坐在墊子上的展示貓 |
+| `Wiggle.cs` | 讓物件來回擺動（例如招財貓的手） |
+| `DeferredFog.cs` | 玩家攝影機用延遲渲染時，補上濃煙的霧 |
+| `HideFromMiniMap.cs` | 標記：底下的東西（天花板、吊燈）不會出現在地圖上 |
+| `DecorBackup.cs` | 記住裝潢前牆面、地板原本的材質，讓 Remove Restaurant Decoration 可以還原 |
 | `BriefingStartDoor.cs` | （舊）開場準備室的「開始訓練」門，已拿掉，改成按難度按鈕直接開始 |
 
 ### 場景快速設定工具
+
+場景裡的東西大多是用 Unity 上方選單 **Tools → Team12** 的工具自動產生的。場景整個壞掉、要從頭重建時，依序執行：
+
+1. **Setup Fire Scenario**：起火點、貓、NPC（會自動套上人物模型和餐桌擺設）、警報、瓦斯、盤子、HUD
+2. **Fix Walls And Furniture Clipping**：修牆和家具，最後會自動跑 Decorate Restaurant
+3. **Build Briefing Room**：開場準備室（要在 Setup Fire Scenario 之後）
+4. 按 **Ctrl+S** 存場景
+
+只想更新某一部分時，單獨跑那個工具就好（例如只改了看板文字 → Build Briefing Room；NPC 怪怪的 → Apply NPC Skins）。
+
+| 工具 | 程式 |
+| --- | --- |
+| Setup Fire Scenario | `Team12ScenarioBuilder.cs` |
+| Build Briefing Room | `Team12BriefingRoomBuilder.cs` |
+| Decorate Restaurant／Remove Restaurant Decoration | `Team12DecorBuilder.cs`、`Team12DecorRooms.cs`（倉庫、廁所、VIP、盤子） |
+| Restyle Plates | `Team12DecorRooms.cs` |
+| Apply NPC Skins | `Team12NpcSkinner.cs`、`Team12NpcProps.cs`、`Team12TableSettings.cs` |
+| Fix Walls And Furniture Clipping | `Team12WallFixer.cs` |
+| Move Serving Counter Beside Stove | `Team12ServingCounterMover.cs` |
 
 **餐廳裝潢（第一階段）**：選單 **Tools → Team12 → Decorate Restaurant (Phase 1…)**。工業風 Loft 貓咪咖啡廳：清水模混凝土牆配黑鐵踢腳板、磨石水泥地板（廁所大理石）、天花板加高 1.5 倍並外露水泥橫樑、通風管與水管；每張桌子上方一組琥珀色愛迪生燈泡、VIP 區一大群燈泡、櫃檯上方一排；卡座與桌子重新上色為橡木桌面、黑鐵桌腳、黑皮革坐墊；櫃檯區有黑大理石吧台兼收銀檯（收銀機、甜點玻璃櫃、招財貓、小費罐、後方黑鐵酒架、咖啡機、磨豆機、咖啡豆、黑板菜單、粉紅霓虹招牌、高腳椅、檯面下暖光燈條）；廚房依出餐動線分區：離出餐台最近是回收與洗碗（收碗盆、洗碗機、雙槽水槽、濕滑警示牌），接著是烹飪線（爐台、油炸機、煎台，上方整排抽油煙機），再來是備料（砧板、蔬果、刀架、香料架、水槽），最遠是冷藏與倉儲（冰箱、烤盤推車、乾貨架），出餐台上有保溫燈與出單夾，白磁磚牆、吊鍋架，廚房深處角落（遠離廚房門口）放一組垃圾桶，旁邊有會躲玩家的蟑螂；櫃檯區靠牆有貓咪休息區（貓跳台、牆面攀爬跳板、牆上招牌、貓床、碗、玩具、客人軟墊）；用餐區與 VIP 有黑鐵書架；大門改成落地黑鐵玻璃門面並加上綠色出口標示；加上貓咪海報、大面鏡子、貓咪雕像與盆栽。可以重複執行；**Tools → Team12 → Remove Restaurant Decoration** 會移除裝潢並還原牆面與地板的材質。裝潢物件大多沒有碰撞體；書架、盆栽、廚房設備、貓跳台另外放了一個簡單方塊（Blocker）擋住玩家，客人找路時也會繞開。
 
@@ -175,8 +207,8 @@ Assets/
 - 閃爍光源不投射陰影，且只在玩家靠近時啟用。
 - 遊戲啟動時關閉垂直同步並固定目標幀率（預設 60，可在 `GameManager` 的 Inspector 調整）。
 - 玩家的 Rigidbody 啟用 Interpolate，讓移動畫面更平順。
-- 濃煙只用一片半透明平面加內建霧效，幾乎不耗效能。
-- **電腦太卡時**：選 `Team12_FireScenario/FireManager`，取消勾選 **Allow Spread**，火只會停在起始的起火點，不再蔓延（可在 **Extra Start Nodes** 加入其他固定起火點）。**Max Burning** 限制同時燃燒的數量（預設 4）。
+- 濃煙是幾片半透明的平面疊起來，加上少量煙團粒子和霧效，耗效能很少。
+- **電腦太卡時**：選 `Team12_FireScenario/FireManager`，取消勾選 **Allow Spread**，火只會停在起始的起火點，不再蔓延（可在 **Extra Start Nodes** 加入其他固定起火點）。同時燃燒的數量上限依難度不同（簡單 3、中等 4、困難 5，在 GameManager 的 Easy / Medium / Hard 欄位調整）。
 
 ## 團隊協作規範
 
@@ -186,7 +218,8 @@ Assets/
 4. 不要提交 `Library`、`Logs`、`UserSettings`、`Temp` 等自動產生的資料夾（已寫在 `.gitignore`）。
 5. 新增大型素材前先確認大小；單一檔案超過 100 MB 無法推送到 GitHub。
 6. 不要隨意升級 Unity 版本或更動 `Packages/manifest.json`，需要時先跟組員討論。
-7. 每次 Push 後，GitHub Actions 會自動新增一筆「docs: record team upload」提交，記錄上傳者與修改檔案（說明見 [docs/team-activity/GUIDE.md](docs/team-activity/GUIDE.md)）。因此下次開始工作前一定要先 Pull，不要使用強制推送。
+7. 每次 Push 後，GitHub Actions 會自動新增一筆「docs: record team upload」提交，記錄上傳者與修改檔案（說明見 [docs/team-activity/GUIDE.md](docs/team-activity/GUIDE.md)）。因此下次開始工作前一定要先 Pull，不要使用強制推送。README 下方的表格只顯示最近 100 筆，完整紀錄在 [docs/team-activity/README.md](docs/team-activity/README.md)。
+8. **Pull 時出現「Unable to merge unrelated histories」或 diverged**（main 的歷史曾被整理過時會發生）：先確認 GitHub Desktop 的 Changes 是 0、沒有還沒推的東西，按 Fetch origin，再從 **Repository → Open in Command Prompt** 輸入 `git reset --hard origin/main`。有還沒推的改動時先在群組問，不要直接 reset。
 
 ## 交接紀錄
 
@@ -218,6 +251,7 @@ Assets/
 
 - 目前為桌面測試版，VR 輸入（手把、抓取）尚未實作。
 - 場景中有一個既有物件使用負縮放的 BoxCollider，Console 會出現相關警告，不影響遊戲。
+- 本倉庫目前是公開的，但第三方素材（見下方「素材授權」）的授權通常不允許公開散布原始檔，評分結束後建議改成私人倉庫。
 
 ## 組員
 
@@ -229,15 +263,22 @@ Assets/
 
 本專案使用的第三方素材（Toon Shader、EEJANAI_Team、kitchen_creation_kit、TMI - Kitchen、Realistic Cat Demo、LeartesStudios、msVFX Free Smoke Effects Pack）版權屬於各自作者，僅供課程學習使用，請勿用於商業用途或另行散布。
 
+其他素材：
+- `Assets/_Team12/PolyHaven/`：[Poly Haven](https://polyhaven.com) 的模型與貼圖，CC0（公共領域），可自由使用。
+- `Assets/_Team12/Characters/`：[Mixamo](https://www.mixamo.com) 的人物與動作（Adobe），可用在自己的專案裡，但不能單獨散布模型檔。
+- 貓叫聲（`Resources/CatMeows/`）與陪伴貓毛色（`Resources/CompanionCat/`）：取自組員自家貓咪的影片和照片。
+- 貓咪海報與裝潢貼圖：由 `Tools/` 裡的腳本自己產生。
+
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-19 17:36:18 +08:00。
+最近上傳者：xym0116；時間：2026-12-19 18:10:55 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-19 18:10:55 +08:00 | xym0116 | [README：修正過時內容、補上缺的腳本與工具、重建順序、素材來源](docs/team-activity/pushes/50474710564.md) |
 | 2026-12-19 17:36:18 +08:00 | xym0116 | [README: 待辦清單（12/19 更新）；HANDOFF 的舊待辦改成指向 README；docs: record team upload 50471495155；Merge pull request #13 from MING10891113/claude/todo-list-179767290027093](docs/team-activity/pushes/50471568783.md) |
 | 2026-12-19 17:35:30 +08:00 | xym0116 | [README: 待辦清單（12/19 更新）；HANDOFF 的舊待辦改成指向 README](docs/team-activity/pushes/50471495155.md) |
 | 2026-12-19 17:07:15 +08:00 | ccalice07 | [修改桌面布置；Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject](docs/team-activity/pushes/50468864617.md) |
@@ -337,5 +378,4 @@ Assets/
 | 2026-12-11 03:29:30 +08:00 | xym0116 | [建立開場準備室（場景與模型）](docs/team-activity/pushes/48628736076.md) |
 | 2026-12-11 03:12:32 +08:00 | xym0116 | [準備室大改版：黃銅吊燈、貓耳吊燈、羅馬柱、天鵝絨圍繩、放大的守門貓咪](docs/team-activity/pushes/48625370022.md) |
 | 2026-12-11 02:55:18 +08:00 | xym0116 | [準備室改成貓咪主題的高級風格：貓耳金框門、守門貓咪、發光貓掌步道](docs/team-activity/pushes/48621946572.md) |
-| 2026-12-11 02:29:36 +08:00 | xym0116 | [新增開場訓練準備室：任務簡報、遊戲流程、操作按鍵、注意事項看板與開始訓練門](docs/team-activity/pushes/48616817983.md) |
 <!-- team-activity:end -->
