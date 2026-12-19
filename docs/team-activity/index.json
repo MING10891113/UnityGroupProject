@@ -1,5 +1,32 @@
 [
   {
+    "id": "50468864617",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "1b82d94775105cc49b68a1a41e4e90538268e3eb",
+    "after": "48f6e71da4a9ba72aa3172395e99f2c3819bc81a",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 17:07:15 +08:00",
+    "recorded_at_taipei": "2026-12-19 17:07:44 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50468864617",
+    "commits": [
+      {
+        "sha": "9613df195e7562d5284c7a6588d93833558067be",
+        "message": "修改桌面布置",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "48f6e71da4a9ba72aa3172395e99f2c3819bc81a",
+        "message": "Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50468864617.md"
+  },
+  {
     "id": "50468759968",
     "branch": "main",
     "actor": "ccalice07",
