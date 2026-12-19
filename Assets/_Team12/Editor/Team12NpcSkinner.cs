@@ -1,0 +1,177 @@
+#if UNITY_EDITOR
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+/// <summary>
+/// Tools > Team12 > Apply NPC Skins
+///
+/// Gives the restaurant's NPCs real people (Mixamo characters in Assets/_Team12/Characters) instead
+/// of the red test dummy, and gives each one its job:
+///   NPC_Staff_Cook   - Ch03, cooking with a pan
+///   NPC_Customer_1   - Remy, eating (sitting)
+///   NPC_Customer_2   - Ch13, drinking (standing)
+///   NPC_Customer_3   - Ch22, eating (sitting)
+///   NPC_Customer_4   - Ch33, eating (sitting)
+///   NPC_Customer_5   - Ch06, drinking (sitting)
+/// The NPC object itself (its place, NPCEvacuate / PanicMotion / SitPose) stays; only the body under it
+/// is swapped for a "Skin_..." child of the same height, with its own Humanoid Animator.
+/// Hair gets a see-through (cutout) material, eyelash cards are hidden (they show as dark slabs otherwise).
+/// Safe to run again; Setup Fire Scenario also runs it after it rebuilds the NPCs.
+/// </summary>
+public static class Team12NpcSkinner
+{
+    const string CharDir = "Assets/_Team12/Characters/";
+    const string AnimDir = "Assets/EEJANAI_Team/CookingAnimations/Animations/Animator/";
+    const string SkinPrefix = "Skin_";
+
+    struct Role
+    {
+        public string npc, model, controller; public bool sit;
+        public Role(string npc, string model, string controller, bool sit) { this.npc = npc; this.model = model; this.controller = controller; this.sit = sit; }
+    }
+
+    static readonly Role[] Roles =
+    {
+        new Role("NPC_Staff_Cook", "Ch03", "cook using pan.controller", false),
+        new Role("NPC_Customer_1", "Remy", "eating food.controller", true),
+        new Role("NPC_Customer_2", "Ch13", "drinking.controller", false),
+        new Role("NPC_Customer_3", "Ch22", "eating food.controller", true),
+        new Role("NPC_Customer_4", "Ch33", "eating food.controller", true),
+        new Role("NPC_Customer_5", "Ch06", "drinking.controller", true),
+    };
+
+    [MenuItem("Tools/Team12/Apply NPC Skins")]
+    public static void Run()
+    {
+        if (EditorApplication.isPlaying) { Say("請先停止 Play 再執行。"); return; }
+        var npcs = GameObject.Find("Team12_FireScenario/NPCs");
+        if (npcs == null) { Say("找不到 Team12_FireScenario/NPCs，請先執行 Setup Fire Scenario。"); return; }
+        var log = new List<string>();
+        int n = ApplyAll(npcs.transform, log);
+        EditorSceneManager.MarkSceneDirty(npcs.scene);
+        string msg = $"已幫 {n} 位 NPC 換上人物模型。\n" + string.Join("\n", log) +
+                     "\n\n記得按 Ctrl+S 存場景，並提交 Assets/group.unity 和 Assets/_Team12/Characters 資料夾。";
+        Debug.Log("[Team12NpcSkinner]\n" + msg);
+        Say(msg);
+    }
+
+    /// <summary>Skin every NPC under <paramref name="npcRoot"/> that has a role. Returns how many were done.</summary>
+    public static int ApplyAll(Transform npcRoot, List<string> log)
+    {
+        int n = 0;
+        foreach (var role in Roles)
+        {
+            var npc = npcRoot.Find(role.npc);
+            if (npc == null) { log.Add($"找不到 {role.npc}，略過"); continue; }
+            if (Apply(npc, role, log)) n++;
+        }
+        return n;
+    }
+
+    static bool Apply(Transform npc, Role role, List<string> log)
+    {
+        string path = $"{CharDir}{role.model}/{role.model}.fbx";
+        var model = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        if (model == null) { log.Add($"找不到人物模型 {path}，{role.npc} 維持原樣"); return false; }
+        var avatar = EnsureHumanoid(path);
+        if (avatar == null || !avatar.isHuman)
+        {
+            log.Add($"{role.model} 的骨架不是人形（Humanoid），{role.npc} 維持原樣。請點 {path}，Inspector 的 Rig 分頁選 Humanoid 後按 Apply，再執行一次。");
+            return false;
+        }
+
+        // How tall the current body is and where its feet are, so the new one takes its place.
+        if (!VisualBounds(npc, out Bounds old)) { log.Add($"{role.npc} 沒有可見的身體，略過"); return false; }
+
+        var oldAnim = npc.GetComponentInChildren<Animator>(true);
+        var ctrl = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(AnimDir + role.controller);
+        if (ctrl == null && oldAnim != null) ctrl = oldAnim.runtimeAnimatorController;
+
+        // The old body is a prefab instance of the test dummy: unpack it so its parts can be removed.
+        if (PrefabUtility.IsOutermostPrefabInstanceRoot(npc.gameObject))
+            PrefabUtility.UnpackPrefabInstance(npc.gameObject, PrefabUnpackMode.Completely, InteractionMode.UserAction);
+        for (int i = npc.childCount - 1; i >= 0; i--) Undo.DestroyObjectImmediate(npc.GetChild(i).gameObject);
+        var rootAnim = npc.GetComponent<Animator>();
+        if (rootAnim != null) Undo.DestroyObjectImmediate(rootAnim);
+
+        var skin = (GameObject)PrefabUtility.InstantiatePrefab(model, npc);
+        Undo.RegisterCreatedObjectUndo(skin, "Apply NPC skin");
+        skin.name = SkinPrefix + role.model;
+        skin.transform.localPosition = Vector3.zero;
+        skin.transform.localRotation = Quaternion.identity;
+        skin.transform.localScale = Vector3.one;
+        if (VisualBounds(skin.transform, out Bounds nb) && nb.size.y > 0.001f)
+            skin.transform.localScale *= old.size.y / nb.size.y;
+        if (VisualBounds(skin.transform, out nb))
+            skin.transform.position += Vector3.up * (old.min.y - nb.min.y);
+
+        var anim = skin.GetComponent<Animator>();
+        if (anim == null) anim = skin.AddComponent<Animator>();
+        anim.avatar = avatar;
+        anim.runtimeAnimatorController = ctrl;
+        anim.applyRootMotion = false;                              // NPCEvacuate moves the NPC, not the clip
+        anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;      // PanicMotion needs a fresh pose every frame
+
+        FixMaterials(skin, role.model);
+
+        var sit = npc.GetComponent<SitPose>();
+        if (role.sit && sit == null) sit = Undo.AddComponent<SitPose>(npc.gameObject);
+        if (sit != null) { Undo.RecordObject(sit, "Apply NPC skin"); sit.sitting = role.sit; }
+
+        log.Add($"{role.npc}：{role.model}，{System.IO.Path.GetFileNameWithoutExtension(role.controller)}{(role.sit ? "（坐著）" : "（站著）")}");
+        return true;
+    }
+
+    /// <summary>Make sure the character imports as a Humanoid with its own avatar; returns that avatar.</summary>
+    static Avatar EnsureHumanoid(string path)
+    {
+        var imp = AssetImporter.GetAtPath(path) as ModelImporter;
+        if (imp != null && (imp.animationType != ModelImporterAnimationType.Human || imp.avatarSetup != ModelImporterAvatarSetup.CreateFromThisModel))
+        {
+            imp.animationType = ModelImporterAnimationType.Human;
+            imp.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+            imp.SaveAndReimport();
+        }
+        return AssetDatabase.LoadAllAssetsAtPath(path).OfType<Avatar>().FirstOrDefault();
+    }
+
+    /// <summary>Hair: see-through cutout material made for that character. Eyelash cards: hidden.</summary>
+    static void FixMaterials(GameObject skin, string model)
+    {
+        var hair = AssetDatabase.LoadAssetAtPath<Material>($"{CharDir}{model}/{model}_HairCutout.mat");
+        var hidden = AssetDatabase.LoadAssetAtPath<Material>(CharDir + "NPC_Hidden.mat");
+        foreach (var r in skin.GetComponentsInChildren<Renderer>(true))
+        {
+            var mats = r.sharedMaterials;
+            bool changed = false;
+            for (int i = 0; i < mats.Length; i++)
+            {
+                string n = ((mats[i] != null ? mats[i].name : "") + " " + r.name).ToLowerInvariant();
+                bool lashes = n.Contains("eyelash") || n.Contains("eyeleash");
+                bool isHair = mats[i] != null && mats[i].name.ToLowerInvariant().Contains("hair");
+                if (lashes && !isHair && hidden != null) { mats[i] = hidden; changed = true; }
+                else if (isHair && hair != null) { mats[i] = hair; changed = true; }
+            }
+            if (changed) { Undo.RecordObject(r, "Apply NPC skin"); r.sharedMaterials = mats; }
+        }
+    }
+
+    static bool VisualBounds(Transform t, out Bounds b)
+    {
+        b = default;
+        bool any = false;
+        foreach (var r in t.GetComponentsInChildren<Renderer>(true))
+        {
+            if (!(r is SkinnedMeshRenderer) && !(r is MeshRenderer)) continue;
+            if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
+        }
+        return any;
+    }
+
+    static void Say(string msg) => EditorUtility.DisplayDialog("Team12", msg, "OK");
+}
+#endif

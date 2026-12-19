@@ -156,6 +156,8 @@ Assets/
 
 **規則數字會自動同步**：準備室看板與 H 操作說明裡的秒數、工作數量、放棄滅火的燃燒點數，是遊戲開始時從 `GameManager` 讀出來的（`RuleText.cs`）。在 Inspector 改 `Shift Max Duration`、`Time Limit` 等數值，看板會跟著變，不用重建準備室。改了玩法本身（步驟、按鍵、過關條件）時，請同步更新 `Team12BriefingRoomBuilder.cs` 裡的看板文字、H 說明和本 README。
 
+選單 **Tools → Team12 → Apply NPC Skins** 會把餐廳裡的 NPC 從紅色假人換成真人模型（Mixamo 人物，放在 `Assets/_Team12/Characters/`）：廚房員工 Ch03 在爐台前煮飯；客人 Remy、Ch22、Ch33 坐著吃飯，Ch13 站著喝水，Ch06 坐著喝水。只換身體，位置、驚慌動作與逃生路線都不變；頭髮改成透空材質，睫毛片隱藏。Setup Fire Scenario 重建 NPC 後也會自動套用。
+
 選單 **Tools → Team12 → Fix Walls And Furniture Clipping** 會整理牆壁與家具：補上牆角的小縫隙（看得到外面天空的地方）、剪掉通往 VIP 區門口多出來的一段牆、把穿進牆裡的桌椅整組推出來（座位上的客人、桌上的盤子與工作標記一起移），補上地板和牆之間的空隙（地板沒有接到牆的地方加一條同材質的地板 FloorFill），最後自動重跑裝潢。可以重複執行，Console 會列出改了哪些。
 
 選單 **Tools → Team12 → Setup Fire Scenario (current scene)** 會依照物件名稱，自動在目前場景建立整個情境：起火點、兩隻貓的藏身處、NPC、火災警報器、瓦斯開關、營業工作物品與區域、疏散路線、濃煙層、滅火器、出口、管理器與 HUD，並在玩家身上加上蹲下功能。
