@@ -210,12 +210,13 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：ccalice07；時間：2026-12-19 15:55:46 +08:00。
+最近上傳者：ccalice07；時間：2026-12-19 16:08:31 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-19 16:08:31 +08:00 | ccalice07 | [NPC 道具：吃飯的客人桌上放餐點、左手碗右手湯匙；喝水的客人右手拿杯子；Ch03 改坐著（站著腿會穿進卡座），桌上加餐點和筆電；逃生時放下手上的東西](docs/team-activity/pushes/50463524743.md) |
 | 2026-12-19 15:55:46 +08:00 | ccalice07 | [人物皮膚；Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject](docs/team-activity/pushes/50462360456.md) |
 | 2026-12-19 15:54:03 +08:00 | ccalice07 | [廚師改用 Ch13（白色廚師服），Ch03 改當站著喝水的客人；人物身體和衣服換成從 FBX 抽出的貼圖材質（原本在 Unity 全白）](docs/team-activity/pushes/50462209481.md) |
 | 2026-12-19 15:39:45 +08:00 | ccalice07 | [NPC 換上 Mixamo 人物：廚師 Ch03、客人 Remy/Ch13/Ch22/Ch33/Ch06（Tools → Team12 → Apply NPC Skins，Setup Fire Scenario 也會自動套用）](docs/team-activity/pushes/50460945619.md) |

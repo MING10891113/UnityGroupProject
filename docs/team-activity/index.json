@@ -1,5 +1,27 @@
 [
   {
+    "id": "50463524743",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "2b8eced1b3a8af5d97efe8f7990229c726a8ccc2",
+    "after": "94b2d92197b62e03965744c7ef70b458e0b1de0c",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 16:08:31 +08:00",
+    "recorded_at_taipei": "2026-12-19 16:09:04 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50463524743",
+    "commits": [
+      {
+        "sha": "94b2d92197b62e03965744c7ef70b458e0b1de0c",
+        "message": "NPC 道具：吃飯的客人桌上放餐點、左手碗右手湯匙；喝水的客人右手拿杯子；Ch03 改坐著（站著腿會穿進卡座），桌上加餐點和筆電；逃生時放下手上的東西",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50463524743.md"
+  },
+  {
     "id": "50462360456",
     "branch": "main",
     "actor": "ccalice07",
