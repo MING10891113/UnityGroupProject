@@ -75,11 +75,11 @@ public class DifficultySettings
 
     public static DifficultySettings DefaultEasy() => new DifficultySettings();
 
-    /// <summary>Between easy and hard: a guide line (not to the cats), the step list, no cats on the map.</summary>
+    /// <summary>Between easy and hard: a guide line (not to the cats), the step list, the map open but no cats on it.</summary>
     public static DifficultySettings DefaultMedium() => new DifficultySettings
     {
         guideLine = true, guideToCats = false,
-        mapOpenOnEnter = false, mapShowsCats = false,
+        mapOpenOnEnter = true, mapShowsCats = false,
         fullChecklist = true,
         timeLimit = 220f, catsToRescue = 2,
         maxBurning = 4, spreadDelayScale = 1.0f, smokeSinkScale = 0.8f, smokeFillScale = 1.0f,

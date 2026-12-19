@@ -115483,7 +115483,7 @@ MonoBehaviour:
   medium:
     guideLine: 1
     guideToCats: 0
-    mapOpenOnEnter: 0
+    mapOpenOnEnter: 1
     mapShowsCats: 0
     fullChecklist: 1
     timeLimit: 220
