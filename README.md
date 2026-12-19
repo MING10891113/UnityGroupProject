@@ -210,12 +210,13 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：ccalice07；時間：2026-12-19 16:53:02 +08:00。
+最近上傳者：ccalice07；時間：2026-12-19 17:02:08 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-19 17:02:08 +08:00 | ccalice07 | [Lay two unused place settings on every empty café table](docs/team-activity/pushes/50468382345.md) |
 | 2026-12-19 16:53:02 +08:00 | ccalice07 | [Update group.unity；Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject](docs/team-activity/pushes/50467581630.md) |
 | 2026-12-19 16:51:29 +08:00 | ccalice07 | [Evacuating customers step out of the booth and avoid tables; rescue cats get an animated body](docs/team-activity/pushes/50467447980.md) |
 | 2026-12-19 16:39:29 +08:00 | ccalice07 | [蟑螂：營業中只待在廚房（各難度都是），困難模式失火後才從廚房跑到餐廳各處；更新看板與 README](docs/team-activity/pushes/50466381295.md) |
@@ -315,5 +316,4 @@ Assets/
 | 2026-12-09 22:14:30 +08:00 | MING10891113 | [在 Unity 套用：5 位坐著的客人、M 鍵地圖、廚師檯面；修正找路錯誤訊息](docs/team-activity/pushes/48321443639.md) |
 | 2026-12-09 22:01:31 +08:00 | MING10891113 | [5 位坐著的客人、隨身地圖、廚師檯面道具、客人與員工分開計算](docs/team-activity/pushes/48318886882.md) |
 | 2026-12-09 11:43:50 +08:00 | MING10891113 | [修正拿起的物品會越飄越遠、放下後消失](docs/team-activity/pushes/48223077356.md) |
-| 2026-12-09 11:38:44 +08:00 | MING10891113 | [修正轉動視角抖動：PlayerMovement 改用不衝突的轉向方式](docs/team-activity/pushes/48222440947.md) |
 <!-- team-activity:end -->
