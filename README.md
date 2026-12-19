@@ -56,7 +56,7 @@ Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳
      | 項目 | 簡單 | 中等 | 困難 |
      | --- | --- | --- | --- |
      | 地面路線引導 | 一直顯示，也會指向貓咪 | 顯示，但不指向貓咪 | 不顯示 |
-     | 地圖（M） | 一進餐廳就開著，標出貓咪位置 | 預設關閉，不標貓 | 預設關閉，不標貓 |
+     | 地圖（M） | 一進餐廳就開著，標出貓咪位置 | 一進餐廳就開著，不標貓 | 預設關閉，不標貓 |
      | 左上角任務清單 | 完整步驟 | 完整步驟 | 失火後只顯示「失火了！」 |
      | 火災限時 | 300 秒 | 220 秒 | 150 秒 |
      | 火勢蔓延 | 慢，最多燒 3 個點 | 一般，最多燒 4 個點 | 快，可燒 5 個點 |
@@ -208,12 +208,13 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-19 00:34:02 +08:00。
+最近上傳者：xym0116；時間：2026-12-19 12:51:29 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-19 12:51:29 +08:00 | xym0116 | [Merge pull request #11 from MING10891113/claude/dreamy-feynman-ubd950；docs: record team upload 50339417760；Medium mode: map open when entering the restaurant](docs/team-activity/pushes/50445562962.md) |
 | 2026-12-19 00:34:02 +08:00 | xym0116 | [docs: record team upload 50318652248；準備室改成三個高科技發光平台（取代開始門與難度按鈕）、中英文切換的底層；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 50320374124；準備室改回原本的難度按鈕（不要發光平台），按下去直接開始，排在北牆前；docs: record team upload 50321350761；Add Chinese / English language switch (L key or Esc menu)；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 50323067244；Fit English text on screen: shorter objectives, wrap + move checklist, short map names；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 50324266659；Map guide line, nicer plates, decorate storage / toilets / VIP；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 50326205324；Fuller storage and toilets, VIP lounge in the open, bigger plates, arms when holding items；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 50328803805；VIP: armchairs face the sofa, champagne tower with velvet ropes and chandelier; direction signs；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 50335785390；^^；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 50336095261；VIP: sofa faces the room, armchairs face the sofa, upmarket wall sets; remove direction signs；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 50337573031；VIP 擺設、香檳塔材質+更多^^；docs: record team upload 50339245356；Merge pull request #11 from MING10891113/claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50339417760.md) |
 | 2026-12-19 00:33:08 +08:00 | xym0116 | [VIP 擺設、香檳塔材質+更多^^](docs/team-activity/pushes/50339245356.md) |
 | 2026-12-19 00:24:32 +08:00 | xym0116 | [VIP: sofa faces the room, armchairs face the sofa, upmarket wall sets; remove direction signs；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50337573031.md) |
