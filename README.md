@@ -210,12 +210,13 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：ccalice07；時間：2026-12-19 16:35:19 +08:00。
+最近上傳者：ccalice07；時間：2026-12-19 16:39:29 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-19 16:39:29 +08:00 | ccalice07 | [蟑螂：營業中只待在廚房（各難度都是），困難模式失火後才從廚房跑到餐廳各處；更新看板與 README](docs/team-activity/pushes/50466381295.md) |
 | 2026-12-19 16:35:19 +08:00 | ccalice07 | [調整建模穿模；Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject](docs/team-activity/pushes/50466010616.md) |
 | 2026-12-19 16:33:15 +08:00 | ccalice07 | [貓雕像臉朝前；書架拿掉側躺的盆栽只放書；廚師手腕拉直、平底鍋保持水平；客人坐在坐墊上不陷進去、移到卡座中間、依桌高放大](docs/team-activity/pushes/50465819067.md) |
 | 2026-12-19 16:20:25 +08:00 | ccalice07 | [改善顧客穿模與動作問題；Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject](docs/team-activity/pushes/50464639700.md) |
@@ -315,5 +316,4 @@ Assets/
 | 2026-12-09 11:38:44 +08:00 | MING10891113 | [修正轉動視角抖動：PlayerMovement 改用不衝突的轉向方式](docs/team-activity/pushes/48222440947.md) |
 | 2026-12-09 11:30:50 +08:00 | MING10891113 | [在 Unity 實際套用並擺好設備；修正場景比例、找路、互動射線](docs/team-activity/pushes/48221444197.md) |
 | 2026-12-09 11:05:13 +08:00 | MING10891113 | [訓練流程：營業階段、警報、瓦斯、客人疏散、兩隻貓、濃煙蹲下、驚慌動作](docs/team-activity/pushes/48218158773.md) |
-| 2026-11-26 14:22:53 +08:00 | ccalice07 | [ci: add automatic team upload records；docs: record team upload 45132983501；Merge pull request #2 from MING10891113/ci/team-upload-records](docs/team-activity/pushes/45767791985.md) |
 <!-- team-activity:end -->
