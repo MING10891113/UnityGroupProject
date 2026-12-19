@@ -6,6 +6,9 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-19 16:51:29 +08:00 | ccalice07 | main | Evacuating customers step out of the booth and avoid tables; rescue cats get an animated body | [查看](pushes/50467447980.md) |
+| 2026-12-19 16:39:29 +08:00 | ccalice07 | main | 蟑螂：營業中只待在廚房（各難度都是），困難模式失火後才從廚房跑到餐廳各處；更新看板與 README | [查看](pushes/50466381295.md) |
+| 2026-12-19 16:35:19 +08:00 | ccalice07 | main | 調整建模穿模；Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject | [查看](pushes/50466010616.md) |
 | 2026-12-19 16:33:15 +08:00 | ccalice07 | main | 貓雕像臉朝前；書架拿掉側躺的盆栽只放書；廚師手腕拉直、平底鍋保持水平；客人坐在坐墊上不陷進去、移到卡座中間、依桌高放大 | [查看](pushes/50465819067.md) |
 | 2026-12-19 16:20:25 +08:00 | ccalice07 | main | 改善顧客穿模與動作問題；Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject | [查看](pushes/50464639700.md) |
 | 2026-12-19 16:18:57 +08:00 | ccalice07 | main | 廚師左手拿平底鍋；坐姿改成往後找座位前緣和椅背（Ch06 不再站在卡座裡穿模），腳踩地板、腳掌放平 | [查看](pushes/50464500629.md) |

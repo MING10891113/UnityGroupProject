@@ -1,5 +1,76 @@
 [
   {
+    "id": "50467447980",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "e79a6bb15e5d052705ef571d565f65d95d2cd937",
+    "after": "41ccead1851a8a37b2ca76135e00834e413ad72e",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 16:51:29 +08:00",
+    "recorded_at_taipei": "2026-12-19 16:51:52 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50467447980",
+    "commits": [
+      {
+        "sha": "41ccead1851a8a37b2ca76135e00834e413ad72e",
+        "message": "Evacuating customers step out of the booth and avoid tables; rescue cats get an animated body",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50467447980.md"
+  },
+  {
+    "id": "50466381295",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "c1086e1403703ca0c330ce06f0e08f1d2bff8e2e",
+    "after": "d953985bfbb375efde3abdddf080224e71f5b72c",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 16:39:29 +08:00",
+    "recorded_at_taipei": "2026-12-19 16:40:11 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50466381295",
+    "commits": [
+      {
+        "sha": "d953985bfbb375efde3abdddf080224e71f5b72c",
+        "message": "蟑螂：營業中只待在廚房（各難度都是），困難模式失火後才從廚房跑到餐廳各處；更新看板與 README",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50466381295.md"
+  },
+  {
+    "id": "50466010616",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "ae997fed2e0fb31fd90d17ac410fecbe9dfe02d1",
+    "after": "385cdf6edfa3c7415986265708ae3f2b263953e0",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 16:35:19 +08:00",
+    "recorded_at_taipei": "2026-12-19 16:35:46 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50466010616",
+    "commits": [
+      {
+        "sha": "fca510f0713a75ad62a17e528955f46aa2b7adb7",
+        "message": "調整建模穿模",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "385cdf6edfa3c7415986265708ae3f2b263953e0",
+        "message": "Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50466010616.md"
+  },
+  {
     "id": "50465819067",
     "branch": "main",
     "actor": "ccalice07",

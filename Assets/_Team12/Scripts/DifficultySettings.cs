@@ -58,7 +58,7 @@ public class DifficultySettings
     public float roachScale = -1f;
     [Tooltip("蟑螂速度倍率，大於 1 時一開始就在廚房裡亂竄、會衝向玩家（-1 = 自動：簡單 1、中等 1.4、困難 2）")]
     public float roachSpeedScale = -1f;
-    [Tooltip("蟑螂會跑出廚房、到餐廳其他區域亂竄（-1 = 自動：只有困難；0 = 不會；1 = 會）")]
+    [Tooltip("失火後蟑螂會跑出廚房、到餐廳其他區域亂竄；營業中一律只待在廚房（-1 = 自動：只有困難；0 = 不會；1 = 會）")]
     public int roachRoamAnywhere = -1;
 
     /// <summary>
