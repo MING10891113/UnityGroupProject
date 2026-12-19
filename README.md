@@ -210,12 +210,13 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：ccalice07；時間：2026-12-19 16:18:57 +08:00。
+最近上傳者：ccalice07；時間：2026-12-19 16:20:25 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-19 16:20:25 +08:00 | ccalice07 | [改善顧客穿模與動作問題；Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject](docs/team-activity/pushes/50464639700.md) |
 | 2026-12-19 16:18:57 +08:00 | ccalice07 | [廚師左手拿平底鍋；坐姿改成往後找座位前緣和椅背（Ch06 不再站在卡座裡穿模），腳踩地板、腳掌放平](docs/team-activity/pushes/50464500629.md) |
 | 2026-12-19 16:11:24 +08:00 | ccalice07 | [加上人物道具、改善皮膚 人物穿模問題；Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject](docs/team-activity/pushes/50463790698.md) |
 | 2026-12-19 16:08:31 +08:00 | ccalice07 | [NPC 道具：吃飯的客人桌上放餐點、左手碗右手湯匙；喝水的客人右手拿杯子；Ch03 改坐著（站著腿會穿進卡座），桌上加餐點和筆電；逃生時放下手上的東西](docs/team-activity/pushes/50463524743.md) |
