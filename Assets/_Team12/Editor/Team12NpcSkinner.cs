@@ -13,10 +13,12 @@ using UnityEngine;
 /// of the red test dummy, and gives each one its job:
 ///   NPC_Staff_Cook   - Ch13, cooking with a pan
 ///   NPC_Customer_1   - Remy, eating (sitting)
-///   NPC_Customer_2   - Ch03, drinking (standing)
+///   NPC_Customer_2   - Ch03, drinking (sitting) with a meal and a laptop on the table
 ///   NPC_Customer_3   - Ch22, eating (sitting)
 ///   NPC_Customer_4   - Ch33, eating (sitting)
 ///   NPC_Customer_5   - Ch06, drinking (sitting)
+/// Eaters get a meal plate on the table, a bowl in the left hand and a spoon in the right; drinkers a cup
+/// in the right hand (Team12NpcProps.cs).
 /// The NPC object itself (its place, NPCEvacuate / PanicMotion / SitPose) stays; only the body under it
 /// is swapped for a "Skin_..." child of the same height, with its own Humanoid Animator.
 /// Hair gets a see-through (cutout) material, eyelash cards are hidden (they show as dark slabs otherwise).
@@ -30,18 +32,20 @@ public static class Team12NpcSkinner
 
     struct Role
     {
-        public string npc, model, controller; public bool sit;
-        public Role(string npc, string model, string controller, bool sit) { this.npc = npc; this.model = model; this.controller = controller; this.sit = sit; }
+        public string npc, model, controller; public bool sit; public Team12DecorBuilder.NpcPropKind props;
+        public Role(string npc, string model, string controller, bool sit, Team12DecorBuilder.NpcPropKind props)
+        { this.npc = npc; this.model = model; this.controller = controller; this.sit = sit; this.props = props; }
     }
 
     static readonly Role[] Roles =
     {
-        new Role("NPC_Staff_Cook", "Ch13", "cook using pan.controller", false),
-        new Role("NPC_Customer_1", "Remy", "eating food.controller", true),
-        new Role("NPC_Customer_2", "Ch03", "drinking.controller", false),
-        new Role("NPC_Customer_3", "Ch22", "eating food.controller", true),
-        new Role("NPC_Customer_4", "Ch33", "eating food.controller", true),
-        new Role("NPC_Customer_5", "Ch06", "drinking.controller", true),
+        new Role("NPC_Staff_Cook", "Ch13", "cook using pan.controller", false, Team12DecorBuilder.NpcPropKind.None),
+        new Role("NPC_Customer_1", "Remy", "eating food.controller", true, Team12DecorBuilder.NpcPropKind.Eat),
+        // Sits too: standing, its legs went through the booth bench (there is no room between bench and table).
+        new Role("NPC_Customer_2", "Ch03", "drinking.controller", true, Team12DecorBuilder.NpcPropKind.DrinkLaptop),
+        new Role("NPC_Customer_3", "Ch22", "eating food.controller", true, Team12DecorBuilder.NpcPropKind.Eat),
+        new Role("NPC_Customer_4", "Ch33", "eating food.controller", true, Team12DecorBuilder.NpcPropKind.Eat),
+        new Role("NPC_Customer_5", "Ch06", "drinking.controller", true, Team12DecorBuilder.NpcPropKind.Drink),
     };
 
     [MenuItem("Tools/Team12/Apply NPC Skins")]
@@ -63,16 +67,23 @@ public static class Team12NpcSkinner
     public static int ApplyAll(Transform npcRoot, List<string> log)
     {
         int n = 0;
+        // Plates / laptop on the customers' tables: rebuilt every run.
+        Transform parent = npcRoot.parent != null ? npcRoot.parent : npcRoot;
+        var oldTable = parent.Find(Team12DecorBuilder.NpcTablePropsName);
+        if (oldTable != null) Undo.DestroyObjectImmediate(oldTable.gameObject);
+        var tableRoot = new GameObject(Team12DecorBuilder.NpcTablePropsName).transform;
+        Undo.RegisterCreatedObjectUndo(tableRoot.gameObject, "Apply NPC skin");
+        tableRoot.SetParent(parent, false);
         foreach (var role in Roles)
         {
             var npc = npcRoot.Find(role.npc);
             if (npc == null) { log.Add($"找不到 {role.npc}，略過"); continue; }
-            if (Apply(npc, role, log)) n++;
+            if (Apply(npc, role, tableRoot, log)) n++;
         }
         return n;
     }
 
-    static bool Apply(Transform npc, Role role, List<string> log)
+    static bool Apply(Transform npc, Role role, Transform tableRoot, List<string> log)
     {
         string path = $"{CharDir}{role.model}/{role.model}.fbx";
         var model = AssetDatabase.LoadAssetAtPath<GameObject>(path);
@@ -122,7 +133,11 @@ public static class Team12NpcSkinner
         if (role.sit && sit == null) sit = Undo.AddComponent<SitPose>(npc.gameObject);
         if (sit != null) { Undo.RecordObject(sit, "Apply NPC skin"); sit.sitting = role.sit; }
 
-        log.Add($"{role.npc}：{role.model}，{System.IO.Path.GetFileNameWithoutExtension(role.controller)}{(role.sit ? "（坐著）" : "（站著）")}");
+        var oldProps = npc.GetComponent<NpcHandProps>();
+        if (oldProps != null) Undo.DestroyObjectImmediate(oldProps);
+        string props = Team12DecorBuilder.AddNpcProps(npc, anim, role.props, tableRoot);
+
+        log.Add($"{role.npc}：{role.model}，{System.IO.Path.GetFileNameWithoutExtension(role.controller)}{(role.sit ? "（坐著）" : "（站著）")}{props}");
         return true;
     }
 
