@@ -1,5 +1,2059 @@
 [
   {
+    "id": "50474958992",
+    "branch": "main",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "08e15e4f22f8cc2f439fc73084e8ce8320d7be47",
+    "after": "764ba146ee1aef81b8c8f3983d34fcb507c8b710",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 18:13:32 +08:00",
+    "recorded_at_taipei": "2026-12-19 18:13:59 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50474958992",
+    "commits": [
+      {
+        "sha": "ab9935e43df58d6fdc51fec7501bd193fa353daa",
+        "message": "README：修正過時內容、補上缺的腳本與工具、重建順序、素材來源",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "26dbbab7f68c90a9c941e48c26db9c0453c9b3d2",
+        "message": "docs: record team upload 50474710564",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "764ba146ee1aef81b8c8f3983d34fcb507c8b710",
+        "message": "Merge pull request #14 from MING10891113/claude/readme-cleanup-1797674988",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50474958992.md"
+  },
+  {
+    "id": "50474710564",
+    "branch": "claude/readme-cleanup-1797674988",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "0000000000000000000000000000000000000000",
+    "after": "ab9935e43df58d6fdc51fec7501bd193fa353daa",
+    "created": true,
+    "forced": false,
+    "scope": "建立新分支：收錄 push payload 提供的提交（無 before 可比較）；不補登既有歷史。",
+    "workflow_created_at_taipei": "2026-12-19 18:10:55 +08:00",
+    "recorded_at_taipei": "2026-12-19 18:11:19 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50474710564",
+    "commits": [
+      {
+        "sha": "ab9935e43df58d6fdc51fec7501bd193fa353daa",
+        "message": "README：修正過時內容、補上缺的腳本與工具、重建順序、素材來源",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50474710564.md"
+  },
+  {
+    "id": "50471568783",
+    "branch": "main",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "579fc31fe5708754b8129355b505e1d4b846dcab",
+    "after": "fd4c0fa59d699bec006cb5a861e14f9faed8f89a",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 17:36:18 +08:00",
+    "recorded_at_taipei": "2026-12-19 17:36:47 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50471568783",
+    "commits": [
+      {
+        "sha": "c405955e62d9745875519373b95c0e26ba5e4d3e",
+        "message": "README: 待辦清單（12/19 更新）；HANDOFF 的舊待辦改成指向 README",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "aa37923ebb8caa855fe2f9edb590be738f4af442",
+        "message": "docs: record team upload 50471495155",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "fd4c0fa59d699bec006cb5a861e14f9faed8f89a",
+        "message": "Merge pull request #13 from MING10891113/claude/todo-list-179767290027093",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50471568783.md"
+  },
+  {
+    "id": "50471495155",
+    "branch": "claude/todo-list-179767290027093",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "0000000000000000000000000000000000000000",
+    "after": "c405955e62d9745875519373b95c0e26ba5e4d3e",
+    "created": true,
+    "forced": false,
+    "scope": "建立新分支：收錄 push payload 提供的提交（無 before 可比較）；不補登既有歷史。",
+    "workflow_created_at_taipei": "2026-12-19 17:35:30 +08:00",
+    "recorded_at_taipei": "2026-12-19 17:35:55 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50471495155",
+    "commits": [
+      {
+        "sha": "c405955e62d9745875519373b95c0e26ba5e4d3e",
+        "message": "README: 待辦清單（12/19 更新）；HANDOFF 的舊待辦改成指向 README",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50471495155.md"
+  },
+  {
+    "id": "50468864617",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "1b82d94775105cc49b68a1a41e4e90538268e3eb",
+    "after": "48f6e71da4a9ba72aa3172395e99f2c3819bc81a",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 17:07:15 +08:00",
+    "recorded_at_taipei": "2026-12-19 17:07:44 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50468864617",
+    "commits": [
+      {
+        "sha": "9613df195e7562d5284c7a6588d93833558067be",
+        "message": "修改桌面布置",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "48f6e71da4a9ba72aa3172395e99f2c3819bc81a",
+        "message": "Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50468864617.md"
+  },
+  {
+    "id": "50468759968",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "3776b36db3c5a597182e038e268c3c02fbf257e9",
+    "after": "6ec13e9c87133818267479a175a3cea1c7f5a738",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 17:06:08 +08:00",
+    "recorded_at_taipei": "2026-12-19 17:06:55 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50468759968",
+    "commits": [
+      {
+        "sha": "6ec13e9c87133818267479a175a3cea1c7f5a738",
+        "message": "Put a glass of water on every customer's table",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50468759968.md"
+  },
+  {
+    "id": "50468382345",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "78c3b453fbe791ec439f5dec3b64510d9a7f842e",
+    "after": "1deff31c19301fa91382114f22373e9b340af15d",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 17:02:08 +08:00",
+    "recorded_at_taipei": "2026-12-19 17:02:32 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50468382345",
+    "commits": [
+      {
+        "sha": "1deff31c19301fa91382114f22373e9b340af15d",
+        "message": "Lay two unused place settings on every empty café table",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50468382345.md"
+  },
+  {
+    "id": "50467581630",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "77aa189565f5a64cc4f153233aa863426bc5ca84",
+    "after": "8a28aa20c43941927063c9f3310cfa4723d8abf3",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 16:53:02 +08:00",
+    "recorded_at_taipei": "2026-12-19 16:53:33 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50467581630",
+    "commits": [
+      {
+        "sha": "3905faceeae38ff3a57dd7286de013dd0daca420",
+        "message": "Update group.unity",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "8a28aa20c43941927063c9f3310cfa4723d8abf3",
+        "message": "Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50467581630.md"
+  },
+  {
+    "id": "50467447980",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "e79a6bb15e5d052705ef571d565f65d95d2cd937",
+    "after": "41ccead1851a8a37b2ca76135e00834e413ad72e",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 16:51:29 +08:00",
+    "recorded_at_taipei": "2026-12-19 16:51:52 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50467447980",
+    "commits": [
+      {
+        "sha": "41ccead1851a8a37b2ca76135e00834e413ad72e",
+        "message": "Evacuating customers step out of the booth and avoid tables; rescue cats get an animated body",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50467447980.md"
+  },
+  {
+    "id": "50466381295",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "c1086e1403703ca0c330ce06f0e08f1d2bff8e2e",
+    "after": "d953985bfbb375efde3abdddf080224e71f5b72c",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 16:39:29 +08:00",
+    "recorded_at_taipei": "2026-12-19 16:40:11 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50466381295",
+    "commits": [
+      {
+        "sha": "d953985bfbb375efde3abdddf080224e71f5b72c",
+        "message": "蟑螂：營業中只待在廚房（各難度都是），困難模式失火後才從廚房跑到餐廳各處；更新看板與 README",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50466381295.md"
+  },
+  {
+    "id": "50466010616",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "ae997fed2e0fb31fd90d17ac410fecbe9dfe02d1",
+    "after": "385cdf6edfa3c7415986265708ae3f2b263953e0",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 16:35:19 +08:00",
+    "recorded_at_taipei": "2026-12-19 16:35:46 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50466010616",
+    "commits": [
+      {
+        "sha": "fca510f0713a75ad62a17e528955f46aa2b7adb7",
+        "message": "調整建模穿模",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "385cdf6edfa3c7415986265708ae3f2b263953e0",
+        "message": "Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50466010616.md"
+  },
+  {
+    "id": "50465819067",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "f65fddf22d33aa604e00de17eafed78566ace294",
+    "after": "d580542f7a3d68a87d0f3788a75f6109ba26cbb0",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 16:33:15 +08:00",
+    "recorded_at_taipei": "2026-12-19 16:33:45 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50465819067",
+    "commits": [
+      {
+        "sha": "d580542f7a3d68a87d0f3788a75f6109ba26cbb0",
+        "message": "貓雕像臉朝前；書架拿掉側躺的盆栽只放書；廚師手腕拉直、平底鍋保持水平；客人坐在坐墊上不陷進去、移到卡座中間、依桌高放大",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50465819067.md"
+  },
+  {
+    "id": "50464639700",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "a4ee7dfc50576251151a929630e23a14cb488e32",
+    "after": "958108fc4f7025a150bff6e1c9b71c3bf65dde74",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 16:20:25 +08:00",
+    "recorded_at_taipei": "2026-12-19 16:20:53 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50464639700",
+    "commits": [
+      {
+        "sha": "294eaa608e3dcc4c905c40c4371c403d2bd138f8",
+        "message": "改善顧客穿模與動作問題",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "958108fc4f7025a150bff6e1c9b71c3bf65dde74",
+        "message": "Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50464639700.md"
+  },
+  {
+    "id": "50464500629",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "3c24df750da0d422cd25ca835325aa50507cebda",
+    "after": "7046b87cd18fd3b07c1943d06ac37bcf90b91b7b",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 16:18:57 +08:00",
+    "recorded_at_taipei": "2026-12-19 16:19:21 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50464500629",
+    "commits": [
+      {
+        "sha": "7046b87cd18fd3b07c1943d06ac37bcf90b91b7b",
+        "message": "廚師左手拿平底鍋；坐姿改成往後找座位前緣和椅背（Ch06 不再站在卡座裡穿模），腳踩地板、腳掌放平",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50464500629.md"
+  },
+  {
+    "id": "50463790698",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "0ad3032b4232693240c9c54f0b2a3ed4b189504e",
+    "after": "39f5e9b700f668ad71f7b26813790b6002445229",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 16:11:24 +08:00",
+    "recorded_at_taipei": "2026-12-19 16:11:52 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50463790698",
+    "commits": [
+      {
+        "sha": "f31def0bc7a334918966156d0c6fd10522662e9a",
+        "message": "加上人物道具、改善皮膚 人物穿模問題",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "39f5e9b700f668ad71f7b26813790b6002445229",
+        "message": "Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50463790698.md"
+  },
+  {
+    "id": "50463524743",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "2b8eced1b3a8af5d97efe8f7990229c726a8ccc2",
+    "after": "94b2d92197b62e03965744c7ef70b458e0b1de0c",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 16:08:31 +08:00",
+    "recorded_at_taipei": "2026-12-19 16:09:04 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50463524743",
+    "commits": [
+      {
+        "sha": "94b2d92197b62e03965744c7ef70b458e0b1de0c",
+        "message": "NPC 道具：吃飯的客人桌上放餐點、左手碗右手湯匙；喝水的客人右手拿杯子；Ch03 改坐著（站著腿會穿進卡座），桌上加餐點和筆電；逃生時放下手上的東西",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50463524743.md"
+  },
+  {
+    "id": "50462360456",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "8052799ea7ebeb6e3142fdeba0c747bb182e073f",
+    "after": "68c90eae4e74dff8b61217960bc7236ce3784b76",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 15:55:46 +08:00",
+    "recorded_at_taipei": "2026-12-19 15:56:14 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50462360456",
+    "commits": [
+      {
+        "sha": "d23a40c477d86651b9baa3b5b9152d205212afb9",
+        "message": "人物皮膚",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "68c90eae4e74dff8b61217960bc7236ce3784b76",
+        "message": "Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50462360456.md"
+  },
+  {
+    "id": "50462209481",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "512a629b430e071c6646ce21de899eaf868c429a",
+    "after": "944bea967cc7012d8fd4de2ee907ed43b62f3db6",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 15:54:03 +08:00",
+    "recorded_at_taipei": "2026-12-19 15:54:29 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50462209481",
+    "commits": [
+      {
+        "sha": "944bea967cc7012d8fd4de2ee907ed43b62f3db6",
+        "message": "廚師改用 Ch13（白色廚師服），Ch03 改當站著喝水的客人；人物身體和衣服換成從 FBX 抽出的貼圖材質（原本在 Unity 全白）",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50462209481.md"
+  },
+  {
+    "id": "50460945619",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "e9a21bceadefb01d9a0ce477a250f09e4a042f1d",
+    "after": "83ab75dfc3dd10468b823718e9e784521491393a",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 15:39:45 +08:00",
+    "recorded_at_taipei": "2026-12-19 15:40:10 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50460945619",
+    "commits": [
+      {
+        "sha": "83ab75dfc3dd10468b823718e9e784521491393a",
+        "message": "NPC 換上 Mixamo 人物：廚師 Ch03、客人 Remy/Ch13/Ch22/Ch33/Ch06（Tools → Team12 → Apply NPC Skins，Setup Fire Scenario 也會自動套用）",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50460945619.md"
+  },
+  {
+    "id": "50445677130",
+    "branch": "main",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "5d78572b9ccde7c1e4da3ad89a3e2c5f073a9e74",
+    "after": "95928be796cc204c2b91df045d105cfc94dc276d",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 12:52:45 +08:00",
+    "recorded_at_taipei": "2026-12-19 12:53:06 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50445677130",
+    "commits": [
+      {
+        "sha": "e6359e92a55d265a043af10d41f53b5678447f71",
+        "message": "Medium mode: map open when entering the restaurant",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "8d4778f3d5d24040606ecf0eded5255312a3f613",
+        "message": "docs: record team upload 50445562962",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "95928be796cc204c2b91df045d105cfc94dc276d",
+        "message": "Merge pull request #12 from MING10891113/claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50445677130.md"
+  },
+  {
+    "id": "50445562962",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "a41af4021f1fb8e3922efbacce9298fe18592f28",
+    "after": "e6359e92a55d265a043af10d41f53b5678447f71",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 12:51:29 +08:00",
+    "recorded_at_taipei": "2026-12-19 12:51:55 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50445562962",
+    "commits": [
+      {
+        "sha": "7af395c528140eaae0d7888bed36619aff93e9c7",
+        "message": "Merge pull request #11 from MING10891113/claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "5d78572b9ccde7c1e4da3ad89a3e2c5f073a9e74",
+        "message": "docs: record team upload 50339417760",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "e6359e92a55d265a043af10d41f53b5678447f71",
+        "message": "Medium mode: map open when entering the restaurant",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50445562962.md"
+  },
+  {
+    "id": "50339417760",
+    "branch": "main",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "21ca1c46fa790832acc5486bfddd52f3e9f09443",
+    "after": "7af395c528140eaae0d7888bed36619aff93e9c7",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 00:34:02 +08:00",
+    "recorded_at_taipei": "2026-12-19 00:34:39 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50339417760",
+    "commits": [
+      {
+        "sha": "e16f2f5b54928987db6e0722bcc71906387f0619",
+        "message": "docs: record team upload 50318652248",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "35e18001dbf482c8b188114f982e8e62dbbd5f5a",
+        "message": "準備室改成三個高科技發光平台（取代開始門與難度按鈕）、中英文切換的底層",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "aa9a2128562f71983ddf8c14fb05dc6a0d1d3c70",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "adbe81be1054506a3aa951c0df36ec04cdf8ec23",
+        "message": "docs: record team upload 50320374124",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "08e302b6e484872d8b97238562d78e080e677705",
+        "message": "準備室改回原本的難度按鈕（不要發光平台），按下去直接開始，排在北牆前",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "10bec3d0966a9e8ba21efbeee85cf3e32f9356c0",
+        "message": "docs: record team upload 50321350761",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "8a76b32dd2043a844c411c1b5c31b2cb03025e44",
+        "message": "Add Chinese / English language switch (L key or Esc menu)",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "1230cd17d5fed2198115582ac5d13fd63dbcdc75",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "claude"
+      },
+      {
+        "sha": "3c0d5e2b4441e2cfe0ccf8e95f12558e488cf88b",
+        "message": "docs: record team upload 50323067244",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "c00071907fa530db7719c3240dcc6c5730b866bf",
+        "message": "Fit English text on screen: shorter objectives, wrap + move checklist, short map names",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "952b1a196a2fee981b95449f0154e53252bcf567",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "claude"
+      },
+      {
+        "sha": "15f7fc9449eae29e8c738f14588da5befc6615b5",
+        "message": "docs: record team upload 50324266659",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "6696c5e2a08c23eb0e6eb2bdb9e1c1971a219d57",
+        "message": "Map guide line, nicer plates, decorate storage / toilets / VIP",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "8721257cca7e7704653a69e323cac1ab53f69356",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "claude"
+      },
+      {
+        "sha": "8bdeb47a8b9aa3849bfbed70a83890c731549cc7",
+        "message": "docs: record team upload 50326205324",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "d409a8c26d365c4d28083f4e577a676314f977e2",
+        "message": "Fuller storage and toilets, VIP lounge in the open, bigger plates, arms when holding items",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "7ab71de20209853835d20873871609853e8d8af3",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "claude"
+      },
+      {
+        "sha": "c4c5827eb0532003f146154a03123197bcb18761",
+        "message": "docs: record team upload 50328803805",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "0b9b35210571f4f755c707d7ca072e82b2ac043c",
+        "message": "VIP: armchairs face the sofa, champagne tower with velvet ropes and chandelier; direction signs",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "99b92b82901875e2f7a37b0612b0bacc211e5aea",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "claude"
+      },
+      {
+        "sha": "3eb933a55cbca95790c63734b1b7635042bc8237",
+        "message": "docs: record team upload 50335785390",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "621ef278e84793118b8ae6290fe1233fa4f1c055",
+        "message": "^^",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "2a2b65d77144527fda13e69860a3e427db5e20b6",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "48522c55d3ac2377da3bd8d91edd7c8f85c64dbc",
+        "message": "docs: record team upload 50336095261",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "1d34fa171fae1b832df13bf10b37cd163c9dc906",
+        "message": "VIP: sofa faces the room, armchairs face the sofa, upmarket wall sets; remove direction signs",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "5bc34aa708db147b72dd1dcd930c3bfe31909270",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "claude"
+      },
+      {
+        "sha": "4cd2e7702eaa0125762e3e67c4176db6e0691d92",
+        "message": "docs: record team upload 50337573031",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "d16922cc8c01fbf411202c258b0c0556179c0ce5",
+        "message": "VIP 擺設、香檳塔材質+更多^^",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "a41af4021f1fb8e3922efbacce9298fe18592f28",
+        "message": "docs: record team upload 50339245356",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "7af395c528140eaae0d7888bed36619aff93e9c7",
+        "message": "Merge pull request #11 from MING10891113/claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50339417760.md"
+  },
+  {
+    "id": "50339245356",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "4cd2e7702eaa0125762e3e67c4176db6e0691d92",
+    "after": "d16922cc8c01fbf411202c258b0c0556179c0ce5",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 00:33:08 +08:00",
+    "recorded_at_taipei": "2026-12-19 00:33:34 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50339245356",
+    "commits": [
+      {
+        "sha": "d16922cc8c01fbf411202c258b0c0556179c0ce5",
+        "message": "VIP 擺設、香檳塔材質+更多^^",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50339245356.md"
+  },
+  {
+    "id": "50337573031",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "48522c55d3ac2377da3bd8d91edd7c8f85c64dbc",
+    "after": "5bc34aa708db147b72dd1dcd930c3bfe31909270",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 00:24:32 +08:00",
+    "recorded_at_taipei": "2026-12-19 00:25:00 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50337573031",
+    "commits": [
+      {
+        "sha": "1d34fa171fae1b832df13bf10b37cd163c9dc906",
+        "message": "VIP: sofa faces the room, armchairs face the sofa, upmarket wall sets; remove direction signs",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "5bc34aa708db147b72dd1dcd930c3bfe31909270",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50337573031.md"
+  },
+  {
+    "id": "50336095261",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "3eb933a55cbca95790c63734b1b7635042bc8237",
+    "after": "2a2b65d77144527fda13e69860a3e427db5e20b6",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 00:16:59 +08:00",
+    "recorded_at_taipei": "2026-12-19 00:17:31 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50336095261",
+    "commits": [
+      {
+        "sha": "621ef278e84793118b8ae6290fe1233fa4f1c055",
+        "message": "^^",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "2a2b65d77144527fda13e69860a3e427db5e20b6",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50336095261.md"
+  },
+  {
+    "id": "50335785390",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "c4c5827eb0532003f146154a03123197bcb18761",
+    "after": "99b92b82901875e2f7a37b0612b0bacc211e5aea",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 00:15:24 +08:00",
+    "recorded_at_taipei": "2026-12-19 00:15:53 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50335785390",
+    "commits": [
+      {
+        "sha": "0b9b35210571f4f755c707d7ca072e82b2ac043c",
+        "message": "VIP: armchairs face the sofa, champagne tower with velvet ropes and chandelier; direction signs",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "99b92b82901875e2f7a37b0612b0bacc211e5aea",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50335785390.md"
+  },
+  {
+    "id": "50328803805",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "8bdeb47a8b9aa3849bfbed70a83890c731549cc7",
+    "after": "7ab71de20209853835d20873871609853e8d8af3",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-18 23:38:45 +08:00",
+    "recorded_at_taipei": "2026-12-18 23:39:12 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50328803805",
+    "commits": [
+      {
+        "sha": "d409a8c26d365c4d28083f4e577a676314f977e2",
+        "message": "Fuller storage and toilets, VIP lounge in the open, bigger plates, arms when holding items",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "7ab71de20209853835d20873871609853e8d8af3",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50328803805.md"
+  },
+  {
+    "id": "50326205324",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "15f7fc9449eae29e8c738f14588da5befc6615b5",
+    "after": "8721257cca7e7704653a69e323cac1ab53f69356",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-18 23:25:09 +08:00",
+    "recorded_at_taipei": "2026-12-18 23:25:37 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50326205324",
+    "commits": [
+      {
+        "sha": "6696c5e2a08c23eb0e6eb2bdb9e1c1971a219d57",
+        "message": "Map guide line, nicer plates, decorate storage / toilets / VIP",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "8721257cca7e7704653a69e323cac1ab53f69356",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50326205324.md"
+  },
+  {
+    "id": "50324266659",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "3c0d5e2b4441e2cfe0ccf8e95f12558e488cf88b",
+    "after": "952b1a196a2fee981b95449f0154e53252bcf567",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-18 23:15:03 +08:00",
+    "recorded_at_taipei": "2026-12-18 23:15:27 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50324266659",
+    "commits": [
+      {
+        "sha": "c00071907fa530db7719c3240dcc6c5730b866bf",
+        "message": "Fit English text on screen: shorter objectives, wrap + move checklist, short map names",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "952b1a196a2fee981b95449f0154e53252bcf567",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50324266659.md"
+  },
+  {
+    "id": "50323067244",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "10bec3d0966a9e8ba21efbeee85cf3e32f9356c0",
+    "after": "1230cd17d5fed2198115582ac5d13fd63dbcdc75",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-18 23:08:46 +08:00",
+    "recorded_at_taipei": "2026-12-18 23:09:09 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50323067244",
+    "commits": [
+      {
+        "sha": "8a76b32dd2043a844c411c1b5c31b2cb03025e44",
+        "message": "Add Chinese / English language switch (L key or Esc menu)",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "1230cd17d5fed2198115582ac5d13fd63dbcdc75",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50323067244.md"
+  },
+  {
+    "id": "50321350761",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "adbe81be1054506a3aa951c0df36ec04cdf8ec23",
+    "after": "08e302b6e484872d8b97238562d78e080e677705",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-18 22:59:53 +08:00",
+    "recorded_at_taipei": "2026-12-18 23:00:16 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50321350761",
+    "commits": [
+      {
+        "sha": "08e302b6e484872d8b97238562d78e080e677705",
+        "message": "準備室改回原本的難度按鈕（不要發光平台），按下去直接開始，排在北牆前",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50321350761.md"
+  },
+  {
+    "id": "50320374124",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "e16f2f5b54928987db6e0722bcc71906387f0619",
+    "after": "aa9a2128562f71983ddf8c14fb05dc6a0d1d3c70",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-18 22:54:20 +08:00",
+    "recorded_at_taipei": "2026-12-18 22:54:46 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50320374124",
+    "commits": [
+      {
+        "sha": "35e18001dbf482c8b188114f982e8e62dbbd5f5a",
+        "message": "準備室改成三個高科技發光平台（取代開始門與難度按鈕）、中英文切換的底層",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "aa9a2128562f71983ddf8c14fb05dc6a0d1d3c70",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50320374124.md"
+  },
+  {
+    "id": "50318652248",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "acaea0e72ce3617b963f991cc1b06754fba4cd08",
+    "after": "21ca1c46fa790832acc5486bfddd52f3e9f09443",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-18 22:45:00 +08:00",
+    "recorded_at_taipei": "2026-12-18 22:45:27 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50318652248",
+    "commits": [
+      {
+        "sha": "c0675e0411851de1b10b6629c254501b695f2f04",
+        "message": "Merge pull request #10 from MING10891113/claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "21ca1c46fa790832acc5486bfddd52f3e9f09443",
+        "message": "docs: record team upload 50318480109",
+        "author_login": "github-actions[bot]"
+      }
+    ],
+    "detail": "pushes/50318652248.md"
+  },
+  {
+    "id": "50318480109",
+    "branch": "main",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "63006535f29f827a6ee9d5e0abc802270d1b3bf9",
+    "after": "c0675e0411851de1b10b6629c254501b695f2f04",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-18 22:44:02 +08:00",
+    "recorded_at_taipei": "2026-12-18 22:44:28 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50318480109",
+    "commits": [
+      {
+        "sha": "c71db254997b5528aa3644163e986dd62dbcfbdd",
+        "message": "docs: record team upload 48754936279",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "a19be7b6bf29ddeb1cf59088693aa6d2c643a6a3",
+        "message": "同步 main（衝突只在自動上傳紀錄，採用 main 的版本）",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "200c983ee8255045e4be40caec6de2f94afbb6fb",
+        "message": "docs: record team upload 49471357197",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "697d3449f9e67387949ba182459b2334fa837b5e",
+        "message": "同步 main（分支只是落後，保留 main 的內容）",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "ceefdf0edfad8cb246ac63899520aec21d1c80f6",
+        "message": "docs: record team upload 50313130345",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "28f0ddbaf144fe1528781dd5a3af7e5e7c126eeb",
+        "message": "Esc 暫停選單、結算畫面按鈕、準備室按 B 不開背包",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "547dcfd8bc2a4a161af6965c1ecc061dcdb078bf",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "cbc8388bed62534daa9bbe26c57a82f74cf0d1dd",
+        "message": "docs: record team upload 50314720528",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "a8b8cd659001e8d25ec5e6c336b889e4d9789ee4",
+        "message": "測試快捷鍵：F9 立刻起火、F10 直接失敗（只在 Unity 編輯器）",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "acaea0e72ce3617b963f991cc1b06754fba4cd08",
+        "message": "docs: record team upload 50317351529",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "c0675e0411851de1b10b6629c254501b695f2f04",
+        "message": "Merge pull request #10 from MING10891113/claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50318480109.md"
+  },
+  {
+    "id": "50317351529",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "cbc8388bed62534daa9bbe26c57a82f74cf0d1dd",
+    "after": "a8b8cd659001e8d25ec5e6c336b889e4d9789ee4",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-18 22:37:50 +08:00",
+    "recorded_at_taipei": "2026-12-18 22:38:12 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50317351529",
+    "commits": [
+      {
+        "sha": "a8b8cd659001e8d25ec5e6c336b889e4d9789ee4",
+        "message": "測試快捷鍵：F9 立刻起火、F10 直接失敗（只在 Unity 編輯器）",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50317351529.md"
+  },
+  {
+    "id": "50314720528",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "ceefdf0edfad8cb246ac63899520aec21d1c80f6",
+    "after": "547dcfd8bc2a4a161af6965c1ecc061dcdb078bf",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-18 22:23:35 +08:00",
+    "recorded_at_taipei": "2026-12-18 22:24:01 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50314720528",
+    "commits": [
+      {
+        "sha": "28f0ddbaf144fe1528781dd5a3af7e5e7c126eeb",
+        "message": "Esc 暫停選單、結算畫面按鈕、準備室按 B 不開背包",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "547dcfd8bc2a4a161af6965c1ecc061dcdb078bf",
+        "message": "Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50314720528.md"
+  },
+  {
+    "id": "50313130345",
+    "branch": "claude/dreamy-feynman-ubd950",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "200c983ee8255045e4be40caec6de2f94afbb6fb",
+    "after": "697d3449f9e67387949ba182459b2334fa837b5e",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-18 22:14:51 +08:00",
+    "recorded_at_taipei": "2026-12-18 22:15:37 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50313130345",
+    "commits": [
+      {
+        "sha": "4b3f649869dcc6b9b3e7f811cd02327fc1316e1c",
+        "message": "玩家重力加重、膠囊碰撞體（不再穿桌面/花盆）、盆栽加擋塊、蹲下改切換、盤子改按 E 放進綠框",
+        "author_login": "claude"
+      },
+      {
+        "sha": "11e8dcc976ff8e6a27448131fbde4190260d133b",
+        "message": "docs: record team upload 50061089321",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "07b00e0bb0cf91d9df09fd42059fce1f2ecbb358",
+        "message": "白色厚重分層濃煙、防火裝改到櫃檯拿、開大門才過關、簡單模式盤子範圍加大、困難模式巨大亂竄蟑螂、補地板與牆的空隙",
+        "author_login": "claude"
+      },
+      {
+        "sha": "13363ac2052a3a7efb5917fa9af0dd704d7aa8b7",
+        "message": "docs: record team upload 50067100702",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "ccc551e7bd48ffaab07f9f06aef12c0f381c0dde",
+        "message": "補地板空隙、大門可推開、盆栽擋塊、更新看板",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "606a726702e5532f99b830ae9ef75d8411d93773",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "71174b24893d5ee974a2c15c795b39c74837482e",
+        "message": "docs: record team upload 50067810700",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "191c1c82e8e3c5e646eae5d6044eddf4db04a3b7",
+        "message": "營業中陪伴貓咪、困難模式蟑螂到處跑、起火點遠離出餐台、濃煙條半滿變慢滿了扣心、新增中等難度",
+        "author_login": "claude"
+      },
+      {
+        "sha": "c2e643105aa5139eb9b77e62f3cf779a01e6ba56",
+        "message": "docs: record team upload 50073931230",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "2c76a8dc18afa2cf249f75cebada5634db5e6bb0",
+        "message": "移除第 1 段貓叫聲（是人聲），只保留 CatMeow_2、_3",
+        "author_login": "claude"
+      },
+      {
+        "sha": "cb2a8b214ad527d0d566064ff7e8f75c93771bfd",
+        "message": "docs: record team upload 50074326817",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "8e9fde56380d3ff20d2f9b3443a03cfc190e69b9",
+        "message": "更新準備室：中等難度按鈕與看板",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "e6f17cfcbb1ab4063f5aa07c360a704f31c965b2",
+        "message": "docs: record team upload 50075024174",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "50f4e14d7d45ccd6394b9280a27272a2a976bb99",
+        "message": "陪伴貓咪改到前方視野左右兩側並隨機換位置；修正貓咪掙脫後浮在空中",
+        "author_login": "claude"
+      },
+      {
+        "sha": "5404de28cee3c2fe326130170b1947da47bf5a42",
+        "message": "docs: record team upload 50077949320",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "9fcb76509e1da7c53cf4a4487d6322673e68eb8a",
+        "message": "貓咪",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "fde0a0a92cdd37cbad01c9f82a6c546649ac368b",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "1c500a46fe4a3268aab5f84524facb1933152f66",
+        "message": "docs: record team upload 50078586381",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "ebab5aa0a304facb61be97fdc7b97725613b7254",
+        "message": "陪伴貓咪不再穿過出餐台、爐子與桌子（整個身體檢查空間，卡住會換位置）",
+        "author_login": "claude"
+      },
+      {
+        "sha": "a4a7848c4f87850e9a817dfaf1746d5a70149975",
+        "message": "docs: record team upload 50079298038",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "b155ebfe4c4334de06ae8dc55ec8d8d4fd9b4ea8",
+        "message": "陪伴貓咪改用有骨架動畫的貓模型：走路、跑步、坐下都有動作，腳步速度配合移動速度",
+        "author_login": "claude"
+      },
+      {
+        "sha": "9e8a9110b1eaca61fff2de68ec997f7fb8fd8dad",
+        "message": "docs: record team upload 50079818619",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "2b3e7ef32e7cc3b48dd0231cb80a2a21d7cee32d",
+        "message": "陪伴貓咪",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "4a87f17868514597f89ad4b1f805922c861dc812",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "71ddb742fe6ad077b280216c26093b21bc6a922f",
+        "message": "陪伴貓咪換成組員家藍灰色英短的毛色（只改陪伴貓的材質複本）",
+        "author_login": "claude"
+      },
+      {
+        "sha": "2542e28d07e6235cdce07738a3fd0b45695acccd",
+        "message": "docs: record team upload 50081680394",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "2f350e89f387e677162f4a6acc1679357a033c06",
+        "message": "Update group.unity",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "0bfcae9ce26a892bd61ed435f9f325055f06b4f8",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "f542f1ba1190da63e15b2c9d55347f494c396b82",
+        "message": "docs: record team upload 50082794744",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "0ecccc86405b62eb9959d955ff4c6095b7e8d7c2",
+        "message": "修正陪伴貓咪毛色沒換到：覆蓋全身的毛片材質（名為 Whiskers）也要換色",
+        "author_login": "claude"
+      },
+      {
+        "sha": "43687d584f9776374b71f51b0568a9e232088be4",
+        "message": "docs: record team upload 50083703855",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "5cb655e4771be60eb22e7b5f984d27de09f6739a",
+        "message": "陪伴貓咪毛色修正",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "f404f9f8693bae810116fc3957710b1ab46533c8",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "7c7e9cb5c6266922368682f956d3409492571afd",
+        "message": "docs: record team upload 50084678385",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "0ad03eee526279267de7f9f8f4967be88ca4e8f0",
+        "message": "陪伴貓咪換毛色更穩：用同一張貼圖辨認身體材質、找不到就改用藍灰倍率，Console 列出每個材質",
+        "author_login": "claude"
+      },
+      {
+        "sha": "eaad6f521f45c4feb288421a78af74e24d1b1fdd",
+        "message": "docs: record team upload 50086092201",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "86300e9fb540094cb0179bb41b3050b1e059cd2d",
+        "message": "修平穿過牆凸出幾公分的牆角（Fix Walls 工具），廚房牆角兩個設備不再重疊（裝潢工具）",
+        "author_login": "claude"
+      },
+      {
+        "sha": "19be943bd5b7c31ee280ff547faa5571aa8dfd89",
+        "message": "docs: record team upload 50088165669",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "ea464c1f61d18738c81d8dfb64eb072fbf0dda7a",
+        "message": "吧台茶具重新擺放：杯子放在小碟上、兩個大盤疊起來、茶壺和糖罐放在杯子後面",
+        "author_login": "claude"
+      },
+      {
+        "sha": "d9a51359e2a0882fa0eb1eb3b0bd45dad6e94c4d",
+        "message": "docs: record team upload 50088670211",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "33878e0c794abc5df950f7dae048d0132a07d4c5",
+        "message": "修正找不到陪伴貓咪毛色貼圖：補完整的貼圖匯入設定，編輯器裡另外直接讀檔",
+        "author_login": "claude"
+      },
+      {
+        "sha": "350352179578d3ee818eddf4302b8e48397e8f64",
+        "message": "docs: record team upload 50089698814",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "4bdf53cad40f51d906c652eb73b813869d113f98",
+        "message": "Fix Walls修牆角、廚房模具重疊、茶具擺放",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "fed1a24d346bc24f1d8e9dde29c6b26791e0502b",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "59e94715a1e9fa1021b55d8022bd90ba7f421436",
+        "message": "docs: record team upload 50092483111",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "63006535f29f827a6ee9d5e0abc802270d1b3bf9",
+        "message": "docs: record team upload 50093681034",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "697d3449f9e67387949ba182459b2334fa837b5e",
+        "message": "同步 main（分支只是落後，保留 main 的內容）",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50313130345.md"
+  },
+  {
+    "id": "50093681034",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "79bfe33697efe7d616cf3b84459f707d4b90508d",
+    "after": "59e94715a1e9fa1021b55d8022bd90ba7f421436",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 23:51:24 +08:00",
+    "recorded_at_taipei": "2026-12-17 23:51:58 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50093681034",
+    "commits": [
+      {
+        "sha": "4b3f649869dcc6b9b3e7f811cd02327fc1316e1c",
+        "message": "玩家重力加重、膠囊碰撞體（不再穿桌面/花盆）、盆栽加擋塊、蹲下改切換、盤子改按 E 放進綠框",
+        "author_login": "claude"
+      },
+      {
+        "sha": "11e8dcc976ff8e6a27448131fbde4190260d133b",
+        "message": "docs: record team upload 50061089321",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "07b00e0bb0cf91d9df09fd42059fce1f2ecbb358",
+        "message": "白色厚重分層濃煙、防火裝改到櫃檯拿、開大門才過關、簡單模式盤子範圍加大、困難模式巨大亂竄蟑螂、補地板與牆的空隙",
+        "author_login": "claude"
+      },
+      {
+        "sha": "13363ac2052a3a7efb5917fa9af0dd704d7aa8b7",
+        "message": "docs: record team upload 50067100702",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "ccc551e7bd48ffaab07f9f06aef12c0f381c0dde",
+        "message": "補地板空隙、大門可推開、盆栽擋塊、更新看板",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "606a726702e5532f99b830ae9ef75d8411d93773",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "71174b24893d5ee974a2c15c795b39c74837482e",
+        "message": "docs: record team upload 50067810700",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "191c1c82e8e3c5e646eae5d6044eddf4db04a3b7",
+        "message": "營業中陪伴貓咪、困難模式蟑螂到處跑、起火點遠離出餐台、濃煙條半滿變慢滿了扣心、新增中等難度",
+        "author_login": "claude"
+      },
+      {
+        "sha": "c2e643105aa5139eb9b77e62f3cf779a01e6ba56",
+        "message": "docs: record team upload 50073931230",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "2c76a8dc18afa2cf249f75cebada5634db5e6bb0",
+        "message": "移除第 1 段貓叫聲（是人聲），只保留 CatMeow_2、_3",
+        "author_login": "claude"
+      },
+      {
+        "sha": "cb2a8b214ad527d0d566064ff7e8f75c93771bfd",
+        "message": "docs: record team upload 50074326817",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "8e9fde56380d3ff20d2f9b3443a03cfc190e69b9",
+        "message": "更新準備室：中等難度按鈕與看板",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "e6f17cfcbb1ab4063f5aa07c360a704f31c965b2",
+        "message": "docs: record team upload 50075024174",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "50f4e14d7d45ccd6394b9280a27272a2a976bb99",
+        "message": "陪伴貓咪改到前方視野左右兩側並隨機換位置；修正貓咪掙脫後浮在空中",
+        "author_login": "claude"
+      },
+      {
+        "sha": "5404de28cee3c2fe326130170b1947da47bf5a42",
+        "message": "docs: record team upload 50077949320",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "9fcb76509e1da7c53cf4a4487d6322673e68eb8a",
+        "message": "貓咪",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "fde0a0a92cdd37cbad01c9f82a6c546649ac368b",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "1c500a46fe4a3268aab5f84524facb1933152f66",
+        "message": "docs: record team upload 50078586381",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "ebab5aa0a304facb61be97fdc7b97725613b7254",
+        "message": "陪伴貓咪不再穿過出餐台、爐子與桌子（整個身體檢查空間，卡住會換位置）",
+        "author_login": "claude"
+      },
+      {
+        "sha": "a4a7848c4f87850e9a817dfaf1746d5a70149975",
+        "message": "docs: record team upload 50079298038",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "b155ebfe4c4334de06ae8dc55ec8d8d4fd9b4ea8",
+        "message": "陪伴貓咪改用有骨架動畫的貓模型：走路、跑步、坐下都有動作，腳步速度配合移動速度",
+        "author_login": "claude"
+      },
+      {
+        "sha": "9e8a9110b1eaca61fff2de68ec997f7fb8fd8dad",
+        "message": "docs: record team upload 50079818619",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "2b3e7ef32e7cc3b48dd0231cb80a2a21d7cee32d",
+        "message": "陪伴貓咪",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "4a87f17868514597f89ad4b1f805922c861dc812",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "71ddb742fe6ad077b280216c26093b21bc6a922f",
+        "message": "陪伴貓咪換成組員家藍灰色英短的毛色（只改陪伴貓的材質複本）",
+        "author_login": "claude"
+      },
+      {
+        "sha": "2542e28d07e6235cdce07738a3fd0b45695acccd",
+        "message": "docs: record team upload 50081680394",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "2f350e89f387e677162f4a6acc1679357a033c06",
+        "message": "Update group.unity",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "0bfcae9ce26a892bd61ed435f9f325055f06b4f8",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "f542f1ba1190da63e15b2c9d55347f494c396b82",
+        "message": "docs: record team upload 50082794744",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "0ecccc86405b62eb9959d955ff4c6095b7e8d7c2",
+        "message": "修正陪伴貓咪毛色沒換到：覆蓋全身的毛片材質（名為 Whiskers）也要換色",
+        "author_login": "claude"
+      },
+      {
+        "sha": "43687d584f9776374b71f51b0568a9e232088be4",
+        "message": "docs: record team upload 50083703855",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "5cb655e4771be60eb22e7b5f984d27de09f6739a",
+        "message": "陪伴貓咪毛色修正",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "f404f9f8693bae810116fc3957710b1ab46533c8",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "7c7e9cb5c6266922368682f956d3409492571afd",
+        "message": "docs: record team upload 50084678385",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "0ad03eee526279267de7f9f8f4967be88ca4e8f0",
+        "message": "陪伴貓咪換毛色更穩：用同一張貼圖辨認身體材質、找不到就改用藍灰倍率，Console 列出每個材質",
+        "author_login": "claude"
+      },
+      {
+        "sha": "eaad6f521f45c4feb288421a78af74e24d1b1fdd",
+        "message": "docs: record team upload 50086092201",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "86300e9fb540094cb0179bb41b3050b1e059cd2d",
+        "message": "修平穿過牆凸出幾公分的牆角（Fix Walls 工具），廚房牆角兩個設備不再重疊（裝潢工具）",
+        "author_login": "claude"
+      },
+      {
+        "sha": "19be943bd5b7c31ee280ff547faa5571aa8dfd89",
+        "message": "docs: record team upload 50088165669",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "ea464c1f61d18738c81d8dfb64eb072fbf0dda7a",
+        "message": "吧台茶具重新擺放：杯子放在小碟上、兩個大盤疊起來、茶壺和糖罐放在杯子後面",
+        "author_login": "claude"
+      },
+      {
+        "sha": "d9a51359e2a0882fa0eb1eb3b0bd45dad6e94c4d",
+        "message": "docs: record team upload 50088670211",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "33878e0c794abc5df950f7dae048d0132a07d4c5",
+        "message": "修正找不到陪伴貓咪毛色貼圖：補完整的貼圖匯入設定，編輯器裡另外直接讀檔",
+        "author_login": "claude"
+      },
+      {
+        "sha": "350352179578d3ee818eddf4302b8e48397e8f64",
+        "message": "docs: record team upload 50089698814",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "4bdf53cad40f51d906c652eb73b813869d113f98",
+        "message": "Fix Walls修牆角、廚房模具重疊、茶具擺放",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "fed1a24d346bc24f1d8e9dde29c6b26791e0502b",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "59e94715a1e9fa1021b55d8022bd90ba7f421436",
+        "message": "docs: record team upload 50092483111",
+        "author_login": "github-actions[bot]"
+      }
+    ],
+    "detail": "pushes/50093681034.md"
+  },
+  {
+    "id": "50092483111",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "350352179578d3ee818eddf4302b8e48397e8f64",
+    "after": "fed1a24d346bc24f1d8e9dde29c6b26791e0502b",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 23:45:49 +08:00",
+    "recorded_at_taipei": "2026-12-17 23:46:08 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50092483111",
+    "commits": [
+      {
+        "sha": "4bdf53cad40f51d906c652eb73b813869d113f98",
+        "message": "Fix Walls修牆角、廚房模具重疊、茶具擺放",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "fed1a24d346bc24f1d8e9dde29c6b26791e0502b",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50092483111.md"
+  },
+  {
+    "id": "50089698814",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "d9a51359e2a0882fa0eb1eb3b0bd45dad6e94c4d",
+    "after": "33878e0c794abc5df950f7dae048d0132a07d4c5",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 23:32:58 +08:00",
+    "recorded_at_taipei": "2026-12-17 23:33:18 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50089698814",
+    "commits": [
+      {
+        "sha": "33878e0c794abc5df950f7dae048d0132a07d4c5",
+        "message": "修正找不到陪伴貓咪毛色貼圖：補完整的貼圖匯入設定，編輯器裡另外直接讀檔",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50089698814.md"
+  },
+  {
+    "id": "50088670211",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "19be943bd5b7c31ee280ff547faa5571aa8dfd89",
+    "after": "ea464c1f61d18738c81d8dfb64eb072fbf0dda7a",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 23:28:13 +08:00",
+    "recorded_at_taipei": "2026-12-17 23:28:36 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50088670211",
+    "commits": [
+      {
+        "sha": "ea464c1f61d18738c81d8dfb64eb072fbf0dda7a",
+        "message": "吧台茶具重新擺放：杯子放在小碟上、兩個大盤疊起來、茶壺和糖罐放在杯子後面",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50088670211.md"
+  },
+  {
+    "id": "50088165669",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "eaad6f521f45c4feb288421a78af74e24d1b1fdd",
+    "after": "86300e9fb540094cb0179bb41b3050b1e059cd2d",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 23:25:53 +08:00",
+    "recorded_at_taipei": "2026-12-17 23:26:17 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50088165669",
+    "commits": [
+      {
+        "sha": "86300e9fb540094cb0179bb41b3050b1e059cd2d",
+        "message": "修平穿過牆凸出幾公分的牆角（Fix Walls 工具），廚房牆角兩個設備不再重疊（裝潢工具）",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50088165669.md"
+  },
+  {
+    "id": "50086092201",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "7c7e9cb5c6266922368682f956d3409492571afd",
+    "after": "0ad03eee526279267de7f9f8f4967be88ca4e8f0",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 23:16:21 +08:00",
+    "recorded_at_taipei": "2026-12-17 23:16:41 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50086092201",
+    "commits": [
+      {
+        "sha": "0ad03eee526279267de7f9f8f4967be88ca4e8f0",
+        "message": "陪伴貓咪換毛色更穩：用同一張貼圖辨認身體材質、找不到就改用藍灰倍率，Console 列出每個材質",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50086092201.md"
+  },
+  {
+    "id": "50084678385",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "43687d584f9776374b71f51b0568a9e232088be4",
+    "after": "f404f9f8693bae810116fc3957710b1ab46533c8",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 23:09:49 +08:00",
+    "recorded_at_taipei": "2026-12-17 23:10:08 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50084678385",
+    "commits": [
+      {
+        "sha": "5cb655e4771be60eb22e7b5f984d27de09f6739a",
+        "message": "陪伴貓咪毛色修正",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "f404f9f8693bae810116fc3957710b1ab46533c8",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50084678385.md"
+  },
+  {
+    "id": "50083703855",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "f542f1ba1190da63e15b2c9d55347f494c396b82",
+    "after": "0ecccc86405b62eb9959d955ff4c6095b7e8d7c2",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 23:05:18 +08:00",
+    "recorded_at_taipei": "2026-12-17 23:05:36 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50083703855",
+    "commits": [
+      {
+        "sha": "0ecccc86405b62eb9959d955ff4c6095b7e8d7c2",
+        "message": "修正陪伴貓咪毛色沒換到：覆蓋全身的毛片材質（名為 Whiskers）也要換色",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50083703855.md"
+  },
+  {
+    "id": "50082794744",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "2542e28d07e6235cdce07738a3fd0b45695acccd",
+    "after": "0bfcae9ce26a892bd61ed435f9f325055f06b4f8",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 23:01:11 +08:00",
+    "recorded_at_taipei": "2026-12-17 23:01:38 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50082794744",
+    "commits": [
+      {
+        "sha": "2b3e7ef32e7cc3b48dd0231cb80a2a21d7cee32d",
+        "message": "陪伴貓咪",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "4a87f17868514597f89ad4b1f805922c861dc812",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "2f350e89f387e677162f4a6acc1679357a033c06",
+        "message": "Update group.unity",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "0bfcae9ce26a892bd61ed435f9f325055f06b4f8",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50082794744.md"
+  },
+  {
+    "id": "50081680394",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "9e8a9110b1eaca61fff2de68ec997f7fb8fd8dad",
+    "after": "71ddb742fe6ad077b280216c26093b21bc6a922f",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 22:55:53 +08:00",
+    "recorded_at_taipei": "2026-12-17 22:56:16 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50081680394",
+    "commits": [
+      {
+        "sha": "71ddb742fe6ad077b280216c26093b21bc6a922f",
+        "message": "陪伴貓咪換成組員家藍灰色英短的毛色（只改陪伴貓的材質複本）",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50081680394.md"
+  },
+  {
+    "id": "50079818619",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "a4a7848c4f87850e9a817dfaf1746d5a70149975",
+    "after": "b155ebfe4c4334de06ae8dc55ec8d8d4fd9b4ea8",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 22:46:53 +08:00",
+    "recorded_at_taipei": "2026-12-17 22:47:10 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50079818619",
+    "commits": [
+      {
+        "sha": "b155ebfe4c4334de06ae8dc55ec8d8d4fd9b4ea8",
+        "message": "陪伴貓咪改用有骨架動畫的貓模型：走路、跑步、坐下都有動作，腳步速度配合移動速度",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50079818619.md"
+  },
+  {
+    "id": "50079298038",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "1c500a46fe4a3268aab5f84524facb1933152f66",
+    "after": "ebab5aa0a304facb61be97fdc7b97725613b7254",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 22:44:24 +08:00",
+    "recorded_at_taipei": "2026-12-17 22:44:40 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50079298038",
+    "commits": [
+      {
+        "sha": "ebab5aa0a304facb61be97fdc7b97725613b7254",
+        "message": "陪伴貓咪不再穿過出餐台、爐子與桌子（整個身體檢查空間，卡住會換位置）",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50079298038.md"
+  },
+  {
+    "id": "50078586381",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "5404de28cee3c2fe326130170b1947da47bf5a42",
+    "after": "fde0a0a92cdd37cbad01c9f82a6c546649ac368b",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 22:40:58 +08:00",
+    "recorded_at_taipei": "2026-12-17 22:41:18 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50078586381",
+    "commits": [
+      {
+        "sha": "9fcb76509e1da7c53cf4a4487d6322673e68eb8a",
+        "message": "貓咪",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "fde0a0a92cdd37cbad01c9f82a6c546649ac368b",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50078586381.md"
+  },
+  {
+    "id": "50077949320",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "e6f17cfcbb1ab4063f5aa07c360a704f31c965b2",
+    "after": "50f4e14d7d45ccd6394b9280a27272a2a976bb99",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 22:37:54 +08:00",
+    "recorded_at_taipei": "2026-12-17 22:38:13 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50077949320",
+    "commits": [
+      {
+        "sha": "50f4e14d7d45ccd6394b9280a27272a2a976bb99",
+        "message": "陪伴貓咪改到前方視野左右兩側並隨機換位置；修正貓咪掙脫後浮在空中",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50077949320.md"
+  },
+  {
+    "id": "50075024174",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "cb2a8b214ad527d0d566064ff7e8f75c93771bfd",
+    "after": "8e9fde56380d3ff20d2f9b3443a03cfc190e69b9",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 22:23:58 +08:00",
+    "recorded_at_taipei": "2026-12-17 22:24:16 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50075024174",
+    "commits": [
+      {
+        "sha": "8e9fde56380d3ff20d2f9b3443a03cfc190e69b9",
+        "message": "更新準備室：中等難度按鈕與看板",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50075024174.md"
+  },
+  {
+    "id": "50074326817",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "c2e643105aa5139eb9b77e62f3cf779a01e6ba56",
+    "after": "2c76a8dc18afa2cf249f75cebada5634db5e6bb0",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 22:20:37 +08:00",
+    "recorded_at_taipei": "2026-12-17 22:21:06 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50074326817",
+    "commits": [
+      {
+        "sha": "2c76a8dc18afa2cf249f75cebada5634db5e6bb0",
+        "message": "移除第 1 段貓叫聲（是人聲），只保留 CatMeow_2、_3",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50074326817.md"
+  },
+  {
+    "id": "50073931230",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "71174b24893d5ee974a2c15c795b39c74837482e",
+    "after": "191c1c82e8e3c5e646eae5d6044eddf4db04a3b7",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 22:18:44 +08:00",
+    "recorded_at_taipei": "2026-12-17 22:19:10 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50073931230",
+    "commits": [
+      {
+        "sha": "191c1c82e8e3c5e646eae5d6044eddf4db04a3b7",
+        "message": "營業中陪伴貓咪、困難模式蟑螂到處跑、起火點遠離出餐台、濃煙條半滿變慢滿了扣心、新增中等難度",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50073931230.md"
+  },
+  {
+    "id": "50067810700",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "13363ac2052a3a7efb5917fa9af0dd704d7aa8b7",
+    "after": "606a726702e5532f99b830ae9ef75d8411d93773",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 21:48:12 +08:00",
+    "recorded_at_taipei": "2026-12-17 21:48:38 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50067810700",
+    "commits": [
+      {
+        "sha": "ccc551e7bd48ffaab07f9f06aef12c0f381c0dde",
+        "message": "補地板空隙、大門可推開、盆栽擋塊、更新看板",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "606a726702e5532f99b830ae9ef75d8411d93773",
+        "message": "Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50067810700.md"
+  },
+  {
+    "id": "50067100702",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "11e8dcc976ff8e6a27448131fbde4190260d133b",
+    "after": "07b00e0bb0cf91d9df09fd42059fce1f2ecbb358",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-17 21:44:33 +08:00",
+    "recorded_at_taipei": "2026-12-17 21:44:51 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50067100702",
+    "commits": [
+      {
+        "sha": "07b00e0bb0cf91d9df09fd42059fce1f2ecbb358",
+        "message": "白色厚重分層濃煙、防火裝改到櫃檯拿、開大門才過關、簡單模式盤子範圍加大、困難模式巨大亂竄蟑螂、補地板與牆的空隙",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50067100702.md"
+  },
+  {
+    "id": "50061089321",
+    "branch": "feature/gravity-hitbox-crouch-place",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "0000000000000000000000000000000000000000",
+    "after": "4b3f649869dcc6b9b3e7f811cd02327fc1316e1c",
+    "created": true,
+    "forced": false,
+    "scope": "建立新分支：收錄 push payload 提供的提交（無 before 可比較）；不補登既有歷史。",
+    "workflow_created_at_taipei": "2026-12-17 21:13:07 +08:00",
+    "recorded_at_taipei": "2026-12-17 21:13:24 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50061089321",
+    "commits": [
+      {
+        "sha": "4b3f649869dcc6b9b3e7f811cd02327fc1316e1c",
+        "message": "玩家重力加重、膠囊碰撞體（不再穿桌面/花盆）、盆栽加擋塊、蹲下改切換、盤子改按 E 放進綠框",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50061089321.md"
+  },
+  {
     "id": "49088380149",
     "branch": "main",
     "actor": "ccalice07",

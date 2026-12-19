@@ -18,8 +18,8 @@ public class BriefingStartDoor : MonoBehaviour, IInteractable
         {
             var gm = GameManager.Instance;
             if (gm != null && !gm.DifficultyChosen && FindFirstObjectByType<DifficultyButton>() != null)
-                return "先按門兩旁的按鈕選擇【簡單】或【困難】";
-            return gm != null && gm.DifficultyChosen ? $"按 E 開始訓練（{gm.DifficultyName}模式）" : "按 E 開始訓練（進入餐廳）";
+                return Loc.T("先按門兩旁的按鈕選擇【簡單】【中等】或【困難】", "First choose Easy, Medium or Hard");
+            return gm != null && gm.DifficultyChosen ? Loc.T($"按 E 開始訓練（{gm.DifficultyName}模式）", $"Press E to start ({gm.DifficultyName})") : Loc.T("按 E 開始訓練（進入餐廳）", "Press E to start");
         }
     }
 

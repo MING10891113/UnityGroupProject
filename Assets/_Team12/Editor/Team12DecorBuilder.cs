@@ -25,7 +25,7 @@ using UnityEngine.Rendering;
 /// player or the customers' path finding.
 /// Models and textures: Poly Haven (CC0), fetched by Tools/polyhaven_fetch.py into Assets/_Team12/PolyHaven.
 /// </summary>
-public static class Team12DecorBuilder
+public static partial class Team12DecorBuilder
 {
     public const string RootName = "Team12_Decor";
     const string PH = "Assets/_Team12/PolyHaven";
@@ -173,6 +173,13 @@ public static class Team12DecorBuilder
             if (!zoneRenderers.TryGetValue(zone, out var r)) return;
             backup.Record(r); Undo.RecordObject(r, "Decor");
             r.sharedMaterials = Fill(r.sharedMaterials.Length, m);
+            // Floor strips added by Fix Walls And Furniture Clipping (children of the slab) match it.
+            foreach (var fr in r.GetComponentsInChildren<Renderer>(true))
+            {
+                if (fr == r || !fr.name.StartsWith(Team12WallFixer.FloorFillName)) continue;
+                backup.Record(fr); Undo.RecordObject(fr, "Decor");
+                fr.sharedMaterials = Fill(fr.sharedMaterials.Length, m);
+            }
         }
         foreach (var z in new[] { "SeatArea", "VIPArea", "PayArea", "Kichen", "StorageArea" }) FloorMat(z, floorMat);
         FloorMat("BathroomArea", marbleMat);
@@ -461,6 +468,9 @@ public static class Team12DecorBuilder
             }
         }
 
+        // ---------- storage room, toilets, VIP lounge ----------
+        DecorateBackRooms(root.transform, faces, zones, floorY, k, manifest, used, black, brass, log);
+
         var posterTex = new List<Texture2D>();
         for (int i = 1; i <= 6; i++)
         {
@@ -515,7 +525,7 @@ public static class Team12DecorBuilder
                 Vector3 look = lookAt - p;
                 look.y = 0f;
                 // Keep the model's own import rotation (its up-axis fix) and only turn it around Y.
-                if (look.sqrMagnitude > 0.001f) cat.transform.rotation = Quaternion.LookRotation(look.normalized) * cat.transform.rotation;
+                if (look.sqrMagnitude > 0.001f) cat.transform.rotation = Quaternion.Euler(0f, CatStatueFaceYaw, 0f) * Quaternion.LookRotation(look.normalized) * cat.transform.rotation;
                 FitHeight(cat, 0.7f * k);
                 PlaceBottomAt(cat, floorY);
                 ApplyMaterials(cat, manifest, "concrete_cat_statue");
@@ -546,6 +556,15 @@ public static class Team12DecorBuilder
                 FitHeight(plant, (id == "potted_plant_02" ? 1.4f : 1.1f) * k);
                 PlaceBottomAt(plant, floorY);
                 ApplyMaterials(plant, manifest, id);
+                // A plain box around the pot and the middle of the leaves, so the player can't walk
+                // through the plant (the leaves spread wider than the pot, so the box is narrower).
+                var pb = Encapsulate(plant.GetComponentsInChildren<Renderer>());
+                var plantBlocker = new GameObject("PlantBlocker", typeof(BoxCollider));
+                // (World-aligned, under Props like the bookshelf blocker: the model's own import rotation/scale
+                // would tilt or mirror a child box.)
+                plantBlocker.transform.SetParent(props, false);
+                plantBlocker.transform.position = pb.center;
+                plantBlocker.GetComponent<BoxCollider>().size = new Vector3(pb.size.x * 0.6f, pb.size.y, pb.size.z * 0.6f);
                 plants++;
             }
         }
@@ -904,7 +923,7 @@ public static class Team12DecorBuilder
     }
 
     /// <summary>Steel-frame shelving unit against a wall, with books and small plants on its shelves.</summary>
-    static bool Bookshelf(Transform root, WallFace f, float along, float floorY, float k, Dictionary<string, ModelEntry> manifest, string id)
+    static bool Bookshelf(Transform root, WallFace f, float along, float floorY, float k, Dictionary<string, ModelEntry> manifest, string id, bool stock = false)
     {
         var model = Model(manifest, id);
         if (model == null) return false;
@@ -916,7 +935,7 @@ public static class Team12DecorBuilder
             if (col.gameObject != f.wall.gameObject) return false;
 
         var shelf = Instance(model, root);
-        shelf.name = "Bookshelf";
+        shelf.name = stock ? "StorageShelf" : "Bookshelf";
         shelf.transform.position = basePos;
         shelf.transform.rotation = rot * shelf.transform.rotation;
         // Long side along the wall.
@@ -947,6 +966,8 @@ public static class Team12DecorBuilder
             if (!dup) levels.Add(hit.point.y);
         }
         foreach (var mc in temp) Object.DestroyImmediate(mc);
+        if (levels.Count < 2) levels = ShelfLevels(shelf, b, floorY, k);   // the rays missed the boards: read them from the mesh
+        levels.Sort();
         // A plain box (world-aligned, like the walls) so the player can't walk through the shelf.
         var blocker = new GameObject("BookshelfBlocker", typeof(BoxCollider));
         blocker.transform.SetParent(root, false);
@@ -959,10 +980,30 @@ public static class Team12DecorBuilder
         int n = 0;
         foreach (float y in levels)
         {
-            for (int s = -1; s <= 1; s += 2)
+            for (int s = -1; s <= 1; s += stock ? 1 : 2)   // storage: three things per board
             {
-                Vector3 p = b.center + f.along * (s * width * 0.22f); p.y = y;
-                bool usePlant = (n % 3 == 2) && pot != null;
+                Vector3 p = b.center + f.along * (s * width * (stock ? 0.3f : 0.22f)); p.y = y;
+                if (stock)
+                {
+                    // Storage shelf: boxes, crates, cans and dry food instead of books.
+                    string[] ids = { "cardboard_box_01", "russian_food_cans_01", "plastic_crate_01", "long_life_food", "CheeseBox_01", "plastic_container", "drain_cleaner", "plastic_crate_03" };
+                    float[] hs = { 0.28f, 0.14f, 0.22f, 0.2f, 0.12f, 0.2f, 0.25f, 0.24f };
+                    int pick = (n * 5 + id.Length) % ids.Length;
+                    n++;
+                    var sm = Model(manifest, ids[pick]);
+                    if (sm == null) continue;
+                    var st = Instance(sm, shelf.transform);
+                    st.transform.position = p;
+                    st.transform.rotation = Quaternion.LookRotation(f.along) * st.transform.rotation;
+                    FitHeight(st, hs[pick] * k);
+                    var sb2 = Encapsulate(st.GetComponentsInChildren<Renderer>());
+                    float lim = Mathf.Min(width * 0.3f, Mathf.Abs(Vector3.Dot(b.size, f.normal)) * 0.95f);
+                    if (Mathf.Max(sb2.size.x, sb2.size.z) > lim) st.transform.localScale *= lim / Mathf.Max(sb2.size.x, sb2.size.z);
+                    PlaceBottomAt(st, y);
+                    ApplyMaterials(st, manifest, ids[pick]);
+                    continue;
+                }
+                bool usePlant = false;   // the pot lay on its side and floated above the board: books only
                 var item = usePlant ? Instance(pot, shelf.transform) : (books != null ? Instance(books, shelf.transform) : null);
                 n++;
                 if (item == null) continue;
@@ -1087,15 +1128,21 @@ public static class Team12DecorBuilder
         }
         Panel(-hw + bar, hw - bar, doorH, height - bar, 1.1f * k, 1.2f * k);
         // Two door leaves: steel frames around glass, brass pull handles on the room side.
+        // Each leaf is its own object with its pivot on the hinge (outer edge), named DoorLeaf_L / DoorLeaf_R,
+        // so ExitDoor can swing them open (outwards) when the player escapes.
         foreach (float sgn in new[] { -1f, 1f })
         {
+            var leaf = new GameObject(sgn < 0 ? "DoorLeaf_L" : "DoorLeaf_R").transform;
+            leaf.SetParent(g, false);
+            leaf.localPosition = new Vector3(sgn * hd, 0f, 0f);
+            Vector3 L(float x, float y, float z) => new Vector3(x - sgn * hd, y, z);
             float x0 = sgn < 0 ? -hd : 0f, x1 = sgn < 0 ? 0f : hd, cx = (x0 + x1) * 0.5f, w = x1 - x0;
-            Cube("DoorGlass", g, new Vector3(cx, doorH * 0.5f, 0.01f * k), new Vector3(w, doorH, 0.02f * k), glass);
-            Cube("DoorStile", g, new Vector3(x0 + bar * 0.5f, doorH * 0.5f, 0.01f * k), new Vector3(bar, doorH, depth * 0.6f), steel);
-            Cube("DoorStile", g, new Vector3(x1 - bar * 0.5f, doorH * 0.5f, 0.01f * k), new Vector3(bar, doorH, depth * 0.6f), steel);
-            Cube("DoorRail", g, new Vector3(cx, 0.1f * k, 0.01f * k), new Vector3(w, 0.2f * k, depth * 0.6f), steel);
-            Cube("DoorRail", g, new Vector3(cx, doorH - bar * 0.5f, 0.01f * k), new Vector3(w, bar, depth * 0.6f), steel);
-            Cyl("PullHandle", g, new Vector3(sgn * 0.14f * k, 1.15f * k, 0.12f * k),   // next to the meeting stiles
+            Cube("DoorGlass", leaf, L(cx, doorH * 0.5f, 0.01f * k), new Vector3(w, doorH, 0.02f * k), glass);
+            Cube("DoorStile", leaf, L(x0 + bar * 0.5f, doorH * 0.5f, 0.01f * k), new Vector3(bar, doorH, depth * 0.6f), steel);
+            Cube("DoorStile", leaf, L(x1 - bar * 0.5f, doorH * 0.5f, 0.01f * k), new Vector3(bar, doorH, depth * 0.6f), steel);
+            Cube("DoorRail", leaf, L(cx, 0.1f * k, 0.01f * k), new Vector3(w, 0.2f * k, depth * 0.6f), steel);
+            Cube("DoorRail", leaf, L(cx, doorH - bar * 0.5f, 0.01f * k), new Vector3(w, bar, depth * 0.6f), steel);
+            Cyl("PullHandle", leaf, L(sgn * 0.14f * k, 1.15f * k, 0.12f * k),   // next to the meeting stiles
                 new Vector3(0.035f * k, 0.55f * k, 0.035f * k), brass);
         }
     }
@@ -1222,7 +1269,7 @@ public static class Team12DecorBuilder
         grinder.localPosition = new Vector3(len * 0.02f, 0.94f * k, wallZ + 0.3f * k);
         Cube("Base", grinder, new Vector3(0f, 0.12f * k, 0f), new Vector3(0.16f * k, 0.24f * k, 0.2f * k), black);
         Team12MeshKit.Place("Hopper", grinder, Team12MeshKit.Lathe("Decor_Hopper", ProfileOf(0f, 0f, 0.03f, 0f, 0.09f, 0.18f, 0.095f, 0.2f, 0f, 0.2f), 20), glass, new Vector3(0f, 0.24f * k, 0f), k);
-        Put("tea_set_01", new Vector3(len * 0.42f, 0.94f * k, wallZ + 0.3f * k), 0.16f * k, 180f);
+        ArrangeTeaSet(Put("tea_set_01", new Vector3(len * 0.42f, 0.94f * k, wallZ + 0.3f * k), 0.16f * k, 180f), bar.forward);   // bar +z: towards the room
 
         // Neon "MEOW =^.^=" sign on the wall above the shelves.
         var neon = new GameObject("NeonSign", typeof(RectTransform));
@@ -1252,6 +1299,93 @@ public static class Team12DecorBuilder
     /// cockroaches in one corner. Keeps clear of the fire points, oven, gas valve, cook, serving counter,
     /// task spots and extinguisher, so the training still works.
     /// </summary>
+    /// <summary>
+    /// The Poly Haven tea set comes laid out as a display grid (cups in one row, their saucers in the
+    /// next). Set it like a tea service: each cup on a saucer, one plate on the other, the teapot and
+    /// the sugar bowl behind the cups. Lids move with their pot. Keeps the set where it was put.
+    /// </summary>
+    static void ArrangeTeaSet(GameObject set, Vector3 toRoom)
+    {
+        if (set == null) return;
+        var root = set.transform;
+        Transform Find(string part)
+        {
+            foreach (var t in root.GetComponentsInChildren<Transform>(true))
+                if (t.name.EndsWith(part)) return t;
+            return null;
+        }
+        var teapot = Find("teapot_01"); var teapotLid = Find("teapot_01_lid");
+        var sugar = Find("sugar_cup_01"); var sugarLid = Find("sugar_cup_01_lid");
+        var cup1 = Find("cup_small_01"); var cup2 = Find("cup_small_02");
+        var saucer1 = Find("saucer_circular_04"); var saucer2 = Find("saucer_circular_03");
+        var plateLow = Find("plate_large_square_01"); var plateTop = Find("plate_large_circular_03");
+        if (teapot == null || sugar == null || cup1 == null || cup2 == null || saucer1 == null || saucer2 == null ||
+            plateLow == null || plateTop == null) { Debug.LogWarning("[Team12Decor] 茶具的零件名稱跟預期不同，維持原本擺法"); return; }
+
+        Bounds B(Transform t)
+        {
+            var rs = t.GetComponentsInChildren<Renderer>(true);
+            Bounds b = rs.Length > 0 ? rs[0].bounds : new Bounds(t.position, Vector3.zero);
+            foreach (var r in rs) b.Encapsulate(r.bounds);
+            return b;
+        }
+        Bounds All()
+        {
+            var rs = root.GetComponentsInChildren<Renderer>(true);
+            Bounds b = rs[0].bounds;
+            foreach (var r in rs) b.Encapsulate(r.bounds);
+            return b;
+        }
+        Vector3 before = All().center;
+        Vector3 o = root.position, right = root.right, fwd = root.forward;
+        float X(Transform t) => Vector3.Dot(B(t).center - o, right);
+        float Z(Transform t) => Vector3.Dot(B(t).center - o, fwd);
+        // The grid: columns teapot / sugar / cup 1 / cup 2, rows "back" (pots, cups) and "front" (plates, saucers).
+        float c0 = X(teapot), c1 = X(sugar), c2 = X(cup1), g = c1 - c0;
+        float back = Z(teapot), front = Z(saucer1), row = back - front;
+        void MoveTo(Transform t, Transform lid, float x, float z, float? bottomY = null)
+        {
+            Bounds b = B(t);
+            Vector3 d = right * (x - Vector3.Dot(b.center - o, right)) + fwd * (z - Vector3.Dot(b.center - o, fwd));
+            if (bottomY.HasValue) d.y = bottomY.Value - b.min.y;
+            t.position += d;
+            if (lid != null) lid.position += d;
+        }
+        // Left: the two big plates stacked. Middle and right: a cup on each saucer, teapot and sugar bowl behind.
+        float xl = c0 + 0.35f * g, xm = c0 + 1.45f * g, xr = c0 + 2.45f * g;
+        MoveTo(plateLow, null, xl, front + 0.5f * row);
+        Bounds pl = B(plateLow);
+        MoveTo(plateTop, null, xl, front + 0.5f * row, pl.min.y + 0.45f * pl.size.y);
+        MoveTo(saucer1, null, xm, front);
+        MoveTo(saucer2, null, xr, front);
+        Bounds s1 = B(saucer1), s2 = B(saucer2);
+        MoveTo(cup1, null, xm, front, s1.min.y + 0.45f * s1.size.y);
+        MoveTo(cup2, null, xr, front, s2.min.y + 0.45f * s2.size.y);
+        MoveTo(teapot, teapotLid, xm, back);
+        MoveTo(sugar, sugarLid, xr, back);
+        // Teapot and sugar bowl at the back (wall side), cups towards the room: else turn the set round.
+        Vector3 pc = All().center;
+        if (Vector3.Dot(B(teapot).center - B(cup1).center, toRoom) > 0f)
+            root.RotateAround(new Vector3(pc.x, root.position.y, pc.z), Vector3.up, 180f);
+        // Keep the whole set centred where it was placed.
+        Vector3 shift = before - All().center; shift.y = 0f;
+        root.position += shift;
+    }
+
+    /// <summary>Do two kitchen units (each halfW wide and halfD deep around c, facing rot) overlap on the floor?</summary>
+    static bool FootprintsOverlap(Vector3 a, Quaternion ra, Vector3 b, Quaternion rb, float halfW, float halfD)
+    {
+        Vector3 ax = ra * Vector3.right, az = ra * Vector3.forward, bx = rb * Vector3.right, bz = rb * Vector3.forward;
+        Vector3 d = b - a; d.y = 0f;
+        foreach (var n in new[] { ax, az, bx, bz })
+        {
+            float ra_ = halfW * Mathf.Abs(Vector3.Dot(ax, n)) + halfD * Mathf.Abs(Vector3.Dot(az, n));
+            float rb_ = halfW * Mathf.Abs(Vector3.Dot(bx, n)) + halfD * Mathf.Abs(Vector3.Dot(bz, n));
+            if (Mathf.Abs(Vector3.Dot(d, n)) >= ra_ + rb_ - 0.01f) return false;   // a separating axis
+        }
+        return true;
+    }
+
     static void BuildKitchen(Transform root, List<WallFace> faces, Dictionary<string, Bounds> zones, float floorY, float ceilY, float k,
                              Dictionary<string, ModelEntry> manifest, Material black, List<string> log)
     {
@@ -1354,6 +1488,11 @@ public static class Team12DecorBuilder
                 bool blocked = false;
                 foreach (var col in Physics.OverlapBox(c + Vector3.up * 1.05f * k, new Vector3(mw * 0.48f, 0.85f * k, md * 0.45f), rot, ~0, QueryTriggerInteraction.Ignore))
                     if (col.gameObject != f.wall.gameObject) { blocked = true; break; }
+                // In a corner the slots of the two walls would share the same floor (e.g. a speed rack
+                // run into the dry-goods shelf): keep the first, skip any slot overlapping it.
+                if (!blocked)
+                    foreach (var o in slots)
+                        if (FootprintsOverlap(c, rot, o.c, o.rot, mw * 0.5f, md * 0.5f)) { blocked = true; break; }
                 if (!blocked) slots.Add((f, along, c, rot));
             }
         }
@@ -2078,7 +2217,21 @@ public static class Team12DecorBuilder
             ti.sRGBTexture = srgb;
             ti.SaveAndReimport();
         }
-        return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+        var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+        if (tex == null && File.Exists(path))
+        {
+            // Just pulled and not imported as a texture yet: import it now and try again.
+            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
+            if (AssetImporter.GetAtPath(path) is TextureImporter t2 && (t2.textureType != type || t2.sRGBTexture != srgb))
+            {
+                t2.textureType = type;
+                t2.sRGBTexture = srgb;
+                t2.SaveAndReimport();
+            }
+            tex = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            if (tex == null) Debug.LogWarning("[Team12] 讀不到貼圖：" + path);
+        }
+        return tex;
     }
 
     // ============================== materials ==============================
@@ -2183,6 +2336,12 @@ public static class Team12DecorBuilder
         float h = Encapsulate(rs).size.y;
         if (h > 0.0001f) go.transform.localScale *= height / h;
     }
+
+    /// <summary>
+    /// The Poly Haven cat statue's face is not along its +Z: turned with LookRotation alone it looked
+    /// sideways along the wall. This extra turn makes it face where it is told to look.
+    /// </summary>
+    const float CatStatueFaceYaw = 90f;
 
     static void PlaceBottomAt(GameObject go, float y)
     {

@@ -58,7 +58,35 @@ public class GameUI : MonoBehaviour
     Image balanceMarkerImg;
     RectTransform struggleTimeFill;
 
-    void Start() => BuildBars();
+    RectTransform checklistRect;
+    float checklistBaseY;
+
+    void Start()
+    {
+        BuildBars();
+        // Long objectives (English is longer) wrap onto more lines and push the checklist down,
+        // and never run under the timer on the right.
+        if (objectiveText != null)
+        {
+            objectiveText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            objectiveText.verticalOverflow = VerticalWrapMode.Overflow;
+            var r = objectiveText.rectTransform;
+            if (r.anchorMin == r.anchorMax && r.sizeDelta.x > 1100f) r.sizeDelta = new Vector2(1100f, r.sizeDelta.y);
+        }
+        if (checklistText != null)
+        {
+            checklistRect = checklistText.rectTransform;
+            checklistBaseY = checklistRect.anchoredPosition.y;
+        }
+    }
+
+    void PlaceChecklist()
+    {
+        if (checklistRect == null || objectiveText == null) return;
+        var o = objectiveText.rectTransform;
+        float objBottom = o.anchoredPosition.y - Mathf.Max(o.sizeDelta.y, objectiveText.preferredHeight) - 10f;
+        checklistRect.anchoredPosition = new Vector2(checklistRect.anchoredPosition.x, Mathf.Min(checklistBaseY, objBottom));
+    }
 
     void BuildBars()
     {
@@ -81,10 +109,10 @@ public class GameUI : MonoBehaviour
         sr.anchorMin = sr.anchorMax = sr.pivot = Vector2.zero;
         sr.anchoredPosition = Vector2.zero; sr.sizeDelta = new Vector2(520f, 40f);
         MakeBar(sr, any.font, "濃煙", SmokeColor, 0f, out smokeFill, out smokeFillImg, out smokePct);
-        // The line where you lose a life.
+        // The line where you start walking slower (a full bar costs a life).
         var gm = gameManager != null ? gameManager : GameManager.Instance;
-        float lifeAt = gm != null ? gm.smokeLifeAt : 0.5f;
-        var tick = Box(sr, "LifeLine", Vector2.zero, Vector2.zero, new Vector2(80f + 330f * lifeAt, 20f), new Vector2(4f, 34f), new Color(1f, 0.25f, 0.25f));
+        float slowAt = gm != null ? gm.smokeSlowAt : 0.5f;
+        var tick = Box(sr, "SlowLine", Vector2.zero, Vector2.zero, new Vector2(80f + 330f * slowAt, 20f), new Vector2(4f, 34f), new Color(1f, 0.7f, 0.15f));
         tick.rectTransform.pivot = new Vector2(0.5f, 0.5f);
         barsRoot.SetActive(false);
 
@@ -184,7 +212,8 @@ public class GameUI : MonoBehaviour
         var bg = Box(rt, "Back", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0.08f, 0.07f, 0.06f, 0.85f));
         bg.rectTransform.offsetMin = bg.rectTransform.offsetMax = Vector2.zero;
         Label(rt, "Title", font, 36, TextAnchor.MiddleCenter, new Vector2(0.5f, 1f), new Vector2(0f, -40f), new Vector2(600f, 50f), new Color(1f, 0.85f, 0.4f))
-            .text = "背包　<size=26>（B 關閉）</size>";
+            .text = "";
+        RuleText.Bind(rt.Find("Title").GetComponent<Text>(), "背包　<size=26>（B 關閉）</size>", "Backpack　<size=26>(B to close)</size>");
         // The fire suit slot.
         Box(rt, "Slot", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -10f), new Vector2(560f, 130f), new Color(1f, 1f, 1f, 0.08f));
         Box(rt, "SuitIcon", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-220f, -10f), new Vector2(80f, 100f), new Color(0.85f, 0.8f, 0.65f));
@@ -222,9 +251,9 @@ public class GameUI : MonoBehaviour
                 }
                 int notFound = gm.CatsNotFound;
                 catsText.text = notFound > 0
-                    ? $"未找到的貓咪：<size=40><b>{notFound}</b></size> 隻　已救出 {gm.CatsRescued}/{gm.TotalCats}"
-                    : $"貓咪都找到了！已救出 {gm.CatsRescued}/{gm.TotalCats}";
-                suitText.text = backpack != null && backpack.WearingSuit ? "已穿防火裝（火燒不扣心）" : "";
+                    ? Loc.T($"未找到的貓咪：<size=40><b>{notFound}</b></size> 隻　已救出 {gm.CatsRescued}/{gm.TotalCats}", $"Cats not found: <size=40><b>{notFound}</b></size>　Saved {gm.CatsRescued}/{gm.TotalCats}")
+                    : Loc.T($"貓咪都找到了！已救出 {gm.CatsRescued}/{gm.TotalCats}", $"All cats found! Saved {gm.CatsRescued}/{gm.TotalCats}");
+                suitText.text = backpack != null && backpack.WearingSuit ? Loc.T("已穿防火裝（火燒不扣心）", "Fire suit on (fire won't take hearts)") : "";
             }
         }
 
@@ -242,11 +271,14 @@ public class GameUI : MonoBehaviour
             if (show)
             {
                 string key = backpack.suitKey == KeyCode.Alpha1 ? "1" : backpack.suitKey.ToString();
-                backpackText.text = backpack.IsDressing
-                    ? (backpack.WearingSuit ? "<b>防火裝</b>\n脫下中…" : "<b>防火裝</b>\n穿上中…（走路會變很慢）")
+                backpackText.text = !backpack.HasSuit
+                    ? Loc.T("<b>防火裝</b>　<color=#FF7A5C>還沒拿</color>\n到<b>櫃檯區</b>（火災警報旁）的衣架\n對準按 E 拿進背包",
+                            "<b>Fire suit</b>　<color=#FF7A5C>not taken</color>\nGo to the rack at the <b>counter</b> (next to the fire alarm)\nAim at it and press E")
+                    : backpack.IsDressing
+                    ? (backpack.WearingSuit ? Loc.T("<b>防火裝</b>\n脫下中…", "<b>Fire suit</b>\nTaking it off…") : Loc.T("<b>防火裝</b>\n穿上中…（走路會變很慢）", "<b>Fire suit</b>\nPutting it on… (you walk slowly)"))
                     : backpack.WearingSuit
-                        ? $"<b>防火裝</b>　<color=#6BE38C>已穿上</color>\n被火燒到不會少一顆心\n按 <b>{key}</b> 脫下"
-                        : $"<b>防火裝</b>　未穿\n按 <b>{key}</b> 穿上（約 {backpack.dressSeconds:0.#} 秒）\n穿上後被火燒到不會少一顆心";
+                        ? Loc.T($"<b>防火裝</b>　<color=#6BE38C>已穿上</color>\n被火燒到不會少一顆心\n按 <b>{key}</b> 脫下", $"<b>Fire suit</b>　<color=#6BE38C>on</color>\nFire won't take your hearts\nPress <b>{key}</b> to take it off")
+                        : Loc.T($"<b>防火裝</b>　未穿\n按 <b>{key}</b> 穿上（約 {backpack.dressSeconds:0.#} 秒）\n穿上後被火燒到不會少一顆心", $"<b>Fire suit</b>　off\nPress <b>{key}</b> to put it on (about {backpack.dressSeconds:0.#} s)\nThen fire won't take your hearts");
                 dressFill.anchorMax = new Vector2(backpack.IsDressing ? backpack.Dressing01 : 0f, 1f);
             }
         }
@@ -281,7 +313,8 @@ public class GameUI : MonoBehaviour
         tr.anchoredPosition = new Vector2(0f, 42f); tr.sizeDelta = new Vector2(W + 300f, 40f);
         var tt = title.AddComponent<Text>();
         tt.font = font; tt.fontSize = 30; tt.alignment = TextAnchor.MiddleCenter; tt.color = new Color(1f, 0.85f, 0.4f);
-        tt.text = "貓咪在掙扎！按住 滑鼠左鍵 ← / → 右鍵，把貓咪保持在中間"; tt.raycastTarget = false;
+        tt.raycastTarget = false;
+        RuleText.Bind(tt, "貓咪在掙扎！按住 滑鼠左鍵 ← / → 右鍵，把貓咪保持在中間", "The cat is fighting! Hold left ← / → right mouse button to keep it in the middle");
         title.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.8f);
 
         var c = new Vector2(0.5f, 0.5f);
@@ -317,7 +350,11 @@ public class GameUI : MonoBehaviour
             var o = go.AddComponent<Outline>(); o.effectColor = new Color(0f, 0f, 0f, 0.8f);
             return t;
         }
-        MakeText(label + "Label", label, 0f, 80f, TextAnchor.MiddleLeft);
+        var labelText = MakeText(label + "Label", label, 0f, 76f, TextAnchor.MiddleLeft);
+        labelText.resizeTextForBestFit = true;   // English words are longer: shrink to fit instead of cutting off
+        labelText.resizeTextMinSize = 14;
+        labelText.resizeTextMaxSize = 28;
+        RuleText.Bind(labelText, label, label == "體力" ? "Stamina" : label == "濃煙" ? "Smoke" : label);
 
         var bg = new GameObject(label + "Bar", typeof(RectTransform));
         var br = (RectTransform)bg.transform;
@@ -339,6 +376,7 @@ public class GameUI : MonoBehaviour
         fillImg.raycastTarget = false;
 
         pct = MakeText(label + "Percent", "0%", 420f, 100f, TextAnchor.MiddleLeft);
+        pct.horizontalOverflow = HorizontalWrapMode.Overflow;   // "Shift: run" is wider than the box
     }
 
     void UpdateBar(RectTransform fill, Image img, Text pct, float v, Color baseColor, float flashFrom = 0.66f)
@@ -364,14 +402,14 @@ public class GameUI : MonoBehaviour
         }
         if (helpPanel && Input.GetKeyDown(helpKey)) helpPanel.SetActive(!helpPanel.activeSelf);
 
-        if (objectiveText) objectiveText.text = gm.Objective;
+        if (objectiveText && objectiveText.text != gm.Objective) { objectiveText.text = gm.Objective; PlaceChecklist(); }
         if (checklistText) checklistText.text = BuildChecklist(gm);
         if (noticeText) noticeText.text = gm.Notice;
 
         if (timerText)
         {
             float t = gm.FireStarted ? gm.TimeRemaining : gm.ShiftTimeRemaining;
-            string label = gm.FireStarted ? "" : "營業 ";
+            string label = gm.FireStarted ? "" : Loc.T("營業 ", "Open ");
             timerText.text = gm.InBriefing ? "" : gm.FireStarted || gm.useShiftPhase
                 ? $"{label}{Mathf.FloorToInt(t / 60f):00}:{Mathf.FloorToInt(t % 60f):00}"
                 : "";
@@ -380,16 +418,17 @@ public class GameUI : MonoBehaviour
         if (promptText)
         {
             string p = interaction != null ? interaction.CurrentPrompt : null;
+            if (string.IsNullOrEmpty(p) && !string.IsNullOrEmpty(gm.DoorPrompt)) p = gm.DoorPrompt;
             if (string.IsNullOrEmpty(p) && interaction != null)
             {
                 if (interaction.CarriedCat != null)
-                    p = interaction.CarriedCat.IsStruggling ? "" : "抱著貓咪（走到大門 / Q 放下）";
+                    p = interaction.CarriedCat.IsStruggling ? "" : Loc.T("抱著貓咪（走到大門 / Q 放下）", "Carrying the cat (go to the front door / Q to put down)");
                 else if (interaction.HeldItem != null)
                     p = TaskDropZone.SnapZoneFor(interaction.HeldItem, interaction) != null
-                        ? $"按 Q 把{interaction.HeldItem.itemName}放進綠框"
+                        ? Loc.T($"按 E 把{interaction.HeldItem.itemName}放進綠框", $"Press E to put the {Loc.Name(interaction.HeldItem.itemName)} in the green box")
                         : TaskDropZone.NearZoneFor(interaction.HeldItem, interaction) != null
-                            ? $"準星對準桌上的綠框再按 Q（沒對準會掉到地上）"
-                            : $"手持：{interaction.HeldItem.itemName}（左鍵使用 / Q 放下）";
+                            ? Loc.T("準星對準桌上的綠框再按 E 放進去", "Aim at the green box on the table, then press E")
+                            : Loc.T($"手持：{interaction.HeldItem.itemName}（左鍵使用 / Q 放下）", $"Holding: {Loc.Name(interaction.HeldItem.itemName)} (left click to use / Q to drop)");
             }
             promptText.text = p ?? "";
         }
@@ -408,12 +447,12 @@ public class GameUI : MonoBehaviour
                     staminaFillImg.color = stamina.Exhausted
                         ? Color.Lerp(new Color(0.9f, 0.5f, 0.1f), Color.red, 0.5f + 0.5f * Mathf.Sin(Time.time * 10f))
                         : Color.Lerp(new Color(1f, 0.8f, 0.2f), StaminaColor, stamina.Stamina01 * 2f);
-                    staminaPct.text = stamina.Exhausted ? "疲勞！" : stamina.IsSprinting ? "疾走" : "Shift 疾走";
+                    staminaPct.text = stamina.Exhausted ? Loc.T("疲勞！", "Tired!") : stamina.IsSprinting ? Loc.T("疾走", "Running") : Loc.T("Shift 疾走", "Shift: run");
                 }
                 bool smokeOn = gm.FireStarted;
                 if (smokeRoot.activeSelf != smokeOn) smokeRoot.SetActive(smokeOn);
-                // The bar costs a life at gm.smokeLifeAt, so start flashing well before that.
-                if (smokeOn) UpdateBar(smokeFill, smokeFillImg, smokePct, gm.Smoke01, SmokeColor, gm.smokeLifeAt * 0.66f);
+                // From the slow line you walk slower; a full bar costs a life. Flash once you're slowed.
+                if (smokeOn) UpdateBar(smokeFill, smokeFillImg, smokePct, gm.Smoke01, SmokeColor, gm.smokeSlowAt);
             }
         }
 
@@ -436,11 +475,13 @@ public class GameUI : MonoBehaviour
             string w = "";
             if (gm.FireStarted && gm.State == GameManager.GameState.Playing)
             {
-                if (gm.SuitProtecting) w = "防火裝保護中，盡快離開火源";
-                else if (gm.InFireRadius) w = "被火燒到了！快離開火源";
-                else if (gm.InSmoke) w = "吸入濃煙！按住 C 蹲低前進";
+                if (gm.SuitProtecting) w = Loc.T("防火裝保護中，盡快離開火源", "The fire suit protects you. Get away from the fire");
+                else if (gm.InFireRadius) w = Loc.T("被火燒到了！快離開火源", "You are burning! Get away from the fire");
+                else if (gm.SmokeSlowed) w = gm.InSmoke ? Loc.T("被濃煙嗆到，走不快了！按 C 蹲低，濃煙條滿了會少一顆心", "Too much smoke, you are slow! Press C to get low. A full smoke bar takes a heart")
+                                                       : Loc.T("被濃煙嗆到，走不快了！先待在濃煙下方喘口氣", "Too much smoke, you are slow! Stay under the smoke to breathe");
+                else if (gm.InSmoke) w = Loc.T("吸入濃煙！按 C 蹲低前進", "You are in the smoke! Press C to get low");
                 else if (gm.FireTooBig && interaction != null && interaction.HeldItem is FireExtinguisher)
-                    w = "火勢太大，請放棄滅火、立即疏散";
+                    w = Loc.T("火勢太大，請放棄滅火、立即疏散", "The fire is too big. Stop and get everyone out now");
             }
             warningText.text = w;
         }
@@ -448,8 +489,8 @@ public class GameUI : MonoBehaviour
         bool ended = gm.State != GameManager.GameState.Playing;
         if (endPanel && endPanel.activeSelf != ended) endPanel.SetActive(ended);
         if (ended && endText)
-            endText.text = (gm.State == GameManager.GameState.Won ? "任務成功\n" : "任務失敗\n") + gm.EndMessage
-                         + $"\n\n<size=36>按 {gm.restartKey} 重新開始</size>";
+            endText.text = (gm.State == GameManager.GameState.Won ? Loc.T("任務成功\n", "Mission complete\n") : Loc.T("任務失敗\n", "Mission failed\n")) + gm.EndMessage
+                         + Loc.T($"\n\n<size=36>按 {gm.restartKey} 重新開始</size>", $"\n\n<size=36>Press {gm.restartKey} to restart</size>");
     }
 
     string BuildChecklist(GameManager gm)
@@ -459,18 +500,22 @@ public class GameUI : MonoBehaviour
         if (!gm.FireStarted)
         {
             if (gm.useShiftPhase) sb.Append(Mark(gm.ShiftTasksDone >= gm.shiftTasksRequired))
-                                    .Append($" 營業工作 {gm.ShiftTasksDone}/{gm.shiftTasksRequired}");
+                                    .Append(Loc.T($" 營業工作 {gm.ShiftTasksDone}/{gm.shiftTasksRequired}", $" Jobs {gm.ShiftTasksDone}/{gm.shiftTasksRequired}"));
             return sb.ToString();
         }
         if (!gm.Settings.fullChecklist) return "";   // hard mode: no step list once the fire starts
-        sb.Append(Mark(gm.AlarmRaised)).Append(" 按下火災警報\n");
-        sb.Append(Mark(gm.GasClosed)).Append(" 關閉瓦斯總開關\n");
+        sb.Append(Mark(gm.AlarmRaised)).Append(Loc.T(" 按下火災警報\n", " Press the fire alarm\n"));
+        bool suit = backpack != null && backpack.HasSuit;
+        sb.Append(Mark(suit && backpack.WearingSuit)).Append(suit ? (backpack.WearingSuit ? Loc.T(" 已穿上防火裝\n", " Fire suit on\n") : Loc.T(" 穿上防火裝（B → 1）\n", " Put on the fire suit (B → 1)\n"))
+                                                                : Loc.T(" 拿防火裝（可選：櫃檯區警報旁）\n", " Get the fire suit (optional: by the alarm)\n"));
+        sb.Append(Mark(gm.GasClosed)).Append(Loc.T(" 關閉瓦斯總開關\n", " Turn off the gas\n"));
         sb.Append(Mark(gm.AlarmRaised && gm.PeopleRemaining == 0))
           .Append(gm.PeopleRemaining > 0
-              ? $" 疏散人員（店內還有客人 {gm.CustomersRemaining} 位、員工 {gm.StaffRemaining} 位）\n"
-              : " 疏散客人與員工\n");
+              ? Loc.T($" 疏散人員（店內還有客人 {gm.CustomersRemaining} 位、員工 {gm.StaffRemaining} 位）\n", $" Get people out ({gm.CustomersRemaining} guests, {gm.StaffRemaining} workers inside)\n")
+              : Loc.T(" 疏散客人與員工\n", " Get guests and workers out\n"));
         sb.Append(Mark(gm.TotalCats > 0 && gm.CatsRescued >= gm.TotalCats))
-          .Append($" 救出貓咪 {gm.CatsRescued}/{gm.TotalCats}");
+          .Append(Loc.T($" 救出貓咪 {gm.CatsRescued}/{gm.TotalCats}\n", $" Save the cats {gm.CatsRescued}/{gm.TotalCats}\n"));
+        sb.Append(Mark(gm.State == GameManager.GameState.Won)).Append(Loc.T(" 到大門按 E 開門逃生", " Open the front door (E) and get out"));
         return sb.ToString();
     }
 

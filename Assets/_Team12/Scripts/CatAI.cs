@@ -9,10 +9,13 @@ using UnityEngine;
 ///             so you can find it by ear) and now and then dashes about near its hiding place.
 ///             Look at it + E to pick it up.
 ///   Carried : held in the player's arms, in front of the camera. Q puts it down again.
-///   Rescued : delivered to the exit; it sits there.
+///   Rescued : delivered to the exit; it pads around there and sits down now and then.
 /// Every place the cat is put (hide spot, put down, rescued) is checked against both colliders
 /// and visible meshes, so it doesn't end up inside a table top or a door frame.
 /// Uses the Realistic Cat Demo animator states (Idle / Walk / Run / Sitting_Idle) when present.
+/// The rescue cats (cat_5) are a still model, so at start each one gets a copy of the briefing-room
+/// DisplayCat (bones + Animator) as its body, sized and placed like the original, with the original's
+/// fur texture; the original mesh is hidden. Its own colliders and scripts are kept.
 /// </summary>
 public class CatAI : MonoBehaviour, IInteractable
 {
@@ -20,6 +23,9 @@ public class CatAI : MonoBehaviour, IInteractable
 
     [Tooltip("Floor-level points. Each cat takes a different one when the fire starts.")]
     public Transform[] hideSpots;
+
+    [Tooltip("換成準備室有骨架的貓當身體（會走路、跑、坐）；cat_5 本身是不會動的模型")]
+    public bool useAnimatedBody = true;
 
     [Header("Wander during the shift")]
     public float wanderRadius = 1.5f;
@@ -162,6 +168,7 @@ public class CatAI : MonoBehaviour, IInteractable
 
     void Start()
     {
+        if (useAnimatedBody && (anim == null || anim.runtimeAnimatorController == null)) GiveAnimatedBody();
         pauseUntil = Time.time + Random.Range(pauseRange.x, pauseRange.y);
         PlayAnim(IdleHash);
     }
@@ -171,6 +178,7 @@ public class CatAI : MonoBehaviour, IInteractable
         if (State == CatState.Idle) UpdateWander();
         else if (State == CatState.Hidden) UpdatePanic();
         else if (State == CatState.Carried) UpdateCarried();
+        else if (State == CatState.Rescued) UpdateWander();
     }
 
     void LateUpdate()
@@ -260,7 +268,7 @@ public class CatAI : MonoBehaviour, IInteractable
             if (Time.time < pauseUntil) return;
             Vector2 r = Random.insideUnitCircle * wanderRadius;
             wanderTarget = new Vector3(home.x + r.x, transform.position.y, home.z + r.y);
-            if (!HasGroundAt(wanderTarget))
+            if (!HasGroundAt(wanderTarget) || !IsClear(SnapToGround(wanderTarget - Vector3.up * feetOffset)))
             {
                 // e.g. the cat is on a table: don't walk off the edge, try again later
                 pauseUntil = Time.time + 1f;
@@ -365,7 +373,7 @@ public class CatAI : MonoBehaviour, IInteractable
         if (scaredByPlayer)
         {
             playerScares++;
-            if (GameManager.Instance != null) GameManager.Instance.ShowNotice("貓咪被你嚇跑了！跟著叫聲再找找", 3f);
+            if (GameManager.Instance != null) GameManager.Instance.ShowNotice(Loc.T("貓咪被你嚇跑了！跟著叫聲再找找", "You scared the cat away! Follow the meows again"), 3f);
         }
         nextRelocate = Time.time + relocateCooldown;
         StartPanic();
@@ -537,18 +545,22 @@ public class CatAI : MonoBehaviour, IInteractable
         Vector3 fwd = eye.forward; fwd.y = 0f;
         if (fwd.sqrMagnitude < 0.001f) fwd = Vector3.forward;
         Vector3 start = (who != null ? who.transform.position : transform.position) + fwd.normalized * bodyLen * 1.5f;
+        // The player's pivot is not at their feet: start from the floor the player stands on,
+        // otherwise the cat lands at waist height and floats in the air.
+        var playerBody = GameManager.Instance != null && GameManager.Instance.player != null ? GameManager.Instance.player : (who != null ? who.transform : null);
+        if (playerBody != null) start.y = FeetOf(playerBody);
         Vector3 feet = FindClearSpot(start, bodyLen * 4f);
         transform.SetPositionAndRotation(feet + Vector3.up * feetOffset, Quaternion.LookRotation(fwd));
         StartPanic();
         pauseUntil = Time.time;   // dash off straight away
         Meow(PanicSet(), 1f);
         nextMeow = Time.time + Random.Range(minMeowInterval, maxMeowInterval);
-        if (GameManager.Instance != null) GameManager.Instance.ShowNotice("貓咪掙脫了！再把牠抱起來", 3f);
+        if (GameManager.Instance != null) GameManager.Instance.ShowNotice(Loc.T("貓咪掙脫了！再把牠抱起來", "The cat got away! Pick it up again"), 3f);
     }
 
     // ---------------- player interaction ----------------
 
-    public string InteractionPrompt => "按 E 抱起貓咪";
+    public string InteractionPrompt => Loc.T("按 E 抱起貓咪", "Press E to pick up the cat");
 
     /// <summary>Has the player picked this cat up at least once (used for the "cats not found yet" counter)?</summary>
     public bool Found { get; private set; }
@@ -602,7 +614,104 @@ public class CatAI : MonoBehaviour, IInteractable
         Vector3 feet = FindClearSpot(floorPoint, bodyLen * 5f);
         transform.SetPositionAndRotation(feet + Vector3.up * feetOffset, Quaternion.Euler(0f, Random.Range(0f, 360f), 0f));
         gameObject.SetActive(true);
+        // Safe now: it sits for a bit, then pads around near the exit.
+        home = transform.position;
+        wanderRadius = Mathf.Max(wanderRadius, bodyLen * 3f);
+        pauseUntil = Time.time + Random.Range(1.5f, 3f);
         PlayAnim(SitHash);
+    }
+
+    // ---------------- animated body ----------------
+
+    static GameObject animatedSource;
+    static bool searchedSource;
+
+    /// <summary>A cat with bones and an Animator (the briefing-room display cats).</summary>
+    static GameObject AnimatedSource()
+    {
+        if (animatedSource != null || searchedSource) return animatedSource;
+        searchedSource = true;
+        foreach (var bc in FindObjectsByType<BriefingCat>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            var a = bc.GetComponentInChildren<Animator>(true);
+            if (a != null && a.runtimeAnimatorController != null) { animatedSource = bc.gameObject; break; }
+        }
+        if (animatedSource == null) Debug.LogWarning("[CatAI] 找不到準備室有動畫的貓（BriefingCat），救援貓維持不會動的模型");
+        return animatedSource;
+    }
+
+    void GiveAnimatedBody()
+    {
+        var src = AnimatedSource();
+        if (src == null || rends == null || rends.Length == 0) return;
+        Bounds b0 = rends[0].bounds;
+        foreach (var r in rends) b0.Encapsulate(r.bounds);
+
+        // The original fur texture, so each cat keeps its own look.
+        Texture fur = null;
+        foreach (var r in rends)
+        {
+            foreach (var m in r.sharedMaterials)
+            {
+                if (m == null || CompanionCat.IsEye(m, r)) continue;
+                var t = CompanionCat.BaseTex(m, out _);
+                if (t != null && CompanionCat.IsBodyAtlas(t)) { fur = t; break; }
+            }
+            if (fur != null) break;
+        }
+
+        // Copy under an inactive holder so none of its scripts wake up, then strip them.
+        var holder = new GameObject("CatBody_Holder");
+        holder.SetActive(false);
+        var copy = Instantiate(src, holder.transform);
+        copy.name = "AnimatedBody";
+        foreach (var mb in copy.GetComponentsInChildren<MonoBehaviour>(true)) DestroyImmediate(mb);
+        foreach (var rb in copy.GetComponentsInChildren<Rigidbody>(true)) DestroyImmediate(rb);
+        foreach (var c in copy.GetComponentsInChildren<Collider>(true)) DestroyImmediate(c);
+        foreach (var a in copy.GetComponentsInChildren<AudioSource>(true)) DestroyImmediate(a);
+        copy.transform.SetParent(null, true);
+        Destroy(holder);
+
+        // Same size and place as the still model (the display cats are giant), facing the same way.
+        copy.transform.rotation = transform.rotation;
+        var newRends = copy.GetComponentsInChildren<Renderer>(true);
+        if (newRends.Length == 0) { Destroy(copy); return; }
+        Bounds b1 = BoundsOf(newRends);
+        if (b1.size.y > 0.01f) copy.transform.localScale *= b0.size.y / b1.size.y;
+        b1 = BoundsOf(newRends);
+        copy.transform.position += new Vector3(b0.center.x - b1.center.x, b0.min.y - b1.min.y, b0.center.z - b1.center.z);
+        copy.transform.SetParent(transform, true);
+
+        if (fur != null)
+            foreach (var r in newRends)
+            {
+                var mats = r.materials; // copies: the display cats keep theirs
+                foreach (var m in mats)
+                {
+                    if (m == null || CompanionCat.IsEye(m, r)) continue;
+                    var t = CompanionCat.BaseTex(m, out string prop);
+                    if (t != null && t != fur && CompanionCat.IsBodyAtlas(t)) m.SetTexture(prop, fur);
+                }
+                r.materials = mats;
+            }
+
+        foreach (var r in rends) if (r != null) r.enabled = false; // hide the still model
+        rends = newRends;
+        foreach (var smr in copy.GetComponentsInChildren<SkinnedMeshRenderer>(true)) smr.updateWhenOffscreen = true;
+        anim = copy.GetComponentInChildren<Animator>(true);
+        if (anim != null)
+        {
+            anim.applyRootMotion = false; // we move it ourselves
+            anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+        }
+        obstacleRenderers = null; // the hidden mesh must not count as an obstacle any more
+    }
+
+    static Bounds BoundsOf(Renderer[] rs)
+    {
+        Bounds b = rs[0].bounds;
+        foreach (var r in rs) b.Encapsulate(r.bounds);
+        return b;
     }
 
     // ---------------- finding room for the cat ----------------
@@ -633,9 +742,28 @@ public class CatAI : MonoBehaviour, IInteractable
 
     Vector3 SnapToGround(Vector3 p)
     {
-        if (Physics.Raycast(p + Vector3.up * bodyH, Vector3.down, out RaycastHit hit, bodyH * 2.5f, ~0, QueryTriggerInteraction.Ignore))
-            return hit.point;
-        return p;
+        // Nearest walkable surface under p, not counting the player, cats or the cat itself.
+        float best = float.MaxValue; Vector3 point = p;
+        foreach (var hit in Physics.RaycastAll(p + Vector3.up * bodyH, Vector3.down, bodyH * 2.5f, ~0, QueryTriggerInteraction.Ignore))
+        {
+            if (IsOwnOrCat(hit.collider.transform) || hit.normal.y < 0.5f) continue;
+            var gm = GameManager.Instance;
+            if (gm != null && gm.player != null && hit.collider.transform.IsChildOf(gm.player)) continue;
+            if (hit.distance < best) { best = hit.distance; point = hit.point; }
+        }
+        return point;
+    }
+
+    /// <summary>Height of the floor under someone (lowest point of their solid colliders, else a ray down).</summary>
+    float FeetOf(Transform who)
+    {
+        float y = float.MaxValue;
+        foreach (var c in who.GetComponentsInChildren<Collider>())
+            if (c.enabled && !c.isTrigger) y = Mathf.Min(y, c.bounds.min.y);
+        if (y < float.MaxValue) return y;
+        foreach (var hit in Physics.RaycastAll(who.position + Vector3.up * 0.1f, Vector3.down, 5f, ~0, QueryTriggerInteraction.Ignore))
+            if (!IsOwnOrCat(hit.collider.transform) && !hit.collider.transform.IsChildOf(who)) y = Mathf.Min(y, who.position.y - hit.distance + 0.1f);
+        return y < float.MaxValue ? y : who.position.y;
     }
 
     bool IsOwnOrCat(Transform t) => t.IsChildOf(transform) || t.GetComponentInParent<CatAI>() != null ||
@@ -662,7 +790,8 @@ public class CatAI : MonoBehaviour, IInteractable
         return true;
     }
 
-    static List<Renderer> ObstacleRenderers()
+    /// <summary>Meshes that block a cat (also used by CompanionCat).</summary>
+    internal static List<Renderer> ObstacleRenderers()
     {
         if (obstacleRenderers != null) return obstacleRenderers;
         obstacleRenderers = new List<Renderer>();

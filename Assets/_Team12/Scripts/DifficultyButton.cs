@@ -1,8 +1,8 @@
 using UnityEngine;
 
 /// <summary>
-/// One of the two big buttons beside the start door in the briefing room (簡單 / 困難).
-/// Look at it + E to choose that difficulty; the chosen one lights up and the other dims.
+/// One of the three big buttons against the north wall of the briefing room (簡單 / 中等 / 困難).
+/// Look at it + E: that difficulty is chosen and the training starts right away.
 /// Built by Tools → Team12 → Build Briefing Room.
 /// </summary>
 public class DifficultyButton : MonoBehaviour, IInteractable
@@ -18,7 +18,7 @@ public class DifficultyButton : MonoBehaviour, IInteractable
     float baseIntensity;
 
     public string InteractionPrompt =>
-        mode == Difficulty.Hard ? "按 E 選擇【困難】模式" : "按 E 選擇【簡單】模式";
+        Loc.T($"按 E 以【{GameManager.NameOf(mode)}】模式開始訓練", $"Press E to start in {GameManager.NameOf(mode)} mode");
 
     public bool CanInteract(InteractionController interactor) =>
         GameManager.Instance != null && GameManager.Instance.InBriefing;
@@ -28,13 +28,14 @@ public class DifficultyButton : MonoBehaviour, IInteractable
         if (!CanInteract(interactor)) return;
         GameManager.Instance.SetDifficulty(mode);
         if (cap != null) cap.transform.localPosition = capRest - Vector3.up * (cap.transform.localScale.y * 0.6f); // pressed in
+        GameManager.Instance.BeginTraining();   // straight into the restaurant (no door any more)
     }
 
     void Start()
     {
         if (cap != null)
         {
-            mat = cap.material; // own copy so the two buttons light up separately
+            mat = cap.material; // own copy so each button lights up separately
             mat.EnableKeyword("_EMISSION");
             capRest = cap.transform.localPosition;
         }
