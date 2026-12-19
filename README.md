@@ -272,12 +272,13 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-19 18:10:55 +08:00。
+最近上傳者：xym0116；時間：2026-12-19 18:13:32 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-19 18:13:32 +08:00 | xym0116 | [README：修正過時內容、補上缺的腳本與工具、重建順序、素材來源；docs: record team upload 50474710564；Merge pull request #14 from MING10891113/claude/readme-cleanup-1797674988](docs/team-activity/pushes/50474958992.md) |
 | 2026-12-19 18:10:55 +08:00 | xym0116 | [README：修正過時內容、補上缺的腳本與工具、重建順序、素材來源](docs/team-activity/pushes/50474710564.md) |
 | 2026-12-19 17:36:18 +08:00 | xym0116 | [README: 待辦清單（12/19 更新）；HANDOFF 的舊待辦改成指向 README；docs: record team upload 50471495155；Merge pull request #13 from MING10891113/claude/todo-list-179767290027093](docs/team-activity/pushes/50471568783.md) |
 | 2026-12-19 17:35:30 +08:00 | xym0116 | [README: 待辦清單（12/19 更新）；HANDOFF 的舊待辦改成指向 README](docs/team-activity/pushes/50471495155.md) |
@@ -377,5 +378,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-11 03:33:40 +08:00 | xym0116 | [新增開場訓練準備室：任務簡報、遊戲流程、操作按鍵、注意事項看板與開始訓練門；docs: record team upload 48616817983；準備室改成貓咪主題的高級風格：貓耳金框門、守門貓咪、發光貓掌步道；docs: record team upload 48621946572；準備室大改版：黃銅吊燈、貓耳吊燈、羅馬柱、天鵝絨圍繩、放大的守門貓咪；docs: record team upload 48625370022；建立開場準備室（場景與模型）；docs: record team upload 48628736076；Merge pull request #4 from MING10891113/claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48629572622.md) |
 | 2026-12-11 03:29:30 +08:00 | xym0116 | [建立開場準備室（場景與模型）](docs/team-activity/pushes/48628736076.md) |
 | 2026-12-11 03:12:32 +08:00 | xym0116 | [準備室大改版：黃銅吊燈、貓耳吊燈、羅馬柱、天鵝絨圍繩、放大的守門貓咪](docs/team-activity/pushes/48625370022.md) |
-| 2026-12-11 02:55:18 +08:00 | xym0116 | [準備室改成貓咪主題的高級風格：貓耳金框門、守門貓咪、發光貓掌步道](docs/team-activity/pushes/48621946572.md) |
 <!-- team-activity:end -->
