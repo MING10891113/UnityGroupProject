@@ -20,7 +20,7 @@
 - 防火裝衣架（`FireSuitPickup`）：場景裡沒有就在遊戲開始時自動放在火災警報旁；大門的兩扇門（`DoorLeaf_L/R`，裝潢工具產生）在過關時由 GameManager 推開
 - 營業中陪玩家的貓（`CompanionCat`）在遊戲開始時由 GameManager 複製準備室的 DisplayCat（有骨架與走路／跑步／坐下動畫；救援用的 cat_5 是不會動的靜態模型）並縮成救援貓的大小（拿掉腳本與碰撞體），叫聲在 `Resources/CatMeows/`，毛色用 `Resources/CompanionCat/CoatBaseColor.jpg`（組員家藍灰色英短的毛色，版面同 cat_5_Atlas_4K_Base_color，只套在陪伴貓的材質複本上）；廚房起火點離放盤子的工作區太近時會在遊戲開始時往外推（`fireClearFromTaskZone`）
 - Restyle Plates (nicer plates + food)：把餐點和空盤換成白瓷盤（深藍盤緣），餐點盤上放可頌和果醬，空盤上有刀叉和麵包屑；Setup Fire Scenario 產生的盤子也是這樣
-- Apply NPC Skins（`Team12NpcSkinner.cs`）：把 NPC 的紅色假人換成 `Assets/_Team12/Characters/` 的 Mixamo 人物（廚師 Ch03 煮飯；客人 Remy 吃飯坐、Ch13 喝水站、Ch22 吃飯坐、Ch33 吃飯坐、Ch06 喝水坐），NPC 本身的腳本與位置不動，身體換成同高度的 `Skin_…` 子物件（Humanoid Animator、不用 root motion）；頭髮用各自的 `_HairCutout.mat`，睫毛片用 `NPC_Hidden.mat` 藏起來；Setup Fire Scenario 跑完也會自動套用
+- Apply NPC Skins（`Team12NpcSkinner.cs`）：把 NPC 的紅色假人換成 `Assets/_Team12/Characters/` 的 Mixamo 人物（廚師 Ch13 煮飯；客人 Remy 吃飯坐、Ch03 喝水站、Ch22 吃飯坐、Ch33 吃飯坐、Ch06 喝水坐），NPC 本身的腳本與位置不動，身體換成同高度的 `Skin_…` 子物件（Humanoid Animator、不用 root motion）；頭髮用各自的 `_HairCutout.mat`，睫毛片用 `NPC_Hidden.mat` 藏起來，身體和衣服用資料夾裡同名的 `.mat`（貼圖從 FBX 抽出放在 `Textures/`，FBX 內嵌的貼圖在 Unity 會變全白）；Setup Fire Scenario 跑完也會自動套用
 - Move Serving Counter Beside Stove：把出餐台（連同餐點、收空盤綠圈）從廚房門口移到爐子旁的空地，並自動重跑裝潢
 - 素材：Poly Haven（CC0）用 `Tools/polyhaven_fetch.py` 下載轉檔到 `Assets/_Team12/PolyHaven/`；新增素材時改腳本裡的清單再重跑
 - 裝潢後玩家攝影機是 Deferred 渲染，霧由 `DeferredFog`（影像效果）畫出；新增燈光不用擔心數量，但要關陰影
