@@ -29,6 +29,10 @@ public static class Team12NpcSkinner
     const string CharDir = "Assets/_Team12/Characters/";
     const string AnimDir = "Assets/EEJANAI_Team/CookingAnimations/Animations/Animator/";
     const string SkinPrefix = "Skin_";
+    /// <summary>Standing height / café table height for an adult (about 1.72 m / 0.75 m).</summary>
+    const float PersonToTable = 2.3f;
+    /// <summary>Never grow a customer more than this over the old dummy's height.</summary>
+    const float MaxGrow = 1.5f;
 
     struct Role
     {
@@ -120,6 +124,24 @@ public static class Team12NpcSkinner
         if (VisualBounds(skin.transform, out nb))
             skin.transform.position += Vector3.up * (old.min.y - nb.min.y);
 
+        // Customers: in the middle of their bench, and sized to the table (they looked small next to it).
+        string fit = "";
+        if (role.sit)
+        {
+            float moved = Team12DecorBuilder.CenterOnBench(npc);
+            if (Mathf.Abs(moved) > 0.001f) fit += $"，往座位中間移 {Mathf.Abs(moved):0.00}";
+            if (Team12DecorBuilder.TableHeightInFront(npc, old.min.y, out float tableH) && VisualBounds(skin.transform, out nb))
+            {
+                float grow = Mathf.Clamp(tableH * PersonToTable / nb.size.y, 1f, MaxGrow);
+                if (grow > 1.01f)
+                {
+                    skin.transform.localScale *= grow;
+                    if (VisualBounds(skin.transform, out nb)) skin.transform.position += Vector3.up * (old.min.y - nb.min.y);
+                    fit += $"，放大 {grow:0.00} 倍";
+                }
+            }
+        }
+
         var anim = skin.GetComponent<Animator>();
         if (anim == null) anim = skin.AddComponent<Animator>();
         anim.avatar = avatar;
@@ -137,7 +159,7 @@ public static class Team12NpcSkinner
         if (oldProps != null) Undo.DestroyObjectImmediate(oldProps);
         string props = Team12DecorBuilder.AddNpcProps(npc, anim, role.props, tableRoot);
 
-        log.Add($"{role.npc}：{role.model}，{System.IO.Path.GetFileNameWithoutExtension(role.controller)}{(role.sit ? "（坐著）" : "（站著）")}{props}");
+        log.Add($"{role.npc}：{role.model}，{System.IO.Path.GetFileNameWithoutExtension(role.controller)}{(role.sit ? "（坐著）" : "（站著）")}{fit}{props}");
         return true;
     }
 

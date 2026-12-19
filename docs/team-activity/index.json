@@ -1,5 +1,54 @@
 [
   {
+    "id": "50465819067",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "f65fddf22d33aa604e00de17eafed78566ace294",
+    "after": "d580542f7a3d68a87d0f3788a75f6109ba26cbb0",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 16:33:15 +08:00",
+    "recorded_at_taipei": "2026-12-19 16:33:45 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50465819067",
+    "commits": [
+      {
+        "sha": "d580542f7a3d68a87d0f3788a75f6109ba26cbb0",
+        "message": "貓雕像臉朝前；書架拿掉側躺的盆栽只放書；廚師手腕拉直、平底鍋保持水平；客人坐在坐墊上不陷進去、移到卡座中間、依桌高放大",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50465819067.md"
+  },
+  {
+    "id": "50464639700",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "a4ee7dfc50576251151a929630e23a14cb488e32",
+    "after": "958108fc4f7025a150bff6e1c9b71c3bf65dde74",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 16:20:25 +08:00",
+    "recorded_at_taipei": "2026-12-19 16:20:53 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50464639700",
+    "commits": [
+      {
+        "sha": "294eaa608e3dcc4c905c40c4371c403d2bd138f8",
+        "message": "改善顧客穿模與動作問題",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "958108fc4f7025a150bff6e1c9b71c3bf65dde74",
+        "message": "Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50464639700.md"
+  },
+  {
     "id": "50464500629",
     "branch": "main",
     "actor": "ccalice07",

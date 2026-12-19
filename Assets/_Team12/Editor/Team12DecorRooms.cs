@@ -1288,7 +1288,7 @@ public static partial class Team12DecorBuilder
                                 var cat = OnFloor(t, manifest, "concrete_cat_statue", "CatStatue", t.TransformPoint(new Vector3(0f, 1.06f * k, 0.35f * k)), 0f, 0.6f * k);
                                 if (cat != null)
                                 {
-                                    cat.transform.rotation = Quaternion.LookRotation(f.normal) * cat.transform.rotation;
+                                    cat.transform.rotation = Quaternion.Euler(0f, CatStatueFaceYaw, 0f) * Quaternion.LookRotation(f.normal) * cat.transform.rotation;
                                     FitFootprint(cat, 0.45f * k, floorY + 1.06f * k);
                                 }
                                 AddPoint(t, "Spotlight", t.TransformPoint(new Vector3(0f, 2.2f * k, 0.6f * k)), 2f * k, 0.8f, new Color(1f, 0.9f, 0.75f));

@@ -525,7 +525,7 @@ public static partial class Team12DecorBuilder
                 Vector3 look = lookAt - p;
                 look.y = 0f;
                 // Keep the model's own import rotation (its up-axis fix) and only turn it around Y.
-                if (look.sqrMagnitude > 0.001f) cat.transform.rotation = Quaternion.LookRotation(look.normalized) * cat.transform.rotation;
+                if (look.sqrMagnitude > 0.001f) cat.transform.rotation = Quaternion.Euler(0f, CatStatueFaceYaw, 0f) * Quaternion.LookRotation(look.normalized) * cat.transform.rotation;
                 FitHeight(cat, 0.7f * k);
                 PlaceBottomAt(cat, floorY);
                 ApplyMaterials(cat, manifest, "concrete_cat_statue");
@@ -1003,7 +1003,7 @@ public static partial class Team12DecorBuilder
                     ApplyMaterials(st, manifest, ids[pick]);
                     continue;
                 }
-                bool usePlant = (n % 3 == 2) && pot != null;
+                bool usePlant = false;   // the pot lay on its side and floated above the board: books only
                 var item = usePlant ? Instance(pot, shelf.transform) : (books != null ? Instance(books, shelf.transform) : null);
                 n++;
                 if (item == null) continue;
@@ -2336,6 +2336,12 @@ public static partial class Team12DecorBuilder
         float h = Encapsulate(rs).size.y;
         if (h > 0.0001f) go.transform.localScale *= height / h;
     }
+
+    /// <summary>
+    /// The Poly Haven cat statue's face is not along its +Z: turned with LookRotation alone it looked
+    /// sideways along the wall. This extra turn makes it face where it is told to look.
+    /// </summary>
+    const float CatStatueFaceYaw = 90f;
 
     static void PlaceBottomAt(GameObject go, float y)
     {
