@@ -1,5 +1,27 @@
 [
   {
+    "id": "50460945619",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "e9a21bceadefb01d9a0ce477a250f09e4a042f1d",
+    "after": "83ab75dfc3dd10468b823718e9e784521491393a",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 15:39:45 +08:00",
+    "recorded_at_taipei": "2026-12-19 15:40:10 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50460945619",
+    "commits": [
+      {
+        "sha": "83ab75dfc3dd10468b823718e9e784521491393a",
+        "message": "NPC 換上 Mixamo 人物：廚師 Ch03、客人 Remy/Ch13/Ch22/Ch33/Ch06（Tools → Team12 → Apply NPC Skins，Setup Fire Scenario 也會自動套用）",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50460945619.md"
+  },
+  {
     "id": "50445677130",
     "branch": "main",
     "actor": "xym0116",
