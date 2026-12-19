@@ -1,5 +1,27 @@
 [
   {
+    "id": "50471495155",
+    "branch": "claude/todo-list-179767290027093",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "0000000000000000000000000000000000000000",
+    "after": "c405955e62d9745875519373b95c0e26ba5e4d3e",
+    "created": true,
+    "forced": false,
+    "scope": "建立新分支：收錄 push payload 提供的提交（無 before 可比較）；不補登既有歷史。",
+    "workflow_created_at_taipei": "2026-12-19 17:35:30 +08:00",
+    "recorded_at_taipei": "2026-12-19 17:35:55 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50471495155",
+    "commits": [
+      {
+        "sha": "c405955e62d9745875519373b95c0e26ba5e4d3e",
+        "message": "README: 待辦清單（12/19 更新）；HANDOFF 的舊待辦改成指向 README",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50471495155.md"
+  },
+  {
     "id": "50468864617",
     "branch": "main",
     "actor": "ccalice07",

@@ -192,6 +192,28 @@ Assets/
 
 最近一次交接（做了什麼、要注意什麼、接下來要做什麼）：[docs/HANDOFF.md](docs/HANDOFF.md)
 
+## 待辦清單（2026/12/19 更新）
+
+✅ 已完成（12/19 ccalice）：NPC 造型、餐桌擺設、客人逃生穿模、救援貓動作
+
+還要做的（建議順序）：
+
+1. **救貓玩法**：討論怎麼讓找貓、抱貓更好玩（貓的躲法、叫聲提示、掙扎的難度）
+2. **完整測試火災流程**：三個難度各玩一次到過關或失敗，記下卡住或不好玩的地方（編輯器裡按 F9 可以直接起火），可照 [docs/TEST_CHECKLIST.md](docs/TEST_CHECKLIST.md) 測
+3. **濃煙特效**：從斜的角度看會出現一條一條的橫線（濃煙是好幾片平板疊起來的，`SmokeLayer.cs`），要改得更自然
+4. **難度數值**：限時、火勢、濃煙、貓的數量要不要調（在 GameManager 的 Easy / Medium / Hard）
+5. **檢查英文和 UI 重疊**：按 L 切成英文，每個畫面都看一次（目標、提示、地圖、背包、Esc 選單、結算、準備室看板、H 說明、難度按鈕），截圖超出畫面或字疊在一起的地方
+6. **各空間繼續加東西**
+   - 用餐區：牆面大片留白、地板沒有地毯或分區、卡座看起來都一樣
+   - 用餐區到廁所的走道：一整面空牆
+   - 櫃檯／入口：迎賓擺設（招牌、植物、候位椅、菜單立牌）
+   - 廚房：檯面上加食材、鍋具、出餐單
+   - 準備室：除了看板和按鈕，空間還很空
+   - 倉庫、廁所、VIP：再看看還缺什麼
+   - 客人桌上加甜點和餐巾（要的話）
+
+⚠️ 改場景前先 Pull，同一時間只能一個人改 `group.unity`。
+
 ## 已知事項
 
 - 目前為桌面測試版，VR 輸入（手把、抓取）尚未實作。
@@ -210,12 +232,13 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：ccalice07；時間：2026-12-19 17:07:15 +08:00。
+最近上傳者：xym0116；時間：2026-12-19 17:35:30 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-19 17:35:30 +08:00 | xym0116 | [README: 待辦清單（12/19 更新）；HANDOFF 的舊待辦改成指向 README](docs/team-activity/pushes/50471495155.md) |
 | 2026-12-19 17:07:15 +08:00 | ccalice07 | [修改桌面布置；Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject](docs/team-activity/pushes/50468864617.md) |
 | 2026-12-19 17:06:08 +08:00 | ccalice07 | [Put a glass of water on every customer's table](docs/team-activity/pushes/50468759968.md) |
 | 2026-12-19 17:02:08 +08:00 | ccalice07 | [Lay two unused place settings on every empty café table](docs/team-activity/pushes/50468382345.md) |
@@ -315,5 +338,4 @@ Assets/
 | 2026-12-11 02:55:18 +08:00 | xym0116 | [準備室改成貓咪主題的高級風格：貓耳金框門、守門貓咪、發光貓掌步道](docs/team-activity/pushes/48621946572.md) |
 | 2026-12-11 02:29:36 +08:00 | xym0116 | [新增開場訓練準備室：任務簡報、遊戲流程、操作按鍵、注意事項看板與開始訓練門](docs/team-activity/pushes/48616817983.md) |
 | 2026-12-10 12:51:17 +08:00 | sesfinalend | [訓練流程：營業階段、警報、瓦斯、客人疏散、兩隻貓、濃煙蹲下、驚慌動作；docs: record team upload 48218158773；在 Unity 實際套用並擺好設備；修正場景比例、找路、互動射線；docs: record team upload 48221444197；修正轉動視角抖動：PlayerMovement 改用不衝突的轉向方式；docs: record team upload 48222440947；修正拿起的物品會越飄越遠、放下後消失；docs: record team upload 48223077356；5 位坐著的客人、隨身地圖、廚師檯面道具、客人與員工分開計算；docs: record team upload 48318886882；在 Unity 套用：5 位坐著的客人、M 鍵地圖、廚師檯面；修正找路錯誤訊息；docs: record team upload 48321443639；Merge pull request #3 from MING10891113/feature/training-flow](docs/team-activity/pushes/48475087286.md) |
-| 2026-12-09 22:14:30 +08:00 | MING10891113 | [在 Unity 套用：5 位坐著的客人、M 鍵地圖、廚師檯面；修正找路錯誤訊息](docs/team-activity/pushes/48321443639.md) |
 <!-- team-activity:end -->
