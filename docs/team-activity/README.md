@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-19 17:35:30 +08:00 | xym0116 | claude/todo-list-179767290027093 | README: 待辦清單（12/19 更新）；HANDOFF 的舊待辦改成指向 README | [查看](pushes/50471495155.md) |
 | 2026-12-19 17:07:15 +08:00 | ccalice07 | main | 修改桌面布置；Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject | [查看](pushes/50468864617.md) |
 | 2026-12-19 17:06:08 +08:00 | ccalice07 | main | Put a glass of water on every customer's table | [查看](pushes/50468759968.md) |
 | 2026-12-19 17:02:08 +08:00 | ccalice07 | main | Lay two unused place settings on every empty café table | [查看](pushes/50468382345.md) |
