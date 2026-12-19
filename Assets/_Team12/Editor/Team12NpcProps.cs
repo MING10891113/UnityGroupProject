@@ -8,14 +8,15 @@ using UnityEngine;
 ///   - eating:   a meal plate on the table in front, a rice bowl in the left hand and a spoon in the right
 ///               (the "Eat (hand bowl)" clip holds a bowl up with the left hand and spoons with the right);
 ///   - drinking: a cup in the right hand (the "drinking" clip lifts the right hand to the mouth);
-///   - drinking with laptop: the cup, plus a meal plate and an open laptop on the table.
+///   - drinking with laptop: the cup, plus a meal plate and an open laptop on the table;
+///   - cook: a frying pan in the left hand (the "cook using pan" clip tosses with a left fist; the right arm hangs).
 /// Hand things are children of the hand bones, so they follow the animation. They are sized from the
 /// character's own hand and placed from the finger bones in the model's T-pose (palms down), so they
 /// land in the palm for any Mixamo character.
 /// </summary>
 public static partial class Team12DecorBuilder
 {
-    public enum NpcPropKind { None, Eat, Drink, DrinkLaptop }
+    public enum NpcPropKind { None, Eat, Drink, DrinkLaptop, Cook }
 
     public const string NpcTablePropsName = "NPCTableProps";
 
@@ -28,7 +29,12 @@ public static partial class Team12DecorBuilder
         var held = new List<GameObject>();
         float k = SceneScale();
 
-        if (kind == NpcPropKind.Eat)
+        if (kind == NpcPropKind.Cook)
+        {
+            var pan = HoldPan(anim);
+            if (pan != null) { held.Add(pan); notes.Add("左手平底鍋"); }
+        }
+        else if (kind == NpcPropKind.Eat)
         {
             var bowl = HoldBowl(anim);
             if (bowl != null) { held.Add(bowl); notes.Add("左手碗"); }
@@ -206,6 +212,42 @@ public static partial class Team12DecorBuilder
         bowl.transform.localPosition = new Vector3(0f, 0.004f, 0.085f);
         bowl.transform.localScale = new Vector3(0.036f, 0.008f, 0.05f);
         bowl.GetComponent<Renderer>().sharedMaterial = steel;
+        NoShadows(t);
+        return t.gameObject;
+    }
+
+    /// <summary>A frying pan in the left fist: handle forward out of the thumb side, pan flat with the thumb up.</summary>
+    static GameObject HoldPan(Animator a)
+    {
+        if (!GetHand(a, false, out var f)) return null;
+        Vector3 dir = (f.fingers + f.knuckles * 0.35f).normalized;
+        Vector3 up = f.knuckles - Vector3.Project(f.knuckles, dir);
+        if (up.sqrMagnitude < 1e-6f) up = -f.palm;
+        Vector3 center = f.grip + f.palm * 0.016f * f.s;
+        var t = NewHeld("HeldPan", f, center, Quaternion.LookRotation(dir, up.normalized));
+        var iron = Solid("Decor_PanIron", new Color(0.13f, 0.13f, 0.14f), 0.6f, 0.45f);
+        var wood = Solid("Decor_PanHandle", new Color(0.32f, 0.2f, 0.11f), 0f, 0.35f);
+        // Handle: wooden grip in the fist, then the steel neck up to the pan.
+        Cyl("Grip", t, new Vector3(0f, 0f, 0.02f), new Vector3(0.026f, 0.07f, 0.02f), wood, Quaternion.Euler(90f, 0f, 0f));
+        Cube("Neck", t, new Vector3(0f, 0.01f, 0.13f), new Vector3(0.018f, 0.008f, 0.09f), iron);
+        // Pan: 26 cm across, low sloped sides, centre 0.3 m ahead of the fist, rim level with the handle.
+        const float R = 0.13f;
+        var panMesh = Team12MeshKit.Lathe("Decor_NpcPan", ProfileOf(
+            0f, 0f, 0.105f, 0f, 0.113f, 0.004f, R, 0.045f, R - 0.004f, 0.047f, R - 0.01f, 0.044f, 0.101f, 0.006f, 0f, 0.006f), 40);
+        Team12MeshKit.Place("Pan", t, panMesh, iron, new Vector3(0f, -0.03f, 0.165f + R), 1f);
+        // Something cooking: a fried egg.
+        var white = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        Object.DestroyImmediate(white.GetComponent<Collider>());
+        white.name = "EggWhite"; white.transform.SetParent(t, false);
+        white.transform.localPosition = new Vector3(0.01f, -0.022f, 0.165f + R);
+        white.transform.localScale = new Vector3(0.13f, 0.008f, 0.11f);
+        white.GetComponent<Renderer>().sharedMaterial = Solid("Decor_EggWhite", new Color(0.97f, 0.96f, 0.92f), 0f, 0.6f);
+        var yolk = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        Object.DestroyImmediate(yolk.GetComponent<Collider>());
+        yolk.name = "Yolk"; yolk.transform.SetParent(t, false);
+        yolk.transform.localPosition = new Vector3(0.015f, -0.017f, 0.16f + R);
+        yolk.transform.localScale = new Vector3(0.04f, 0.018f, 0.04f);
+        yolk.GetComponent<Renderer>().sharedMaterial = Solid("Decor_EggYolk", new Color(0.98f, 0.66f, 0.1f), 0f, 0.8f);
         NoShadows(t);
         return t.gameObject;
     }
