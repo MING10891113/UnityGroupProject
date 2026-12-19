@@ -1,5 +1,32 @@
 [
   {
+    "id": "50463790698",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "0ad3032b4232693240c9c54f0b2a3ed4b189504e",
+    "after": "39f5e9b700f668ad71f7b26813790b6002445229",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 16:11:24 +08:00",
+    "recorded_at_taipei": "2026-12-19 16:11:52 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50463790698",
+    "commits": [
+      {
+        "sha": "f31def0bc7a334918966156d0c6fd10522662e9a",
+        "message": "加上人物道具、改善皮膚 人物穿模問題",
+        "author_login": "ccalice07"
+      },
+      {
+        "sha": "39f5e9b700f668ad71f7b26813790b6002445229",
+        "message": "Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject",
+        "author_login": "ccalice07"
+      }
+    ],
+    "detail": "pushes/50463790698.md"
+  },
+  {
     "id": "50463524743",
     "branch": "main",
     "actor": "ccalice07",
