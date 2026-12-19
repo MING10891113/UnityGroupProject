@@ -1,5 +1,27 @@
 [
   {
+    "id": "50462209481",
+    "branch": "main",
+    "actor": "ccalice07",
+    "sender": "ccalice07",
+    "before": "512a629b430e071c6646ce21de899eaf868c429a",
+    "after": "944bea967cc7012d8fd4de2ee907ed43b62f3db6",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 15:54:03 +08:00",
+    "recorded_at_taipei": "2026-12-19 15:54:29 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50462209481",
+    "commits": [
+      {
+        "sha": "944bea967cc7012d8fd4de2ee907ed43b62f3db6",
+        "message": "廚師改用 Ch13（白色廚師服），Ch03 改當站著喝水的客人；人物身體和衣服換成從 FBX 抽出的貼圖材質（原本在 Unity 全白）",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50462209481.md"
+  },
+  {
     "id": "50460945619",
     "branch": "main",
     "actor": "ccalice07",
