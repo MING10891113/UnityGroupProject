@@ -225,6 +225,11 @@ public static partial class Team12DecorBuilder
         if (up.sqrMagnitude < 1e-6f) up = -f.palm;
         Vector3 center = f.grip + f.palm * 0.016f * f.s;
         var t = NewHeld("HeldPan", f, center, Quaternion.LookRotation(dir, up.normalized));
+        // Keep the wrist (nearly) straight and the pan level with the floor while the clip plays.
+        var level = t.gameObject.AddComponent<HeldLevel>();
+        level.forearm = Bone(a, HumanBodyBones.LeftLowerArm);
+        level.hand = f.bone;
+        level.middleFinger = Bone(a, HumanBodyBones.LeftMiddleProximal);
         var iron = Solid("Decor_PanIron", new Color(0.13f, 0.13f, 0.14f), 0.6f, 0.45f);
         var wood = Solid("Decor_PanHandle", new Color(0.32f, 0.2f, 0.11f), 0f, 0.35f);
         // Handle: wooden grip in the fist, then the steel neck up to the pan.
@@ -255,6 +260,55 @@ public static partial class Team12DecorBuilder
     static void NoShadows(Transform t)
     {
         foreach (var r in t.GetComponentsInChildren<Renderer>(true)) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+    }
+
+    // ------------------------------------------------------------------ seat / table
+
+    /// <summary>Table top height above <paramref name="feetY"/> for the table in front of the NPC.</summary>
+    public static bool TableHeightInFront(Transform npc, float feetY, out float height)
+    {
+        height = 0f;
+        if (!TableInFront(npc, SceneScale(), out var b)) return false;
+        height = b.max.y - feetY;
+        return height > 0.05f;
+    }
+
+    /// <summary>
+    /// Slides a seated NPC sideways to the middle of the booth bench behind it (some sat near one end).
+    /// Returns how far it moved.
+    /// </summary>
+    public static float CenterOnBench(Transform npc)
+    {
+        float k = SceneScale();
+        Vector3 fwd = Flat(npc.forward);
+        Vector3 right = Vector3.Cross(Vector3.up, fwd);
+        Vector3 probe = npc.position - fwd * 0.5f * k;
+        var booths = new Dictionary<Transform, Bounds>();
+        foreach (var r in Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
+        {
+            Transform root = null;
+            for (var p = r.transform; p != null; p = p.parent)
+                if (p.name.Contains("SM_Booth")) root = p;
+            if (root == null) continue;
+            if (booths.TryGetValue(root, out var b)) { b.Encapsulate(r.bounds); booths[root] = b; }
+            else booths[root] = r.bounds;
+        }
+        float best = 0.5f * k;
+        Bounds bench = default;
+        bool found = false;
+        foreach (var b in booths.Values)
+        {
+            Vector3 c = b.ClosestPoint(new Vector3(probe.x, b.center.y, probe.z));
+            float d = Vector2.Distance(new Vector2(c.x, c.z), new Vector2(probe.x, probe.z));
+            if (d < best) { best = d; bench = b; found = true; }
+        }
+        if (!found) return 0f;
+        float lateral = Vector3.Dot(bench.center - npc.position, right);
+        float halfLen = Mathf.Abs(right.x) * bench.extents.x + Mathf.Abs(right.z) * bench.extents.z;
+        if (Mathf.Abs(lateral) < 0.01f * k || Mathf.Abs(lateral) > halfLen) return 0f;
+        Undo.RecordObject(npc, "Apply NPC skin");
+        npc.position += right * lateral;
+        return lateral;
     }
 
     // ------------------------------------------------------------------ table

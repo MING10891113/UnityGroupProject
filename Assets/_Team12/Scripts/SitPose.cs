@@ -19,7 +19,7 @@ public class SitPose : MonoBehaviour
     NPCEvacuate npc;
     Animator anim;
     Transform hips, lUpper, lLower, lFoot, lToes, rUpper, rLower, rFoot, rToes;
-    float thigh, shin, ankleH;
+    float thigh, shin, ankleH, hipsAboveJoints;
     float seatY, hipBack;
     bool ready;
 
@@ -43,6 +43,9 @@ public class SitPose : MonoBehaviour
         shin = Vector3.Distance(lLower.position, lFoot.position);
         float hipH = hips.position.y - transform.position.y; // standing hip height above the feet
         ankleH = Mathf.Clamp(lFoot.position.y - transform.position.y, 0f, shin * 0.25f);
+        // The hips bone sits above the hip joints; the joints sit a thigh's thickness above the cushion.
+        float joints = rUpper != null ? (lUpper.position.y + rUpper.position.y) * 0.5f : lUpper.position.y;
+        hipsAboveJoints = Mathf.Clamp(hips.position.y - joints, 0f, thigh * 0.4f);
 
         // Walk backwards from the feet looking down for the seat: where it starts (front edge) and
         // where it ends (the backrest). Booths stand at different distances from their tables.
@@ -88,7 +91,7 @@ public class SitPose : MonoBehaviour
         Vector3 fwd = root.forward, up = Vector3.up;
         // Hips: down onto the seat.
         Vector3 hipPos = root.position - fwd * hipBack;
-        hipPos.y = seatY + shin * 0.08f;
+        hipPos.y = seatY + thigh * 0.2f + hipsAboveJoints;   // on the cushion, not sunk into it
         hips.position = hipPos;
 
         // Thighs forward along the seat; shins reach down so the feet rest on the floor; feet flat.
