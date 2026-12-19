@@ -47,11 +47,12 @@ public static partial class Team12DecorBuilder
             if (cup != null) { held.Add(cup); notes.Add("右手杯子"); }
         }
 
-        if (kind == NpcPropKind.Eat || kind == NpcPropKind.DrinkLaptop)
+        if (kind != NpcPropKind.Cook)
         {
             if (TableInFront(npc, k, out Bounds table))
             {
                 bool laptop = kind == NpcPropKind.DrinkLaptop;
+                bool meal = kind == NpcPropKind.Eat || laptop;
                 var group = new GameObject("Table_" + npc.name).transform;
                 Undo.RegisterCreatedObjectUndo(group.gameObject, "NPC props");
                 group.SetParent(tableRoot, true);
@@ -59,14 +60,18 @@ public static partial class Team12DecorBuilder
                 Vector3 fwd = Flat(npc.forward);
                 Vector3 right = Vector3.Cross(Vector3.up, fwd);
                 float plateR = 0.131f * PlateSize * k;
-                Vector3 plateAt = OnTable(npc.position, fwd, right, table, plateR + 0.05f * k, laptop ? -0.22f * k : 0f, plateR);
-                var plate = new GameObject("MealPlate");
-                plate.transform.SetParent(group, false);
-                plate.transform.position = plateAt;
-                plate.transform.rotation = Quaternion.LookRotation(-fwd, Vector3.up);
-                StylePlate(plate, true, k);
-                foreach (var c in plate.GetComponents<Collider>()) Object.DestroyImmediate(c);   // decor: no colliders
-                notes.Add("桌上餐點");
+                float plateSide = laptop ? -0.22f * k : 0f;
+                if (meal)
+                {
+                    Vector3 plateAt = OnTable(npc.position, fwd, right, table, plateR + 0.05f * k, plateSide, plateR);
+                    var plate = new GameObject("MealPlate");
+                    plate.transform.SetParent(group, false);
+                    plate.transform.position = plateAt;
+                    plate.transform.rotation = Quaternion.LookRotation(-fwd, Vector3.up);
+                    StylePlate(plate, true, k);
+                    foreach (var c in plate.GetComponents<Collider>()) Object.DestroyImmediate(c);   // decor: no colliders
+                    notes.Add("桌上餐點");
+                }
 
                 if (laptop)
                 {
@@ -74,8 +79,18 @@ public static partial class Team12DecorBuilder
                     Laptop(group, at, fwd, k);
                     notes.Add("桌上電腦");
                 }
+
+                // A glass of water: top right of the plate (left of the plate when the laptop is on the right).
+                float a = PlateSize * k;   // same size unit as the plates
+                float gr = 0.036f * a;
+                Vector3 glassAt;
+                if (!meal) glassAt = OnTable(npc.position, fwd, right, table, 0.12f * k, 0.12f * k, gr + 0.02f * k);
+                else if (laptop) glassAt = OnTable(npc.position, fwd, right, table, plateR * 1.4f, plateSide - plateR - 0.03f * k, gr + 0.02f * k);
+                else glassAt = OnTable(npc.position, fwd, right, table, plateR * 1.7f + 0.05f * k, plateR + 0.04f * k, gr + 0.02f * k);
+                WaterGlass(group, glassAt, a, true);
+                notes.Add("桌上水杯");
             }
-            else notes.Add("前面找不到桌子，沒放餐點");
+            else notes.Add("前面找不到桌子，沒放桌上的東西");
         }
 
         if (held.Count > 0)
