@@ -232,12 +232,13 @@ Assets/
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-19 17:35:30 +08:00。
+最近上傳者：xym0116；時間：2026-12-19 17:36:18 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-19 17:36:18 +08:00 | xym0116 | [README: 待辦清單（12/19 更新）；HANDOFF 的舊待辦改成指向 README；docs: record team upload 50471495155；Merge pull request #13 from MING10891113/claude/todo-list-179767290027093](docs/team-activity/pushes/50471568783.md) |
 | 2026-12-19 17:35:30 +08:00 | xym0116 | [README: 待辦清單（12/19 更新）；HANDOFF 的舊待辦改成指向 README](docs/team-activity/pushes/50471495155.md) |
 | 2026-12-19 17:07:15 +08:00 | ccalice07 | [修改桌面布置；Merge branch 'main' of https://github.com/MING10891113/UnityGroupProject](docs/team-activity/pushes/50468864617.md) |
 | 2026-12-19 17:06:08 +08:00 | ccalice07 | [Put a glass of water on every customer's table](docs/team-activity/pushes/50468759968.md) |
@@ -337,5 +338,4 @@ Assets/
 | 2026-12-11 03:12:32 +08:00 | xym0116 | [準備室大改版：黃銅吊燈、貓耳吊燈、羅馬柱、天鵝絨圍繩、放大的守門貓咪](docs/team-activity/pushes/48625370022.md) |
 | 2026-12-11 02:55:18 +08:00 | xym0116 | [準備室改成貓咪主題的高級風格：貓耳金框門、守門貓咪、發光貓掌步道](docs/team-activity/pushes/48621946572.md) |
 | 2026-12-11 02:29:36 +08:00 | xym0116 | [新增開場訓練準備室：任務簡報、遊戲流程、操作按鍵、注意事項看板與開始訓練門](docs/team-activity/pushes/48616817983.md) |
-| 2026-12-10 12:51:17 +08:00 | sesfinalend | [訓練流程：營業階段、警報、瓦斯、客人疏散、兩隻貓、濃煙蹲下、驚慌動作；docs: record team upload 48218158773；在 Unity 實際套用並擺好設備；修正場景比例、找路、互動射線；docs: record team upload 48221444197；修正轉動視角抖動：PlayerMovement 改用不衝突的轉向方式；docs: record team upload 48222440947；修正拿起的物品會越飄越遠、放下後消失；docs: record team upload 48223077356；5 位坐著的客人、隨身地圖、廚師檯面道具、客人與員工分開計算；docs: record team upload 48318886882；在 Unity 套用：5 位坐著的客人、M 鍵地圖、廚師檯面；修正找路錯誤訊息；docs: record team upload 48321443639；Merge pull request #3 from MING10891113/feature/training-flow](docs/team-activity/pushes/48475087286.md) |
 <!-- team-activity:end -->

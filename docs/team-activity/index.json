@@ -1,5 +1,37 @@
 [
   {
+    "id": "50471568783",
+    "branch": "main",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "579fc31fe5708754b8129355b505e1d4b846dcab",
+    "after": "fd4c0fa59d699bec006cb5a861e14f9faed8f89a",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-19 17:36:18 +08:00",
+    "recorded_at_taipei": "2026-12-19 17:36:47 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50471568783",
+    "commits": [
+      {
+        "sha": "c405955e62d9745875519373b95c0e26ba5e4d3e",
+        "message": "README: 待辦清單（12/19 更新）；HANDOFF 的舊待辦改成指向 README",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "aa37923ebb8caa855fe2f9edb590be738f4af442",
+        "message": "docs: record team upload 50471495155",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "fd4c0fa59d699bec006cb5a861e14f9faed8f89a",
+        "message": "Merge pull request #13 from MING10891113/claude/todo-list-179767290027093",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50471568783.md"
+  },
+  {
     "id": "50471495155",
     "branch": "claude/todo-list-179767290027093",
     "actor": "xym0116",
