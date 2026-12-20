@@ -490,11 +490,30 @@ public static class Team12BriefingRoomBuilder
             cat.AddComponent<BriefingCat>().seatY = root.position.y + cushionTop - 0.01f * k;
         }
 
-        // ---- title above the door ----
-        var title = Canvas3D(root, "Title", new Vector3(0f, H - 0.55f * k, D * 0.5f - 0.03f * k), 0f, W - 0.6f * k, 0.8f * k, k);
-        var mainTitle = Label(title, "餐廳火災應變訓練", 120, FontStyle.Bold, new Color(0.62f, 0.13f, 0.1f), TextAnchor.MiddleCenter, new Vector2(0f, 0.36f), new Vector2(1f, 1f));
+        // ---- title plaque above the mode buttons: a dark board with a brass frame, like the wall boards;
+        //      warm gold title, brass line, cream subtitle. 5 m wide, between the two front pendant lamps. ----
+        float titleW = 5.0f * k, titleH = 0.82f * k;
+        var titlePos = new Vector3(0f, H - 0.6f * k, D * 0.5f - 0.05f * k);
+        var titleFrame = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        titleFrame.name = "Title_Frame";
+        titleFrame.transform.SetParent(root, false);
+        titleFrame.transform.localPosition = titlePos + Vector3.forward * (0.015f * k);
+        titleFrame.transform.localScale = new Vector3(titleW + 0.12f * k, titleH + 0.12f * k, 0.02f * k);
+        titleFrame.GetComponent<Renderer>().sharedMaterial = Solid("Briefing_Brass.mat", new Color(0.86f, 0.66f, 0.32f), 0.8f, 0.75f);
+        Object.DestroyImmediate(titleFrame.GetComponent<Collider>());
+        var title = Canvas3D(root, "Title", titlePos, 0f, titleW, titleH, k);
+        var titleBg = title.gameObject.AddComponent<Image>();
+        titleBg.color = Ink;
+        titleBg.raycastTarget = false;
+        var mainTitle = Label(title, "餐廳火災應變訓練", 190, FontStyle.Bold, new Color(1f, 0.84f, 0.5f), TextAnchor.MiddleCenter, new Vector2(0.03f, 0.42f), new Vector2(0.97f, 0.98f));
         RuleText.Bind(mainTitle.GetComponent<Text>(), "餐廳火災應變訓練", "Restaurant Fire Drill");
-        Label(title, "Find the Grumpy Cat in the Restaurant Fire", 50, FontStyle.Italic, new Color(0.45f, 0.33f, 0.18f), TextAnchor.MiddleCenter, new Vector2(0f, 0f), new Vector2(1f, 0.36f));
+        var divider = Rect("Divider", title);
+        divider.anchorMin = new Vector2(0.22f, 0.4f); divider.anchorMax = new Vector2(0.78f, 0.4f);
+        divider.sizeDelta = new Vector2(0f, 6f);
+        var dividerImg = divider.gameObject.AddComponent<Image>();
+        dividerImg.color = new Color(0.86f, 0.66f, 0.32f);
+        dividerImg.raycastTarget = false;
+        Label(title, "Find the Grumpy Cat in the Restaurant Fire", 84, FontStyle.Italic, new Color(0.95f, 0.92f, 0.84f), TextAnchor.MiddleCenter, new Vector2(0.03f, 0.04f), new Vector2(0.97f, 0.38f));
 
         // ---- boards ----
         float boardY = 2.05f * k, boardOff = 0.07f * k;
