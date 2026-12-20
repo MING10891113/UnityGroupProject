@@ -1,5 +1,157 @@
 [
   {
+    "id": "50669961889",
+    "branch": "main",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "996e2d6ef472d9a14c75a67e32afc38762774744",
+    "after": "210027942f25b34d91fd69a677af0407d7748e39",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-21 03:31:04 +08:00",
+    "recorded_at_taipei": "2026-12-21 03:31:32 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50669961889",
+    "commits": [
+      {
+        "sha": "9fef347c29971b74c7ea7d5589e90df458a437fd",
+        "message": "docs: record team upload 50662528505",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "9375960b0b027446b425ae305dcbb5b36c4867df",
+        "message": "H 操作說明與準備室看板：文字太長時自動縮小，H 面板不超出畫面",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "538028e57ca57cc18ae769b2b8b0cddf32fb031b",
+        "message": "docs: record team upload 50662712961",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "c75130567032e3bcccf58525dadd59c4583af305",
+        "message": "H 說明與看板：改成自己計算字的大小（中文不會被縮太小）；B→1 不再被拆成兩行",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "3f41fba8c368af4330122395bf9117b01a63f54a",
+        "message": "Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others",
+        "author_login": "claude"
+      },
+      {
+        "sha": "f18f749774e3607d6adc6eb5f3c5c3dbaf9a8afc",
+        "message": "docs: record team upload 50663935850",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "465de54656917006ef319babaa012fac8b23a10f",
+        "message": "字的大小只試幾種、放得下就不動（避免字型貼圖塞滿變亂碼）",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "a24604debe0e14d3c97bea2800f5d26632c1cbff",
+        "message": "Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others",
+        "author_login": "claude"
+      },
+      {
+        "sha": "528ae3462f54e7fffadada0ee5aa04714953e4d1",
+        "message": "docs: record team upload 50664868438",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "bbf4d82e415750841334de7c822ab8489c32dbaf",
+        "message": "準備室 H text問題",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "123f87f04fde16634986aaae9a64d93c70f42a38",
+        "message": "Merge branch 'fix/text-overflow-and-others' of https://github.com/MING10891113/UnityGroupProject into fix/text-overflow-and-others",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "02111eb106d51bb7abbde95dfc9f29c82d447844",
+        "message": "docs: record team upload 50665173629",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "20af597e81274c5b7b2cd9d87c9fbd915b0a9e86",
+        "message": "H 說明面板打開時移到體力條等 HUD 的前面",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "c2a7290be3445d6422674f7396b998d5dfaac44d",
+        "message": "docs: record team upload 50665678709",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "edd38b8fca368cf69bebb75a6436bd89e4434fa8",
+        "message": "準備室標題改成黃銅框深色招牌，標題與副標題放大",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "b2de425511b671595702ce81c9f0a93fe582f271",
+        "message": "Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others",
+        "author_login": "claude"
+      },
+      {
+        "sha": "d7e70abae02fba1815d58caf2a733b06fb9d4f1c",
+        "message": "docs: record team upload 50666740560",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "b89284d3a5e491faec0e0418c3d5e0e5270712ca",
+        "message": "準備室標題改成直接寫在牆上的海報字（金色加立體影子），副標題分兩行，往下移",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "514c5a365b8b701ea1d489e4b7b0b892363a1500",
+        "message": "Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others",
+        "author_login": "claude"
+      },
+      {
+        "sha": "61cc928196934b74dabdf4416479efb09735d41d",
+        "message": "docs: record team upload 50667685339",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "0f10793247b9acdd78f5dacdce74df22ac6d32eb",
+        "message": "title name fix position+design",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "f468e4f4909f9e75a7768e7861e425a6dcbefc38",
+        "message": "Merge branch 'fix/text-overflow-and-others' of https://github.com/MING10891113/UnityGroupProject into fix/text-overflow-and-others",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "3ce59accdc531be7dac8ca5fc4964f767acf0449",
+        "message": "docs: record team upload 50667914903",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "9fc559183e928a67ebe10a9e3c6d8803a4956526",
+        "message": "準備室標題改成海報立體字",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "c4e9d77b8b9f5d36d351d8ec88942cdc1f4f4097",
+        "message": "Merge branch 'fix/text-overflow-and-others' of https://github.com/MING10891113/UnityGroupProject into fix/text-overflow-and-others",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "894db662e451b29136138edaed340a64502111fb",
+        "message": "docs: record team upload 50669506380",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "210027942f25b34d91fd69a677af0407d7748e39",
+        "message": "Merge pull request #16 from MING10891113/fix/text-overflow-and-others",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50669961889.md"
+  },
+  {
     "id": "50669506380",
     "branch": "fix/text-overflow-and-others",
     "actor": "xym0116",

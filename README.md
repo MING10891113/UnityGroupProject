@@ -272,12 +272,13 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-21 03:26:40 +08:00。
+最近上傳者：xym0116；時間：2026-12-21 03:31:04 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-21 03:31:04 +08:00 | xym0116 | [docs: record team upload 50662528505；H 操作說明與準備室看板：文字太長時自動縮小，H 面板不超出畫面；docs: record team upload 50662712961；H 說明與看板：改成自己計算字的大小（中文不會被縮太小）；B→1 不再被拆成兩行；Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others；docs: record team upload 50663935850；字的大小只試幾種、放得下就不動（避免字型貼圖塞滿變亂碼）；Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others；docs: record team upload 50664868438；準備室 H text問題；Merge branch 'fix/text-overflow-and-others' of https://github.com/MING10891113/UnityGroupProject into fix/text-overflow-and-others；docs: record team upload 50665173629；H 說明面板打開時移到體力條等 HUD 的前面；docs: record team upload 50665678709；準備室標題改成黃銅框深色招牌，標題與副標題放大；Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others；docs: record team upload 50666740560；準備室標題改成直接寫在牆上的海報字（金色加立體影子），副標題分兩行，往下移；Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others；docs: record team upload 50667685339；title name fix position+design；Merge branch 'fix/text-overflow-and-others' of https://github.com/MING10891113/UnityGroupProject into fix/text-overflow-and-others；docs: record team upload 50667914903；準備室標題改成海報立體字；Merge branch 'fix/text-overflow-and-others' of https://github.com/MING10891113/UnityGroupProject into fix/text-overflow-and-others；docs: record team upload 50669506380；Merge pull request #16 from MING10891113/fix/text-overflow-and-others](docs/team-activity/pushes/50669961889.md) |
 | 2026-12-21 03:26:40 +08:00 | xym0116 | [準備室標題改成海報立體字；Merge branch 'fix/text-overflow-and-others' of https://github.com/MING10891113/UnityGroupProject into fix/text-overflow-and-others](docs/team-activity/pushes/50669506380.md) |
 | 2026-12-21 03:11:46 +08:00 | xym0116 | [title name fix position+design；Merge branch 'fix/text-overflow-and-others' of https://github.com/MING10891113/UnityGroupProject into fix/text-overflow-and-others](docs/team-activity/pushes/50667914903.md) |
 | 2026-12-21 03:09:44 +08:00 | xym0116 | [準備室標題改成直接寫在牆上的海報字（金色加立體影子），副標題分兩行，往下移；Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others](docs/team-activity/pushes/50667685339.md) |
@@ -377,5 +378,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-11 15:38:24 +08:00 | xym0116 | [大門改為落地黑鐵玻璃門面、吧台升級為收銀檯、工業風廚房與蟑螂、修正無法跳躍；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48737979622.md) |
 | 2026-12-11 15:21:43 +08:00 | xym0116 | [工業風家具：黑大理石吧台、黑鐵書架、卡座與桌子重新上色；修正大門與倒下的雕像，移除鐵窗；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48735685870.md) |
 | 2026-12-11 15:10:12 +08:00 | xym0116 | [裝潢改為工業風 Loft 咖啡廳：清水模牆、水泥地板、外露橫樑與管線、愛迪生燈泡、工業鐵窗；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48734110513.md) |
-| 2026-12-11 14:58:06 +08:00 | xym0116 | [裝潢配色改為拿鐵 × 焦糖胡桃 × 黃銅，整體調亮；鏡子與海報移到金色線上方；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48732457046.md) |
 <!-- team-activity:end -->
