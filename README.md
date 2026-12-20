@@ -272,12 +272,13 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-21 03:01:10 +08:00。
+最近上傳者：xym0116；時間：2026-12-21 03:09:44 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-21 03:09:44 +08:00 | xym0116 | [準備室標題改成直接寫在牆上的海報字（金色加立體影子），副標題分兩行，往下移；Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others](docs/team-activity/pushes/50667685339.md) |
 | 2026-12-21 03:01:10 +08:00 | xym0116 | [準備室標題改成黃銅框深色招牌，標題與副標題放大；Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others](docs/team-activity/pushes/50666740560.md) |
 | 2026-12-21 02:51:12 +08:00 | xym0116 | [H 說明面板打開時移到體力條等 HUD 的前面](docs/team-activity/pushes/50665678709.md) |
 | 2026-12-21 02:46:17 +08:00 | xym0116 | [準備室 H text問題；Merge branch 'fix/text-overflow-and-others' of https://github.com/MING10891113/UnityGroupProject into fix/text-overflow-and-others](docs/team-activity/pushes/50665173629.md) |
@@ -377,5 +378,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-11 14:58:06 +08:00 | xym0116 | [裝潢配色改為拿鐵 × 焦糖胡桃 × 黃銅，整體調亮；鏡子與海報移到金色線上方；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48732457046.md) |
 | 2026-12-11 13:16:26 +08:00 | xym0116 | [裝潢調整：深色溫暖色系、天花板加高 1.5 倍、天花板擋光去除牆影、每盞吊燈有光源、地圖預設開啟；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48719427090.md) |
 | 2026-12-11 12:55:38 +08:00 | xym0116 | [餐廳裝潢第一階段：現代奢華貓咪咖啡廳的牆面、地板、天花板、燈具與壁畫；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48716853179.md) |
-| 2026-12-11 12:20:51 +08:00 | xym0116 | [延長測試時間、進場改在櫃檯、規則說明自動同步；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48712535458.md) |
 <!-- team-activity:end -->
