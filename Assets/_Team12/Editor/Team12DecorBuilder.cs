@@ -471,33 +471,8 @@ public static partial class Team12DecorBuilder
         // ---------- storage room, toilets, VIP lounge ----------
         DecorateBackRooms(root.transform, faces, zones, floorY, k, manifest, used, black, brass, log);
 
-        var posterTex = new List<Texture2D>();
-        for (int i = 1; i <= 6; i++)
-        {
-            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>($"{PosterDir}/cat_poster_{i}.png");
-            if (tex != null) posterTex.Add(tex);
-        }
-        if (posterTex.Count > 0)
-        {
-            float pw = 0.9f * k, ph = 1.2f * k, py = panelTop + 0.35f * k + ph * 0.5f;
-            foreach (var f in faces)
-            {
-                if (posters >= 16) break;
-                if (f.zone == "Kichen" || f.zone == "StorageArea") continue;   // phase 2 (kitchen, storage)
-                int slots = Mathf.Clamp(Mathf.FloorToInt(f.length / (4.5f * k)), 1, 3);
-                for (int s = 0; s < slots && posters < 16; s++)
-                {
-                    float along = ((s + 0.5f) / slots - 0.5f) * f.length;
-                    bool near = false;
-                    foreach (var u in used)
-                        if (u.face.wall == f.wall && u.face.normal == f.normal && Mathf.Abs(u.along - along) < 2.4f * k) near = true;
-                    if (near || !FreeSpot(f, along, pw, ph, py, f.wall)) continue;
-                    var mat = PosterMat(posterTex[posters % posterTex.Count]);
-                    Framed(art, $"Poster_{posters + 1}", f, along, pw, ph, py, mat, black, k);
-                    used.Add((f, along)); posters++;
-                }
-            }
-        }
+        // ---------- pictures: cat posters and museum paintings, each hung once (Team12WallArt.cs) ----------
+        posters = HangWallArt(art, faces, panelTop, k, black, used, log);
 
         // ---------- cat statues and plants ----------
         var props = Child(root.transform, "Props");

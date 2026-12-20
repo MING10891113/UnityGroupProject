@@ -1,0 +1,12 @@
+Public-domain paintings from The Metropolitan Museum of Art, Open Access (CC0).
+https://www.metmuseum.org/about-the-met/policies-and-documents/open-access
+
+painting_1.jpg: Vincent van Gogh, Wheat Field with Cypresses (1889) - https://www.metmuseum.org/art/collection/search/436535
+painting_2.jpg: Edgar Degas, The Dance Class (1874) - https://www.metmuseum.org/art/collection/search/438817
+painting_3.jpg: Katsushika Hokusai, Under the Wave off Kanagawa (Kanagawa oki nami ura), or The Great Wave, from the series Thirty-six Views of Mount Fuji (Fugaku sanjūrokkei) (ca. 1830–32) - https://www.metmuseum.org/art/collection/search/39799
+painting_4.jpg: Johannes Vermeer, Young Woman with a Water Pitcher (ca. 1662) - https://www.metmuseum.org/art/collection/search/437881
+painting_5.jpg: Pieter Bruegel the Elder, The Harvesters (1565) - https://www.metmuseum.org/art/collection/search/435809
+painting_6.jpg: Vincent van Gogh, Self-Portrait with a Straw Hat (obverse: The Potato Peeler) (1887) - https://www.metmuseum.org/art/collection/search/436532
+painting_7.jpg: Vincent van Gogh, Irises (1890) - https://www.metmuseum.org/art/collection/search/436528
+painting_8.jpg: Paul Cézanne, Still Life with Apples and a Pot of Primroses (ca. 1890) - https://www.metmuseum.org/art/collection/search/435882
+painting_9.jpg: Utagawa Kuniyoshi, Scene from a Ghost Story: The Okazaki Cat Demon (ca. 1850) - https://www.metmuseum.org/art/collection/search/45282

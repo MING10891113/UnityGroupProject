@@ -170,10 +170,13 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | Apply NPC Skins | `Team12NpcSkinner.cs`、`Team12NpcProps.cs`、`Team12TableSettings.cs` |
 | Fix Walls And Furniture Clipping | `Team12WallFixer.cs` |
 | Move Serving Counter Beside Stove | `Team12ServingCounterMover.cs` |
+| Rehang Wall Art | `Team12WallArt.cs`（只重新掛牆上的畫，其他東西都不動） |
 
 **餐廳裝潢（第一階段）**：選單 **Tools → Team12 → Decorate Restaurant (Phase 1…)**。工業風 Loft 貓咪咖啡廳：清水模混凝土牆配黑鐵踢腳板、磨石水泥地板（廁所大理石）、天花板加高 1.5 倍並外露水泥橫樑、通風管與水管；每張桌子上方一組琥珀色愛迪生燈泡、VIP 區一大群燈泡、櫃檯上方一排；卡座與桌子重新上色為橡木桌面、黑鐵桌腳、黑皮革坐墊；櫃檯區有黑大理石吧台兼收銀檯（收銀機、甜點玻璃櫃、招財貓、小費罐、後方黑鐵酒架、咖啡機、磨豆機、咖啡豆、黑板菜單、粉紅霓虹招牌、高腳椅、檯面下暖光燈條）；廚房依出餐動線分區：離出餐台最近是回收與洗碗（收碗盆、洗碗機、雙槽水槽、濕滑警示牌），接著是烹飪線（爐台、油炸機、煎台，上方整排抽油煙機），再來是備料（砧板、蔬果、刀架、香料架、水槽），最遠是冷藏與倉儲（冰箱、烤盤推車、乾貨架），出餐台上有保溫燈與出單夾，白磁磚牆、吊鍋架，廚房深處角落（遠離廚房門口）放一組垃圾桶，旁邊有會躲玩家的蟑螂；櫃檯區靠牆有貓咪休息區（貓跳台、牆面攀爬跳板、牆上招牌、貓床、碗、玩具、客人軟墊）；用餐區與 VIP 有黑鐵書架；大門改成落地黑鐵玻璃門面並加上綠色出口標示；加上貓咪海報、大面鏡子、貓咪雕像與盆栽。可以重複執行；**Tools → Team12 → Remove Restaurant Decoration** 會移除裝潢並還原牆面與地板的材質。裝潢物件大多沒有碰撞體；書架、盆栽、廚房設備、貓跳台另外放了一個簡單方塊（Blocker）擋住玩家，客人找路時也會繞開。
 
 **倉庫、廁所、VIP**（同一個 Decorate Restaurant 工具一起做）：倉庫四周是放滿貨的鐵架（紙箱、塑膠箱、罐頭、乾糧、清潔劑），中間一排排棧板（紙箱、塑膠箱、米袋麵粉袋、瓶裝水），靠牆有冷凍櫃、油桶、拖把水桶、梯子、推車，牆上有急救箱和門牌；廁所有白磁磚牆、鏡子下的雙洗手台（兩側燈、擦手紙、垃圾桶、烘手機、小黃鴨）、馬桶隔間、小便斗、盆栽、貓咪小海報；VIP 區在最空曠的牆邊放沙發、邊桌（花瓶、檯燈）、茶几、兩張單人沙發、紅地毯、「VIP LOUNGE」招牌，角落一個酒桶，最空曠的地方放香檳塔（大理石圓桌、冰桶）、紅絨繩圍欄和水晶吊燈，空著的牆邊輪流放紅酒展示櫃（玻璃門、亮燈）、大理石邊桌（花瓶、燭台）、大理石柱貓雕像、大盆栽。會避開貓的躲藏點、起火點、出口與警報器，放不下就不放。
+
+**牆上的畫**：選單 **Tools → Team12 → Rehang Wall Art** 只重新掛畫，不動其他裝潢和手動加的東西。6 張貓咪海報和 9 幅名畫（梵谷、竇加、北齋、維梅爾、布勒哲爾、塞尚、歌川國芳）每張只掛一次；用餐區和 VIP 優先掛名畫（金色畫框、深色內襯、上方黃銅畫燈、旁邊白色名牌寫畫家與畫名），廁所和櫃檯優先掛貓咪海報；不會擋到鏡子、書架、招牌、貓跳台等牆前面的東西。名畫由 `Tools/fetch_paintings.py` 從大都會博物館 Open Access 下載。
 
 **盤子**：選單 **Tools → Team12 → Restyle Plates (nicer plates + food)** 把餐點和空盤換成白瓷盤（深藍盤緣），餐點是兩個可頌加果醬，空盤上有刀叉、麵包屑和醬汁痕（盤子比真的大一點，比較好看清楚）。
 
@@ -265,6 +268,7 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 
 其他素材：
 - `Assets/_Team12/PolyHaven/`：[Poly Haven](https://polyhaven.com) 的模型與貼圖，CC0（公共領域），可自由使用。
+- `Assets/_Team12/Textures/Paintings/`：[大都會博物館 Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access) 的名畫，CC0（公共領域），清單與來源在同資料夾的 `CREDITS.txt`。
 - `Assets/_Team12/Characters/`：[Mixamo](https://www.mixamo.com) 的人物與動作（Adobe），可用在自己的專案裡，但不能單獨散布模型檔。
 - 貓叫聲（`Resources/CatMeows/`）與陪伴貓毛色（`Resources/CompanionCat/`）：取自組員自家貓咪的影片和照片。
 - 貓咪海報與裝潢貼圖：由 `Tools/` 裡的腳本自己產生。

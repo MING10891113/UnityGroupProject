@@ -1,0 +1,244 @@
+#if UNITY_EDITOR
+using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+/// <summary>
+/// Pictures on the restaurant walls, every picture hung only once:
+///   - the six cat posters (Tools/make_cat_posters.py), in thin black frames
+///   - public-domain museum paintings (Tools/fetch_paintings.py, The Met Open Access, CC0) in gilt frames
+///     with a dark liner, a brass picture light above and a small museum label beside them.
+/// The dining area and VIP get the paintings first, the toilets and the counter the cat posters first.
+/// A picture only goes where nothing else is in front of the wall (mirrors, shelves, signs, cat climbing
+/// steps, anything put there by hand), so it never covers or cuts through other decoration.
+///
+/// Decorate Restaurant hangs them as part of the full rebuild. Tools > Team12 > Rehang Wall Art changes
+/// only the pictures and leaves everything else in the scene alone (also things added by hand).
+/// </summary>
+public static partial class Team12DecorBuilder
+{
+    const string PaintingDir = "Assets/_Team12/Textures/Paintings";
+
+    [System.Serializable] class PaintingInfo { public string file, title, artist, date, url; }
+    [System.Serializable] class PaintingList { public PaintingInfo[] items; }
+
+    class ArtPiece
+    {
+        public Texture2D tex;
+        public bool painting;
+        public string title, artist, date;
+        public float Aspect => tex != null && tex.height > 0 ? (float)tex.width / tex.height : 0.75f;
+    }
+
+    static void LoadArt(out List<ArtPiece> paintings, out List<ArtPiece> cats)
+    {
+        cats = new List<ArtPiece>();
+        for (int i = 1; i <= 6; i++)
+        {
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>($"{PosterDir}/cat_poster_{i}.png");
+            if (tex != null) cats.Add(new ArtPiece { tex = tex });
+        }
+        paintings = new List<ArtPiece>();
+        string json = Path.Combine(PaintingDir, "paintings.json");
+        if (!File.Exists(json)) return;
+        var list = JsonUtility.FromJson<PaintingList>(File.ReadAllText(json));
+        if (list?.items == null) return;
+        foreach (var it in list.items)
+        {
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>($"{PaintingDir}/{it.file}");
+            if (tex != null) paintings.Add(new ArtPiece { tex = tex, painting = true, title = it.title, artist = it.artist, date = it.date });
+        }
+    }
+
+    /// <summary>Boxes of everything drawn in the scene, to keep pictures off anything in front of a wall.</summary>
+    static List<Bounds> SceneObstacles(Transform skip)
+    {
+        var list = new List<Bounds>();
+        foreach (var r in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+        {
+            if (!r.enabled || r is ParticleSystemRenderer) continue;
+            if (skip != null && r.transform.IsChildOf(skip)) continue;
+            var b = r.bounds;
+            if (b.size.x > 12f || b.size.z > 12f) continue;   // floors, ceilings, long walls: checked separately
+            if (r.name.StartsWith("Extension") || r.name.StartsWith("WallTiles") || r.name.StartsWith("TileTrim")) continue;
+            list.Add(b);
+        }
+        return list;
+    }
+
+    /// <summary>The space a picture of w x h needs in front of a wall face (frame margin and 0.45 m deep).</summary>
+    static Bounds PictureSpace(WallFace f, float along, float w, float h, float y, float k)
+    {
+        Vector3 c = f.center + f.along * along + f.normal * 0.25f * k; c.y = y;
+        Vector3 size = f.along * (w + 0.2f * k) + f.normal * 0.45f * k;
+        return new Bounds(c, new Vector3(Mathf.Abs(size.x) + 0.001f, h + 0.25f * k, Mathf.Abs(size.z) + 0.001f));
+    }
+
+    /// <summary>Hangs every picture once. Returns how many were hung.</summary>
+    static int HangWallArt(Transform art, List<WallFace> faces, float panelTop, float k, Material black,
+                           List<(WallFace face, float along)> used, List<string> log)
+    {
+        LoadArt(out var paintings, out var cats);
+        var obstacles = SceneObstacles(art.Find("Pictures"));
+        var pictures = art.Find("Pictures");
+        if (pictures == null) pictures = Child(art, "Pictures");
+        var gilt = Solid("Decor_GiltFrame", new Color(0.78f, 0.6f, 0.28f), 0.9f, 0.62f);
+        var liner = Solid("Decor_FrameLiner", new Color(0.12f, 0.09f, 0.07f), 0f, 0.3f);
+        var brass = Solid("Decor_Brass", new Color(0.83f, 0.65f, 0.36f), 0.85f, 0.75f);
+        var lamp = Glow("Decor_PictureLight", new Color(1f, 0.85f, 0.6f), 2.5f);
+        var card = Solid("Decor_LabelCard", new Color(0.95f, 0.94f, 0.9f), 0f, 0.2f);
+        int hungPaintings = 0, hungCats = 0;
+
+        var sorted = new List<WallFace>(faces);
+        sorted.Sort((a, b) => b.length.CompareTo(a.length));
+        foreach (var f in sorted)
+        {
+            if (paintings.Count + cats.Count == 0) break;
+            if (f.zone == "Kichen" || f.zone == "StorageArea") continue;
+            bool fancy = f.zone == "SeatArea" || f.zone == "VIPArea";
+            int slots = Mathf.Clamp(Mathf.FloorToInt(f.length / (3.6f * k)), 1, 4);
+            for (int s = 0; s < slots; s++)
+            {
+                var queue = fancy ? (paintings.Count > 0 ? paintings : cats) : (cats.Count > 0 ? cats : paintings);
+                if (queue.Count == 0) break;
+                var piece = queue[0];
+                float w, h;
+                if (piece.painting)
+                {
+                    h = 1.15f * k; w = h * piece.Aspect;
+                    if (w > 1.6f * k) { w = 1.6f * k; h = w / piece.Aspect; }
+                }
+                else { w = 0.9f * k; h = 1.2f * k; }
+                float y = panelTop + 0.4f * k + h * 0.5f;
+                float along = ((s + 0.5f) / slots - 0.5f) * f.length;
+                if (Mathf.Abs(along) + w * 0.5f + 0.25f * k > f.length * 0.5f) continue;
+
+                bool near = false;
+                foreach (var u in used)
+                    if (u.face.wall == f.wall && u.face.normal == f.normal && Mathf.Abs(u.along - along) < 2.2f * k) near = true;
+                if (near || !FreeSpot(f, along, w, h, y, f.wall)) continue;
+                var space = PictureSpace(f, along, w, h, y, k);
+                bool blocked = false;
+                foreach (var b in obstacles) if (b.Intersects(space)) { blocked = true; break; }
+                if (blocked) continue;
+
+                if (piece.painting)
+                {
+                    Painting(pictures, $"Painting_{hungPaintings + 1}", f, along, w, h, y, piece, gilt, liner, brass, lamp, card, k);
+                    hungPaintings++;
+                }
+                else
+                {
+                    Framed(pictures, $"Poster_{hungCats + 1}", f, along, w, h, y, PosterMat(piece.tex), black, k);
+                    hungCats++;
+                }
+                queue.RemoveAt(0);
+                used.Add((f, along));
+                obstacles.Add(space);
+            }
+        }
+        log.Add($"牆上的畫：名畫 {hungPaintings} 幅（金框、畫燈、名牌）、貓咪海報 {hungCats} 張，每張只掛一次"
+              + (paintings.Count + cats.Count > 0 ? $"（還有 {paintings.Count + cats.Count} 張沒位置掛）" : ""));
+        return hungPaintings + hungCats;
+    }
+
+    /// <summary>Museum painting: gilt frame, dark liner, the picture, a picture light above and a label card.</summary>
+    static void Painting(Transform parent, string name, WallFace f, float along, float w, float h, float y, ArtPiece piece,
+                         Material gilt, Material liner, Material brass, Material lamp, Material card, float k)
+    {
+        var g = Child(parent, name);
+        Vector3 c = f.center + f.along * along; c.y = y;
+        g.position = c;
+        g.rotation = Quaternion.LookRotation(-f.normal);   // local -z faces the room
+        float frame = 0.09f * k, lin = 0.035f * k;
+        var outer = Cube("Frame", g, new Vector3(0f, 0f, -0.03f * k), new Vector3(w + (frame + lin) * 2f, h + (frame + lin) * 2f, 0.06f * k), gilt);
+        Cube("FrameLip", g, new Vector3(0f, 0f, -0.065f * k), new Vector3(w + (frame + lin) * 2f - 0.04f * k, h + (frame + lin) * 2f - 0.04f * k, 0.012f * k), gilt);
+        Cube("Liner", g, new Vector3(0f, 0f, -0.072f * k), new Vector3(w + lin * 2f, h + lin * 2f, 0.01f * k), liner);
+        var quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        Object.DestroyImmediate(quad.GetComponent<Collider>());
+        quad.name = "Canvas";
+        quad.transform.SetParent(g, false);
+        quad.transform.localPosition = new Vector3(0f, 0f, -0.079f * k);
+        quad.transform.localScale = new Vector3(w, h, 1f);
+        quad.GetComponent<Renderer>().sharedMaterial = PosterMat(piece.tex);
+
+        // Brass picture light over the top of the frame.
+        float top = h * 0.5f + frame + lin;
+        Cube("LightArm", g, new Vector3(0f, top + 0.08f * k, -0.08f * k), new Vector3(0.03f * k, 0.03f * k, 0.16f * k), brass);
+        Cube("LightHood", g, new Vector3(0f, top + 0.08f * k, -0.17f * k), new Vector3(Mathf.Min(w * 0.6f, 0.7f * k), 0.05f * k, 0.07f * k), brass);
+        Cube("LightGlow", g, new Vector3(0f, top + 0.054f * k, -0.17f * k), new Vector3(Mathf.Min(w * 0.6f, 0.7f * k) - 0.02f * k, 0.004f * k, 0.05f * k), lamp);
+        var light = AddPoint(g, "PictureLight", g.TransformPoint(new Vector3(0f, top, -0.45f * k)), 1.8f * k, 0.55f, new Color(1f, 0.88f, 0.7f));
+        light.transform.SetParent(g, true);
+
+        // Museum label card beside the bottom right corner.
+        if (string.IsNullOrEmpty(piece.title)) return;
+        float cw = 0.3f * k, ch = 0.13f * k;
+        var lab = Child(g, "Label");
+        lab.localPosition = new Vector3(w * 0.5f + frame + lin + 0.06f * k + cw * 0.5f, -h * 0.5f + ch * 0.5f, -0.006f * k);
+        lab.localRotation = Quaternion.identity;
+        Cube("Card", lab, Vector3.zero, new Vector3(cw, ch, 0.006f * k), card);
+        var cgo = new GameObject("Text", typeof(RectTransform));
+        cgo.transform.SetParent(lab, false);
+        var canvas = cgo.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.WorldSpace;
+        var rt = (RectTransform)cgo.transform;
+        float unit = 0.0005f * k;
+        rt.localPosition = new Vector3(0f, 0f, -0.004f * k);
+        rt.localRotation = Quaternion.identity;   // the card's -z faces the room, like the canvas
+        rt.localScale = Vector3.one * unit;
+        rt.sizeDelta = new Vector2(cw / unit * 0.9f, ch / unit * 0.85f);
+        var t = new GameObject("Label", typeof(RectTransform)).AddComponent<UnityEngine.UI.Text>();
+        t.transform.SetParent(cgo.transform, false);
+        var r = t.rectTransform; r.anchorMin = Vector2.zero; r.anchorMax = Vector2.one; r.offsetMin = r.offsetMax = Vector2.zero;
+        t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        string title = piece.title.Length > 46 ? piece.title.Substring(0, 44) + "…" : piece.title;
+        t.text = $"<b>{piece.artist}</b>\n<i>{title}</i>\n{piece.date}";
+        t.fontSize = 30; t.lineSpacing = 1.0f; t.supportRichText = true;
+        t.color = new Color(0.12f, 0.12f, 0.12f); t.alignment = TextAnchor.MiddleLeft; t.raycastTarget = false;
+        t.horizontalOverflow = HorizontalWrapMode.Wrap;
+        t.verticalOverflow = VerticalWrapMode.Overflow;
+    }
+
+    [MenuItem("Tools/Team12/Rehang Wall Art (paintings + cat posters, no repeats)")]
+    static void RehangWallArtMenu()
+    {
+        var root = GameObject.Find(RootName);
+        if (root == null) { EditorUtility.DisplayDialog("Team12", "找不到裝潢（Team12_Decor），請先執行 Decorate Restaurant。", "OK"); return; }
+        var log = new List<string>();
+        var zones = new Dictionary<string, Bounds>();
+        foreach (var z in Zones)
+        {
+            var go = GameObject.Find(z);
+            if (go != null && go.TryGetComponent<Renderer>(out var zr)) zones[z] = zr.bounds;
+        }
+        if (!zones.ContainsKey("PayArea")) { EditorUtility.DisplayDialog("Team12", "找不到 PayArea。", "OK"); return; }
+        float floorY = zones["PayArea"].max.y;
+        float k = SceneScale();
+        var env = GameObject.Find("Enviroment");
+        var walls = new List<Renderer>();
+        if (env != null)
+            foreach (var r in env.GetComponentsInChildren<Renderer>())
+                if (r.name.StartsWith("Cube")) walls.Add(r);
+        var faces = FindWallFaces(walls, zones, k);
+
+        // Take down the old pictures (also the older toilet posters), keep everything else.
+        var art = root.transform.Find("WallArt");
+        if (art == null) art = Child(root.transform, "WallArt");
+        var old = new List<GameObject>();
+        foreach (var t in root.GetComponentsInChildren<Transform>(true))
+            if (t != null && (t.name == "Pictures" || t.name.StartsWith("Poster_") || t.name.StartsWith("Painting_") || t.name == "ToiletPoster"))
+                old.Add(t.gameObject);
+        foreach (var o in old) if (o != null) Undo.DestroyObjectImmediate(o);
+
+        int n = HangWallArt(art, faces, floorY + 1.05f * k, k, Solid("Decor_MatteBlack", new Color(0.06f, 0.06f, 0.065f), 0.35f, 0.45f),
+                            new List<(WallFace, float)>(), log);
+        Undo.RegisterCreatedObjectUndo(art.Find("Pictures").gameObject, "Rehang wall art");
+        EditorSceneManager.MarkSceneDirty(root.scene);
+        string msg = string.Join("\n", log) + "\n\n其他裝潢和手動加的東西都沒有動。記得按 Ctrl+S 存場景。";
+        Debug.Log("[Team12] " + msg);
+        EditorUtility.DisplayDialog("Team12", msg, "OK");
+    }
+}
+#endif
