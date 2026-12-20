@@ -1,5 +1,32 @@
 [
   {
+    "id": "50666740560",
+    "branch": "fix/text-overflow-and-others",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "c2a7290be3445d6422674f7396b998d5dfaac44d",
+    "after": "b2de425511b671595702ce81c9f0a93fe582f271",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-21 03:01:10 +08:00",
+    "recorded_at_taipei": "2026-12-21 03:01:32 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50666740560",
+    "commits": [
+      {
+        "sha": "edd38b8fca368cf69bebb75a6436bd89e4434fa8",
+        "message": "準備室標題改成黃銅框深色招牌，標題與副標題放大",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "b2de425511b671595702ce81c9f0a93fe582f271",
+        "message": "Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50666740560.md"
+  },
+  {
     "id": "50665678709",
     "branch": "fix/text-overflow-and-others",
     "actor": "xym0116",
