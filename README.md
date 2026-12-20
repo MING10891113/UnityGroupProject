@@ -49,7 +49,7 @@ Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳
 
 ## 遊戲流程
 
-0. **開場準備室**：按 Play 後先出現在「訓練準備室」。牆上有任務簡報、遊戲流程、操作按鍵、注意事項四塊看板，看完後對著北牆前三個難度按鈕其中一個（綠＝簡單、黃＝中等、紅＝困難）按 E，就用那個難度直接開始，畫面淡出後進入餐廳。進入餐廳時站在櫃檯，面向吧台（執行裝潢工具後；沒有吧台時面向用餐區）。每個按鈕上方的看板寫著那個難度要救幾隻貓、限時幾秒。
+0. **開場準備室**：按 Play 後先出現在「訓練準備室」。牆上有任務簡報、遊戲流程、操作按鍵、注意事項四塊看板，看完後對著北牆前三個難度按鈕其中一個（綠＝簡單、黃＝中等、紅＝困難）按 E，就用那個難度直接開始，畫面淡出後進入餐廳。進入餐廳時站在櫃檯，面向吧台（執行裝潢工具後；沒有吧台時面向用餐區）。每個按鈕上方的看板寫著那個難度要救幾隻貓、限時幾秒。北牆上方是海報風格的標題（金色立體字「餐廳火災應變訓練／Restaurant Fire Drill」，下面兩行「Find the Grumpy Cat / in the Restaurant Fire」）。
 1. **營業階段**：店長的貓咪會陪著玩家，待在前方視野的左邊或右邊（不用低頭就看得到），每隔幾秒在這個範圍內換個位置，停下來時會坐著看你，不時發出可愛的喵叫聲，叫聲取自組員錄的家貓影片、已去除人聲）；火警一響牠會被嚇跑。把廚房出餐台的餐點送到用餐區、把 VIP 區的空盤收回廚房（地上有綠色標記，按 E 拿起；拿著盤子時目標桌上會出現綠框，準星對準綠框（或把盤子拿到綠框正上方）按 **E** 就會把盤子穩穩放進框內；按 Q 是直接放手，會掉下去（可能掉到地上）。放進框內才算完成，放下與掉落時有瓷器碰撞聲）。完成兩項工作，或營業 180 秒後**起火**。
    - **難度差別**（數值可在 GameManager 的 Easy / Medium / Hard 欄位調整）：
 
@@ -140,7 +140,7 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | `MiniMap.cs` | 隨身地圖：區域名稱、目前位置與面向、出口、警報器、瓦斯開關、滅火器、起火點、到下一個目標的綠色路線（跟地面路線同一條） |
 | `InteractionController.cs` | 處理 E / Q / 左鍵 / 右鍵互動，以及抱貓 |
 | `HoldableItem.cs`、`IInteractable.cs` | 可手持物品與可互動物件的介面 |
-| `GameUI.cs` | 畫面上的提示與狀態顯示、H 操作說明、進入餐廳的淡出 |
+| `GameUI.cs` | 畫面上的提示與狀態顯示、H 操作說明（會配合畫面大小、字放不下時自動縮小、打開時蓋在體力條上面；準備室看板的字也一樣會縮小）、進入餐廳的淡出 |
 | `RuleText.cs` | 看板和說明裡的 `{fire}`、`{cats_easy}` 等代號，在遊戲開始時換成 GameManager 的數值；切換語言時換成英文版 |
 | `NpcHandProps.cs` / `HeldLevel.cs` | 客人手上的碗、湯匙、杯子（逃生時放下）／廚師的平底鍋保持水平 |
 | `BriefingCat.cs` | 準備室裡坐在墊子上的展示貓 |
@@ -153,6 +153,8 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 ### 場景快速設定工具
 
 場景裡的東西大多是用 Unity 上方選單 **Tools → Team12** 的工具自動產生的。場景整個壞掉、要從頭重建時，依序執行：
+
+> ⚠️ **現在的場景有手動加的東西，不要重跑 Decorate Restaurant 或 Fix Walls**：組員 12/19 在場景裡手動加了牆面貓跳台、書架、座位地毯、廁所格局、吧台區（AddEquipment），櫃檯旁兩幅大畫也有手動微調。這兩個工具會把整個裝潢刪掉重建，這些都會不見。只想改畫就用 **Rehang Wall Art**；下面的「從頭重建」只在場景真的壞掉、而且不在乎手動擺設時才用。
 
 1. **Setup Fire Scenario**：起火點、貓、NPC（會自動套上人物模型和餐桌擺設）、警報、瓦斯、盤子、HUD
 2. **Fix Walls And Furniture Clipping**：修牆和家具，最後會自動跑 Decorate Restaurant
@@ -178,7 +180,9 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 
 **倉庫、廁所、VIP**（同一個 Decorate Restaurant 工具一起做）：倉庫四周是放滿貨的鐵架（紙箱、塑膠箱、罐頭、乾糧、清潔劑），中間一排排棧板（紙箱、塑膠箱、米袋麵粉袋、瓶裝水），靠牆有冷凍櫃、油桶、拖把水桶、梯子、推車，牆上有急救箱和門牌；廁所有白磁磚牆、鏡子下的雙洗手台（兩側燈、擦手紙、垃圾桶、烘手機、小黃鴨）、馬桶隔間、小便斗、盆栽、貓咪小海報；VIP 區在最空曠的牆邊放沙發、邊桌（花瓶、檯燈）、茶几、兩張單人沙發、紅地毯、「VIP LOUNGE」招牌，角落一個酒桶，最空曠的地方放香檳塔（大理石圓桌、冰桶）、紅絨繩圍欄和水晶吊燈，空著的牆邊輪流放紅酒展示櫃（玻璃門、亮燈）、大理石邊桌（花瓶、燭台）、大理石柱貓雕像、大盆栽。會避開貓的躲藏點、起火點、出口與警報器，放不下就不放。
 
-**牆上的畫**：選單 **Tools → Team12 → Rehang Wall Art** 只重新掛畫，不動其他裝潢和手動加的東西。6 張貓咪海報和 17 幅名畫（梵谷、竇加、北齋、維梅爾、布勒哲爾、塞尚、歌川國芳、林布蘭、雷諾瓦、秀拉、高更、畢沙羅、馬奈）每張只掛一次；用餐區、VIP、櫃檯區優先掛名畫（櫃檯區放大 1.5 倍；金色畫框、深色內襯、上方黃銅畫燈、旁邊白色名牌寫畫家與畫名），廁所和櫃檯優先掛貓咪海報；不會擋到鏡子、書架、招牌、貓跳台等牆前面的東西。名畫由 `Tools/fetch_paintings.py` 從大都會博物館 Open Access 下載。
+**牆上的畫**：選單 **Tools → Team12 → Rehang Wall Art** 只重新掛畫，不動其他裝潢和手動加的東西。6 張貓咪海報和 17 幅名畫（梵谷、竇加、北齋、維梅爾、布勒哲爾、塞尚、歌川國芳、林布蘭、雷諾瓦、秀拉、高更、畢沙羅、馬奈）每張只掛一次；用餐區、VIP、櫃檯區優先掛名畫（櫃檯區放大 1.5 倍；金色畫框、深色內襯、上方黃銅畫燈、旁邊白色名牌寫畫家與畫名），廁所優先掛貓咪海報；不會擋到鏡子、書架、招牌、貓跳台等牆前面的東西。名畫由 `Tools/fetch_paintings.py` 從大都會博物館 Open Access 下載。
+
+**手動加的擺設（AddEquipment，12/19）**：組員直接在場景裡加的，沒有對應的工具：用餐區牆面的貓跳台和書架（減少牆面留白）、每個座位區的地毯、改過的廁所格局、兩個吧台區；VIP 地毯改成深灰色、橡木顏色改深（`Decor_VipRug.mat`、`Decor_Oak.mat`）。重跑 Decorate Restaurant 會把這些清掉、材質顏色也會變回去。
 
 **盤子**：選單 **Tools → Team12 → Restyle Plates (nicer plates + food)** 把餐點和空盤換成白瓷盤（深藍盤緣），餐點是兩個可頌加果醬，空盤上有刀叉、麵包屑和醬汁痕（盤子比真的大一點，比較好看清楚）。
 
@@ -230,27 +234,25 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 
 最近一次交接（做了什麼、要注意什麼、接下來要做什麼）：[docs/HANDOFF.md](docs/HANDOFF.md)
 
-## 待辦清單（2026/12/19 更新）
+## 待辦清單（2026/12/21 更新）
 
-✅ 已完成（12/19 ccalice）：NPC 造型、餐桌擺設、客人逃生穿模、救援貓動作
+✅ 已完成
+- 12/21（最新更動）xym0116：H 說明文字超出畫面（會配合畫面大小、字自動縮小、蓋在體力條上）、準備室標題改成海報字、牆上的畫不重複並加上 17 幅美術館名畫
 
 還要做的（建議順序）：
 
-1. **救貓玩法**：討論怎麼讓找貓、抱貓更好玩（貓的躲法、叫聲提示、掙扎的難度）
-2. **完整測試火災流程**：三個難度各玩一次到過關或失敗，記下卡住或不好玩的地方（編輯器裡按 F9 可以直接起火），可照 [docs/TEST_CHECKLIST.md](docs/TEST_CHECKLIST.md) 測
-3. **濃煙特效**：從斜的角度看會出現一條一條的橫線（濃煙是好幾片平板疊起來的，`SmokeLayer.cs`），要改得更自然
+1. **濃煙特效**：從斜的角度看會出現一條一條的橫線（濃煙是好幾片平板疊起來的，`SmokeLayer.cs`），要改得更自然
+2. **救貓玩法**：討論怎麼讓找貓、抱貓更好玩（貓的躲法、叫聲提示、掙扎的難度）
+3. **完整測試火災流程**：三個難度各玩一次到過關或失敗，記下卡住或不好玩的地方（編輯器裡按 F9 可以直接起火），可照 [docs/TEST_CHECKLIST.md](docs/TEST_CHECKLIST.md) 測
 4. **難度數值**：限時、火勢、濃煙、貓的數量要不要調（在 GameManager 的 Easy / Medium / Hard）
-5. **檢查英文和 UI 重疊**：按 L 切成英文，每個畫面都看一次（目標、提示、地圖、背包、Esc 選單、結算、準備室看板、H 說明、難度按鈕），截圖超出畫面或字疊在一起的地方
+5. **檢查英文和 UI 重疊**：H 說明、準備室看板、地圖、Esc 選單已經檢查過；其他畫面還要按 L 切成英文看一次（目標、提示、背包、結算、難度按鈕），截圖超出畫面或字疊在一起的地方
 6. **各空間繼續加東西**
-   - 用餐區：牆面大片留白、地板沒有地毯或分區、卡座看起來都一樣
    - 用餐區到廁所的走道：一整面空牆
    - 櫃檯／入口：迎賓擺設（招牌、植物、候位椅、菜單立牌）
    - 廚房：檯面上加食材、鍋具、出餐單
-   - 準備室：除了看板和按鈕，空間還很空
-   - 倉庫、廁所、VIP：再看看還缺什麼
    - 客人桌上加甜點和餐巾（要的話）
 
-⚠️ 改場景前先 Pull，同一時間只能一個人改 `group.unity`。
+⚠️ 改場景前先 Pull，同一時間只能一個人改 `group.unity`。不要重跑 Decorate Restaurant／Fix Walls（會清掉手動加的擺設）。
 
 ## 已知事項
 
@@ -278,12 +280,18 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-21 04:11:16 +08:00。
+最近上傳者：xym0116；時間：2026-12-21 04:22:23 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-21 04:22:23 +08:00 | xym0116 | [README 待辦清單：拿掉準備室；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221](docs/team-activity/pushes/50675338945.md) |
+| 2026-12-21 04:21:53 +08:00 | xym0116 | [README 待辦清單：拿掉倉庫、廁所、VIP；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221](docs/team-activity/pushes/50675282854.md) |
+| 2026-12-21 04:21:07 +08:00 | xym0116 | [README 待辦清單：地圖和 Esc 選單的英文已檢查；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221](docs/team-activity/pushes/50675204109.md) |
+| 2026-12-21 04:19:59 +08:00 | xym0116 | [README 待辦清單：日期後加（最新更動）；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221](docs/team-activity/pushes/50675074526.md) |
+| 2026-12-21 04:19:16 +08:00 | xym0116 | [README 待辦清單：已完成只留 12/21；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221](docs/team-activity/pushes/50675008283.md) |
+| 2026-12-21 04:16:51 +08:00 | xym0116 | [README：待辦清單更新到 12/21、補上手動擺設與不要重跑裝潢的警告、準備室標題與 H 面板說明，修正畫的區域說明](docs/team-activity/pushes/50674742803.md) |
 | 2026-12-21 04:11:16 +08:00 | xym0116 | [牆上的畫：貓咪海報不重複，加上 9 幅美術館名畫（金框、畫燈、名牌）；新工具 Rehang Wall Art 只換畫；docs: record team upload 50670303351；牆上的畫：櫃檯區也掛名畫並放大 1.5 倍；多 4 幅名畫（林布蘭、雷諾瓦、秀拉、高更）；裁黑邊不再裁到很暗的畫；Merge remote-tracking branch 'origin/feature/museum-paintings' into feature/museum-paintings；docs: record team upload 50671204079；重掛牆上的畫（名畫、櫃檯大畫）；docs: record team upload 50671640461；新工具：在櫃檯區靠廚房的書架左右加兩幅大名畫（不動其他畫）；多 2 幅名畫（塞尚、畢沙羅）；docs: record team upload 50672260660；add pic；新工具：在 Scene 視窗對準的牆上左右各加一幅大名畫（不動其他東西）；多 2 幅名畫（梵谷夾竹桃、馬奈）；docs: record team upload 50673026054；Merge branch 'feature/museum-paintings' of https://github.com/MING10891113/UnityGroupProject into feature/museum-paintings；docs: record team upload 50673144325；Rehang Wall Art 保留用 Add 工具加的畫（Painting_Aimed／Painting_Counter，可能手動調過），也不再重複掛同一幅；docs: record team upload 50673780360；書架左右加兩幅大畫（手動微調）；Merge branch 'feature/museum-paintings' of https://github.com/MING10891113/UnityGroupProject into feature/museum-paintings；Merge pull request #17 from MING10891113/feature/museum-paintings](docs/team-activity/pushes/50674136839.md) |
 | 2026-12-21 04:07:48 +08:00 | xym0116 | [Rehang Wall Art 保留用 Add 工具加的畫（Painting_Aimed／Painting_Counter，可能手動調過），也不再重複掛同一幅](docs/team-activity/pushes/50673780360.md) |
 | 2026-12-21 04:01:56 +08:00 | xym0116 | [add pic；Merge branch 'feature/museum-paintings' of https://github.com/MING10891113/UnityGroupProject into feature/museum-paintings](docs/team-activity/pushes/50673144325.md) |
@@ -378,10 +386,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-11 18:06:49 +08:00 | ccalice07 | [ci: show the latest 100 upload records in README；docs: record team upload 48760341018；Merge pull request #7 from MING10891113/ci/readme-100-records](docs/team-activity/pushes/48760523221.md) |
 | 2026-12-11 18:05:41 +08:00 | ccalice07 | [ci: show the latest 100 upload records in README](docs/team-activity/pushes/48760341018.md) |
 | 2026-12-11 17:31:08 +08:00 | xym0116 | [docs: record team upload 48644046142；延長測試時間、進場改在櫃檯、規則說明自動同步；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48712535458；餐廳裝潢第一階段：現代奢華貓咪咖啡廳的牆面、地板、天花板、燈具與壁畫；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48716853179；裝潢調整：深色溫暖色系、天花板加高 1.5 倍、天花板擋光去除牆影、每盞吊燈有光源、地圖預設開啟；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48719427090；裝潢配色改為拿鐵 × 焦糖胡桃 × 黃銅，整體調亮；鏡子與海報移到金色線上方；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48732457046；裝潢改為工業風 Loft 咖啡廳：清水模牆、水泥地板、外露橫樑與管線、愛迪生燈泡、工業鐵窗；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48734110513；工業風家具：黑大理石吧台、黑鐵書架、卡座與桌子重新上色；修正大門與倒下的雕像，移除鐵窗；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48735685870；大門改為落地黑鐵玻璃門面、吧台升級為收銀檯、工業風廚房與蟑螂、修正無法跳躍；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48737979622；大門補滿右側空隙、收銀機轉向、櫃檯旁加貓咪休息區、蟑螂改放在廚房空地、吊鍋架換成鍋具；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；修正變數名稱重複造成的編譯錯誤；docs: record team upload 48739575057；docs: record team upload 48739599270；更新餐廳裝潢場景（工業風、吧台、廚房）；docs: record team upload 48740323271；吧台加長加寬、走道可進入、燈泡改沿吧台排列、收銀機轉向；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48740993811；地圖上的玩家三角形尖端加紅點，標示面向；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48741624988；修正地圖紅點的變數名稱與既有變數重複造成的編譯錯誤；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48742098010；更新場景：吧台加長、貓咪休息區、廚房、大門；docs: record team upload 48742603395；進入餐廳時面向吧台；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48742907876；廚房依出餐動線重新分區、貓咪休息區靠牆重新設計、收銀機改朝店員；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48744495653；更新場景：廚房動線分區、貓咪休息區、收銀機方向；docs: record team upload 48748042398；新增交接紀錄 docs/HANDOFF.md（做了什麼、注意事項、後續規劃）；docs: record team upload 48754236786；Merge pull request #6 from MING10891113/claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48754829422.md) |
-| 2026-12-11 17:27:23 +08:00 | xym0116 | [新增交接紀錄 docs/HANDOFF.md（做了什麼、注意事項、後續規劃）](docs/team-activity/pushes/48754236786.md) |
-| 2026-12-11 16:47:38 +08:00 | xym0116 | [更新場景：廚房動線分區、貓咪休息區、收銀機方向](docs/team-activity/pushes/48748042398.md) |
-| 2026-12-11 16:24:09 +08:00 | xym0116 | [廚房依出餐動線重新分區、貓咪休息區靠牆重新設計、收銀機改朝店員；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48744495653.md) |
-| 2026-12-11 16:13:24 +08:00 | xym0116 | [進入餐廳時面向吧台；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48742907876.md) |
-| 2026-12-11 16:11:20 +08:00 | xym0116 | [更新場景：吧台加長、貓咪休息區、廚房、大門](docs/team-activity/pushes/48742603395.md) |
-| 2026-12-11 16:07:52 +08:00 | xym0116 | [修正地圖紅點的變數名稱與既有變數重複造成的編譯錯誤；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48742098010.md) |
 <!-- team-activity:end -->
