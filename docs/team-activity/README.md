@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-21 03:53:29 +08:00 | xym0116 | feature/museum-paintings | 新工具：在櫃檯區靠廚房的書架左右加兩幅大名畫（不動其他畫）；多 2 幅名畫（塞尚、畢沙羅） | [查看](pushes/50672260660.md) |
 | 2026-12-21 03:47:35 +08:00 | xym0116 | feature/museum-paintings | 重掛牆上的畫（名畫、櫃檯大畫） | [查看](pushes/50671640461.md) |
 | 2026-12-21 03:42:43 +08:00 | xym0116 | feature/museum-paintings | 牆上的畫：櫃檯區也掛名畫並放大 1.5 倍；多 4 幅名畫（林布蘭、雷諾瓦、秀拉、高更）；裁黑邊不再裁到很暗的畫；Merge remote-tracking branch 'origin/feature/museum-paintings' into feature/museum-paintings | [查看](pushes/50671204079.md) |
 | 2026-12-21 03:34:10 +08:00 | xym0116 | feature/museum-paintings | 牆上的畫：貓咪海報不重複，加上 9 幅美術館名畫（金框、畫燈、名牌）；新工具 Rehang Wall Art 只換畫 | [查看](pushes/50670303351.md) |
