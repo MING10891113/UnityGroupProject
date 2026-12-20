@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-21 02:21:37 +08:00 | xym0116 | fix/text-overflow-and-others | docs: record team upload 50660231135 | [查看](pushes/50662528505.md) |
 | 2026-12-21 02:00:44 +08:00 | xym0116 | main | 加入 AddEquipment 分支的場景改動（牆面貓跳台、書架、座位地毯、廁所格局、吧台區）；docs: record team upload 50659263729；Merge pull request #15 from MING10891113/claude/add-equipment-review-1797789081 | [查看](pushes/50660231135.md) |
 | 2026-12-21 01:51:26 +08:00 | xym0116 | claude/add-equipment-review-1797789081 | 加入 AddEquipment 分支的場景改動（牆面貓跳台、書架、座位地毯、廁所格局、吧台區） | [查看](pushes/50659263729.md) |
 | 2026-12-19 18:13:32 +08:00 | xym0116 | main | README：修正過時內容、補上缺的腳本與工具、重建順序、素材來源；docs: record team upload 50474710564；Merge pull request #14 from MING10891113/claude/readme-cleanup-1797674988 | [查看](pushes/50474958992.md) |
