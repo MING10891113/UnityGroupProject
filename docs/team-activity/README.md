@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-21 02:34:39 +08:00 | xym0116 | fix/text-overflow-and-others | H 說明與看板：改成自己計算字的大小（中文不會被縮太小）；B→1 不再被拆成兩行；Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others | [查看](pushes/50663935850.md) |
 | 2026-12-21 02:23:20 +08:00 | xym0116 | fix/text-overflow-and-others | H 操作說明與準備室看板：文字太長時自動縮小，H 面板不超出畫面 | [查看](pushes/50662712961.md) |
 | 2026-12-21 02:21:37 +08:00 | xym0116 | fix/text-overflow-and-others | docs: record team upload 50660231135 | [查看](pushes/50662528505.md) |
 | 2026-12-21 02:00:44 +08:00 | xym0116 | main | 加入 AddEquipment 分支的場景改動（牆面貓跳台、書架、座位地毯、廁所格局、吧台區）；docs: record team upload 50659263729；Merge pull request #15 from MING10891113/claude/add-equipment-review-1797789081 | [查看](pushes/50660231135.md) |
