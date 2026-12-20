@@ -1,5 +1,32 @@
 [
   {
+    "id": "50667914903",
+    "branch": "fix/text-overflow-and-others",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "61cc928196934b74dabdf4416479efb09735d41d",
+    "after": "f468e4f4909f9e75a7768e7861e425a6dcbefc38",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-21 03:11:46 +08:00",
+    "recorded_at_taipei": "2026-12-21 03:12:26 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50667914903",
+    "commits": [
+      {
+        "sha": "0f10793247b9acdd78f5dacdce74df22ac6d32eb",
+        "message": "title name fix position+design",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "f468e4f4909f9e75a7768e7861e425a6dcbefc38",
+        "message": "Merge branch 'fix/text-overflow-and-others' of https://github.com/MING10891113/UnityGroupProject into fix/text-overflow-and-others",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50667914903.md"
+  },
+  {
     "id": "50667685339",
     "branch": "fix/text-overflow-and-others",
     "actor": "xym0116",
