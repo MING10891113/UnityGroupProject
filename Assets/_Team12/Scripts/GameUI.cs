@@ -478,7 +478,14 @@ public class GameUI : MonoBehaviour
         if (helpPanel && Input.GetKeyDown(helpKey))
         {
             helpPanel.SetActive(!helpPanel.activeSelf);
-            if (helpPanel.activeSelf) { FitHelpPanel(); refitPending = true; }   // the window may have been resized
+            if (helpPanel.activeSelf)
+            {
+                FitHelpPanel(); refitPending = true;   // the window may have been resized
+                // In front of the stamina / smoke bars and other HUD added at runtime;
+                // only the full-screen fade stays on top.
+                helpPanel.transform.SetAsLastSibling();
+                if (fadeImage != null && fadeImage.transform.parent == helpPanel.transform.parent) fadeImage.transform.SetAsLastSibling();
+            }
         }
 
         if (objectiveText && objectiveText.text != gm.Objective) { objectiveText.text = gm.Objective; PlaceChecklist(); }
