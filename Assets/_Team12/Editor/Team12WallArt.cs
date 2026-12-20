@@ -10,7 +10,8 @@ using UnityEngine;
 ///   - the six cat posters (Tools/make_cat_posters.py), in thin black frames
 ///   - public-domain museum paintings (Tools/fetch_paintings.py, The Met Open Access, CC0) in gilt frames
 ///     with a dark liner, a brass picture light above and a small museum label beside them.
-/// The dining area and VIP get the paintings first, the toilets and the counter the cat posters first.
+/// The dining area, VIP and the counter area get the paintings first (the counter's 1.5x bigger), the toilets
+/// the cat posters first.
 /// A picture only goes where nothing else is in front of the wall (mirrors, shelves, signs, cat climbing
 /// steps, anything put there by hand), so it never covers or cuts through other decoration.
 ///
@@ -97,8 +98,10 @@ public static partial class Team12DecorBuilder
         {
             if (paintings.Count + cats.Count == 0) break;
             if (f.zone == "Kichen" || f.zone == "StorageArea") continue;
-            bool fancy = f.zone == "SeatArea" || f.zone == "VIPArea";
-            int slots = Mathf.Clamp(Mathf.FloorToInt(f.length / (3.6f * k)), 1, 4);
+            bool fancy = f.zone == "SeatArea" || f.zone == "VIPArea" || f.zone == "PayArea";
+            // The counter area's walls get bigger paintings (1.5x): fewer, larger feature pictures.
+            float big = f.zone == "PayArea" ? 1.5f : 1f;
+            int slots = Mathf.Clamp(Mathf.FloorToInt(f.length / (3.6f * big * k)), 1, 4);
             for (int s = 0; s < slots; s++)
             {
                 var queue = fancy ? (paintings.Count > 0 ? paintings : cats) : (cats.Count > 0 ? cats : paintings);
@@ -107,8 +110,8 @@ public static partial class Team12DecorBuilder
                 float w, h;
                 if (piece.painting)
                 {
-                    h = 1.15f * k; w = h * piece.Aspect;
-                    if (w > 1.6f * k) { w = 1.6f * k; h = w / piece.Aspect; }
+                    h = 1.15f * big * k; w = h * piece.Aspect;
+                    if (w > 1.6f * big * k) { w = 1.6f * big * k; h = w / piece.Aspect; }
                 }
                 else { w = 0.9f * k; h = 1.2f * k; }
                 float y = panelTop + 0.4f * k + h * 0.5f;
@@ -117,7 +120,7 @@ public static partial class Team12DecorBuilder
 
                 bool near = false;
                 foreach (var u in used)
-                    if (u.face.wall == f.wall && u.face.normal == f.normal && Mathf.Abs(u.along - along) < 2.2f * k) near = true;
+                    if (u.face.wall == f.wall && u.face.normal == f.normal && Mathf.Abs(u.along - along) < 2.2f * big * k) near = true;
                 if (near || !FreeSpot(f, along, w, h, y, f.wall)) continue;
                 var space = PictureSpace(f, along, w, h, y, k);
                 bool blocked = false;

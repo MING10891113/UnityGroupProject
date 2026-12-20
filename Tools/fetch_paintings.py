@@ -26,6 +26,10 @@ WANTED = [
     ("Irises van Gogh", "Gogh", "Irises"),
     ("Still Life with Apples and a Pot of Primroses Cezanne", "zanne", "Still Life"),
     ("Cat and spider Kuniyoshi", "", "Cat"),
+    ("Aristotle with a Bust of Homer Rembrandt", "Rembrandt", "Aristotle"),
+    ("Madame Georges Charpentier and Her Children Renoir", "Renoir", "Charpentier"),
+    ("Circus Sideshow Seurat", "Seurat", "Circus"),
+    ("Ia Orana Maria Gauguin", "Gauguin", "Orana"),
 ]
 
 
@@ -56,8 +60,10 @@ def trim_dark_edges(im):
     g = im.convert("L")
     w, h = g.size
     px = g.load()
-    def dark_row(y): return sum(px[x, y] for x in range(0, w, 4)) / len(range(0, w, 4)) < 45
-    def dark_col(x): return sum(px[x, y] for y in range(0, h, 4)) / len(range(0, h, 4)) < 45
+    def plain_dark(vals):  # dark and nearly the same all along (a background, not a dark painting)
+        return sum(vals) / len(vals) < 45 and max(vals) - min(vals) < 40
+    def dark_row(y): return plain_dark([px[x, y] for x in range(0, w, 4)])
+    def dark_col(x): return plain_dark([px[x, y] for y in range(0, h, 4)])
     top, bottom, left, right = 0, h - 1, 0, w - 1
     while top < h // 4 and dark_row(top): top += 1
     while bottom > h * 3 // 4 and dark_row(bottom): bottom -= 1

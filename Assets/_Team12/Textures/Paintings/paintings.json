@@ -62,6 +62,34 @@
       "artist": "Utagawa Kuniyoshi",
       "date": "ca. 1850",
       "url": "https://www.metmuseum.org/art/collection/search/45282"
+    },
+    {
+      "file": "painting_10.jpg",
+      "title": "Aristotle with a Bust of Homer",
+      "artist": "Rembrandt (Rembrandt van Rijn)",
+      "date": "1653",
+      "url": "https://www.metmuseum.org/art/collection/search/437394"
+    },
+    {
+      "file": "painting_11.jpg",
+      "title": "Madame Georges Charpentier (Marguerite-Louise Lemonnier, 1848–1904) and Her Children, Georgette-Berthe (1872–1945) and Paul-Emile-Charles (1875–1895)",
+      "artist": "Auguste Renoir",
+      "date": "1878",
+      "url": "https://www.metmuseum.org/art/collection/search/438815"
+    },
+    {
+      "file": "painting_12.jpg",
+      "title": "Circus Sideshow (Parade de cirque)",
+      "artist": "Georges Seurat",
+      "date": "1887–88",
+      "url": "https://www.metmuseum.org/art/collection/search/437654"
+    },
+    {
+      "file": "painting_13.jpg",
+      "title": "Ia Orana Maria (Hail Mary)",
+      "artist": "Paul Gauguin",
+      "date": "1891",
+      "url": "https://www.metmuseum.org/art/collection/search/438821"
     }
   ]
 }
