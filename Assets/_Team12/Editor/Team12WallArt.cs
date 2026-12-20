@@ -243,5 +243,123 @@ public static partial class Team12DecorBuilder
         Debug.Log("[Team12] " + msg);
         EditorUtility.DisplayDialog("Team12", msg, "OK");
     }
+    /// <summary>
+    /// Tools > Team12 > Add Paintings Beside Counter Bookshelf: adds two large (1.5x) paintings on the counter-area
+    /// wall just outside the kitchen, one each side of the bookshelf there. Only adds: the pictures already
+    /// on the walls and everything else stay as they are. Uses paintings not on the walls yet. Running it
+    /// again replaces just these two.
+    /// </summary>
+    [MenuItem("Tools/Team12/Add Paintings Beside Counter Bookshelf (adds 2, changes nothing else)")]
+    static void AddCounterPaintingsMenu()
+    {
+        var root = GameObject.Find(RootName);
+        if (root == null) { EditorUtility.DisplayDialog("Team12", "找不到裝潢（Team12_Decor）。", "OK"); return; }
+        var zones = new Dictionary<string, Bounds>();
+        foreach (var z in Zones)
+        {
+            var go = GameObject.Find(z);
+            if (go != null && go.TryGetComponent<Renderer>(out var zr)) zones[z] = zr.bounds;
+        }
+        if (!zones.TryGetValue("PayArea", out var pay) || !zones.TryGetValue("Kichen", out var kitchen))
+        { EditorUtility.DisplayDialog("Team12", "找不到 PayArea 或 Kichen。", "OK"); return; }
+        float floorY = pay.max.y, k = SceneScale();
+
+        // The bookshelf in the counter area nearest the kitchen.
+        // (Inside the counter area if there is one there; otherwise the bookshelf nearest the kitchen.)
+        Transform shelf = null, anyShelf = null; float best = float.MaxValue, bestAny = float.MaxValue;
+        foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsSortMode.None))
+        {
+            if (!t.name.StartsWith("Bookshelf") || t.name.StartsWith("BookshelfBlocker")) continue;
+            if (t.GetComponentInChildren<Renderer>() == null) continue;
+            Vector3 p = t.position;
+            float d = Vector3.Distance(new Vector3(p.x, 0f, p.z), new Vector3(kitchen.center.x, 0f, kitchen.center.z));
+            if (d < bestAny) { bestAny = d; anyShelf = t; }
+            if (p.x < pay.min.x || p.x > pay.max.x || p.z < pay.min.z || p.z > pay.max.z) continue;
+            if (d < best) { best = d; shelf = t; }
+        }
+        if (shelf == null) shelf = anyShelf;
+        if (shelf == null) { EditorUtility.DisplayDialog("Team12", "櫃檯區找不到書架。", "OK"); return; }
+        var sb = BoundsOf(shelf.gameObject);
+
+        // The wall it stands against.
+        var env = GameObject.Find("Enviroment");
+        var walls = new List<Renderer>();
+        if (env != null)
+            foreach (var r in env.GetComponentsInChildren<Renderer>())
+                if (r.name.StartsWith("Cube")) walls.Add(r);
+        WallFace face = null; float faceDist = float.MaxValue;
+        foreach (var f in FindWallFaces(walls, zones, k))
+        {
+            float along = Vector3.Dot(sb.center - f.center, f.along);
+            if (Mathf.Abs(along) > f.length * 0.5f) continue;
+            float d = Vector3.Dot(sb.center - f.center, f.normal);
+            if (d < 0f || d > 1.2f * k) continue;
+            if (d < faceDist) { faceDist = d; face = f; }
+        }
+        if (face == null) { EditorUtility.DisplayDialog("Team12", "找不到書架靠的那面牆。", "OK"); return; }
+
+        // Take down only the two from an earlier run.
+        var art = root.transform.Find("WallArt");
+        if (art == null) art = Child(root.transform, "WallArt");
+        var pictures = art.Find("Pictures");
+        if (pictures == null) pictures = Child(art, "Pictures");
+        foreach (var old in new[] { "Painting_Counter_L", "Painting_Counter_R" })
+        {
+            var o = pictures.Find(old);
+            if (o != null) Undo.DestroyObjectImmediate(o.gameObject);
+        }
+
+        // Paintings not on any wall yet, landscape ones first.
+        LoadArt(out var paintings, out _);
+        var onWalls = new HashSet<Texture>();
+        foreach (var r in root.GetComponentsInChildren<Renderer>(true))
+            if (r.sharedMaterial != null && r.sharedMaterial.mainTexture != null) onWalls.Add(r.sharedMaterial.mainTexture);
+        var free = paintings.FindAll(pc => !onWalls.Contains(pc.tex));
+        free.Sort((a, b) => b.Aspect.CompareTo(a.Aspect));
+        if (free.Count == 0) { EditorUtility.DisplayDialog("Team12", "所有名畫都已經掛在牆上了，沒有新的可以加。", "OK"); return; }
+
+        var gilt = Solid("Decor_GiltFrame", new Color(0.78f, 0.6f, 0.28f), 0.9f, 0.62f);
+        var liner = Solid("Decor_FrameLiner", new Color(0.12f, 0.09f, 0.07f), 0f, 0.3f);
+        var brass = Solid("Decor_Brass", new Color(0.83f, 0.65f, 0.36f), 0.85f, 0.75f);
+        var lamp = Glow("Decor_PictureLight", new Color(1f, 0.85f, 0.6f), 2.5f);
+        var card = Solid("Decor_LabelCard", new Color(0.95f, 0.94f, 0.9f), 0f, 0.2f);
+        var obstacles = SceneObstacles(null);
+        float shelfAlong = Vector3.Dot(sb.center - face.center, face.along);
+        float shelfHalf = Mathf.Abs(Vector3.Dot(sb.extents, face.along));
+        float panelTop = floorY + 1.05f * k;
+        var log = new List<string>();
+        int placed = 0;
+        foreach (var (side, name) in new[] { (-1f, "Painting_Counter_L"), (1f, "Painting_Counter_R") })
+        {
+            if (free.Count == 0) break;
+            var piece = free[0];
+            float h = 1.15f * 1.5f * k, w = h * piece.Aspect;
+            if (w > 1.6f * 1.5f * k) { w = 1.6f * 1.5f * k; h = w / piece.Aspect; }
+            float y = panelTop + 0.4f * k + h * 0.5f;
+            bool done = false;
+            for (int step = 0; step < 6 && !done; step++)
+            {
+                float along = shelfAlong + side * (shelfHalf + 0.5f * k + w * 0.5f + step * 0.4f * k);
+                if (Mathf.Abs(along) + w * 0.5f + 0.25f * k > face.length * 0.5f) break;
+                var space = PictureSpace(face, along, w, h, y, k);
+                bool blocked = false;
+                foreach (var b in obstacles) if (b.Intersects(space)) { blocked = true; break; }
+                if (blocked) continue;
+                Painting(pictures, name, face, along, w, h, y, piece, gilt, liner, brass, lamp, card, k);
+                Undo.RegisterCreatedObjectUndo(pictures.Find(name).gameObject, "Add counter painting");
+                obstacles.Add(space);
+                free.RemoveAt(0);
+                log.Add($"{(side < 0 ? "左" : "右")}：{piece.artist}《{piece.title}》");
+                placed++;
+                done = true;
+            }
+            if (!done) log.Add($"{(side < 0 ? "左" : "右")}邊沒有空位（被其他東西擋住）");
+        }
+        EditorSceneManager.MarkSceneDirty(root.scene);
+        string msg = $"在書架左右加了 {placed} 幅大畫：\n" + string.Join("\n", log) + "\n\n其他畫和裝潢都沒有動。記得按 Ctrl+S 存場景。";
+        Debug.Log("[Team12] " + msg);
+        Selection.activeTransform = pictures.Find("Painting_Counter_L") ?? pictures.Find("Painting_Counter_R") ?? shelf;
+        EditorUtility.DisplayDialog("Team12", msg, "OK");
+    }
 }
 #endif

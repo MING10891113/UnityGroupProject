@@ -14,3 +14,5 @@ painting_10.jpg: Rembrandt (Rembrandt van Rijn), Aristotle with a Bust of Homer 
 painting_11.jpg: Auguste Renoir, Madame Georges Charpentier (Marguerite-Louise Lemonnier, 1848–1904) and Her Children, Georgette-Berthe (1872–1945) and Paul-Emile-Charles (1875–1895) (1878) - https://www.metmuseum.org/art/collection/search/438815
 painting_12.jpg: Georges Seurat, Circus Sideshow (Parade de cirque) (1887–88) - https://www.metmuseum.org/art/collection/search/437654
 painting_13.jpg: Paul Gauguin, Ia Orana Maria (Hail Mary) (1891) - https://www.metmuseum.org/art/collection/search/438821
+painting_14.jpg: Paul Cézanne, Mont Sainte-Victoire (ca. 1902–6) - https://www.metmuseum.org/art/collection/search/435878
+painting_15.jpg: Camille Pissarro, The Boulevard Montmartre on a Winter Morning (1897) - https://www.metmuseum.org/art/collection/search/437310

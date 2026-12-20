@@ -30,6 +30,8 @@ WANTED = [
     ("Madame Georges Charpentier and Her Children Renoir", "Renoir", "Charpentier"),
     ("Circus Sideshow Seurat", "Seurat", "Circus"),
     ("Ia Orana Maria Gauguin", "Gauguin", "Orana"),
+    ("Mont Sainte-Victoire Cezanne", "zanne", "Sainte-Victoire"),
+    ("The Boulevard Montmartre on a Winter Morning Pissarro", "Pissarro", "Boulevard"),
 ]
 
 

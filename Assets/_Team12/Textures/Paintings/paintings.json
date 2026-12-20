@@ -90,6 +90,20 @@
       "artist": "Paul Gauguin",
       "date": "1891",
       "url": "https://www.metmuseum.org/art/collection/search/438821"
+    },
+    {
+      "file": "painting_14.jpg",
+      "title": "Mont Sainte-Victoire",
+      "artist": "Paul Cézanne",
+      "date": "ca. 1902–6",
+      "url": "https://www.metmuseum.org/art/collection/search/435878"
+    },
+    {
+      "file": "painting_15.jpg",
+      "title": "The Boulevard Montmartre on a Winter Morning",
+      "artist": "Camille Pissarro",
+      "date": "1897",
+      "url": "https://www.metmuseum.org/art/collection/search/437310"
     }
   ]
 }
