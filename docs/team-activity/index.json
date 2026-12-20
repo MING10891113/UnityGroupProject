@@ -1,5 +1,27 @@
 [
   {
+    "id": "50659263729",
+    "branch": "claude/add-equipment-review-1797789081",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "0000000000000000000000000000000000000000",
+    "after": "4c069c6acfc5102f83d7c7c79b0e04cc1d669a5e",
+    "created": true,
+    "forced": false,
+    "scope": "建立新分支：收錄 push payload 提供的提交（無 before 可比較）；不補登既有歷史。",
+    "workflow_created_at_taipei": "2026-12-21 01:51:26 +08:00",
+    "recorded_at_taipei": "2026-12-21 01:52:08 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50659263729",
+    "commits": [
+      {
+        "sha": "4c069c6acfc5102f83d7c7c79b0e04cc1d669a5e",
+        "message": "加入 AddEquipment 分支的場景改動（牆面貓跳台、書架、座位地毯、廁所格局、吧台區）",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50659263729.md"
+  },
+  {
     "id": "50474958992",
     "branch": "main",
     "actor": "xym0116",
