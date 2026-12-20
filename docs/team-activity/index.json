@@ -1,5 +1,32 @@
 [
   {
+    "id": "50671204079",
+    "branch": "feature/museum-paintings",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "c1ddca1d522110e60abefaacf178b4f53b31a8fb",
+    "after": "0731b207c4c9b79ea2247bf0e3339f1f92c25853",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-21 03:42:43 +08:00",
+    "recorded_at_taipei": "2026-12-21 03:43:04 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50671204079",
+    "commits": [
+      {
+        "sha": "ca0e46f3eea0fc1bcb14a601d41a41072eb4fbde",
+        "message": "牆上的畫：櫃檯區也掛名畫並放大 1.5 倍；多 4 幅名畫（林布蘭、雷諾瓦、秀拉、高更）；裁黑邊不再裁到很暗的畫",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "0731b207c4c9b79ea2247bf0e3339f1f92c25853",
+        "message": "Merge remote-tracking branch 'origin/feature/museum-paintings' into feature/museum-paintings",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50671204079.md"
+  },
+  {
     "id": "50670303351",
     "branch": "feature/museum-paintings",
     "actor": "xym0116",
