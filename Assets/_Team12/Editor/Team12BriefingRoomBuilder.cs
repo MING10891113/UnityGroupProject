@@ -490,30 +490,16 @@ public static class Team12BriefingRoomBuilder
             cat.AddComponent<BriefingCat>().seatY = root.position.y + cushionTop - 0.01f * k;
         }
 
-        // ---- title plaque above the mode buttons: a dark board with a brass frame, like the wall boards;
-        //      warm gold title, brass line, cream subtitle. 5 m wide, between the two front pendant lamps. ----
-        float titleW = 5.0f * k, titleH = 0.82f * k;
-        var titlePos = new Vector3(0f, H - 0.6f * k, D * 0.5f - 0.05f * k);
-        var titleFrame = GameObject.CreatePrimitive(PrimitiveType.Cube);
-        titleFrame.name = "Title_Frame";
-        titleFrame.transform.SetParent(root, false);
-        titleFrame.transform.localPosition = titlePos + Vector3.forward * (0.015f * k);
-        titleFrame.transform.localScale = new Vector3(titleW + 0.12f * k, titleH + 0.12f * k, 0.02f * k);
-        titleFrame.GetComponent<Renderer>().sharedMaterial = Solid("Briefing_Brass.mat", new Color(0.86f, 0.66f, 0.32f), 0.8f, 0.75f);
-        Object.DestroyImmediate(titleFrame.GetComponent<Collider>());
-        var title = Canvas3D(root, "Title", titlePos, 0f, titleW, titleH, k);
-        var titleBg = title.gameObject.AddComponent<Image>();
-        titleBg.color = Ink;
-        titleBg.raycastTarget = false;
-        var mainTitle = Label(title, "餐廳火災應變訓練", 190, FontStyle.Bold, new Color(1f, 0.84f, 0.5f), TextAnchor.MiddleCenter, new Vector2(0.03f, 0.42f), new Vector2(0.97f, 0.98f));
+        // ---- title, straight on the wall above the mode buttons, in a poster style: warm gold letters with a
+        //      dark outline and a stacked red-brown "extrusion" (colour only, no 3D model). The main title sits
+        //      above the side boards; the subtitle (two lines) is narrow enough for the gap between them. ----
+        var title = Canvas3D(root, "Title", new Vector3(0f, H - 1.0f * k, D * 0.5f - 0.04f * k), 0f, 5.2f * k, 1.1f * k, k);
+        var mainTitle = Label(title, "餐廳火災應變訓練", 180, FontStyle.Bold, new Color(1f, 0.84f, 0.42f), TextAnchor.MiddleCenter, new Vector2(0f, 0.52f), new Vector2(1f, 1f));
         RuleText.Bind(mainTitle.GetComponent<Text>(), "餐廳火災應變訓練", "Restaurant Fire Drill");
-        var divider = Rect("Divider", title);
-        divider.anchorMin = new Vector2(0.22f, 0.4f); divider.anchorMax = new Vector2(0.78f, 0.4f);
-        divider.sizeDelta = new Vector2(0f, 6f);
-        var dividerImg = divider.gameObject.AddComponent<Image>();
-        dividerImg.color = new Color(0.86f, 0.66f, 0.32f);
-        dividerImg.raycastTarget = false;
-        Label(title, "Find the Grumpy Cat in the Restaurant Fire", 84, FontStyle.Italic, new Color(0.95f, 0.92f, 0.84f), TextAnchor.MiddleCenter, new Vector2(0.03f, 0.04f), new Vector2(0.97f, 0.38f));
+        PosterText(mainTitle.GetComponent<Text>(), 3, new Color(0.78f, 0.25f, 0.08f), new Color(0.35f, 0.08f, 0.03f), new Color(0.18f, 0.06f, 0.03f));
+        var subTitle = Label(title, "Find the Grumpy Cat\nin the Restaurant Fire", 84, FontStyle.BoldAndItalic, new Color(0.98f, 0.94f, 0.85f), TextAnchor.MiddleCenter, new Vector2(0.15f, 0f), new Vector2(0.85f, 0.5f));
+        subTitle.GetComponent<Text>().lineSpacing = 1.0f;
+        PosterText(subTitle.GetComponent<Text>(), 1, new Color(0.55f, 0.2f, 0.08f), new Color(0.55f, 0.2f, 0.08f), new Color(0.15f, 0.07f, 0.04f));
 
         // ---- boards ----
         float boardY = 2.05f * k, boardOff = 0.07f * k;
@@ -768,6 +754,28 @@ public static class Team12BriefingRoomBuilder
         rt.localScale = Vector3.one * unit;
         rt.sizeDelta = new Vector2(w / unit, h / unit);
         return rt;
+    }
+
+    /// <summary>
+    /// Poster lettering: a dark outline round the letters plus `layers` copies shifted down-right, shading from
+    /// `near` to `far`, so the text looks like thick 3D letters. One line, never wrapped.
+    /// </summary>
+    static void PosterText(Text t, int layers, Color near, Color far, Color outline)
+    {
+        t.horizontalOverflow = HorizontalWrapMode.Overflow;
+        t.verticalOverflow = VerticalWrapMode.Overflow;
+        float step = t.fontSize * 0.035f;
+        // Added back to front: the last effect added is drawn nearest the letters.
+        for (int i = layers; i >= 1; i--)
+        {
+            var sh = t.gameObject.AddComponent<Shadow>();
+            sh.effectColor = Color.Lerp(near, far, layers > 1 ? (i - 1f) / (layers - 1f) : 0f);
+            sh.effectDistance = new Vector2(step * i, -step * i);
+            sh.useGraphicAlpha = true;
+        }
+        var ol = t.gameObject.AddComponent<Outline>();
+        ol.effectColor = outline;
+        ol.effectDistance = new Vector2(step * 0.6f, -step * 0.6f);
     }
 
     static RectTransform Label(Transform parent, string text, int size, FontStyle style, Color color, TextAnchor align, Vector2 anchorMin, Vector2 anchorMax)
