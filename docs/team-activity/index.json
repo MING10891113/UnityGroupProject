@@ -1,5 +1,27 @@
 [
   {
+    "id": "50665678709",
+    "branch": "fix/text-overflow-and-others",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "02111eb106d51bb7abbde95dfc9f29c82d447844",
+    "after": "20af597e81274c5b7b2cd9d87c9fbd915b0a9e86",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-21 02:51:12 +08:00",
+    "recorded_at_taipei": "2026-12-21 02:51:35 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50665678709",
+    "commits": [
+      {
+        "sha": "20af597e81274c5b7b2cd9d87c9fbd915b0a9e86",
+        "message": "H 說明面板打開時移到體力條等 HUD 的前面",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50665678709.md"
+  },
+  {
     "id": "50665173629",
     "branch": "fix/text-overflow-and-others",
     "actor": "xym0116",

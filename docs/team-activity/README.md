@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-21 02:51:12 +08:00 | xym0116 | fix/text-overflow-and-others | H 說明面板打開時移到體力條等 HUD 的前面 | [查看](pushes/50665678709.md) |
 | 2026-12-21 02:46:17 +08:00 | xym0116 | fix/text-overflow-and-others | 準備室 H text問題；Merge branch 'fix/text-overflow-and-others' of https://github.com/MING10891113/UnityGroupProject into fix/text-overflow-and-others | [查看](pushes/50665173629.md) |
 | 2026-12-21 02:43:25 +08:00 | xym0116 | fix/text-overflow-and-others | 字的大小只試幾種、放得下就不動（避免字型貼圖塞滿變亂碼）；Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others | [查看](pushes/50664868438.md) |
 | 2026-12-21 02:34:39 +08:00 | xym0116 | fix/text-overflow-and-others | H 說明與看板：改成自己計算字的大小（中文不會被縮太小）；B→1 不再被拆成兩行；Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others | [查看](pushes/50663935850.md) |
