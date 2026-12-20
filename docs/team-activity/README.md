@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-21 03:26:40 +08:00 | xym0116 | fix/text-overflow-and-others | 準備室標題改成海報立體字；Merge branch 'fix/text-overflow-and-others' of https://github.com/MING10891113/UnityGroupProject into fix/text-overflow-and-others | [查看](pushes/50669506380.md) |
 | 2026-12-21 03:11:46 +08:00 | xym0116 | fix/text-overflow-and-others | title name fix position+design；Merge branch 'fix/text-overflow-and-others' of https://github.com/MING10891113/UnityGroupProject into fix/text-overflow-and-others | [查看](pushes/50667914903.md) |
 | 2026-12-21 03:09:44 +08:00 | xym0116 | fix/text-overflow-and-others | 準備室標題改成直接寫在牆上的海報字（金色加立體影子），副標題分兩行，往下移；Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others | [查看](pushes/50667685339.md) |
 | 2026-12-21 03:01:10 +08:00 | xym0116 | fix/text-overflow-and-others | 準備室標題改成黃銅框深色招牌，標題與副標題放大；Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others | [查看](pushes/50666740560.md) |
