@@ -118,18 +118,27 @@ public class GameUI : MonoBehaviour
         foreach (var (t, max) in fitTexts) FitText(t, max);
     }
 
+    /// <summary>
+    /// Shrinks a text that is taller than its box. Every font size used puts all of the text's characters
+    /// into the font's texture again (thousands of Chinese characters), so only a few sizes are tried:
+    /// a texture that fills up turns text into garbage. Texts that fit are left alone.
+    /// </summary>
     static void FitText(Text t, int max)
     {
         if (t == null || !t.isActiveAndEnabled) return;
         float h = t.rectTransform.rect.height;
         if (h <= 1f) return;
+        if (t.fontSize != max) t.fontSize = max;
+        float pref = t.preferredHeight;
+        if (pref <= h) return;
         int min = Mathf.Max(12, Mathf.RoundToInt(max * 0.55f));
-        int size = max;
-        t.fontSize = size;
-        while (size > min && t.preferredHeight > h)
+        // Area of text grows with size squared: estimate, then step down at most twice.
+        int size = Mathf.Max(min, Mathf.FloorToInt(max * Mathf.Sqrt(h / pref) / 2f) * 2);
+        for (int i = 0; i < 3; i++)
         {
-            size -= 1;
             t.fontSize = size;
+            if (size <= min || t.preferredHeight <= h) break;
+            size = Mathf.Max(min, Mathf.FloorToInt(size * 0.9f / 2f) * 2);
         }
     }
 
