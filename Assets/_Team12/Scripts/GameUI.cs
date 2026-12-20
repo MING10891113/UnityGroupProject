@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
@@ -64,6 +65,13 @@ public class GameUI : MonoBehaviour
     void Start()
     {
         BuildBars();
+        // The H help panel and the briefing room boards: text that doesn't fit (English is longer,
+        // small or wide game windows) gets smaller instead of running off the panel or the screen.
+        if (helpPanel != null) { CollectFitTexts(helpPanel.transform); FitHelpPanel(); }
+        var briefing = GameObject.Find("Team12_BriefingRoom");
+        if (briefing != null) CollectFitTexts(briefing.transform);
+        refitPending = true;                  // after RuleText has filled in the numbers
+        Loc.Changed += OnLanguageChangedRefit;
         // Long objectives (English is longer) wrap onto more lines and push the checklist down,
         // and never run under the timer on the right.
         if (objectiveText != null)
@@ -78,6 +86,73 @@ public class GameUI : MonoBehaviour
             checklistRect = checklistText.rectTransform;
             checklistBaseY = checklistRect.anchoredPosition.y;
         }
+    }
+
+    // Texts that get smaller when they don't fit their box (H panel, briefing boards).
+    // Unity's own "Best Fit" treats a Chinese sentence (no spaces) as one long word and shrinks it until
+    // the whole sentence fits on one line, so the size is worked out here instead: step down until the
+    // wrapped text fits the box's height.
+    readonly List<(Text text, int maxSize)> fitTexts = new List<(Text, int)>();
+    bool refitPending;
+
+    void CollectFitTexts(Transform root)
+    {
+        foreach (var t in root.GetComponentsInChildren<Text>(true))
+        {
+            if (t.horizontalOverflow != HorizontalWrapMode.Wrap) continue;
+            t.resizeTextForBestFit = false;
+            t.verticalOverflow = VerticalWrapMode.Overflow;
+            fitTexts.Add((t, t.fontSize));
+        }
+    }
+
+    void OnLanguageChangedRefit() => refitPending = true;
+
+    void OnDestroy() => Loc.Changed -= OnLanguageChangedRefit;
+
+    void LateUpdate()
+    {
+        if (!refitPending) return;
+        refitPending = false;
+        Canvas.ForceUpdateCanvases();
+        foreach (var (t, max) in fitTexts) FitText(t, max);
+    }
+
+    /// <summary>
+    /// Shrinks a text that is taller than its box. Every font size used puts all of the text's characters
+    /// into the font's texture again (thousands of Chinese characters), so only a few sizes are tried:
+    /// a texture that fills up turns text into garbage. Texts that fit are left alone.
+    /// </summary>
+    static void FitText(Text t, int max)
+    {
+        if (t == null || !t.isActiveAndEnabled) return;
+        float h = t.rectTransform.rect.height;
+        if (h <= 1f) return;
+        if (t.fontSize != max) t.fontSize = max;
+        float pref = t.preferredHeight;
+        if (pref <= h) return;
+        int min = Mathf.Max(12, Mathf.RoundToInt(max * 0.55f));
+        // Area of text grows with size squared: estimate, then step down at most twice.
+        int size = Mathf.Max(min, Mathf.FloorToInt(max * Mathf.Sqrt(h / pref) / 2f) * 2);
+        for (int i = 0; i < 3; i++)
+        {
+            t.fontSize = size;
+            if (size <= min || t.preferredHeight <= h) break;
+            size = Mathf.Max(min, Mathf.FloorToInt(size * 0.9f / 2f) * 2);
+        }
+    }
+
+    /// <summary>The H panel is at most 1240 x 820, and never bigger than the screen (minus a margin).</summary>
+    void FitHelpPanel()
+    {
+        if (helpPanel == null) return;
+        var rt = helpPanel.transform as RectTransform;
+        var canvas = helpPanel.GetComponentInParent<Canvas>();
+        if (rt == null || canvas == null) return;
+        Vector2 screen = ((RectTransform)canvas.rootCanvas.transform).rect.size;
+        rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.anchoredPosition = Vector2.zero;
+        rt.sizeDelta = new Vector2(Mathf.Min(1240f, screen.x - 60f), Mathf.Min(820f, screen.y - 60f));
     }
 
     void PlaceChecklist()
@@ -400,7 +475,18 @@ public class GameUI : MonoBehaviour
             var c = fadeImage.color; c.a = gm.FadeAlpha; fadeImage.color = c;
             fadeImage.enabled = gm.FadeAlpha > 0.001f;
         }
-        if (helpPanel && Input.GetKeyDown(helpKey)) helpPanel.SetActive(!helpPanel.activeSelf);
+        if (helpPanel && Input.GetKeyDown(helpKey))
+        {
+            helpPanel.SetActive(!helpPanel.activeSelf);
+            if (helpPanel.activeSelf)
+            {
+                FitHelpPanel(); refitPending = true;   // the window may have been resized
+                // In front of the stamina / smoke bars and other HUD added at runtime;
+                // only the full-screen fade stays on top.
+                helpPanel.transform.SetAsLastSibling();
+                if (fadeImage != null && fadeImage.transform.parent == helpPanel.transform.parent) fadeImage.transform.SetAsLastSibling();
+            }
+        }
 
         if (objectiveText && objectiveText.text != gm.Objective) { objectiveText.text = gm.Objective; PlaceChecklist(); }
         if (checklistText) checklistText.text = BuildChecklist(gm);

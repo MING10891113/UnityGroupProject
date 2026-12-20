@@ -272,12 +272,22 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-21 02:00:44 +08:00。
+最近上傳者：xym0116；時間：2026-12-21 03:26:40 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-21 03:26:40 +08:00 | xym0116 | [準備室標題改成海報立體字；Merge branch 'fix/text-overflow-and-others' of https://github.com/MING10891113/UnityGroupProject into fix/text-overflow-and-others](docs/team-activity/pushes/50669506380.md) |
+| 2026-12-21 03:11:46 +08:00 | xym0116 | [title name fix position+design；Merge branch 'fix/text-overflow-and-others' of https://github.com/MING10891113/UnityGroupProject into fix/text-overflow-and-others](docs/team-activity/pushes/50667914903.md) |
+| 2026-12-21 03:09:44 +08:00 | xym0116 | [準備室標題改成直接寫在牆上的海報字（金色加立體影子），副標題分兩行，往下移；Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others](docs/team-activity/pushes/50667685339.md) |
+| 2026-12-21 03:01:10 +08:00 | xym0116 | [準備室標題改成黃銅框深色招牌，標題與副標題放大；Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others](docs/team-activity/pushes/50666740560.md) |
+| 2026-12-21 02:51:12 +08:00 | xym0116 | [H 說明面板打開時移到體力條等 HUD 的前面](docs/team-activity/pushes/50665678709.md) |
+| 2026-12-21 02:46:17 +08:00 | xym0116 | [準備室 H text問題；Merge branch 'fix/text-overflow-and-others' of https://github.com/MING10891113/UnityGroupProject into fix/text-overflow-and-others](docs/team-activity/pushes/50665173629.md) |
+| 2026-12-21 02:43:25 +08:00 | xym0116 | [字的大小只試幾種、放得下就不動（避免字型貼圖塞滿變亂碼）；Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others](docs/team-activity/pushes/50664868438.md) |
+| 2026-12-21 02:34:39 +08:00 | xym0116 | [H 說明與看板：改成自己計算字的大小（中文不會被縮太小）；B→1 不再被拆成兩行；Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others](docs/team-activity/pushes/50663935850.md) |
+| 2026-12-21 02:23:20 +08:00 | xym0116 | [H 操作說明與準備室看板：文字太長時自動縮小，H 面板不超出畫面](docs/team-activity/pushes/50662712961.md) |
+| 2026-12-21 02:21:37 +08:00 | xym0116 | [docs: record team upload 50660231135](docs/team-activity/pushes/50662528505.md) |
 | 2026-12-21 02:00:44 +08:00 | xym0116 | [加入 AddEquipment 分支的場景改動（牆面貓跳台、書架、座位地毯、廁所格局、吧台區）；docs: record team upload 50659263729；Merge pull request #15 from MING10891113/claude/add-equipment-review-1797789081](docs/team-activity/pushes/50660231135.md) |
 | 2026-12-21 01:51:26 +08:00 | xym0116 | [加入 AddEquipment 分支的場景改動（牆面貓跳台、書架、座位地毯、廁所格局、吧台區）](docs/team-activity/pushes/50659263729.md) |
 | 2026-12-19 18:13:32 +08:00 | xym0116 | [README：修正過時內容、補上缺的腳本與工具、重建順序、素材來源；docs: record team upload 50474710564；Merge pull request #14 from MING10891113/claude/readme-cleanup-1797674988](docs/team-activity/pushes/50474958992.md) |
@@ -368,14 +378,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-11 15:21:43 +08:00 | xym0116 | [工業風家具：黑大理石吧台、黑鐵書架、卡座與桌子重新上色；修正大門與倒下的雕像，移除鐵窗；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48735685870.md) |
 | 2026-12-11 15:10:12 +08:00 | xym0116 | [裝潢改為工業風 Loft 咖啡廳：清水模牆、水泥地板、外露橫樑與管線、愛迪生燈泡、工業鐵窗；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48734110513.md) |
 | 2026-12-11 14:58:06 +08:00 | xym0116 | [裝潢配色改為拿鐵 × 焦糖胡桃 × 黃銅，整體調亮；鏡子與海報移到金色線上方；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48732457046.md) |
-| 2026-12-11 13:16:26 +08:00 | xym0116 | [裝潢調整：深色溫暖色系、天花板加高 1.5 倍、天花板擋光去除牆影、每盞吊燈有光源、地圖預設開啟；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48719427090.md) |
-| 2026-12-11 12:55:38 +08:00 | xym0116 | [餐廳裝潢第一階段：現代奢華貓咪咖啡廳的牆面、地板、天花板、燈具與壁畫；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48716853179.md) |
-| 2026-12-11 12:20:51 +08:00 | xym0116 | [延長測試時間、進場改在櫃檯、規則說明自動同步；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48712535458.md) |
-| 2026-12-11 04:47:51 +08:00 | xym0116 | [Merge pull request #5 from MING10891113/claude/dreamy-feynman-ubd950；docs: record team upload 48643583774](docs/team-activity/pushes/48644046142.md) |
-| 2026-12-11 04:45:25 +08:00 | xym0116 | [docs: record team upload 48629747904；準備室前方吊燈改成左右兩盞、M 地圖移到右下角並縮小一半；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48641069427；修正準備室貓咪浮在坐墊上方：坐好後依骨頭位置貼齊坐墊；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 48642213813；更新準備室場景：吊燈左右兩盞、貓咪貼齊坐墊；docs: record team upload 48643313642；Merge pull request #5 from MING10891113/claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48643583774.md) |
-| 2026-12-11 04:44:01 +08:00 | xym0116 | [更新準備室場景：吊燈左右兩盞、貓咪貼齊坐墊](docs/team-activity/pushes/48643313642.md) |
-| 2026-12-11 04:38:09 +08:00 | xym0116 | [修正準備室貓咪浮在坐墊上方：坐好後依骨頭位置貼齊坐墊；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48642213813.md) |
-| 2026-12-11 04:32:06 +08:00 | xym0116 | [準備室前方吊燈改成左右兩盞、M 地圖移到右下角並縮小一半；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48641069427.md) |
-| 2026-12-11 03:34:32 +08:00 | xym0116 | [Merge pull request #4 from MING10891113/claude/dreamy-feynman-ubd950；docs: record team upload 48629572622](docs/team-activity/pushes/48629747904.md) |
-| 2026-12-11 03:33:40 +08:00 | xym0116 | [新增開場訓練準備室：任務簡報、遊戲流程、操作按鍵、注意事項看板與開始訓練門；docs: record team upload 48616817983；準備室改成貓咪主題的高級風格：貓耳金框門、守門貓咪、發光貓掌步道；docs: record team upload 48621946572；準備室大改版：黃銅吊燈、貓耳吊燈、羅馬柱、天鵝絨圍繩、放大的守門貓咪；docs: record team upload 48625370022；建立開場準備室（場景與模型）；docs: record team upload 48628736076；Merge pull request #4 from MING10891113/claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48629572622.md) |
 <!-- team-activity:end -->

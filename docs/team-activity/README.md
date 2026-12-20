@@ -6,6 +6,16 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-21 03:26:40 +08:00 | xym0116 | fix/text-overflow-and-others | 準備室標題改成海報立體字；Merge branch 'fix/text-overflow-and-others' of https://github.com/MING10891113/UnityGroupProject into fix/text-overflow-and-others | [查看](pushes/50669506380.md) |
+| 2026-12-21 03:11:46 +08:00 | xym0116 | fix/text-overflow-and-others | title name fix position+design；Merge branch 'fix/text-overflow-and-others' of https://github.com/MING10891113/UnityGroupProject into fix/text-overflow-and-others | [查看](pushes/50667914903.md) |
+| 2026-12-21 03:09:44 +08:00 | xym0116 | fix/text-overflow-and-others | 準備室標題改成直接寫在牆上的海報字（金色加立體影子），副標題分兩行，往下移；Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others | [查看](pushes/50667685339.md) |
+| 2026-12-21 03:01:10 +08:00 | xym0116 | fix/text-overflow-and-others | 準備室標題改成黃銅框深色招牌，標題與副標題放大；Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others | [查看](pushes/50666740560.md) |
+| 2026-12-21 02:51:12 +08:00 | xym0116 | fix/text-overflow-and-others | H 說明面板打開時移到體力條等 HUD 的前面 | [查看](pushes/50665678709.md) |
+| 2026-12-21 02:46:17 +08:00 | xym0116 | fix/text-overflow-and-others | 準備室 H text問題；Merge branch 'fix/text-overflow-and-others' of https://github.com/MING10891113/UnityGroupProject into fix/text-overflow-and-others | [查看](pushes/50665173629.md) |
+| 2026-12-21 02:43:25 +08:00 | xym0116 | fix/text-overflow-and-others | 字的大小只試幾種、放得下就不動（避免字型貼圖塞滿變亂碼）；Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others | [查看](pushes/50664868438.md) |
+| 2026-12-21 02:34:39 +08:00 | xym0116 | fix/text-overflow-and-others | H 說明與看板：改成自己計算字的大小（中文不會被縮太小）；B→1 不再被拆成兩行；Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others | [查看](pushes/50663935850.md) |
+| 2026-12-21 02:23:20 +08:00 | xym0116 | fix/text-overflow-and-others | H 操作說明與準備室看板：文字太長時自動縮小，H 面板不超出畫面 | [查看](pushes/50662712961.md) |
+| 2026-12-21 02:21:37 +08:00 | xym0116 | fix/text-overflow-and-others | docs: record team upload 50660231135 | [查看](pushes/50662528505.md) |
 | 2026-12-21 02:00:44 +08:00 | xym0116 | main | 加入 AddEquipment 分支的場景改動（牆面貓跳台、書架、座位地毯、廁所格局、吧台區）；docs: record team upload 50659263729；Merge pull request #15 from MING10891113/claude/add-equipment-review-1797789081 | [查看](pushes/50660231135.md) |
 | 2026-12-21 01:51:26 +08:00 | xym0116 | claude/add-equipment-review-1797789081 | 加入 AddEquipment 分支的場景改動（牆面貓跳台、書架、座位地毯、廁所格局、吧台區） | [查看](pushes/50659263729.md) |
 | 2026-12-19 18:13:32 +08:00 | xym0116 | main | README：修正過時內容、補上缺的腳本與工具、重建順序、素材來源；docs: record team upload 50474710564；Merge pull request #14 from MING10891113/claude/readme-cleanup-1797674988 | [查看](pushes/50474958992.md) |
