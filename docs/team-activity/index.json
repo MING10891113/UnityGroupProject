@@ -1,5 +1,32 @@
 [
   {
+    "id": "50675204109",
+    "branch": "docs/readme-update-1221",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "dd3b29efb89712ec134742c90f79eddd738fa516",
+    "after": "8f19124f0387c923dc0d1bd2dde9ef22c7865a09",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-21 04:21:07 +08:00",
+    "recorded_at_taipei": "2026-12-21 04:21:32 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50675204109",
+    "commits": [
+      {
+        "sha": "2a3d4bc96439e6b5c5ec2b54e4e20f3d633d6f75",
+        "message": "README 待辦清單：地圖和 Esc 選單的英文已檢查",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "8f19124f0387c923dc0d1bd2dde9ef22c7865a09",
+        "message": "Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50675204109.md"
+  },
+  {
     "id": "50675074526",
     "branch": "docs/readme-update-1221",
     "actor": "xym0116",
