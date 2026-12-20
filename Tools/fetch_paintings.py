@@ -32,6 +32,8 @@ WANTED = [
     ("Ia Orana Maria Gauguin", "Gauguin", "Orana"),
     ("Mont Sainte-Victoire Cezanne", "zanne", "Sainte-Victoire"),
     ("The Boulevard Montmartre on a Winter Morning Pissarro", "Pissarro", "Boulevard"),
+    ("Oleanders van Gogh", "Gogh", "Oleanders"),
+    ("The Monet Family in Their Garden at Argenteuil Manet", "Manet", "Garden"),
 ]
 
 

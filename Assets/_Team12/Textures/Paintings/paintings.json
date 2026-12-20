@@ -104,6 +104,20 @@
       "artist": "Camille Pissarro",
       "date": "1897",
       "url": "https://www.metmuseum.org/art/collection/search/437310"
+    },
+    {
+      "file": "painting_16.jpg",
+      "title": "Oleanders",
+      "artist": "Vincent van Gogh",
+      "date": "1888",
+      "url": "https://www.metmuseum.org/art/collection/search/436530"
+    },
+    {
+      "file": "painting_17.jpg",
+      "title": "The Monet Family in Their Garden at Argenteuil",
+      "artist": "Edouard Manet",
+      "date": "1874",
+      "url": "https://www.metmuseum.org/art/collection/search/436965"
     }
   ]
 }

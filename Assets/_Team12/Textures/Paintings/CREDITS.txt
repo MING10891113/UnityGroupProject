@@ -16,3 +16,5 @@ painting_12.jpg: Georges Seurat, Circus Sideshow (Parade de cirque) (1887–88) 
 painting_13.jpg: Paul Gauguin, Ia Orana Maria (Hail Mary) (1891) - https://www.metmuseum.org/art/collection/search/438821
 painting_14.jpg: Paul Cézanne, Mont Sainte-Victoire (ca. 1902–6) - https://www.metmuseum.org/art/collection/search/435878
 painting_15.jpg: Camille Pissarro, The Boulevard Montmartre on a Winter Morning (1897) - https://www.metmuseum.org/art/collection/search/437310
+painting_16.jpg: Vincent van Gogh, Oleanders (1888) - https://www.metmuseum.org/art/collection/search/436530
+painting_17.jpg: Edouard Manet, The Monet Family in Their Garden at Argenteuil (1874) - https://www.metmuseum.org/art/collection/search/436965
