@@ -1,5 +1,32 @@
 [
   {
+    "id": "50675338945",
+    "branch": "docs/readme-update-1221",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "46c67f87c98722fc81ed5bf688b897150e76c1a7",
+    "after": "3947f81d26fc53925f4ddcc46caf0866abf342f3",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-21 04:22:23 +08:00",
+    "recorded_at_taipei": "2026-12-21 04:22:47 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50675338945",
+    "commits": [
+      {
+        "sha": "78fc31f0c5a4fd7217fcaeb618e39c265b310b20",
+        "message": "README 待辦清單：拿掉準備室",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "3947f81d26fc53925f4ddcc46caf0866abf342f3",
+        "message": "Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50675338945.md"
+  },
+  {
     "id": "50675282854",
     "branch": "docs/readme-update-1221",
     "actor": "xym0116",
