@@ -859,27 +859,7 @@ public static partial class Team12DecorBuilder
         }
         if (plants > 0) parts.Add($"盆栽 {plants} 盆");
 
-        // ---------- small framed cat posters ----------
-        var posters = new List<Texture2D>();
-        for (int i = 1; i <= 6; i++)
-        {
-            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>($"{PosterDir}/cat_poster_{i}.png");
-            if (tex != null) posters.Add(tex);
-        }
-        int hung = 0;
-        if (posters.Count > 0)
-            foreach (var f in bathFaces)
-                foreach (float along in AlongSpots(f, 1.0f * k, 0.5f * k))
-                {
-                    if (hung >= 3) break;
-                    if (UsedNear(used, f, along, 1.3f * k)) continue;
-                    float py = floorY + 1.75f * k;
-                    if (!FreeSpot(f, along, 0.6f * k, 0.8f * k, py, f.wall)) continue;
-                    Framed(g, "ToiletPoster", f, along, 0.6f * k, 0.8f * k, py, PosterMat(posters[(hung + 3) % posters.Count]), black, k);
-                    used.Add((f, along));
-                    hung++;
-                }
-        if (hung > 0) parts.Add($"貓咪小海報 {hung} 幅");
+        // (Pictures on the toilet walls are hung with the rest: HangWallArt, so none repeats.)
         return parts.Count > 0 ? "、" + string.Join("、", parts) : "";
     }
 

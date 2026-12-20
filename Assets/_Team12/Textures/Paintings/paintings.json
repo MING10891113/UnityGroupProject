@@ -1,0 +1,123 @@
+{
+  "items": [
+    {
+      "file": "painting_1.jpg",
+      "title": "Wheat Field with Cypresses",
+      "artist": "Vincent van Gogh",
+      "date": "1889",
+      "url": "https://www.metmuseum.org/art/collection/search/436535"
+    },
+    {
+      "file": "painting_2.jpg",
+      "title": "The Dance Class",
+      "artist": "Edgar Degas",
+      "date": "1874",
+      "url": "https://www.metmuseum.org/art/collection/search/438817"
+    },
+    {
+      "file": "painting_3.jpg",
+      "title": "Under the Wave off Kanagawa (Kanagawa oki nami ura), or The Great Wave, from the series Thirty-six Views of Mount Fuji (Fugaku sanjūrokkei)",
+      "artist": "Katsushika Hokusai",
+      "date": "ca. 1830–32",
+      "url": "https://www.metmuseum.org/art/collection/search/39799"
+    },
+    {
+      "file": "painting_4.jpg",
+      "title": "Young Woman with a Water Pitcher",
+      "artist": "Johannes Vermeer",
+      "date": "ca. 1662",
+      "url": "https://www.metmuseum.org/art/collection/search/437881"
+    },
+    {
+      "file": "painting_5.jpg",
+      "title": "The Harvesters",
+      "artist": "Pieter Bruegel the Elder",
+      "date": "1565",
+      "url": "https://www.metmuseum.org/art/collection/search/435809"
+    },
+    {
+      "file": "painting_6.jpg",
+      "title": "Self-Portrait with a Straw Hat (obverse: The Potato Peeler)",
+      "artist": "Vincent van Gogh",
+      "date": "1887",
+      "url": "https://www.metmuseum.org/art/collection/search/436532"
+    },
+    {
+      "file": "painting_7.jpg",
+      "title": "Irises",
+      "artist": "Vincent van Gogh",
+      "date": "1890",
+      "url": "https://www.metmuseum.org/art/collection/search/436528"
+    },
+    {
+      "file": "painting_8.jpg",
+      "title": "Still Life with Apples and a Pot of Primroses",
+      "artist": "Paul Cézanne",
+      "date": "ca. 1890",
+      "url": "https://www.metmuseum.org/art/collection/search/435882"
+    },
+    {
+      "file": "painting_9.jpg",
+      "title": "Scene from a Ghost Story: The Okazaki Cat Demon",
+      "artist": "Utagawa Kuniyoshi",
+      "date": "ca. 1850",
+      "url": "https://www.metmuseum.org/art/collection/search/45282"
+    },
+    {
+      "file": "painting_10.jpg",
+      "title": "Aristotle with a Bust of Homer",
+      "artist": "Rembrandt (Rembrandt van Rijn)",
+      "date": "1653",
+      "url": "https://www.metmuseum.org/art/collection/search/437394"
+    },
+    {
+      "file": "painting_11.jpg",
+      "title": "Madame Georges Charpentier (Marguerite-Louise Lemonnier, 1848–1904) and Her Children, Georgette-Berthe (1872–1945) and Paul-Emile-Charles (1875–1895)",
+      "artist": "Auguste Renoir",
+      "date": "1878",
+      "url": "https://www.metmuseum.org/art/collection/search/438815"
+    },
+    {
+      "file": "painting_12.jpg",
+      "title": "Circus Sideshow (Parade de cirque)",
+      "artist": "Georges Seurat",
+      "date": "1887–88",
+      "url": "https://www.metmuseum.org/art/collection/search/437654"
+    },
+    {
+      "file": "painting_13.jpg",
+      "title": "Ia Orana Maria (Hail Mary)",
+      "artist": "Paul Gauguin",
+      "date": "1891",
+      "url": "https://www.metmuseum.org/art/collection/search/438821"
+    },
+    {
+      "file": "painting_14.jpg",
+      "title": "Mont Sainte-Victoire",
+      "artist": "Paul Cézanne",
+      "date": "ca. 1902–6",
+      "url": "https://www.metmuseum.org/art/collection/search/435878"
+    },
+    {
+      "file": "painting_15.jpg",
+      "title": "The Boulevard Montmartre on a Winter Morning",
+      "artist": "Camille Pissarro",
+      "date": "1897",
+      "url": "https://www.metmuseum.org/art/collection/search/437310"
+    },
+    {
+      "file": "painting_16.jpg",
+      "title": "Oleanders",
+      "artist": "Vincent van Gogh",
+      "date": "1888",
+      "url": "https://www.metmuseum.org/art/collection/search/436530"
+    },
+    {
+      "file": "painting_17.jpg",
+      "title": "The Monet Family in Their Garden at Argenteuil",
+      "artist": "Edouard Manet",
+      "date": "1874",
+      "url": "https://www.metmuseum.org/art/collection/search/436965"
+    }
+  ]
+}
