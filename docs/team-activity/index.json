@@ -1,5 +1,54 @@
 [
   {
+    "id": "50673780360",
+    "branch": "feature/museum-paintings",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "eb8f73ba5e26c581418fd0083ff0aa9653a4dfcd",
+    "after": "5f1dc689b878a7bdceaef466505a8bfded438aa9",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-21 04:07:48 +08:00",
+    "recorded_at_taipei": "2026-12-21 04:08:08 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50673780360",
+    "commits": [
+      {
+        "sha": "5f1dc689b878a7bdceaef466505a8bfded438aa9",
+        "message": "Rehang Wall Art 保留用 Add 工具加的畫（Painting_Aimed／Painting_Counter，可能手動調過），也不再重複掛同一幅",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50673780360.md"
+  },
+  {
+    "id": "50673144325",
+    "branch": "feature/museum-paintings",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "0a136cb179c429d7c213bc08f98baaff1365c23b",
+    "after": "ce3201d740259f93173b33190a693820551682f9",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-21 04:01:56 +08:00",
+    "recorded_at_taipei": "2026-12-21 04:02:19 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50673144325",
+    "commits": [
+      {
+        "sha": "eabf7f1a21dd77146ebc2fa9df9a8d26d5766a76",
+        "message": "add pic",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "ce3201d740259f93173b33190a693820551682f9",
+        "message": "Merge branch 'feature/museum-paintings' of https://github.com/MING10891113/UnityGroupProject into feature/museum-paintings",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50673144325.md"
+  },
+  {
     "id": "50673026054",
     "branch": "feature/museum-paintings",
     "actor": "xym0116",

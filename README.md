@@ -172,7 +172,7 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | Move Serving Counter Beside Stove | `Team12ServingCounterMover.cs` |
 | Rehang Wall Art | `Team12WallArt.cs`（只重新掛牆上的畫，其他東西都不動） |
 | Add Paintings Beside Counter Bookshelf | `Team12WallArt.cs`（只在櫃檯區靠廚房的書架左右加兩幅大畫，其他都不動） |
-| Add 2 Paintings Where Scene View Looks | `Team12WallArt.cs`（在 Scene 視窗把畫面中間對準一面牆，執行後在那個位置左右各加一幅大畫；不動其他東西，Ctrl+Z 可復原） |
+| Add 2 Paintings Where Scene View Looks | `Team12WallArt.cs`（在 Scene 視窗把畫面中間對準一面牆，執行後在那個位置左右各加一幅大畫；不動其他東西，Ctrl+Z 可復原。加好的畫手動調過也沒關係，Rehang Wall Art 不會動它們） |
 
 **餐廳裝潢（第一階段）**：選單 **Tools → Team12 → Decorate Restaurant (Phase 1…)**。工業風 Loft 貓咪咖啡廳：清水模混凝土牆配黑鐵踢腳板、磨石水泥地板（廁所大理石）、天花板加高 1.5 倍並外露水泥橫樑、通風管與水管；每張桌子上方一組琥珀色愛迪生燈泡、VIP 區一大群燈泡、櫃檯上方一排；卡座與桌子重新上色為橡木桌面、黑鐵桌腳、黑皮革坐墊；櫃檯區有黑大理石吧台兼收銀檯（收銀機、甜點玻璃櫃、招財貓、小費罐、後方黑鐵酒架、咖啡機、磨豆機、咖啡豆、黑板菜單、粉紅霓虹招牌、高腳椅、檯面下暖光燈條）；廚房依出餐動線分區：離出餐台最近是回收與洗碗（收碗盆、洗碗機、雙槽水槽、濕滑警示牌），接著是烹飪線（爐台、油炸機、煎台，上方整排抽油煙機），再來是備料（砧板、蔬果、刀架、香料架、水槽），最遠是冷藏與倉儲（冰箱、烤盤推車、乾貨架），出餐台上有保溫燈與出單夾，白磁磚牆、吊鍋架，廚房深處角落（遠離廚房門口）放一組垃圾桶，旁邊有會躲玩家的蟑螂；櫃檯區靠牆有貓咪休息區（貓跳台、牆面攀爬跳板、牆上招牌、貓床、碗、玩具、客人軟墊）；用餐區與 VIP 有黑鐵書架；大門改成落地黑鐵玻璃門面並加上綠色出口標示；加上貓咪海報、大面鏡子、貓咪雕像與盆栽。可以重複執行；**Tools → Team12 → Remove Restaurant Decoration** 會移除裝潢並還原牆面與地板的材質。裝潢物件大多沒有碰撞體；書架、盆栽、廚房設備、貓跳台另外放了一個簡單方塊（Blocker）擋住玩家，客人找路時也會繞開。
 
@@ -278,12 +278,14 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-21 04:00:53 +08:00。
+最近上傳者：xym0116；時間：2026-12-21 04:07:48 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-21 04:07:48 +08:00 | xym0116 | [Rehang Wall Art 保留用 Add 工具加的畫（Painting_Aimed／Painting_Counter，可能手動調過），也不再重複掛同一幅](docs/team-activity/pushes/50673780360.md) |
+| 2026-12-21 04:01:56 +08:00 | xym0116 | [add pic；Merge branch 'feature/museum-paintings' of https://github.com/MING10891113/UnityGroupProject into feature/museum-paintings](docs/team-activity/pushes/50673144325.md) |
 | 2026-12-21 04:00:53 +08:00 | xym0116 | [新工具：在 Scene 視窗對準的牆上左右各加一幅大名畫（不動其他東西）；多 2 幅名畫（梵谷夾竹桃、馬奈）](docs/team-activity/pushes/50673026054.md) |
 | 2026-12-21 03:53:29 +08:00 | xym0116 | [新工具：在櫃檯區靠廚房的書架左右加兩幅大名畫（不動其他畫）；多 2 幅名畫（塞尚、畢沙羅）](docs/team-activity/pushes/50672260660.md) |
 | 2026-12-21 03:47:35 +08:00 | xym0116 | [重掛牆上的畫（名畫、櫃檯大畫）](docs/team-activity/pushes/50671640461.md) |
@@ -382,6 +384,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-11 16:11:20 +08:00 | xym0116 | [更新場景：吧台加長、貓咪休息區、廚房、大門](docs/team-activity/pushes/48742603395.md) |
 | 2026-12-11 16:07:52 +08:00 | xym0116 | [修正地圖紅點的變數名稱與既有變數重複造成的編譯錯誤；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48742098010.md) |
 | 2026-12-11 16:04:41 +08:00 | xym0116 | [地圖上的玩家三角形尖端加紅點，標示面向；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48741624988.md) |
-| 2026-12-11 16:00:24 +08:00 | xym0116 | [吧台加長加寬、走道可進入、燈泡改沿吧台排列、收銀機轉向；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48740993811.md) |
-| 2026-12-11 15:55:27 +08:00 | xym0116 | [更新餐廳裝潢場景（工業風、吧台、廚房）](docs/team-activity/pushes/48740323271.md) |
 <!-- team-activity:end -->

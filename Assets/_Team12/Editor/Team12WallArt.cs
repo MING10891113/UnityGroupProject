@@ -82,7 +82,14 @@ public static partial class Team12DecorBuilder
                            List<(WallFace face, float along)> used, List<string> log)
     {
         LoadArt(out var paintings, out var cats);
-        var obstacles = SceneObstacles(art.Find("Pictures"));
+        // Pictures that stay on the walls (hand-placed ones, see IsKeptPicture) are obstacles, and their
+        // paintings are not hung a second time.
+        var obstacles = SceneObstacles(null);
+        var kept = new HashSet<Texture>();
+        foreach (var r in art.GetComponentsInChildren<Renderer>(true))
+            if (r.sharedMaterial != null && r.sharedMaterial.mainTexture != null) kept.Add(r.sharedMaterial.mainTexture);
+        paintings.RemoveAll(pc => kept.Contains(pc.tex));
+        cats.RemoveAll(pc => kept.Contains(pc.tex));
         var pictures = art.Find("Pictures");
         if (pictures == null) pictures = Child(art, "Pictures");
         var gilt = Solid("Decor_GiltFrame", new Color(0.78f, 0.6f, 0.28f), 0.9f, 0.62f);
@@ -204,6 +211,14 @@ public static partial class Team12DecorBuilder
         t.verticalOverflow = VerticalWrapMode.Overflow;
     }
 
+    /// <summary>Paintings from "Add 2 Paintings Where Scene View Looks" and "Add Paintings Beside Counter Bookshelf".</summary>
+    static bool IsKeptPicture(Transform t)
+    {
+        for (; t != null; t = t.parent)
+            if (t.name.StartsWith("Painting_Aimed_") || t.name.StartsWith("Painting_Counter_")) return true;
+        return false;
+    }
+
     [MenuItem("Tools/Team12/Rehang Wall Art (paintings + cat posters, no repeats)")]
     static void RehangWallArtMenu()
     {
@@ -226,20 +241,22 @@ public static partial class Team12DecorBuilder
                 if (r.name.StartsWith("Cube")) walls.Add(r);
         var faces = FindWallFaces(walls, zones, k);
 
-        // Take down the old pictures (also the older toilet posters), keep everything else.
+        // Take down the old pictures (also the older toilet posters), keep everything else, and keep the
+        // paintings added by the two "Add ..." tools (they may have been moved or resized by hand).
         var art = root.transform.Find("WallArt");
         if (art == null) art = Child(root.transform, "WallArt");
         var old = new List<GameObject>();
         foreach (var t in root.GetComponentsInChildren<Transform>(true))
-            if (t != null && (t.name == "Pictures" || t.name.StartsWith("Poster_") || t.name.StartsWith("Painting_") || t.name == "ToiletPoster"))
+            if (t != null && !IsKeptPicture(t) && (t.name.StartsWith("Poster_") || t.name.StartsWith("Painting_") || t.name == "ToiletPoster"))
                 old.Add(t.gameObject);
         foreach (var o in old) if (o != null) Undo.DestroyObjectImmediate(o);
 
         int n = HangWallArt(art, faces, floorY + 1.05f * k, k, Solid("Decor_MatteBlack", new Color(0.06f, 0.06f, 0.065f), 0.35f, 0.45f),
                             new List<(WallFace, float)>(), log);
-        Undo.RegisterCreatedObjectUndo(art.Find("Pictures").gameObject, "Rehang wall art");
+        foreach (Transform p in art.Find("Pictures"))
+            if (!IsKeptPicture(p)) Undo.RegisterCreatedObjectUndo(p.gameObject, "Rehang wall art");
         EditorSceneManager.MarkSceneDirty(root.scene);
-        string msg = string.Join("\n", log) + "\n\n其他裝潢和手動加的東西都沒有動。記得按 Ctrl+S 存場景。";
+        string msg = string.Join("\n", log) + "\n\n其他裝潢、手動加的東西、用 Add 工具加的畫（Painting_Aimed／Painting_Counter）都沒有動。記得按 Ctrl+S 存場景。";
         Debug.Log("[Team12] " + msg);
         EditorUtility.DisplayDialog("Team12", msg, "OK");
     }

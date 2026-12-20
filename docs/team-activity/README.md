@@ -6,6 +6,8 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-21 04:07:48 +08:00 | xym0116 | feature/museum-paintings | Rehang Wall Art 保留用 Add 工具加的畫（Painting_Aimed／Painting_Counter，可能手動調過），也不再重複掛同一幅 | [查看](pushes/50673780360.md) |
+| 2026-12-21 04:01:56 +08:00 | xym0116 | feature/museum-paintings | add pic；Merge branch 'feature/museum-paintings' of https://github.com/MING10891113/UnityGroupProject into feature/museum-paintings | [查看](pushes/50673144325.md) |
 | 2026-12-21 04:00:53 +08:00 | xym0116 | feature/museum-paintings | 新工具：在 Scene 視窗對準的牆上左右各加一幅大名畫（不動其他東西）；多 2 幅名畫（梵谷夾竹桃、馬奈） | [查看](pushes/50673026054.md) |
 | 2026-12-21 03:53:29 +08:00 | xym0116 | feature/museum-paintings | 新工具：在櫃檯區靠廚房的書架左右加兩幅大名畫（不動其他畫）；多 2 幅名畫（塞尚、畢沙羅） | [查看](pushes/50672260660.md) |
 | 2026-12-21 03:47:35 +08:00 | xym0116 | feature/museum-paintings | 重掛牆上的畫（名畫、櫃檯大畫） | [查看](pushes/50671640461.md) |
