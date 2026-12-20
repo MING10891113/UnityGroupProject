@@ -1,5 +1,117 @@
 [
   {
+    "id": "50674136839",
+    "branch": "main",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "185f8995e648232f225ec75523790cdad4d5eb4d",
+    "after": "1263db61fe5d5185707d775e6ab472735ad1c1df",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-21 04:11:16 +08:00",
+    "recorded_at_taipei": "2026-12-21 04:11:44 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50674136839",
+    "commits": [
+      {
+        "sha": "4d2fbe539a4e4b224fb8cec48913aec32551a8c0",
+        "message": "牆上的畫：貓咪海報不重複，加上 9 幅美術館名畫（金框、畫燈、名牌）；新工具 Rehang Wall Art 只換畫",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "c1ddca1d522110e60abefaacf178b4f53b31a8fb",
+        "message": "docs: record team upload 50670303351",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "ca0e46f3eea0fc1bcb14a601d41a41072eb4fbde",
+        "message": "牆上的畫：櫃檯區也掛名畫並放大 1.5 倍；多 4 幅名畫（林布蘭、雷諾瓦、秀拉、高更）；裁黑邊不再裁到很暗的畫",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "0731b207c4c9b79ea2247bf0e3339f1f92c25853",
+        "message": "Merge remote-tracking branch 'origin/feature/museum-paintings' into feature/museum-paintings",
+        "author_login": "claude"
+      },
+      {
+        "sha": "9c58d1f009695bc9f89aa41a5ef25a0ceca7697d",
+        "message": "docs: record team upload 50671204079",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "ac1b2767715c98363c6ecc4cbc267191da9224e8",
+        "message": "重掛牆上的畫（名畫、櫃檯大畫）",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "549b8cd8a751c0eb7fbefce131e92c3770e72f20",
+        "message": "docs: record team upload 50671640461",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "02731d4438306ad06c320f12b9600311b7a71de4",
+        "message": "新工具：在櫃檯區靠廚房的書架左右加兩幅大名畫（不動其他畫）；多 2 幅名畫（塞尚、畢沙羅）",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "ff516a99ae7bd30be3f5cce0291ac31bf834a49c",
+        "message": "docs: record team upload 50672260660",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "eabf7f1a21dd77146ebc2fa9df9a8d26d5766a76",
+        "message": "add pic",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "e80cb6a0dec720a66dccbe921de40714b85b6237",
+        "message": "新工具：在 Scene 視窗對準的牆上左右各加一幅大名畫（不動其他東西）；多 2 幅名畫（梵谷夾竹桃、馬奈）",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "0a136cb179c429d7c213bc08f98baaff1365c23b",
+        "message": "docs: record team upload 50673026054",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "ce3201d740259f93173b33190a693820551682f9",
+        "message": "Merge branch 'feature/museum-paintings' of https://github.com/MING10891113/UnityGroupProject into feature/museum-paintings",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "eb8f73ba5e26c581418fd0083ff0aa9653a4dfcd",
+        "message": "docs: record team upload 50673144325",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "5f1dc689b878a7bdceaef466505a8bfded438aa9",
+        "message": "Rehang Wall Art 保留用 Add 工具加的畫（Painting_Aimed／Painting_Counter，可能手動調過），也不再重複掛同一幅",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "4f664b39cc8ef12d47ea03bb97f887d942704ce8",
+        "message": "docs: record team upload 50673780360",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "dad903a2400daeebc202074dccf4d9967fa934bb",
+        "message": "書架左右加兩幅大畫（手動微調）",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "fd4da4e63a1c93f6019feade11811c7c0cbb3df9",
+        "message": "Merge branch 'feature/museum-paintings' of https://github.com/MING10891113/UnityGroupProject into feature/museum-paintings",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "1263db61fe5d5185707d775e6ab472735ad1c1df",
+        "message": "Merge pull request #17 from MING10891113/feature/museum-paintings",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50674136839.md"
+  },
+  {
     "id": "50673780360",
     "branch": "feature/museum-paintings",
     "actor": "xym0116",
