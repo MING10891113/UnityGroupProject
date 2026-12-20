@@ -361,5 +361,129 @@ public static partial class Team12DecorBuilder
         Selection.activeTransform = pictures.Find("Painting_Counter_L") ?? pictures.Find("Painting_Counter_R") ?? shelf;
         EditorUtility.DisplayDialog("Team12", msg, "OK");
     }
+    /// <summary>
+    /// Tools > Team12 > Add 2 Paintings Where Scene View Looks: point the middle of the Scene view at a wall
+    /// (a bookshelf or anything in front of it is fine), then run this: two large (1.5x) paintings go on that
+    /// wall, one each side of the point you aimed at. Adds only, never moves or removes anything; uses paintings
+    /// not on the walls yet. Ctrl+Z takes them down again.
+    /// </summary>
+    [MenuItem("Tools/Team12/Add 2 Paintings Where Scene View Looks (adds 2, changes nothing else)")]
+    static void AddPaintingsWhereLookingMenu()
+    {
+        var root = GameObject.Find(RootName);
+        var view = SceneView.lastActiveSceneView;
+        if (root == null || view == null || view.camera == null)
+        { EditorUtility.DisplayDialog("Team12", "請先打開 Scene 視窗，並確認場景裡有裝潢（Team12_Decor）。", "OK"); return; }
+        var zones = new Dictionary<string, Bounds>();
+        foreach (var z in Zones)
+        {
+            var go = GameObject.Find(z);
+            if (go != null && go.TryGetComponent<Renderer>(out var zr)) zones[z] = zr.bounds;
+        }
+        if (!zones.TryGetValue("PayArea", out var pay)) { EditorUtility.DisplayDialog("Team12", "找不到 PayArea。", "OK"); return; }
+        float floorY = pay.max.y, k = SceneScale();
+
+        // What the middle of the Scene view looks at: the first wall behind anything in the way.
+        var env = GameObject.Find("Enviroment");
+        var walls = new List<Renderer>();
+        if (env != null)
+            foreach (var r in env.GetComponentsInChildren<Renderer>())
+                if (r.name.StartsWith("Cube")) walls.Add(r);
+        var cam = view.camera.transform;
+        var ray = new Ray(cam.position, cam.forward);
+        Renderer hitWall = null; float hitDist = float.MaxValue; Vector3 hitPoint = default;
+        foreach (var w in walls)
+            if (w.bounds.IntersectRay(ray, out float d) && d < hitDist) { hitDist = d; hitWall = w; hitPoint = ray.GetPoint(d); }
+        if (hitWall == null) { EditorUtility.DisplayDialog("Team12", "Scene 視窗正中間沒有對到牆。請把畫面中間對準要掛畫的牆再試一次。", "OK"); return; }
+        WallFace face = null; float faceDist = float.MaxValue;
+        foreach (var f in FindWallFaces(walls, zones, k))
+        {
+            if (f.wall != hitWall || Vector3.Dot(cam.forward, f.normal) > 0f) continue;   // the side facing the camera
+            float d = Mathf.Abs(Vector3.Dot(hitPoint - f.center, f.normal));
+            if (d < faceDist) { faceDist = d; face = f; }
+        }
+        if (face == null)
+        {
+            // A wall that isn't counted as part of an area (e.g. a corridor): take the side facing the camera.
+            var wb = hitWall.bounds;
+            bool thinX = wb.size.x < wb.size.z;
+            Vector3 nrm = thinX ? new Vector3(-Mathf.Sign(cam.forward.x), 0f, 0f) : new Vector3(0f, 0f, -Mathf.Sign(cam.forward.z));
+            float thick = thinX ? wb.size.x : wb.size.z;
+            Vector3 c = wb.center + nrm * thick * 0.5f; c.y = 0f;
+            face = new WallFace { wall = hitWall, center = c, normal = nrm, along = thinX ? Vector3.forward : Vector3.right,
+                                  length = thinX ? wb.size.z : wb.size.x, zone = "", exterior = false };
+        }
+        float aim = Vector3.Dot(hitPoint - face.center, face.along);
+
+        var art = root.transform.Find("WallArt");
+        if (art == null) art = Child(root.transform, "WallArt");
+        var pictures = art.Find("Pictures");
+        if (pictures == null) pictures = Child(art, "Pictures");
+
+        LoadArt(out var paintings, out _);
+        var onWalls = new HashSet<Texture>();
+        foreach (var r in root.GetComponentsInChildren<Renderer>(true))
+            if (r.sharedMaterial != null && r.sharedMaterial.mainTexture != null) onWalls.Add(r.sharedMaterial.mainTexture);
+        var free = paintings.FindAll(pc => !onWalls.Contains(pc.tex));
+        free.Sort((a, b) => b.Aspect.CompareTo(a.Aspect));
+        if (free.Count == 0) { EditorUtility.DisplayDialog("Team12", "所有名畫都已經掛在牆上了，沒有新的可以加。", "OK"); return; }
+
+        var gilt = Solid("Decor_GiltFrame", new Color(0.78f, 0.6f, 0.28f), 0.9f, 0.62f);
+        var liner = Solid("Decor_FrameLiner", new Color(0.12f, 0.09f, 0.07f), 0f, 0.3f);
+        var brass = Solid("Decor_Brass", new Color(0.83f, 0.65f, 0.36f), 0.85f, 0.75f);
+        var lamp = Glow("Decor_PictureLight", new Color(1f, 0.85f, 0.6f), 2.5f);
+        var card = Solid("Decor_LabelCard", new Color(0.95f, 0.94f, 0.9f), 0f, 0.2f);
+        var obstacles = SceneObstacles(null);
+        // Leave the middle free when something stands there (e.g. the bookshelf you aimed at).
+        float middleHalf = 0.4f * k;
+        foreach (var b in obstacles)
+        {
+            float bAlong = Vector3.Dot(b.center - face.center, face.along), bOut = Vector3.Dot(b.center - face.center, face.normal);
+            if (bOut < 0f || bOut > 1.0f * k || b.max.y < floorY + 1.4f * k) continue;
+            float half = Mathf.Abs(Vector3.Dot(b.extents, face.along));
+            if (Mathf.Abs(bAlong - aim) < half) middleHalf = Mathf.Max(middleHalf, half - Mathf.Abs(bAlong - aim) + 0.3f * k);
+        }
+        // "Left" and "right" as seen from the Scene view.
+        float rightSign = Vector3.Dot(cam.right, face.along) >= 0f ? 1f : -1f;
+        float panelTop = floorY + 1.05f * k;
+        int n = 1;
+        while (pictures.Find($"Painting_Aimed_{n}") != null) n++;
+        var log = new List<string>();
+        var added = new List<GameObject>();
+        foreach (var (side, label) in new[] { (-rightSign, "左"), (rightSign, "右") })
+        {
+            if (free.Count == 0) { log.Add($"{label}：沒有還沒掛過的名畫了"); break; }
+            var piece = free[0];
+            float h = 1.15f * 1.5f * k, w = h * piece.Aspect;
+            if (w > 1.6f * 1.5f * k) { w = 1.6f * 1.5f * k; h = w / piece.Aspect; }
+            float y = panelTop + 0.4f * k + h * 0.5f;
+            bool done = false;
+            for (int step = 0; step < 8 && !done; step++)
+            {
+                float along = aim + side * (middleHalf + 0.3f * k + w * 0.5f + step * 0.35f * k);
+                if (Mathf.Abs(along) + w * 0.5f + 0.2f * k > face.length * 0.5f) break;
+                var space = PictureSpace(face, along, w, h, y, k);
+                bool blocked = false;
+                foreach (var b in obstacles) if (b.Intersects(space)) { blocked = true; break; }
+                if (blocked) continue;
+                string name = $"Painting_Aimed_{n++}";
+                Painting(pictures, name, face, along, w, h, y, piece, gilt, liner, brass, lamp, card, k);
+                var go = pictures.Find(name).gameObject;
+                Undo.RegisterCreatedObjectUndo(go, "Add paintings where Scene view looks");
+                added.Add(go);
+                obstacles.Add(space);
+                free.RemoveAt(0);
+                log.Add($"{label}：{piece.artist}《{piece.title}》");
+                done = true;
+            }
+            if (!done && !log.Exists(l => l.StartsWith(label))) log.Add($"{label}：牆上這一邊沒有空位（被其他東西擋住或牆不夠長）");
+        }
+        EditorSceneManager.MarkSceneDirty(root.scene);
+        if (added.Count > 0) Selection.objects = added.ToArray();
+        string msg = $"在 Scene 視窗對準的牆上加了 {added.Count} 幅大畫：\n" + string.Join("\n", log)
+                   + "\n\n其他畫和裝潢都沒有動。不滿意按 Ctrl+Z 復原；滿意記得 Ctrl+S。";
+        Debug.Log("[Team12] " + msg);
+        EditorUtility.DisplayDialog("Team12", msg, "OK");
+    }
 }
 #endif
