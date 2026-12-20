@@ -848,7 +848,7 @@ public static class Team12BriefingRoomBuilder
             "<b>左鍵（按住）</b>　噴滅火器\n" +
             "<b>左/右鍵（按住）</b>　抱貓時保持平衡\n" +
             "<b>C（切換）</b>　蹲下 / 站起，躲濃煙\n" +
-            "<b>B → 1</b>　背包：穿脫防火裝（櫃檯區拿）\n" +
+            "<b>B→1</b>　背包：穿脫防火裝（櫃檯區拿）\n" +
             "<b>M</b>　地圖\n" +
             "<b>Esc</b>　暫停選單\n" +
             "<b>L</b>　中文 / English", 30, TextAnchor.UpperLeft, Color.white);

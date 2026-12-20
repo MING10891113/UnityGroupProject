@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
@@ -66,9 +67,11 @@ public class GameUI : MonoBehaviour
         BuildBars();
         // The H help panel and the briefing room boards: text that doesn't fit (English is longer,
         // small or wide game windows) gets smaller instead of running off the panel or the screen.
-        if (helpPanel != null) { ShrinkToFit(helpPanel.transform); FitHelpPanel(); }
+        if (helpPanel != null) { CollectFitTexts(helpPanel.transform); FitHelpPanel(); }
         var briefing = GameObject.Find("Team12_BriefingRoom");
-        if (briefing != null) ShrinkToFit(briefing.transform);
+        if (briefing != null) CollectFitTexts(briefing.transform);
+        refitPending = true;                  // after RuleText has filled in the numbers
+        Loc.Changed += OnLanguageChangedRefit;
         // Long objectives (English is longer) wrap onto more lines and push the checklist down,
         // and never run under the timer on the right.
         if (objectiveText != null)
@@ -85,19 +88,48 @@ public class GameUI : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Wrapped texts under root shrink (down to about half size) when they would not fit their box,
-    /// instead of running past its bottom edge.
-    /// </summary>
-    static void ShrinkToFit(Transform root)
+    // Texts that get smaller when they don't fit their box (H panel, briefing boards).
+    // Unity's own "Best Fit" treats a Chinese sentence (no spaces) as one long word and shrinks it until
+    // the whole sentence fits on one line, so the size is worked out here instead: step down until the
+    // wrapped text fits the box's height.
+    readonly List<(Text text, int maxSize)> fitTexts = new List<(Text, int)>();
+    bool refitPending;
+
+    void CollectFitTexts(Transform root)
     {
         foreach (var t in root.GetComponentsInChildren<Text>(true))
         {
-            if (t.horizontalOverflow != HorizontalWrapMode.Wrap || t.resizeTextForBestFit) continue;
-            t.resizeTextMaxSize = t.fontSize;
-            t.resizeTextMinSize = Mathf.Max(12, Mathf.RoundToInt(t.fontSize * 0.45f));
-            t.resizeTextForBestFit = true;
-            t.verticalOverflow = VerticalWrapMode.Truncate;
+            if (t.horizontalOverflow != HorizontalWrapMode.Wrap) continue;
+            t.resizeTextForBestFit = false;
+            t.verticalOverflow = VerticalWrapMode.Overflow;
+            fitTexts.Add((t, t.fontSize));
+        }
+    }
+
+    void OnLanguageChangedRefit() => refitPending = true;
+
+    void OnDestroy() => Loc.Changed -= OnLanguageChangedRefit;
+
+    void LateUpdate()
+    {
+        if (!refitPending) return;
+        refitPending = false;
+        Canvas.ForceUpdateCanvases();
+        foreach (var (t, max) in fitTexts) FitText(t, max);
+    }
+
+    static void FitText(Text t, int max)
+    {
+        if (t == null || !t.isActiveAndEnabled) return;
+        float h = t.rectTransform.rect.height;
+        if (h <= 1f) return;
+        int min = Mathf.Max(12, Mathf.RoundToInt(max * 0.55f));
+        int size = max;
+        t.fontSize = size;
+        while (size > min && t.preferredHeight > h)
+        {
+            size -= 1;
+            t.fontSize = size;
         }
     }
 
@@ -437,7 +469,7 @@ public class GameUI : MonoBehaviour
         if (helpPanel && Input.GetKeyDown(helpKey))
         {
             helpPanel.SetActive(!helpPanel.activeSelf);
-            if (helpPanel.activeSelf) FitHelpPanel();   // the window may have been resized
+            if (helpPanel.activeSelf) { FitHelpPanel(); refitPending = true; }   // the window may have been resized
         }
 
         if (objectiveText && objectiveText.text != gm.Objective) { objectiveText.text = gm.Objective; PlaceChecklist(); }
