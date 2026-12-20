@@ -172,7 +172,7 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | Move Serving Counter Beside Stove | `Team12ServingCounterMover.cs` |
 | Rehang Wall Art | `Team12WallArt.cs`（只重新掛牆上的畫，其他東西都不動） |
 | Add Paintings Beside Counter Bookshelf | `Team12WallArt.cs`（只在櫃檯區靠廚房的書架左右加兩幅大畫，其他都不動） |
-| Add 2 Paintings Where Scene View Looks | `Team12WallArt.cs`（在 Scene 視窗把畫面中間對準一面牆，執行後在那個位置左右各加一幅大畫；不動其他東西，Ctrl+Z 可復原） |
+| Add 2 Paintings Where Scene View Looks | `Team12WallArt.cs`（在 Scene 視窗把畫面中間對準一面牆，執行後在那個位置左右各加一幅大畫；不動其他東西，Ctrl+Z 可復原。加好的畫手動調過也沒關係，Rehang Wall Art 不會動它們） |
 
 **餐廳裝潢（第一階段）**：選單 **Tools → Team12 → Decorate Restaurant (Phase 1…)**。工業風 Loft 貓咪咖啡廳：清水模混凝土牆配黑鐵踢腳板、磨石水泥地板（廁所大理石）、天花板加高 1.5 倍並外露水泥橫樑、通風管與水管；每張桌子上方一組琥珀色愛迪生燈泡、VIP 區一大群燈泡、櫃檯上方一排；卡座與桌子重新上色為橡木桌面、黑鐵桌腳、黑皮革坐墊；櫃檯區有黑大理石吧台兼收銀檯（收銀機、甜點玻璃櫃、招財貓、小費罐、後方黑鐵酒架、咖啡機、磨豆機、咖啡豆、黑板菜單、粉紅霓虹招牌、高腳椅、檯面下暖光燈條）；廚房依出餐動線分區：離出餐台最近是回收與洗碗（收碗盆、洗碗機、雙槽水槽、濕滑警示牌），接著是烹飪線（爐台、油炸機、煎台，上方整排抽油煙機），再來是備料（砧板、蔬果、刀架、香料架、水槽），最遠是冷藏與倉儲（冰箱、烤盤推車、乾貨架），出餐台上有保溫燈與出單夾，白磁磚牆、吊鍋架，廚房深處角落（遠離廚房門口）放一組垃圾桶，旁邊有會躲玩家的蟑螂；櫃檯區靠牆有貓咪休息區（貓跳台、牆面攀爬跳板、牆上招牌、貓床、碗、玩具、客人軟墊）；用餐區與 VIP 有黑鐵書架；大門改成落地黑鐵玻璃門面並加上綠色出口標示；加上貓咪海報、大面鏡子、貓咪雕像與盆栽。可以重複執行；**Tools → Team12 → Remove Restaurant Decoration** 會移除裝潢並還原牆面與地板的材質。裝潢物件大多沒有碰撞體；書架、盆栽、廚房設備、貓跳台另外放了一個簡單方塊（Blocker）擋住玩家，客人找路時也會繞開。
 
