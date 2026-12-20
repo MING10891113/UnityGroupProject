@@ -64,6 +64,11 @@ public class GameUI : MonoBehaviour
     void Start()
     {
         BuildBars();
+        // The H help panel and the briefing room boards: text that doesn't fit (English is longer,
+        // small or wide game windows) gets smaller instead of running off the panel or the screen.
+        if (helpPanel != null) { ShrinkToFit(helpPanel.transform); FitHelpPanel(); }
+        var briefing = GameObject.Find("Team12_BriefingRoom");
+        if (briefing != null) ShrinkToFit(briefing.transform);
         // Long objectives (English is longer) wrap onto more lines and push the checklist down,
         // and never run under the timer on the right.
         if (objectiveText != null)
@@ -78,6 +83,35 @@ public class GameUI : MonoBehaviour
             checklistRect = checklistText.rectTransform;
             checklistBaseY = checklistRect.anchoredPosition.y;
         }
+    }
+
+    /// <summary>
+    /// Wrapped texts under root shrink (down to about half size) when they would not fit their box,
+    /// instead of running past its bottom edge.
+    /// </summary>
+    static void ShrinkToFit(Transform root)
+    {
+        foreach (var t in root.GetComponentsInChildren<Text>(true))
+        {
+            if (t.horizontalOverflow != HorizontalWrapMode.Wrap || t.resizeTextForBestFit) continue;
+            t.resizeTextMaxSize = t.fontSize;
+            t.resizeTextMinSize = Mathf.Max(12, Mathf.RoundToInt(t.fontSize * 0.45f));
+            t.resizeTextForBestFit = true;
+            t.verticalOverflow = VerticalWrapMode.Truncate;
+        }
+    }
+
+    /// <summary>The H panel is at most 1240 x 820, and never bigger than the screen (minus a margin).</summary>
+    void FitHelpPanel()
+    {
+        if (helpPanel == null) return;
+        var rt = helpPanel.transform as RectTransform;
+        var canvas = helpPanel.GetComponentInParent<Canvas>();
+        if (rt == null || canvas == null) return;
+        Vector2 screen = ((RectTransform)canvas.rootCanvas.transform).rect.size;
+        rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.anchoredPosition = Vector2.zero;
+        rt.sizeDelta = new Vector2(Mathf.Min(1240f, screen.x - 60f), Mathf.Min(820f, screen.y - 60f));
     }
 
     void PlaceChecklist()
@@ -400,7 +434,11 @@ public class GameUI : MonoBehaviour
             var c = fadeImage.color; c.a = gm.FadeAlpha; fadeImage.color = c;
             fadeImage.enabled = gm.FadeAlpha > 0.001f;
         }
-        if (helpPanel && Input.GetKeyDown(helpKey)) helpPanel.SetActive(!helpPanel.activeSelf);
+        if (helpPanel && Input.GetKeyDown(helpKey))
+        {
+            helpPanel.SetActive(!helpPanel.activeSelf);
+            if (helpPanel.activeSelf) FitHelpPanel();   // the window may have been resized
+        }
 
         if (objectiveText && objectiveText.text != gm.Objective) { objectiveText.text = gm.Objective; PlaceChecklist(); }
         if (checklistText) checklistText.text = BuildChecklist(gm);
