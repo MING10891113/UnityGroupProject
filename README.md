@@ -284,12 +284,13 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-21 04:11:16 +08:00。
+最近上傳者：xym0116；時間：2026-12-21 04:16:51 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-21 04:16:51 +08:00 | xym0116 | [README：待辦清單更新到 12/21、補上手動擺設與不要重跑裝潢的警告、準備室標題與 H 面板說明，修正畫的區域說明](docs/team-activity/pushes/50674742803.md) |
 | 2026-12-21 04:11:16 +08:00 | xym0116 | [牆上的畫：貓咪海報不重複，加上 9 幅美術館名畫（金框、畫燈、名牌）；新工具 Rehang Wall Art 只換畫；docs: record team upload 50670303351；牆上的畫：櫃檯區也掛名畫並放大 1.5 倍；多 4 幅名畫（林布蘭、雷諾瓦、秀拉、高更）；裁黑邊不再裁到很暗的畫；Merge remote-tracking branch 'origin/feature/museum-paintings' into feature/museum-paintings；docs: record team upload 50671204079；重掛牆上的畫（名畫、櫃檯大畫）；docs: record team upload 50671640461；新工具：在櫃檯區靠廚房的書架左右加兩幅大名畫（不動其他畫）；多 2 幅名畫（塞尚、畢沙羅）；docs: record team upload 50672260660；add pic；新工具：在 Scene 視窗對準的牆上左右各加一幅大名畫（不動其他東西）；多 2 幅名畫（梵谷夾竹桃、馬奈）；docs: record team upload 50673026054；Merge branch 'feature/museum-paintings' of https://github.com/MING10891113/UnityGroupProject into feature/museum-paintings；docs: record team upload 50673144325；Rehang Wall Art 保留用 Add 工具加的畫（Painting_Aimed／Painting_Counter，可能手動調過），也不再重複掛同一幅；docs: record team upload 50673780360；書架左右加兩幅大畫（手動微調）；Merge branch 'feature/museum-paintings' of https://github.com/MING10891113/UnityGroupProject into feature/museum-paintings；Merge pull request #17 from MING10891113/feature/museum-paintings](docs/team-activity/pushes/50674136839.md) |
 | 2026-12-21 04:07:48 +08:00 | xym0116 | [Rehang Wall Art 保留用 Add 工具加的畫（Painting_Aimed／Painting_Counter，可能手動調過），也不再重複掛同一幅](docs/team-activity/pushes/50673780360.md) |
 | 2026-12-21 04:01:56 +08:00 | xym0116 | [add pic；Merge branch 'feature/museum-paintings' of https://github.com/MING10891113/UnityGroupProject into feature/museum-paintings](docs/team-activity/pushes/50673144325.md) |
@@ -389,5 +390,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-11 16:24:09 +08:00 | xym0116 | [廚房依出餐動線重新分區、貓咪休息區靠牆重新設計、收銀機改朝店員；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48744495653.md) |
 | 2026-12-11 16:13:24 +08:00 | xym0116 | [進入餐廳時面向吧台；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48742907876.md) |
 | 2026-12-11 16:11:20 +08:00 | xym0116 | [更新場景：吧台加長、貓咪休息區、廚房、大門](docs/team-activity/pushes/48742603395.md) |
-| 2026-12-11 16:07:52 +08:00 | xym0116 | [修正地圖紅點的變數名稱與既有變數重複造成的編譯錯誤；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48742098010.md) |
 <!-- team-activity:end -->
