@@ -1,5 +1,32 @@
 [
   {
+    "id": "50675282854",
+    "branch": "docs/readme-update-1221",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "b2e7de895424351906175ed14c55f429a61dfdda",
+    "after": "8aa30574fc0db7f572442faec3295edec1b5f434",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-21 04:21:53 +08:00",
+    "recorded_at_taipei": "2026-12-21 04:22:15 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50675282854",
+    "commits": [
+      {
+        "sha": "6c51bda7521e172c7c2c6008162abc4b42df6536",
+        "message": "README 待辦清單：拿掉倉庫、廁所、VIP",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "8aa30574fc0db7f572442faec3295edec1b5f434",
+        "message": "Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50675282854.md"
+  },
+  {
     "id": "50675204109",
     "branch": "docs/readme-update-1221",
     "actor": "xym0116",
