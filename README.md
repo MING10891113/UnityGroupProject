@@ -278,12 +278,13 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-21 03:53:29 +08:00。
+最近上傳者：xym0116；時間：2026-12-21 04:00:53 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-21 04:00:53 +08:00 | xym0116 | [新工具：在 Scene 視窗對準的牆上左右各加一幅大名畫（不動其他東西）；多 2 幅名畫（梵谷夾竹桃、馬奈）](docs/team-activity/pushes/50673026054.md) |
 | 2026-12-21 03:53:29 +08:00 | xym0116 | [新工具：在櫃檯區靠廚房的書架左右加兩幅大名畫（不動其他畫）；多 2 幅名畫（塞尚、畢沙羅）](docs/team-activity/pushes/50672260660.md) |
 | 2026-12-21 03:47:35 +08:00 | xym0116 | [重掛牆上的畫（名畫、櫃檯大畫）](docs/team-activity/pushes/50671640461.md) |
 | 2026-12-21 03:42:43 +08:00 | xym0116 | [牆上的畫：櫃檯區也掛名畫並放大 1.5 倍；多 4 幅名畫（林布蘭、雷諾瓦、秀拉、高更）；裁黑邊不再裁到很暗的畫；Merge remote-tracking branch 'origin/feature/museum-paintings' into feature/museum-paintings](docs/team-activity/pushes/50671204079.md) |
@@ -383,5 +384,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-11 16:04:41 +08:00 | xym0116 | [地圖上的玩家三角形尖端加紅點，標示面向；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48741624988.md) |
 | 2026-12-11 16:00:24 +08:00 | xym0116 | [吧台加長加寬、走道可進入、燈泡改沿吧台排列、收銀機轉向；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/48740993811.md) |
 | 2026-12-11 15:55:27 +08:00 | xym0116 | [更新餐廳裝潢場景（工業風、吧台、廚房）](docs/team-activity/pushes/48740323271.md) |
-| 2026-12-11 15:50:10 +08:00 | xym0116 | [修正變數名稱重複造成的編譯錯誤](docs/team-activity/pushes/48739599270.md) |
 <!-- team-activity:end -->
