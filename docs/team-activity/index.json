@@ -1,5 +1,32 @@
 [
   {
+    "id": "50663935850",
+    "branch": "fix/text-overflow-and-others",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "538028e57ca57cc18ae769b2b8b0cddf32fb031b",
+    "after": "3f41fba8c368af4330122395bf9117b01a63f54a",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-21 02:34:39 +08:00",
+    "recorded_at_taipei": "2026-12-21 02:35:20 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50663935850",
+    "commits": [
+      {
+        "sha": "c75130567032e3bcccf58525dadd59c4583af305",
+        "message": "H 說明與看板：改成自己計算字的大小（中文不會被縮太小）；B→1 不再被拆成兩行",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "3f41fba8c368af4330122395bf9117b01a63f54a",
+        "message": "Merge remote-tracking branch 'origin/fix/text-overflow-and-others' into fix/text-overflow-and-others",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50663935850.md"
+  },
+  {
     "id": "50662712961",
     "branch": "fix/text-overflow-and-others",
     "actor": "xym0116",
