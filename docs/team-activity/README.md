@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-21 04:21:53 +08:00 | xym0116 | docs/readme-update-1221 | README 待辦清單：拿掉倉庫、廁所、VIP；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221 | [查看](pushes/50675282854.md) |
 | 2026-12-21 04:21:07 +08:00 | xym0116 | docs/readme-update-1221 | README 待辦清單：地圖和 Esc 選單的英文已檢查；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221 | [查看](pushes/50675204109.md) |
 | 2026-12-21 04:19:59 +08:00 | xym0116 | docs/readme-update-1221 | README 待辦清單：日期後加（最新更動）；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221 | [查看](pushes/50675074526.md) |
 | 2026-12-21 04:19:16 +08:00 | xym0116 | docs/readme-update-1221 | README 待辦清單：已完成只留 12/21；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221 | [查看](pushes/50675008283.md) |
