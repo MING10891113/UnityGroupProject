@@ -590,18 +590,36 @@ public class GameUI : MonoBehaviour
             return sb.ToString();
         }
         if (!gm.Settings.fullChecklist) return "";   // hard mode: no step list once the fire starts
-        sb.Append(Mark(gm.AlarmRaised)).Append(Loc.T(" 按下火災警報\n", " Press the fire alarm\n"));
+        // Numbered steps: the one to do now is bright yellow with ▶, finished ones green ✔ and faded,
+        // later ones grey. The fire suit is optional, so it has no number and is never "the step now".
         bool suit = backpack != null && backpack.HasSuit;
-        sb.Append(Mark(suit && backpack.WearingSuit)).Append(suit ? (backpack.WearingSuit ? Loc.T(" 已穿上防火裝\n", " Fire suit on\n") : Loc.T(" 穿上防火裝（B → 1）\n", " Put on the fire suit (B → 1)\n"))
-                                                                : Loc.T(" 拿防火裝（可選：櫃檯區警報旁）\n", " Get the fire suit (optional: by the alarm)\n"));
-        sb.Append(Mark(gm.GasClosed)).Append(Loc.T(" 關閉瓦斯總開關\n", " Turn off the gas\n"));
-        sb.Append(Mark(gm.AlarmRaised && gm.PeopleRemaining == 0))
-          .Append(gm.PeopleRemaining > 0
-              ? Loc.T($" 疏散人員（店內還有客人 {gm.CustomersRemaining} 位、員工 {gm.StaffRemaining} 位）\n", $" Get people out ({gm.CustomersRemaining} guests, {gm.StaffRemaining} workers inside)\n")
-              : Loc.T(" 疏散客人與員工\n", " Get guests and workers out\n"));
-        sb.Append(Mark(gm.TotalCats > 0 && gm.CatsRescued >= gm.TotalCats))
-          .Append(Loc.T($" 救出貓咪 {gm.CatsRescued}/{gm.TotalCats}\n", $" Save the cats {gm.CatsRescued}/{gm.TotalCats}\n"));
-        sb.Append(Mark(gm.State == GameManager.GameState.Won)).Append(Loc.T(" 到大門按 E 開門逃生", " Open the front door (E) and get out"));
+        var steps = new (bool done, string text)[]
+        {
+            (gm.AlarmRaised, Loc.T("按下火災警報（櫃檯）", "Press the fire alarm (counter)")),
+            (gm.GasClosed, Loc.T("關閉瓦斯總開關（廚房）", "Turn off the gas (kitchen)")),
+            (gm.AlarmRaised && gm.PeopleRemaining == 0, gm.PeopleRemaining > 0
+                ? Loc.T($"疏散人員（客人 {gm.CustomersRemaining}、員工 {gm.StaffRemaining}）", $"Get people out ({gm.CustomersRemaining} guests, {gm.StaffRemaining} workers)")
+                : Loc.T("疏散客人與員工", "Get guests and workers out")),
+            (gm.TotalCats > 0 && gm.CatsRescued >= gm.TotalCats, Loc.T($"救出貓咪 {gm.CatsRescued}/{gm.TotalCats}", $"Save the cats {gm.CatsRescued}/{gm.TotalCats}")),
+            (gm.State == GameManager.GameState.Won, Loc.T("到大門按 E 開門逃生", "Open the front door (E) and get out")),
+        };
+        int now = -1;
+        for (int i = 0; i < steps.Length; i++) if (!steps[i].done) { now = i; break; }
+        for (int i = 0; i < steps.Length; i++)
+        {
+            string line = $"{i + 1}. {steps[i].text}";
+            if (steps[i].done) sb.Append("<color=#6BE38C99>✔ ").Append(line).Append("</color>\n");
+            else if (i == now) sb.Append("<color=#FFD84A><b>▶ ").Append(line).Append("</b></color>\n");
+            else sb.Append("<color=#C8CCD2AA>   ").Append(line).Append("</color>\n");
+            if (i == 0)
+            {
+                // Optional fire suit, just under the alarm.
+                string suitText = suit ? (backpack.WearingSuit ? Loc.T("已穿上防火裝", "Fire suit on") : Loc.T("穿上防火裝（B → 1）", "Put on the fire suit (B → 1)"))
+                                       : Loc.T("拿防火裝（可選，警報旁的衣架）", "Get the fire suit (optional, rack by the alarm)");
+                bool suitDone = suit && backpack.WearingSuit;
+                sb.Append(suitDone ? "<color=#6BE38C99>   ✔ " : "<color=#C8CCD2AA>   ○ ").Append(suitText).Append("</color>\n");
+            }
+        }
         return sb.ToString();
     }
 
