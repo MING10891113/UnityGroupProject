@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-21 18:40:56 +08:00 | xym0116 | feature/clearer-fire-steps | ^^ | [查看](pushes/50782592058.md) |
 | 2026-12-21 18:31:05 +08:00 | xym0116 | feature/clearer-fire-steps | Boards, H help, README: gas first, then the alarm; people leave by themselves | [查看](pushes/50780939208.md) |
 | 2026-12-21 18:27:17 +08:00 | xym0116 | feature/clearer-fire-steps | Fire steps: gas first, then alarm; people leaving is a status line, not a step；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps | [查看](pushes/50780306763.md) |
 | 2026-12-21 18:16:58 +08:00 | xym0116 | feature/clearer-fire-steps | 拿東西的手改成真人比例：手掌從下面托住、大拇指壓在盤緣上、深色袖子加白色袖口；docs: record team upload 50769969778；手臂接到手腕、手指變細；蹲下抱貓不會穿到地板下；濃煙眼睛高度的層變淡（去掉橫線）；開門時救出的貓跑出門外；Merge remote-tracking branch 'origin/fix/held-item-hands' into fix/held-item-hands；docs: record team upload 50772033161；抱貓改用新的手（手掌、手指、袖子）；蹲下時把貓橫抱在懷裡；濃煙改成 16 層、每層更透明；Merge remote-tracking branch 'origin/fix/held-item-hands' into fix/held-item-hands；docs: record team upload 50774163972；開門時貓先跑到門口正前方，再從門中間打開的地方穿出去（不會穿過旁邊的玻璃）；docs: record team upload 50776523625；Merge pull request #19 from MING10891113/fix/held-item-hands；Merge remote-tracking branch 'origin/main' into feature/clearer-fire-steps | [查看](pushes/50778538754.md) |
