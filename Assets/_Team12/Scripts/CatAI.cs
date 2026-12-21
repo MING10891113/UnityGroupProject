@@ -109,6 +109,10 @@ public class CatAI : MonoBehaviour, IInteractable
     Collider[] cols;
     Renderer[] rends;
     InteractionController carrier;
+    Collider carrierCol;
+    PlayerCrouch carrierCrouch;
+    float cradle;            // 0 = held upright, 1 = cradled lying across the arms (crouching)
+    readonly System.Collections.Generic.Queue<Vector3> leavePath = new System.Collections.Generic.Queue<Vector3>();   // run out through the open door
     Vector3 panicCenter;
     float nextMeow;
     Transform mySpot;
@@ -178,7 +182,7 @@ public class CatAI : MonoBehaviour, IInteractable
         if (State == CatState.Idle) UpdateWander();
         else if (State == CatState.Hidden) UpdatePanic();
         else if (State == CatState.Carried) UpdateCarried();
-        else if (State == CatState.Rescued) UpdateWander();
+        else if (State == CatState.Rescued) { if (leavePath.Count > 0) UpdateLeave(); else UpdateWander(); }
     }
 
     void LateUpdate()
@@ -201,6 +205,27 @@ public class CatAI : MonoBehaviour, IInteractable
         float fwd = Mathf.Max(bodyLen * carryOffset.x, near + bodyLen * 0.45f);
         Vector3 center = eye.position + eye.forward * fwd - eye.up * (bodyLen * carryOffset.y)
                          + eye.right * (Balance * bodyLen * 0.35f);
+
+        // Crouching: the cat is cradled lying across the arms (nose to one side) instead of held upright,
+        // so it can be carried low without going into the floor or covering the middle of the view.
+        if (carrierCol == null) carrierCol = carrier.GetComponent<Collider>();
+        if (carrierCrouch == null) carrierCrouch = carrier.GetComponent<PlayerCrouch>();
+        bool crouching = carrierCrouch != null && carrierCrouch.IsCrouching;
+        cradle = Mathf.MoveTowards(cradle, crouching ? 1f : 0f, Time.deltaTime / 0.3f);
+        if (cradle > 0f)
+        {
+            Vector3 flatRight = Vector3.ProjectOnPlane(eye.right, Vector3.up).normalized;
+            Quaternion lying = Quaternion.LookRotation(flatRight, Vector3.up)
+                               * Quaternion.Euler(pitch * 0.15f + carryTilt * 0.15f, yaw - 180f, roll);
+            Vector3 low = eye.position + eye.forward * fwd - eye.up * (bodyLen * carryOffset.y * 0.7f)
+                          + eye.right * (Balance * bodyLen * 0.35f);
+            if (carrierCol != null) low.y = Mathf.Max(low.y, carrierCol.bounds.min.y + bodyH * 0.6f);
+            float c = Mathf.SmoothStep(0f, 1f, cradle);
+            rot = Quaternion.Slerp(rot, lying, c);
+            center = Vector3.Lerp(center, low, c);
+        }
+        // Never hold the cat down through the floor.
+        if (carrierCol != null) center.y = Mathf.Max(center.y, carrierCol.bounds.min.y + bodyH * 0.6f);
         transform.SetPositionAndRotation(center - rot * localCenter, rot);
         PlaceArms(eye, center, near);
     }
@@ -211,6 +236,12 @@ public class CatAI : MonoBehaviour, IInteractable
 
     void PlaceArms(Transform eye, Vector3 catCenter, float near)
     {
+        // The player's HeldItemArms draws proper hands for the cat too; these simple forearms are the fallback.
+        if (carrier != null && carrier.GetComponent<HeldItemArms>() != null)
+        {
+            if (arms != null && arms.activeSelf) arms.SetActive(false);
+            return;
+        }
         if (arms == null) BuildArms();
         if (!arms.activeSelf) arms.SetActive(true);
         if (clothMat != null) clothMat.color = PlayerBackpack.SuitOn ? suitSleeveColor : sleeveColor;
@@ -619,6 +650,33 @@ public class CatAI : MonoBehaviour, IInteractable
         wanderRadius = Mathf.Max(wanderRadius, bodyLen * 3f);
         pauseUntil = Time.time + Random.Range(1.5f, 3f);
         PlayAnim(SitHash);
+    }
+
+    /// <summary>
+    /// The front door is open: a rescued cat runs along these points (in front of the doorway, through the
+    /// open middle of the door, then outside) and is gone once outside.
+    /// </summary>
+    public void RunOut(params Vector3[] path)
+    {
+        if (State != CatState.Rescued || path == null || path.Length == 0) return;
+        leavePath.Clear();
+        foreach (var p in path) leavePath.Enqueue(new Vector3(p.x, transform.position.y, p.z));
+        walking = false;
+        PlayAnim(RunHash, WalkHash);
+    }
+
+    void UpdateLeave()
+    {
+        Vector3 to = leavePath.Peek() - transform.position; to.y = 0f;
+        if (to.magnitude < 0.1f)
+        {
+            leavePath.Dequeue();
+            if (leavePath.Count == 0) gameObject.SetActive(false);
+            return;
+        }
+        // Straight out (the open door leaves would stop the usual obstacle check).
+        transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(to), Time.deltaTime * 8f);
+        transform.position += to.normalized * Mathf.Min(bodyLen * runSpeed * 1.4f * Time.deltaTime, to.magnitude);
     }
 
     // ---------------- animated body ----------------
