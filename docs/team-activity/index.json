@@ -1,5 +1,27 @@
 [
   {
+    "id": "50778389126",
+    "branch": "feature/clearer-fire-steps",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "0000000000000000000000000000000000000000",
+    "after": "2e99a9165dd47b129ab2c11064c4875b081f1236",
+    "created": true,
+    "forced": false,
+    "scope": "建立新分支：收錄 push payload 提供的提交（無 before 可比較）；不補登既有歷史。",
+    "workflow_created_at_taipei": "2026-12-21 18:16:05 +08:00",
+    "recorded_at_taipei": "2026-12-21 18:16:29 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50778389126",
+    "commits": [
+      {
+        "sha": "2e99a9165dd47b129ab2c11064c4875b081f1236",
+        "message": "失火後的步驟清單：加編號，現在這一步黃色 ▶，做完綠色 ✔ 變淡，還沒到灰色；防火裝標成可選",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50778389126.md"
+  },
+  {
     "id": "50675432636",
     "branch": "main",
     "actor": "xym0116",
