@@ -640,7 +640,8 @@ public class GameManager : MonoBehaviour
         }
 
         if (!Settings.fullChecklist) Objective = Loc.T("失火了！", "Fire!");   // hard mode: remember the steps yourself
-        else if (!AlarmRaised) Objective = Loc.T("失火了！先到櫃檯按下火災警報（E），旁邊的衣架有防火裝", "Fire! Press the fire alarm at the counter (E). Fire suit on the rack next to it");
+        else if (!GasClosed) Objective = Loc.T("失火了！先到廚房關閉瓦斯總開關（E）", "Fire! First turn off the gas in the kitchen (E)");
+        else if (!AlarmRaised) Objective = Loc.T("接著到櫃檯按下火災警報（E），旁邊的衣架有防火裝", "Now press the fire alarm at the counter (E). Fire suit on the rack next to it");
         else if (CarryingCat) Objective = Loc.T("抱著貓咪，從大門逃生（掙扎時按住左/右鍵保持平衡）", "Take the cat out the front door (if it fights, hold left/right click)");
         else if (CatsRescued < TotalCats) Objective = Loc.T($"跟著叫聲找到躲起來的貓咪（還有 {CatsNotFound} 隻沒找到），一次抱一隻到大門", $"Follow the meows to find the cats ({CatsNotFound} left). Take one at a time to the front door");
         else if (PeopleRemaining > 0) Objective = Loc.T("等客人和員工全部離開，再從大門逃生（別擋在門口，會被撞到）", "Wait until everyone is out, then leave by the front door (don't block it)");

@@ -595,13 +595,10 @@ public class GameUI : MonoBehaviour
         bool suit = backpack != null && backpack.HasSuit;
         var steps = new (bool done, string text)[]
         {
-            (gm.AlarmRaised, Loc.T("按下火災警報（櫃檯）", "Press the fire alarm (counter)")),
             (gm.GasClosed, Loc.T("關閉瓦斯總開關（廚房）", "Turn off the gas (kitchen)")),
-            (gm.AlarmRaised && gm.PeopleRemaining == 0, gm.PeopleRemaining > 0
-                ? Loc.T($"疏散人員（客人 {gm.CustomersRemaining}、員工 {gm.StaffRemaining}）", $"Get people out ({gm.CustomersRemaining} guests, {gm.StaffRemaining} workers)")
-                : Loc.T("疏散客人與員工", "Get guests and workers out")),
+            (gm.AlarmRaised, Loc.T("按下火災警報（櫃檯）", "Press the fire alarm (counter)")),
             (gm.TotalCats > 0 && gm.CatsRescued >= gm.TotalCats, Loc.T($"救出貓咪 {gm.CatsRescued}/{gm.TotalCats}", $"Save the cats {gm.CatsRescued}/{gm.TotalCats}")),
-            (gm.State == GameManager.GameState.Won, Loc.T("到大門按 E 開門逃生", "Open the front door (E) and get out")),
+            (gm.State == GameManager.GameState.Won, Loc.T("大家都出去後，到大門按 E 開門逃生", "When everyone is out, open the front door (E)")),
         };
         int now = -1;
         for (int i = 0; i < steps.Length; i++) if (!steps[i].done) { now = i; break; }
@@ -611,13 +608,20 @@ public class GameUI : MonoBehaviour
             if (steps[i].done) sb.Append("<color=#6BE38C99>✔ ").Append(line).Append("</color>\n");
             else if (i == now) sb.Append("<color=#FFD84A><b>▶ ").Append(line).Append("</b></color>\n");
             else sb.Append("<color=#C8CCD2AA>   ").Append(line).Append("</color>\n");
-            if (i == 0)
+            if (i == 1)
             {
                 // Optional fire suit, just under the alarm.
                 string suitText = suit ? (backpack.WearingSuit ? Loc.T("已穿上防火裝", "Fire suit on") : Loc.T("穿上防火裝（B → 1）", "Put on the fire suit (B → 1)"))
                                        : Loc.T("拿防火裝（可選，警報旁的衣架）", "Get the fire suit (optional, rack by the alarm)");
                 bool suitDone = suit && backpack.WearingSuit;
                 sb.Append(suitDone ? "<color=#6BE38C99>   ✔ " : "<color=#C8CCD2AA>   ○ ").Append(suitText).Append("</color>\n");
+                // People leave by themselves after the alarm: just a status line, nothing to do.
+                if (gm.PeopleRemaining == 0)
+                    sb.Append("<color=#6BE38C99>   ✔ ").Append(Loc.T("客人和員工都出去了", "Guests and workers are all out")).Append("</color>\n");
+                else if (gm.AlarmRaised)
+                    sb.Append("<color=#C8CCD2AA>   … ").Append(Loc.T($"客人和員工正自己走向大門（還剩 {gm.PeopleRemaining} 人）", $"Guests and workers are walking out ({gm.PeopleRemaining} left)")).Append("</color>\n");
+                else
+                    sb.Append("<color=#C8CCD2AA>   … ").Append(Loc.T("按下警報後，客人和員工會自己走向大門", "After the alarm, guests and workers walk out by themselves")).Append("</color>\n");
             }
         }
         return sb.ToString();
