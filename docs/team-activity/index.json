@@ -1,5 +1,37 @@
 [
   {
+    "id": "50786851024",
+    "branch": "main",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "882379e9d66ff487a06fd361c948e0814d9d7e98",
+    "after": "db04e25b92b7dc0d145a1aec24d37f7d92e5c33c",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-21 19:06:34 +08:00",
+    "recorded_at_taipei": "2026-12-21 19:06:57 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50786851024",
+    "commits": [
+      {
+        "sha": "a1c5bfe5f2fedcfb78808ef3ef4fa630bfe4f751",
+        "message": "README: cats per mode, medium hints one cat, notices in the middle, guide order",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "31e12568724472d5ea3f2015236c6cd1e7f258bf",
+        "message": "docs: record team upload 50786742472",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "db04e25b92b7dc0d145a1aec24d37f7d92e5c33c",
+        "message": "Merge pull request #21 from MING10891113/docs/readme-1221-evening",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50786851024.md"
+  },
+  {
     "id": "50786742472",
     "branch": "docs/readme-1221-evening",
     "actor": "xym0116",
