@@ -274,7 +274,7 @@ public class GameManager : MonoBehaviour
         //   F9 = start the fire now, F10 = lose right away (to check the end screen).
         if (!InBriefing && !GameMenu.IsPaused)
         {
-            if (Input.GetKeyDown(KeyCode.F9) && CurrentPhase == Phase.Shift) { StartFireNow(); ShowNotice(Loc.T("（測試）F9：立刻起火", "(Test) F9: fire now")); }
+            if (Input.GetKeyDown(KeyCode.F9) && CurrentPhase == Phase.Shift) { Debug.Log("(Test) F9: fire now"); StartFireNow(); }   // keep the normal "Fire! You have 3 hearts" notice
             if (Input.GetKeyDown(KeyCode.F10)) { End(false, Loc.T("（測試）F10：直接失敗", "(Test) F10: lose now")); return; }
         }
 #endif
