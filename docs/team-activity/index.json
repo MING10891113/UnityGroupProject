@@ -1,5 +1,37 @@
 [
   {
+    "id": "50786156772",
+    "branch": "feature/clearer-fire-steps",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "750a4af569655825366b3be52532619f048e7f37",
+    "after": "abbb0c7bd1dfd65d572b3bdccb95a9d9ba98daef",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-21 19:02:31 +08:00",
+    "recorded_at_taipei": "2026-12-21 19:02:57 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50786156772",
+    "commits": [
+      {
+        "sha": "b2210c72e7f5bf03bc873989ed2f98e30950c6a3",
+        "message": "docs: record team upload 50778505787",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "9f2577bb6c07c558ab7ed6fe7767f40754e8b459",
+        "message": "Merge remote-tracking branch 'origin/main' into feature/clearer-fire-steps",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "abbb0c7bd1dfd65d572b3bdccb95a9d9ba98daef",
+        "message": "Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50786156772.md"
+  },
+  {
     "id": "50786013815",
     "branch": "feature/clearer-fire-steps",
     "actor": "xym0116",
