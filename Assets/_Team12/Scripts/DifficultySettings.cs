@@ -20,6 +20,8 @@ public class DifficultySettings
     public bool mapOpenOnEnter = true;
     [Tooltip("地圖上標出貓咪的位置")]
     public bool mapShowsCats = true;
+    [Tooltip("路線和地圖會提示幾隻貓的位置（其他隻要自己跟著叫聲找；-1 = 自動：簡單全部、中等 1 隻、困難 0）。上面兩個勾勾打開時一律全部提示")]
+    public int hintedCats = -1;
     [Tooltip("左上角顯示完整的任務與檢查清單；關掉時失火後只顯示「失火了！」")]
     public bool fullChecklist = true;
 
@@ -71,11 +73,12 @@ public class DifficultySettings
         if (roachScale <= 0f) roachScale = mode == Difficulty.Hard ? 3f : mode == Difficulty.Medium ? 1.8f : 1f;
         if (roachSpeedScale <= 0f) roachSpeedScale = mode == Difficulty.Hard ? 2f : mode == Difficulty.Medium ? 1.4f : 1f;
         if (roachRoamAnywhere < 0) roachRoamAnywhere = mode == Difficulty.Hard ? 1 : 0;
+        if (hintedCats < 0) hintedCats = mode == Difficulty.Hard ? 0 : mode == Difficulty.Medium ? 1 : 99;
     }
 
     public static DifficultySettings DefaultEasy() => new DifficultySettings();
 
-    /// <summary>Between easy and hard: a guide line (not to the cats), the step list, the map open but no cats on it.</summary>
+    /// <summary>Between easy and hard: a guide line and the map point at one cat (hintedCats), the step list, the map open.</summary>
     public static DifficultySettings DefaultMedium() => new DifficultySettings
     {
         guideLine = true, guideToCats = false,

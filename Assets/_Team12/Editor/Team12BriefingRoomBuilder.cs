@@ -432,8 +432,8 @@ public static class Team12BriefingRoomBuilder
              "地上和地圖上有路線帶路\n地圖標出貓咪位置\n救 {cats_easy} 隻・限時 {fire_easy} 秒\n火勢、濃煙比較慢",
              "Glowing path on the floor\nCats shown on the map\nSave {cats_easy} cat(s) in {fire_easy} s\nSlow fire and smoke"),
             (Difficulty.Medium, 0f, new Color(1f, 0.72f, 0.15f), "中等模式", "MEDIUM",
-             "有路線，但不帶你找貓\n地圖一開始就開著、不標貓\n救 {cats_medium} 隻・限時 {fire_medium} 秒\n沒關瓦斯火會變大",
-             "A path, but not to the cats\nMap is on, no cats on it\nSave {cats_medium} cats in {fire_medium} s\nFire grows if gas is on"),
+             "有路線，地圖一開始就開著\n只提示 1 隻貓，另一隻聽叫聲找\n救 {cats_medium} 隻・限時 {fire_medium} 秒\n沒關瓦斯火會變大",
+             "A path, and the map is on\nShows 1 cat, find the other by ear\nSave {cats_medium} cats in {fire_medium} s\nFire grows if gas is on"),
             (Difficulty.Hard, 1.15f, new Color(0.95f, 0.28f, 0.2f), "困難模式", "HARD",
              "沒有路線、地圖預設關閉\n失火後不顯示步驟清單\n救 {cats_hard} 隻・限時 {fire_hard} 秒\n火與濃煙快、沒關瓦斯火變大",
              "No path, map is off\nNo step list in the fire\nSave {cats_hard} cats in {fire_hard} s\nFast fire and smoke"),
@@ -570,7 +570,7 @@ public static class Team12BriefingRoomBuilder
               "   4. 找到<b>躲起來的貓咪</b>（簡單 {cats_easy}／中等 {cats_medium}／困難 {cats_hard} 隻；受驚的貓會大叫，<b>跟著叫聲找</b>），右上角會顯示還沒找到幾隻，一次抱一隻，走到<b>大門</b>就算救出\n      抱著時貓咪會掙扎，按住滑鼠<b>左/右鍵</b>保持平衡，失衡貓咪會掙脫\n\n" +
               "<color=#6BE38C><b>過關條件</b></color>　貓咪全部救出 ＋ 客人全部離開 ＋ 你到<b>大門按 E 開門</b>出去\n" +
               "簡單模式：地上的<color=#6BE38C>發光路線</color>帶你走到下一個目標，左上角有檢查清單，拿盤子、放盤子的範圍比較大。\n" +
-              "中等模式：有路線和清單，但不帶你找貓、地圖不標貓；蟑螂比較大隻、跑得比較快。\n" +
+              "中等模式：有路線和清單，路線和地圖只提示其中 1 隻貓，另一隻要跟著叫聲找；蟑螂比較大隻、跑得比較快。\n" +
               "困難模式：沒有路線和清單，失火後只顯示「失火了！」，要自己記得步驟；蟑螂變超大隻、在廚房裡亂竄還會衝向你；營業中牠們只待在廚房，失火後才會從廚房跑到餐廳各處。",
               "<color=#7FB8FF><b>Part 1　Cafe open ({shift} s)</b></color>\n" +
               "   The boss's cat walks with you at work (meow!). When the alarm rings, it runs away\n" +
@@ -586,7 +586,7 @@ public static class Team12BriefingRoomBuilder
               "   4. Find the <b>hiding cats</b> (Easy {cats_easy} / Medium {cats_medium} / Hard {cats_hard}; scared cats meow loudly, <b>follow the sound</b>). The top right shows how many are left. Carry one at a time to the <b>front door</b>\n      If the cat fights, hold the <b>left/right mouse button</b> to keep balance\n\n" +
               "<color=#6BE38C><b>To win</b></color>　All cats saved + all guests out + you <b>press E at the front door</b> to get out\n" +
               "Easy: a <color=#6BE38C>glowing path</color> on the floor leads you, there is a step list at the top left, and plates are easier to pick up and put down.\n" +
-              "Medium: path and step list, but no help finding cats, no cats on the map; cockroaches are bigger and faster.\n" +
+              "Medium: path and step list. The path and map show only 1 cat; find the other one by its meows; cockroaches are bigger and faster.\n" +
               "Hard: no path and no list. After the fire starts you only see \"Fire!\", so remember the steps. Giant cockroaches run around the kitchen and come at you. They stay in the kitchen while the cafe is open, and run all over the restaurant after the fire starts.");
 
         ControlsBoard(root, new Vector3(W * 0.5f - boardOff, 2.0f * k, 0.4f * k), 90f, 5.2f * k, 3.1f * k, k);

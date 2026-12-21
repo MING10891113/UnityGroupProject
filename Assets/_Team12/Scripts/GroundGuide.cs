@@ -184,13 +184,13 @@ public class GroundGuide : MonoBehaviour
         if (gm.SuitPickup != null && gm.SuitPickup.gameObject.activeInHierarchy && !PlayerBackpack.SuitOn)
             return gm.SuitPickup.transform.position;
         if (gm.CarryingCat) return gm.exitPoint != null ? gm.exitPoint.position : (Vector3?)null;
-        if (gm.Settings.guideToCats && gm.CatsRescued < gm.TotalCats)
+        if (gm.CatsRescued < gm.TotalCats)
         {
             CatAI best = null; float bestD = float.MaxValue;
             Vector3 me = gm.player.position;
             foreach (var cat in FindObjectsByType<CatAI>(FindObjectsSortMode.None))
             {
-                if (cat.State != CatAI.CatState.Hidden) continue;
+                if (cat.State != CatAI.CatState.Hidden || !gm.IsCatHinted(cat, gm.Settings.guideToCats)) continue;
                 float d = (cat.transform.position - me).sqrMagnitude;
                 if (d < bestD) { bestD = d; best = cat; }
             }

@@ -143,6 +143,32 @@ public class GameManager : MonoBehaviour
     public int CustomersRemaining { get; private set; }
     public int StaffRemaining { get; private set; }
     public bool FireTooBig => fireManager != null && fireManager.BurningCount >= bigFireNodeCount;
+    // Cats whose spot the guide line and the map point out (medium: one of the two, picked at random).
+    readonly System.Collections.Generic.HashSet<CatAI> hintedCats = new System.Collections.Generic.HashSet<CatAI>();
+    bool hintedPicked;
+
+    /// <summary>Should the guide line / map point at this cat? (all in easy, one in medium, none in hard)</summary>
+    public bool IsCatHinted(CatAI cat, bool allFlag)
+    {
+        if (cat == null) return false;
+        if (allFlag) return true;
+        if (!FireStarted || Settings.hintedCats <= 0) return false;
+        if (!hintedPicked)
+        {
+            hintedPicked = true;
+            var cats = new System.Collections.Generic.List<CatAI>();
+            foreach (var c in FindObjectsByType<CatAI>(FindObjectsSortMode.None))
+                if (c.isActiveAndEnabled) cats.Add(c);
+            for (int i = 0; i < cats.Count && hintedCats.Count < Settings.hintedCats; i++)
+            {
+                int j = Random.Range(i, cats.Count);
+                (cats[i], cats[j]) = (cats[j], cats[i]);
+                hintedCats.Add(cats[i]);
+            }
+        }
+        return hintedCats.Contains(cat);
+    }
+
     public bool CarryingCat => interaction != null && interaction.CarriedCat != null;
 
     /// <summary>Short HUD message (e.g. "還有客人在店裡"), cleared after a few seconds.</summary>
