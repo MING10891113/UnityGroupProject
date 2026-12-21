@@ -143,6 +143,32 @@ public class GameManager : MonoBehaviour
     public int CustomersRemaining { get; private set; }
     public int StaffRemaining { get; private set; }
     public bool FireTooBig => fireManager != null && fireManager.BurningCount >= bigFireNodeCount;
+    // Cats whose spot the guide line and the map point out (medium: one of the two, picked at random).
+    readonly System.Collections.Generic.HashSet<CatAI> hintedCats = new System.Collections.Generic.HashSet<CatAI>();
+    bool hintedPicked;
+
+    /// <summary>Should the guide line / map point at this cat? (all in easy, one in medium, none in hard)</summary>
+    public bool IsCatHinted(CatAI cat, bool allFlag)
+    {
+        if (cat == null) return false;
+        if (allFlag) return true;
+        if (!FireStarted || Settings.hintedCats <= 0) return false;
+        if (!hintedPicked)
+        {
+            hintedPicked = true;
+            var cats = new System.Collections.Generic.List<CatAI>();
+            foreach (var c in FindObjectsByType<CatAI>(FindObjectsSortMode.None))
+                if (c.isActiveAndEnabled) cats.Add(c);
+            for (int i = 0; i < cats.Count && hintedCats.Count < Settings.hintedCats; i++)
+            {
+                int j = Random.Range(i, cats.Count);
+                (cats[i], cats[j]) = (cats[j], cats[i]);
+                hintedCats.Add(cats[i]);
+            }
+        }
+        return hintedCats.Contains(cat);
+    }
+
     public bool CarryingCat => interaction != null && interaction.CarriedCat != null;
 
     /// <summary>Short HUD message (e.g. "還有客人在店裡"), cleared after a few seconds.</summary>
@@ -274,7 +300,7 @@ public class GameManager : MonoBehaviour
         //   F9 = start the fire now, F10 = lose right away (to check the end screen).
         if (!InBriefing && !GameMenu.IsPaused)
         {
-            if (Input.GetKeyDown(KeyCode.F9) && CurrentPhase == Phase.Shift) { StartFireNow(); ShowNotice(Loc.T("（測試）F9：立刻起火", "(Test) F9: fire now")); }
+            if (Input.GetKeyDown(KeyCode.F9) && CurrentPhase == Phase.Shift) { Debug.Log("(Test) F9: fire now"); StartFireNow(); }   // keep the normal "Fire! You have 3 hearts" notice
             if (Input.GetKeyDown(KeyCode.F10)) { End(false, Loc.T("（測試）F10：直接失敗", "(Test) F10: lose now")); return; }
         }
 #endif
@@ -640,7 +666,8 @@ public class GameManager : MonoBehaviour
         }
 
         if (!Settings.fullChecklist) Objective = Loc.T("失火了！", "Fire!");   // hard mode: remember the steps yourself
-        else if (!AlarmRaised) Objective = Loc.T("失火了！先到櫃檯按下火災警報（E），旁邊的衣架有防火裝", "Fire! Press the fire alarm at the counter (E). Fire suit on the rack next to it");
+        else if (!GasClosed) Objective = Loc.T("失火了！先到廚房關閉瓦斯總開關（E）", "Fire! First turn off the gas in the kitchen (E)");
+        else if (!AlarmRaised) Objective = Loc.T("接著到櫃檯按下火災警報（E），旁邊的衣架有防火裝", "Now press the fire alarm at the counter (E). Fire suit on the rack next to it");
         else if (CarryingCat) Objective = Loc.T("抱著貓咪，從大門逃生（掙扎時按住左/右鍵保持平衡）", "Take the cat out the front door (if it fights, hold left/right click)");
         else if (CatsRescued < TotalCats) Objective = Loc.T($"跟著叫聲找到躲起來的貓咪（還有 {CatsNotFound} 隻沒找到），一次抱一隻到大門", $"Follow the meows to find the cats ({CatsNotFound} left). Take one at a time to the front door");
         else if (PeopleRemaining > 0) Objective = Loc.T("等客人和員工全部離開，再從大門逃生（別擋在門口，會被撞到）", "Wait until everyone is out, then leave by the front door (don't block it)");

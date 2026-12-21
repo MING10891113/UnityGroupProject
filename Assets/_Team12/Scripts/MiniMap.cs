@@ -211,10 +211,11 @@ public class MiniMap : MonoBehaviour
 
         foreach (var m in movers)
             if (m.target != null) m.rt.anchoredPosition = ToMap(m.target.position);
-        bool showCats = gm != null && gm.Settings.mapShowsCats && gm.FireStarted;
+        bool showCats = gm != null && gm.FireStarted;
         foreach (var c in catDots)
         {
-            bool on = showCats && c.cat != null && c.cat.isActiveAndEnabled && c.cat.State == CatAI.CatState.Hidden;
+            bool on = showCats && c.cat != null && c.cat.isActiveAndEnabled && c.cat.State == CatAI.CatState.Hidden
+                      && gm.IsCatHinted(c.cat, gm.Settings.mapShowsCats);
             if (c.dot.activeSelf != on) c.dot.SetActive(on);
             if (on) c.dot.transform.localScale = Vector3.one * (1f + 0.15f * Mathf.Sin(Time.time * 5f));
         }
