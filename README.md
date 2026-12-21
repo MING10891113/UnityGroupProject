@@ -279,13 +279,20 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-21 18:16:46 +08:00。
+最近上傳者：xym0116；時間：2026-12-21 19:01:38 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
-| 2026-12-21 18:16:46 +08:00 | xym0116 | [拿東西的手改成真人比例：手掌從下面托住、大拇指壓在盤緣上、深色袖子加白色袖口；docs: record team upload 50769969778；手臂接到手腕、手指變細；蹲下抱貓不會穿到地板下；濃煙眼睛高度的層變淡（去掉橫線）；開門時救出的貓跑出門外；Merge remote-tracking branch 'origin/fix/held-item-hands' into fix/held-item-hands；docs: record team upload 50772033161；抱貓改用新的手（手掌、手指、袖子）；蹲下時把貓橫抱在懷裡；濃煙改成 16 層、每層更透明；Merge remote-tracking branch 'origin/fix/held-item-hands' into fix/held-item-hands；docs: record team upload 50774163972；開門時貓先跑到門口正前方，再從門中間打開的地方穿出去（不會穿過旁邊的玻璃）；docs: record team upload 50776523625；Merge pull request #19 from MING10891113/fix/held-item-hands](docs/team-activity/pushes/50778505787.md) |
+| 2026-12-21 19:01:38 +08:00 | xym0116 | [hungry*；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps](docs/team-activity/pushes/50786013815.md) |
+| 2026-12-21 18:53:50 +08:00 | xym0116 | [Medium: guide line and map point at one of the two cats；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps](docs/team-activity/pushes/50784716816.md) |
+| 2026-12-21 18:47:00 +08:00 | xym0116 | [F9 test fire shows the normal fire notice；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps](docs/team-activity/pushes/50783606681.md) |
+| 2026-12-21 18:41:59 +08:00 | xym0116 | [Notices in the middle of the screen, above the crosshair；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps](docs/team-activity/pushes/50782766406.md) |
+| 2026-12-21 18:40:56 +08:00 | xym0116 | [^^](docs/team-activity/pushes/50782592058.md) |
+| 2026-12-21 18:31:05 +08:00 | xym0116 | [Boards, H help, README: gas first, then the alarm; people leave by themselves](docs/team-activity/pushes/50780939208.md) |
+| 2026-12-21 18:27:17 +08:00 | xym0116 | [Fire steps: gas first, then alarm; people leaving is a status line, not a step；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps](docs/team-activity/pushes/50780306763.md) |
+| 2026-12-21 18:16:58 +08:00 | xym0116 | [拿東西的手改成真人比例：手掌從下面托住、大拇指壓在盤緣上、深色袖子加白色袖口；docs: record team upload 50769969778；手臂接到手腕、手指變細；蹲下抱貓不會穿到地板下；濃煙眼睛高度的層變淡（去掉橫線）；開門時救出的貓跑出門外；Merge remote-tracking branch 'origin/fix/held-item-hands' into fix/held-item-hands；docs: record team upload 50772033161；抱貓改用新的手（手掌、手指、袖子）；蹲下時把貓橫抱在懷裡；濃煙改成 16 層、每層更透明；Merge remote-tracking branch 'origin/fix/held-item-hands' into fix/held-item-hands；docs: record team upload 50774163972；開門時貓先跑到門口正前方，再從門中間打開的地方穿出去（不會穿過旁邊的玻璃）；docs: record team upload 50776523625；Merge pull request #19 from MING10891113/fix/held-item-hands；Merge remote-tracking branch 'origin/main' into feature/clearer-fire-steps](docs/team-activity/pushes/50778538754.md) |
 | 2026-12-21 18:05:31 +08:00 | xym0116 | [開門時貓先跑到門口正前方，再從門中間打開的地方穿出去（不會穿過旁邊的玻璃）](docs/team-activity/pushes/50776523625.md) |
 | 2026-12-21 17:51:41 +08:00 | xym0116 | [抱貓改用新的手（手掌、手指、袖子）；蹲下時把貓橫抱在懷裡；濃煙改成 16 層、每層更透明；Merge remote-tracking branch 'origin/fix/held-item-hands' into fix/held-item-hands](docs/team-activity/pushes/50774163972.md) |
 | 2026-12-21 17:39:18 +08:00 | xym0116 | [手臂接到手腕、手指變細；蹲下抱貓不會穿到地板下；濃煙眼睛高度的層變淡（去掉橫線）；開門時救出的貓跑出門外；Merge remote-tracking branch 'origin/fix/held-item-hands' into fix/held-item-hands](docs/team-activity/pushes/50772033161.md) |
@@ -378,11 +385,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-13 16:40:53 +08:00 | ccalice07 | [docs: 新增完整流程測試清單 TEST_CHECKLIST.md；docs: record team upload 48926243551；Merge main into docs/test-checklist（衝突只在自動上傳紀錄，採用 main 的版本）；Merge pull request #8 from MING10891113/docs/test-checklist](docs/team-activity/pushes/49088380149.md) |
 | 2026-12-13 16:38:50 +08:00 | ccalice07 | [廚房垃圾桶移到角落、餐點放桌提示綠框與瓷器碰撞聲；docs: record team upload 49071806732；修正垃圾桶穿模、綠框看不到、離桌太遠也能放進框；docs: record team upload 49074040818；修正餐點越拿越大、新增把出餐台移到爐子旁的工具；docs: record team upload 49075472866；灼傷、濃煙分成兩條進度條；出餐台移動工具加強；docs: record team upload 49076412440；貓咪：避免卡進桌子與門口、抱起時顯示雙手抱貓、起火後大叫亂跑；docs: record team upload 49078316201；貓咪：起火後驚慌嘶吼、抱起後會看玩家/撇頭/委屈叫/掙扎（平衡條小遊戲）；docs: record team upload 49080578043；出餐台工具：已在爐子旁時改顯示「不用再移動」，並提醒存場景與提交；docs: record team upload 49080717635；疾走與體力、右上角剩餘貓咪數、背包防火裝、火災時 3 顆心；docs: record team upload 49082419980；簡單／困難模式、地面發光路線引導、貓咪驚慌叫聲改為凶猛嘶吼；docs: record team upload 49084217504；新增牆壁與家具整理工具：補牆角縫隙、剪掉 VIP 門口多出的牆、把穿牆桌椅推出來；docs: record team upload 49086423946；更新場景:牆壁縫隙、桌椅穿模、出餐檯、準備室難度按鈕；Merge branch 'feature/kitchen-bin-plate-frame' of https://github.com/MING10891113/UnityGroupProject into feature/kitchen-bin-plate-frame；docs: record team upload 49086896446；修正牆壁縫隙、VIP門口牆、桌椅穿模；Merge PR #9: 疾走體力、三顆愛心、背包防火裝、難度模式、地面引導、牆壁修正](docs/team-activity/pushes/49088187753.md) |
 | 2026-12-13 16:24:38 +08:00 | ccalice07 | [更新場景:牆壁縫隙、桌椅穿模、出餐檯、準備室難度按鈕；Merge branch 'feature/kitchen-bin-plate-frame' of https://github.com/MING10891113/UnityGroupProject into feature/kitchen-bin-plate-frame](docs/team-activity/pushes/49086896446.md) |
-| 2026-12-13 16:19:28 +08:00 | ccalice07 | [新增牆壁與家具整理工具：補牆角縫隙、剪掉 VIP 門口多出的牆、把穿牆桌椅推出來](docs/team-activity/pushes/49086423946.md) |
-| 2026-12-13 15:54:21 +08:00 | ccalice07 | [簡單／困難模式、地面發光路線引導、貓咪驚慌叫聲改為凶猛嘶吼](docs/team-activity/pushes/49084217504.md) |
-| 2026-12-13 15:33:33 +08:00 | ccalice07 | [疾走與體力、右上角剩餘貓咪數、背包防火裝、火災時 3 顆心](docs/team-activity/pushes/49082419980.md) |
-| 2026-12-13 15:14:05 +08:00 | ccalice07 | [出餐台工具：已在爐子旁時改顯示「不用再移動」，並提醒存場景與提交](docs/team-activity/pushes/49080717635.md) |
-| 2026-12-13 15:12:23 +08:00 | ccalice07 | [貓咪：起火後驚慌嘶吼、抱起後會看玩家/撇頭/委屈叫/掙扎（平衡條小遊戲）](docs/team-activity/pushes/49080578043.md) |
-| 2026-12-13 14:46:08 +08:00 | ccalice07 | [貓咪：避免卡進桌子與門口、抱起時顯示雙手抱貓、起火後大叫亂跑](docs/team-activity/pushes/49078316201.md) |
-| 2026-12-13 14:23:49 +08:00 | ccalice07 | [灼傷、濃煙分成兩條進度條；出餐台移動工具加強](docs/team-activity/pushes/49076412440.md) |
 <!-- team-activity:end -->
