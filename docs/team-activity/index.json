@@ -1,5 +1,82 @@
 [
   {
+    "id": "50778538754",
+    "branch": "feature/clearer-fire-steps",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "970b15dfc8867cf4dcaf9d25d05a12c300a5b403",
+    "after": "295cbbb235688b09a6e4c8f261abd11891e7e35f",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-21 18:16:58 +08:00",
+    "recorded_at_taipei": "2026-12-21 18:17:24 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50778538754",
+    "commits": [
+      {
+        "sha": "05637c75c060a6827cacf1d219de61427dd3f836",
+        "message": "拿東西的手改成真人比例：手掌從下面托住、大拇指壓在盤緣上、深色袖子加白色袖口",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "c4b746bcacb0037782a8600de4b4e0b918149916",
+        "message": "docs: record team upload 50769969778",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "34bdf7c2050b68db53a1f29795772ce59fedcb07",
+        "message": "手臂接到手腕、手指變細；蹲下抱貓不會穿到地板下；濃煙眼睛高度的層變淡（去掉橫線）；開門時救出的貓跑出門外",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "618a2210f5d7b52969ed1ca369998117a693338b",
+        "message": "Merge remote-tracking branch 'origin/fix/held-item-hands' into fix/held-item-hands",
+        "author_login": "claude"
+      },
+      {
+        "sha": "3e79c3d22d3d29410b7134b5d081370f609ef1cc",
+        "message": "docs: record team upload 50772033161",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "230aa2c53af7f1ba0eb17d0d406fbc7aeee6e091",
+        "message": "抱貓改用新的手（手掌、手指、袖子）；蹲下時把貓橫抱在懷裡；濃煙改成 16 層、每層更透明",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "c9ff29a2ac4c6fff49e5b2a8a432deca0dc69b81",
+        "message": "Merge remote-tracking branch 'origin/fix/held-item-hands' into fix/held-item-hands",
+        "author_login": "claude"
+      },
+      {
+        "sha": "257a184e704a5e4340600efc65502b0bd276a7e5",
+        "message": "docs: record team upload 50774163972",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "d27e3ab429d496393a34cfbd90683e2513b30449",
+        "message": "開門時貓先跑到門口正前方，再從門中間打開的地方穿出去（不會穿過旁邊的玻璃）",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "fcc8eba9da29a10f35fd4267acc08853be40b17c",
+        "message": "docs: record team upload 50776523625",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "1c1b1f998f4ed96d18bdfa7ccfdcb3c62473091a",
+        "message": "Merge pull request #19 from MING10891113/fix/held-item-hands",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "295cbbb235688b09a6e4c8f261abd11891e7e35f",
+        "message": "Merge remote-tracking branch 'origin/main' into feature/clearer-fire-steps",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50778538754.md"
+  },
+  {
     "id": "50776523625",
     "branch": "fix/held-item-hands",
     "actor": "xym0116",
