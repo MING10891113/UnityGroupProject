@@ -2,7 +2,7 @@
 
 **Find the Grumpy Cat in the Restaurant Fire**
 
-Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳員工，先完成營業工作，餐廳起火後依序做出正確的應變動作：關瓦斯、按警報、初期滅火、疏散客人，最後找到兩隻躲起來的貓咪，帶牠們離開現場。
+Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳員工，先完成營業工作，餐廳起火後依序做出正確的應變動作：關瓦斯、按警報、初期滅火、疏散客人，最後找到躲起來的貓咪（簡單 1 隻，中等、困難 2 隻），帶牠們離開現場。
 
 目前為**桌面鍵盤／滑鼠測試版**，之後再移植到 VR 裝置。畫面文字有中文和英文（按 L 切換），有簡單／中等／困難三種難度。
 
@@ -55,7 +55,7 @@ Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳
 
      | 項目 | 簡單 | 中等 | 困難 |
      | --- | --- | --- | --- |
-     | 地面路線引導 | 一直顯示，也會指向貓咪 | 顯示，但不指向貓咪 | 不顯示 |
+     | 地面路線引導 | 一直顯示，也會指向貓咪 | 顯示，只指向其中 1 隻貓（隨機），另一隻要聽叫聲找 | 不顯示 |
      | 地圖（M） | 一進餐廳就開著，標出貓咪位置 | 一進餐廳就開著，只標出其中 1 隻貓（隨機） | 預設關閉，不標貓 |
      | 左上角任務清單 | 完整步驟 | 完整步驟 | 失火後只顯示「失火了！」 |
      | 火災限時 | 300 秒 | 220 秒 | 150 秒 |
@@ -74,7 +74,7 @@ Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳
    - 先到廚房關閉**瓦斯總開關**（E）：簡單模式只是打勾項目；中等、困難模式沒關的話火勢會變大。
    - 再到櫃檯按下**火災警報**（E）：警報響起，客人和員工會自己走向大門（玩家不用帶，清單上只顯示還剩幾人）。警報旁的衣架有**防火裝**，按 E 拿進背包，B → 1 穿上（可選）。
    - 火還小時可以用**滅火器**撲滅；燃燒點達 3 個時，畫面會提示放棄滅火、立即疏散。
-4. **找貓**：貓咪（簡單 1 隻、中等 2 隻、困難 2 隻）起火後各自躲到不同的藏身處，受驚後會不時發出凶猛的嘶吼（3D 音效，越近越大聲）並在附近亂跑，可以跟著叫聲找。按 E 抱起，畫面中會看到雙手抱著貓（蹲下時會改成把貓橫抱在懷裡，站起來再變回直的）；一次只能抱一隻（抱貓時雙手會放下其他物品），走到大門就算救出一隻。畫面右上角會顯示「未找到的貓咪」數量，要在時限內把全部貓咪救出。抱著時貓咪會時而看著玩家、時而撇頭、時而委屈地叫，偶爾會掙扎：畫面中間出現平衡條，按住滑鼠左鍵或右鍵把指標拉回中間；指標碰到兩端貓咪會掙脫跑掉，要再抱起來。
+4. **找貓**：貓咪（簡單 1 隻、中等 2 隻、困難 2 隻）起火後各自躲到不同的藏身處，受驚後會不時發出凶猛的嘶吼（3D 音效，越近越大聲）並在附近亂跑，可以跟著叫聲找（每次起火從 4 個藏身處隨機挑：用餐區座位角落、廁所、VIP 角落、倉庫；簡單模式路線和地圖指出全部的貓，中等只指出隨機 1 隻，困難都不指）。按 E 抱起，畫面中會看到雙手抱著貓（蹲下時會改成把貓橫抱在懷裡，站起來再變回直的）；一次只能抱一隻（抱貓時雙手會放下其他物品），走到大門就算救出一隻。畫面右上角會顯示「未找到的貓咪」數量，要在時限內把全部貓咪救出。抱著時貓咪會時而看著玩家、時而撇頭、時而委屈地叫，偶爾會掙扎：畫面中間出現平衡條，按住滑鼠左鍵或右鍵把指標拉回中間；指標碰到兩端貓咪會掙脫跑掉，要再抱起來。
 5. **過關**：貓咪全部救出、客人全部離開，然後玩家走到大門按 **E 開門**出去（門會往外推開，救出的貓咪會跟著跑出門外）。
 6. **生命（起火後才有）**：畫面右上角有 3 顆心，以下情況各少一顆，少一顆後 2 秒內不會再受傷（畫面閃紅、被推開）：
    - 碰到火（進入燃燒點的危險範圍）；穿著**防火裝**（櫃檯區拿）就不會扣。
@@ -113,11 +113,11 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 腳本 | 說明 |
 | --- | --- |
 | `GameManager.cs` | 營業／起火兩個階段、倒數計時、3 顆心（火、濃煙、被人撞、蟑螂）、過關條件；遊戲開始時幫玩家加上體力與背包；設定目標幀率 |
-| `DifficultySettings.cs` | 簡單／中等／困難的所有差別（路線、地圖、清單、限時、火勢、濃煙、貓咪、瓦斯） |
+| `DifficultySettings.cs` | 簡單／中等／困難的所有差別（路線、地圖、清單、限時、火勢、濃煙、貓咪、瓦斯；Hinted Cats＝路線和地圖提示幾隻貓） |
 | `Loc.cs` | 語言切換（中文／English），`Loc.T("中文", "English")` |
 | `GameMenu.cs` | Esc 暫停選單、結算畫面按鈕、L 切換語言 |
 | `DifficultyButton.cs` | 準備室北牆前的三個難度按鈕：對著按 E 直接開始 |
-| `GroundGuide.cs` | 地面發光路線：沿可走的路從玩家連到下一個目標 |
+| `GroundGuide.cs` | 地面發光路線：沿可走的路從玩家連到下一個目標（失火後：瓦斯 → 警報 → 防火裝 → 貓 → 大門） |
 | `PlayerStamina.cs` | 按住 Shift 疾走與體力值；體力用完移動速度減半 |
 | `PlayerBackpack.cs` | B 背包，按 1 穿脫防火裝（穿著時火燒不扣心；要先拿到防火裝） |
 | `FireSuitPickup.cs` | 櫃檯區火災警報旁的防火裝衣架（場景裡沒有時遊戲開始會自動放一個），按 E 拿進背包 |
@@ -140,7 +140,7 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | `MiniMap.cs` | 隨身地圖：區域名稱、目前位置與面向、出口、警報器、瓦斯開關、滅火器、起火點、到下一個目標的綠色路線（跟地面路線同一條） |
 | `InteractionController.cs` | 處理 E / Q / 左鍵 / 右鍵互動，以及抱貓 |
 | `HoldableItem.cs`、`IInteractable.cs` | 可手持物品與可互動物件的介面 |
-| `GameUI.cs` | 畫面上的提示與狀態顯示、H 操作說明（會配合畫面大小、字放不下時自動縮小、打開時蓋在體力條上面；準備室看板的字也一樣會縮小）、進入餐廳的淡出 |
+| `GameUI.cs` | 畫面上的提示（顯示在畫面中間、準星上方）與狀態顯示、左上角失火步驟清單（現在這一步黃色 ▶、做完綠色 ✔）、H 操作說明（會配合畫面大小、字放不下時自動縮小、打開時蓋在體力條上面；準備室看板的字也一樣會縮小）、進入餐廳的淡出 |
 | `RuleText.cs` | 看板和說明裡的 `{fire}`、`{cats_easy}` 等代號，在遊戲開始時換成 GameManager 的數值；切換語言時換成英文版 |
 | `NpcHandProps.cs` / `HeldLevel.cs` | 客人手上的碗、湯匙、杯子（逃生時放下）／廚師的平底鍋保持水平 |
 | `BriefingCat.cs` | 準備室裡坐在墊子上的展示貓 |
@@ -201,7 +201,7 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 
 選單 **Tools → Team12 → Fix Walls And Furniture Clipping** 會整理牆壁與家具：補上牆角的小縫隙（看得到外面天空的地方）、剪掉通往 VIP 區門口多出來的一段牆、把穿進牆裡的桌椅整組推出來（座位上的客人、桌上的盤子與工作標記一起移），補上地板和牆之間的空隙（地板沒有接到牆的地方加一條同材質的地板 FloorFill），最後自動重跑裝潢。可以重複執行，Console 會列出改了哪些。
 
-選單 **Tools → Team12 → Setup Fire Scenario (current scene)** 會依照物件名稱，自動在目前場景建立整個情境：起火點、兩隻貓的藏身處、NPC、火災警報器、瓦斯開關、營業工作物品與區域、疏散路線、濃煙層、滅火器、出口、管理器與 HUD，並在玩家身上加上蹲下功能。
+選單 **Tools → Team12 → Setup Fire Scenario (current scene)** 會依照物件名稱，自動在目前場景建立整個情境：起火點、貓的藏身處、NPC、火災警報器、瓦斯開關、營業工作物品與區域、疏散路線、濃煙層、滅火器、出口、管理器與 HUD，並在玩家身上加上蹲下功能。
 
 - **可以重複執行。** 在場景裡手動移動過的物件（起火點、藏身處、NPC、警報器、瓦斯開關、工作物品與區域、疏散路線、出口、滅火器）重跑時會保留位置。
 - **Setup Fire Scenario (reset positions)** 會讓所有物件回到預設位置。
@@ -237,7 +237,7 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 ## 待辦清單（2026/12/21 更新）
 
 ✅ 已完成
-- 12/21（最新更動）xym0116：H 說明文字超出畫面（會配合畫面大小、字自動縮小、蓋在體力條上）、準備室標題改成海報字、牆上的畫不重複並加上 17 幅美術館名畫；濃煙不再有橫線、拿盤子和抱貓的手更自然、蹲下時橫抱貓、過關時貓從門中間跑出去；失火步驟改成先關瓦斯再按警報，左上清單標出現在要做的那一步（客人自己離開，只顯示人數）
+- 12/21（最新更動）xym0116：H 說明文字超出畫面（會配合畫面大小、字自動縮小、蓋在體力條上）、準備室標題改成海報字、牆上的畫不重複並加上 17 幅美術館名畫；濃煙不再有橫線、拿盤子和抱貓的手更自然、蹲下時橫抱貓、過關時貓從門中間跑出去；失火步驟改成先關瓦斯再按警報，左上清單標出現在要做的那一步（客人自己離開，只顯示人數）；提示文字移到畫面中間；中等模式路線和地圖只提示 1 隻貓
 
 還要做的（建議順序）：
 
@@ -279,12 +279,13 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-21 19:03:13 +08:00。
+最近上傳者：xym0116；時間：2026-12-21 19:05:55 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-21 19:05:55 +08:00 | xym0116 | [README: cats per mode, medium hints one cat, notices in the middle, guide order](docs/team-activity/pushes/50786742472.md) |
 | 2026-12-21 19:03:13 +08:00 | xym0116 | [失火後的步驟清單：加編號，現在這一步黃色 ▶，做完綠色 ✔ 變淡，還沒到灰色；防火裝標成可選；docs: record team upload 50778389126；Merge remote-tracking branch 'origin/main' into feature/clearer-fire-steps；docs: record team upload 50778538754；Fire steps: gas first, then alarm; people leaving is a status line, not a step；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps；docs: record team upload 50780306763；Boards, H help, README: gas first, then the alarm; people leave by themselves；docs: record team upload 50780939208；^^；docs: record team upload 50782592058；Notices in the middle of the screen, above the crosshair；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps；docs: record team upload 50782766406；F9 test fire shows the normal fire notice；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps；docs: record team upload 50783606681；Medium: guide line and map point at one of the two cats；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps；docs: record team upload 50784716816；hungry*；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps；docs: record team upload 50786013815；Merge remote-tracking branch 'origin/main' into feature/clearer-fire-steps；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps；docs: record team upload 50786156772；Merge pull request #20 from MING10891113/feature/clearer-fire-steps](docs/team-activity/pushes/50786278652.md) |
 | 2026-12-21 19:02:31 +08:00 | xym0116 | [docs: record team upload 50778505787；Merge remote-tracking branch 'origin/main' into feature/clearer-fire-steps；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps](docs/team-activity/pushes/50786156772.md) |
 | 2026-12-21 19:01:38 +08:00 | xym0116 | [hungry*；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps](docs/team-activity/pushes/50786013815.md) |
@@ -384,5 +385,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-17 21:48:12 +08:00 | ccalice07 | [補地板空隙、大門可推開、盆栽擋塊、更新看板；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place](docs/team-activity/pushes/50067810700.md) |
 | 2026-12-17 21:44:33 +08:00 | ccalice07 | [白色厚重分層濃煙、防火裝改到櫃檯拿、開大門才過關、簡單模式盤子範圍加大、困難模式巨大亂竄蟑螂、補地板與牆的空隙](docs/team-activity/pushes/50067100702.md) |
 | 2026-12-17 21:13:07 +08:00 | ccalice07 | [玩家重力加重、膠囊碰撞體（不再穿桌面/花盆）、盆栽加擋塊、蹲下改切換、盤子改按 E 放進綠框](docs/team-activity/pushes/50061089321.md) |
-| 2026-12-13 16:40:53 +08:00 | ccalice07 | [docs: 新增完整流程測試清單 TEST_CHECKLIST.md；docs: record team upload 48926243551；Merge main into docs/test-checklist（衝突只在自動上傳紀錄，採用 main 的版本）；Merge pull request #8 from MING10891113/docs/test-checklist](docs/team-activity/pushes/49088380149.md) |
 <!-- team-activity:end -->
