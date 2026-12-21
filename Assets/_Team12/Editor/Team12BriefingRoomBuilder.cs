@@ -512,7 +512,7 @@ public static class Team12BriefingRoomBuilder
               "店裡有客人在用餐，店長養的貓咪\n" +
               "也在店裡走來走去。\n\n" +
               "營業到一半，<color=#FF7A5C><b>廚房會突然起火</b></color>。\n" +
-              "請做出正確的火災應變：通報、關瓦斯、\n" +
+              "請做出正確的火災應變：關瓦斯、通報、\n" +
               "疏散客人，最後把嚇得躲起來的\n" +
               "<color=#FFD36B><b>貓咪</b></color>救出餐廳。\n\n" +
               "<b>對著前方的難度按鈕按 E，直接開始</b>\n" +
@@ -523,8 +523,8 @@ public static class Team12BriefingRoomBuilder
               "Guests are eating, and the boss's cats\n" +
               "walk around the cafe.\n\n" +
               "Then <color=#FF7A5C><b>a fire starts in the kitchen</b></color>.\n" +
-              "Do the right things: sound the alarm,\n" +
-              "turn off the gas, get the guests out,\n" +
+              "Do the right things: turn off the gas,\n" +
+              "sound the alarm, get the guests out,\n" +
               "and save the scared, hiding <color=#FFD36B><b>cats</b></color>.\n\n" +
               "<b>Look at a mode button in front and press E to start</b>\n" +
               "<color=#6BE38C>Easy</color>: save {cats_easy} cat(s) in {fire_easy} s\n" +
@@ -563,9 +563,9 @@ public static class Team12BriefingRoomBuilder
               "   地上的<color=#6BE38C>綠色標記</color>是目的地，拿著盤子時桌上會出現<color=#6BE38C>綠框</color>，準星對準綠框按 <b>E</b> 放進去才算完成（按 Q 是直接放手，可能掉到地上）。\n" +
               "   完成 {tasks} 項，或 {shift} 秒後就會起火。\n\n" +
               "<color=#FF7A5C><b>第二階段　火災（限時 簡單 {fire_easy}／中等 {fire_medium}／困難 {fire_hard} 秒，{lives} 顆心）</b></color>\n" +
-              "   1. 到<b>櫃檯</b>按下<b>火災警報</b>　<color=#FFD36B>← 一定要先做！按了客人才會開始逃生</color>\n" +
+              "   1. 先到<b>廚房</b>關閉<b>瓦斯總開關</b>（中等、困難模式沒關的話火勢會變大）\n" +
+              "   2. 到<b>櫃檯</b>按下<b>火災警報</b>　<color=#FFD36B>← 按了客人和員工才會自己走向大門</color>\n" +
               "      警報旁的衣架有<b>防火裝</b>，按 E 拿進背包，B → 1 穿上（可選）\n" +
-              "   2. 到<b>廚房</b>關閉<b>瓦斯總開關</b>（中等、困難模式沒關的話火勢會變大）\n" +
               "   3. 火還小時可以拿<b>滅火器</b>撲滅；燃燒點 {bigfire} 個以上就放棄，立即疏散\n" +
               "   4. 找到<b>躲起來的貓咪</b>（簡單 {cats_easy}／中等 {cats_medium}／困難 {cats_hard} 隻；受驚的貓會大叫，<b>跟著叫聲找</b>），右上角會顯示還沒找到幾隻，一次抱一隻，走到<b>大門</b>就算救出\n      抱著時貓咪會掙扎，按住滑鼠<b>左/右鍵</b>保持平衡，失衡貓咪會掙脫\n\n" +
               "<color=#6BE38C><b>過關條件</b></color>　貓咪全部救出 ＋ 客人全部離開 ＋ 你到<b>大門按 E 開門</b>出去\n" +
@@ -579,9 +579,9 @@ public static class Team12BriefingRoomBuilder
               "   <color=#6BE38C>Green marks</color> on the floor show where to go. With a plate in hand, a <color=#6BE38C>green box</color> shows on the table: aim at it and press <b>E</b> (Q just drops it, and it may fall).\n" +
               "   After {tasks} jobs, or after {shift} s, the fire starts.\n\n" +
               "<color=#FF7A5C><b>Part 2　Fire (Easy {fire_easy} / Medium {fire_medium} / Hard {fire_hard} s, {lives} hearts)</b></color>\n" +
-              "   1. Go to the <b>counter</b> and sound the <b>fire alarm</b>　<color=#FFD36B>← do this first! Then the guests leave</color>\n" +
+              "   1. First turn off the <b>gas</b> in the <b>kitchen</b> (in Medium and Hard, the fire grows if you don't)\n" +
+              "   2. Go to the <b>counter</b> and sound the <b>fire alarm</b>　<color=#FFD36B>← then guests and workers walk out by themselves</color>\n" +
               "      The rack next to it has a <b>fire suit</b>: press E to take it, B → 1 to put it on (if you want)\n" +
-              "   2. Turn off the <b>gas</b> in the <b>kitchen</b> (in Medium and Hard, the fire grows if you don't)\n" +
               "   3. If the fire is small, use the <b>fire extinguisher</b>. With {bigfire} or more fires, stop and get out\n" +
               "   4. Find the <b>hiding cats</b> (Easy {cats_easy} / Medium {cats_medium} / Hard {cats_hard}; scared cats meow loudly, <b>follow the sound</b>). The top right shows how many are left. Carry one at a time to the <b>front door</b>\n      If the cat fights, hold the <b>left/right mouse button</b> to keep balance\n\n" +
               "<color=#6BE38C><b>To win</b></color>　All cats saved + all guests out + you <b>press E at the front door</b> to get out\n" +
@@ -902,8 +902,8 @@ public static class Team12BriefingRoomBuilder
             "餐點送到用餐區、空盤收回廚房（綠色標記；準星對準桌上綠框按 E）\n" +
             "店長的貓咪會跟著你，火警響了會嚇跑\n\n" +
             "<color=#FF7A5C><b>火災（{mode}模式：限時 {fire} 秒，{lives} 顆心）</b></color>\n" +
-            "1. 櫃檯按火災警報（客人才會逃生），旁邊衣架可拿防火裝\n" +
-            "2. 廚房關瓦斯總開關\n" +
+            "1. 廚房關瓦斯總開關\n" +
+            "2. 櫃檯按火災警報（客人和員工才會自己離開），旁邊衣架可拿防火裝\n" +
             "3. 火小可滅火，燃燒點 {bigfire} 個以上就放棄\n" +
             "4. 跟著叫聲找貓，一次抱一隻到大門\n   （貓咪掙扎時按住左/右鍵保持平衡）\n\n" +
             "<color=#6BE38C><b>過關</b></color>　貓咪全救出 ＋ 客人全離開 ＋ 到大門按 E 開門出去\n" +
@@ -913,8 +913,8 @@ public static class Team12BriefingRoomBuilder
             "Food to the dining area, empty plate back to the kitchen (green marks; aim at the green box, press E)\n" +
             "The boss's cat walks with you and runs away at the alarm\n\n" +
             "<color=#FF7A5C><b>Fire ({mode}: {fire} s, {lives} hearts)</b></color>\n" +
-            "1. Fire alarm at the counter (then guests leave); fire suit on the rack next to it\n" +
-            "2. Turn off the gas in the kitchen\n" +
+            "1. Turn off the gas in the kitchen\n" +
+            "2. Fire alarm at the counter (then everyone walks out); fire suit on the rack next to it\n" +
             "3. Small fire: use the extinguisher. {bigfire}+ fires: stop\n" +
             "4. Follow the meows, carry one cat at a time to the front door\n   (if it fights, hold left/right to balance)\n\n" +
             "<color=#6BE38C><b>To win</b></color>　All cats saved + all guests out + press E at the front door\n" +
