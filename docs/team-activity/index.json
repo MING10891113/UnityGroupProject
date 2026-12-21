@@ -1,5 +1,32 @@
 [
   {
+    "id": "50772033161",
+    "branch": "fix/held-item-hands",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "c4b746bcacb0037782a8600de4b4e0b918149916",
+    "after": "618a2210f5d7b52969ed1ca369998117a693338b",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-21 17:39:18 +08:00",
+    "recorded_at_taipei": "2026-12-21 17:39:43 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50772033161",
+    "commits": [
+      {
+        "sha": "34bdf7c2050b68db53a1f29795772ce59fedcb07",
+        "message": "手臂接到手腕、手指變細；蹲下抱貓不會穿到地板下；濃煙眼睛高度的層變淡（去掉橫線）；開門時救出的貓跑出門外",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "618a2210f5d7b52969ed1ca369998117a693338b",
+        "message": "Merge remote-tracking branch 'origin/fix/held-item-hands' into fix/held-item-hands",
+        "author_login": "claude"
+      }
+    ],
+    "detail": "pushes/50772033161.md"
+  },
+  {
     "id": "50769969778",
     "branch": "fix/held-item-hands",
     "actor": "xym0116",
