@@ -71,6 +71,25 @@ public class GameUI : MonoBehaviour
         var briefing = GameObject.Find("Team12_BriefingRoom");
         if (briefing != null) CollectFitTexts(briefing.transform);
         refitPending = true;                  // after RuleText has filled in the numbers
+        // Notices ("Fire! You have 3 hearts…") go in the middle of the screen, a bit above the
+        // crosshair, so they don't cover the step list at the top left and players see them first.
+        if (noticeText != null)
+        {
+            var nr = noticeText.rectTransform;
+            nr.anchorMin = nr.anchorMax = new Vector2(0.5f, 0.5f);
+            nr.pivot = new Vector2(0.5f, 0.5f);
+            nr.anchoredPosition = new Vector2(0f, 90f);
+            nr.sizeDelta = new Vector2(1400f, 120f);
+            noticeText.alignment = TextAnchor.MiddleCenter;
+            noticeText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            noticeText.verticalOverflow = VerticalWrapMode.Overflow;
+            if (noticeText.GetComponent<Outline>() == null)
+            {
+                var o = noticeText.gameObject.AddComponent<Outline>();
+                o.effectColor = new Color(0f, 0f, 0f, 0.85f);
+                o.effectDistance = new Vector2(2f, -2f);
+            }
+        }
         Loc.Changed += OnLanguageChangedRefit;
         // Long objectives (English is longer) wrap onto more lines and push the checklist down,
         // and never run under the timer on the right.
