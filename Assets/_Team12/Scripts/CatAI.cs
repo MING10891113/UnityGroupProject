@@ -112,7 +112,7 @@ public class CatAI : MonoBehaviour, IInteractable
     Collider carrierCol;
     PlayerCrouch carrierCrouch;
     float cradle;            // 0 = held upright, 1 = cradled lying across the arms (crouching)
-    Vector3? leaveTarget;   // set when the front door opens: run out through it
+    readonly System.Collections.Generic.Queue<Vector3> leavePath = new System.Collections.Generic.Queue<Vector3>();   // run out through the open door
     Vector3 panicCenter;
     float nextMeow;
     Transform mySpot;
@@ -182,7 +182,7 @@ public class CatAI : MonoBehaviour, IInteractable
         if (State == CatState.Idle) UpdateWander();
         else if (State == CatState.Hidden) UpdatePanic();
         else if (State == CatState.Carried) UpdateCarried();
-        else if (State == CatState.Rescued) { if (leaveTarget.HasValue) UpdateLeave(); else UpdateWander(); }
+        else if (State == CatState.Rescued) { if (leavePath.Count > 0) UpdateLeave(); else UpdateWander(); }
     }
 
     void LateUpdate()
@@ -652,19 +652,28 @@ public class CatAI : MonoBehaviour, IInteractable
         PlayAnim(SitHash);
     }
 
-    /// <summary>The front door is open: a rescued cat runs out through it (and is gone once outside).</summary>
-    public void RunOut(Vector3 outside)
+    /// <summary>
+    /// The front door is open: a rescued cat runs along these points (in front of the doorway, through the
+    /// open middle of the door, then outside) and is gone once outside.
+    /// </summary>
+    public void RunOut(params Vector3[] path)
     {
-        if (State != CatState.Rescued) return;
-        leaveTarget = outside;
+        if (State != CatState.Rescued || path == null || path.Length == 0) return;
+        leavePath.Clear();
+        foreach (var p in path) leavePath.Enqueue(new Vector3(p.x, transform.position.y, p.z));
         walking = false;
         PlayAnim(RunHash, WalkHash);
     }
 
     void UpdateLeave()
     {
-        Vector3 to = leaveTarget.Value - transform.position; to.y = 0f;
-        if (to.magnitude < 0.1f) { gameObject.SetActive(false); return; }
+        Vector3 to = leavePath.Peek() - transform.position; to.y = 0f;
+        if (to.magnitude < 0.1f)
+        {
+            leavePath.Dequeue();
+            if (leavePath.Count == 0) gameObject.SetActive(false);
+            return;
+        }
         // Straight out (the open door leaves would stop the usual obstacle check).
         transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(to), Time.deltaTime * 8f);
         transform.position += to.normalized * Mathf.Min(bodyLen * runSpeed * 1.4f * Time.deltaTime, to.magnitude);

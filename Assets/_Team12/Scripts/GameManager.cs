@@ -679,16 +679,20 @@ public class GameManager : MonoBehaviour
             Vector3 outward = -front.forward; outward.y = 0f;   // the shopfront's +z points into the room
             if (outward.sqrMagnitude < 0.01f && exitPoint != null) outward = door - exitPoint.position;
             outward.y = 0f; outward.Normalize();
+            // Only the middle of the shopfront opens: line up in front of the doorway, go straight through
+            // its middle, then on outside (one behind the other, barely side by side, so not into the glass).
+            Vector3 across = Vector3.Cross(Vector3.up, outward);
             int running = 0;
             foreach (var cat in FindObjectsByType<CatAI>(FindObjectsSortMode.None))
             {
                 if (cat.State != CatAI.CatState.Rescued) continue;
-                Vector3 target = door + outward * 4f + Vector3.Cross(Vector3.up, outward) * (running - 0.5f) * 0.8f;
-                target.y = cat.transform.position.y;
-                cat.RunOut(target);
+                float side = (running % 2 == 0 ? -1f : 1f) * 0.12f;
+                cat.RunOut(door - outward * (1.2f + running * 0.5f) + across * side,
+                           door + across * side,
+                           door + outward * 4f + across * side * 2f);
                 running++;
             }
-            if (running > 0) yield return new WaitForSeconds(1.6f);
+            if (running > 0) yield return new WaitForSeconds(2.2f);
         }
         End(true, TotalCats > 1 ? Loc.T($"打開大門，成功帶著 {TotalCats} 隻貓咪逃出！", $"You opened the door and got out with {TotalCats} cats!")
                                 : Loc.T("打開大門，成功帶著貓咪逃出！", "You opened the door and got out with the cat!"));
