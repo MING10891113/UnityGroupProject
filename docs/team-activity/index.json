@@ -1,5 +1,157 @@
 [
   {
+    "id": "50786278652",
+    "branch": "main",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "b2210c72e7f5bf03bc873989ed2f98e30950c6a3",
+    "after": "624a63d10680e42509e5213ef3ded32b9ac1ee93",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-21 19:03:13 +08:00",
+    "recorded_at_taipei": "2026-12-21 19:03:42 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50786278652",
+    "commits": [
+      {
+        "sha": "2e99a9165dd47b129ab2c11064c4875b081f1236",
+        "message": "失火後的步驟清單：加編號，現在這一步黃色 ▶，做完綠色 ✔ 變淡，還沒到灰色；防火裝標成可選",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "970b15dfc8867cf4dcaf9d25d05a12c300a5b403",
+        "message": "docs: record team upload 50778389126",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "295cbbb235688b09a6e4c8f261abd11891e7e35f",
+        "message": "Merge remote-tracking branch 'origin/main' into feature/clearer-fire-steps",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "a2d5200d67f7416b0bf9893df08075cf61a61afe",
+        "message": "docs: record team upload 50778538754",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "2a105aa420cf8a37b0b0cfd4089c11bac3fb3f44",
+        "message": "Fire steps: gas first, then alarm; people leaving is a status line, not a step",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "77e256e4f158bf3d512bd82bb69738e0df177994",
+        "message": "Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps",
+        "author_login": "claude"
+      },
+      {
+        "sha": "9be746ffd70b05f51e2fab1eb5dcdb1ed7e74388",
+        "message": "docs: record team upload 50780306763",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "9167c69271acd4aa105cfc32e88bd9f4591b313f",
+        "message": "Boards, H help, README: gas first, then the alarm; people leave by themselves",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "1490bf9ef1d8e879a593702d015c4146a9ec45de",
+        "message": "docs: record team upload 50780939208",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "92c008fcb55da9f31f73ef30f170cff78d9e19ab",
+        "message": "^^",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "bd08dca97ec330630673df7fbe1c31d6a4636e98",
+        "message": "docs: record team upload 50782592058",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "bf4f36aa2d52771053b851f2e7e99965550dde93",
+        "message": "Notices in the middle of the screen, above the crosshair",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "c486a8281b46395ad3e1c2fb2787242534ced2b0",
+        "message": "Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps",
+        "author_login": "claude"
+      },
+      {
+        "sha": "d7606bbcdc6f10cc3adfa599fd27105179a9c397",
+        "message": "docs: record team upload 50782766406",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "d4dcd766dcb36797cd405a75afa35eb25c7a0708",
+        "message": "F9 test fire shows the normal fire notice",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "e289db8d38f5c70bb7affb012c04021263e8b996",
+        "message": "Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps",
+        "author_login": "claude"
+      },
+      {
+        "sha": "e037f5dcea36c79b97dab0e081a387b795ff08d5",
+        "message": "docs: record team upload 50783606681",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "309e80dd64c1ae79e9d17dc755d4484212067472",
+        "message": "Medium: guide line and map point at one of the two cats",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "f1324212c9d6c2cfe132b319a3ebc8bd4cb7a1b1",
+        "message": "Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps",
+        "author_login": "claude"
+      },
+      {
+        "sha": "0760a76f565c8211f17dd3a82a4cfb3fd462d8d2",
+        "message": "docs: record team upload 50784716816",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "af12494b009bec7152700af4eeb27d2f8a4bbd8e",
+        "message": "hungry*",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "48cd21588c373a8f60dc6ce30e482dabf3efbb52",
+        "message": "Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "750a4af569655825366b3be52532619f048e7f37",
+        "message": "docs: record team upload 50786013815",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "9f2577bb6c07c558ab7ed6fe7767f40754e8b459",
+        "message": "Merge remote-tracking branch 'origin/main' into feature/clearer-fire-steps",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "abbb0c7bd1dfd65d572b3bdccb95a9d9ba98daef",
+        "message": "Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "925d67add0fd2413c3976da577b2e49816e3e454",
+        "message": "docs: record team upload 50786156772",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "624a63d10680e42509e5213ef3ded32b9ac1ee93",
+        "message": "Merge pull request #20 from MING10891113/feature/clearer-fire-steps",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50786278652.md"
+  },
+  {
     "id": "50786156772",
     "branch": "feature/clearer-fire-steps",
     "actor": "xym0116",
