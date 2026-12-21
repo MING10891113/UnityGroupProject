@@ -279,12 +279,13 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-21 18:41:59 +08:00。
+最近上傳者：xym0116；時間：2026-12-21 18:47:00 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-21 18:47:00 +08:00 | xym0116 | [F9 test fire shows the normal fire notice；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps](docs/team-activity/pushes/50783606681.md) |
 | 2026-12-21 18:41:59 +08:00 | xym0116 | [Notices in the middle of the screen, above the crosshair；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps](docs/team-activity/pushes/50782766406.md) |
 | 2026-12-21 18:40:56 +08:00 | xym0116 | [^^](docs/team-activity/pushes/50782592058.md) |
 | 2026-12-21 18:31:05 +08:00 | xym0116 | [Boards, H help, README: gas first, then the alarm; people leave by themselves](docs/team-activity/pushes/50780939208.md) |
@@ -384,5 +385,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-13 16:24:38 +08:00 | ccalice07 | [更新場景:牆壁縫隙、桌椅穿模、出餐檯、準備室難度按鈕；Merge branch 'feature/kitchen-bin-plate-frame' of https://github.com/MING10891113/UnityGroupProject into feature/kitchen-bin-plate-frame](docs/team-activity/pushes/49086896446.md) |
 | 2026-12-13 16:19:28 +08:00 | ccalice07 | [新增牆壁與家具整理工具：補牆角縫隙、剪掉 VIP 門口多出的牆、把穿牆桌椅推出來](docs/team-activity/pushes/49086423946.md) |
 | 2026-12-13 15:54:21 +08:00 | ccalice07 | [簡單／困難模式、地面發光路線引導、貓咪驚慌叫聲改為凶猛嘶吼](docs/team-activity/pushes/49084217504.md) |
-| 2026-12-13 15:33:33 +08:00 | ccalice07 | [疾走與體力、右上角剩餘貓咪數、背包防火裝、火災時 3 顆心](docs/team-activity/pushes/49082419980.md) |
 <!-- team-activity:end -->
