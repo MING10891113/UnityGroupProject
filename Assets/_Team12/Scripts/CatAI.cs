@@ -109,6 +109,8 @@ public class CatAI : MonoBehaviour, IInteractable
     Collider[] cols;
     Renderer[] rends;
     InteractionController carrier;
+    Collider carrierCol;
+    Vector3? leaveTarget;   // set when the front door opens: run out through it
     Vector3 panicCenter;
     float nextMeow;
     Transform mySpot;
@@ -178,7 +180,7 @@ public class CatAI : MonoBehaviour, IInteractable
         if (State == CatState.Idle) UpdateWander();
         else if (State == CatState.Hidden) UpdatePanic();
         else if (State == CatState.Carried) UpdateCarried();
-        else if (State == CatState.Rescued) UpdateWander();
+        else if (State == CatState.Rescued) { if (leaveTarget.HasValue) UpdateLeave(); else UpdateWander(); }
     }
 
     void LateUpdate()
@@ -201,6 +203,9 @@ public class CatAI : MonoBehaviour, IInteractable
         float fwd = Mathf.Max(bodyLen * carryOffset.x, near + bodyLen * 0.45f);
         Vector3 center = eye.position + eye.forward * fwd - eye.up * (bodyLen * carryOffset.y)
                          + eye.right * (Balance * bodyLen * 0.35f);
+        // Crouching puts the eye near the floor: never hold the cat down through the floor.
+        if (carrierCol == null) carrierCol = carrier.GetComponent<Collider>();
+        if (carrierCol != null) center.y = Mathf.Max(center.y, carrierCol.bounds.min.y + Mathf.Max(bodyH * 0.6f, bodyLen * 0.3f));
         transform.SetPositionAndRotation(center - rot * localCenter, rot);
         PlaceArms(eye, center, near);
     }
@@ -619,6 +624,24 @@ public class CatAI : MonoBehaviour, IInteractable
         wanderRadius = Mathf.Max(wanderRadius, bodyLen * 3f);
         pauseUntil = Time.time + Random.Range(1.5f, 3f);
         PlayAnim(SitHash);
+    }
+
+    /// <summary>The front door is open: a rescued cat runs out through it (and is gone once outside).</summary>
+    public void RunOut(Vector3 outside)
+    {
+        if (State != CatState.Rescued) return;
+        leaveTarget = outside;
+        walking = false;
+        PlayAnim(RunHash, WalkHash);
+    }
+
+    void UpdateLeave()
+    {
+        Vector3 to = leaveTarget.Value - transform.position; to.y = 0f;
+        if (to.magnitude < 0.1f) { gameObject.SetActive(false); return; }
+        // Straight out (the open door leaves would stop the usual obstacle check).
+        transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(to), Time.deltaTime * 8f);
+        transform.position += to.normalized * Mathf.Min(bodyLen * runSpeed * 1.4f * Time.deltaTime, to.magnitude);
     }
 
     // ---------------- animated body ----------------

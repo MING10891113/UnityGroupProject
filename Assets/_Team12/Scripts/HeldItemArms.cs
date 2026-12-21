@@ -91,12 +91,15 @@ public class HeldItemArms : MonoBehaviour
             float lift = flat ? Mathf.Clamp((rimTop - palm.y) / k - 0.03f, 0f, 0.08f) : 0f;
             arm.thumb.localPosition = new Vector3(0f, lift, 0f);
 
-            // Wrist just outside the palm; elbow down and back towards the bottom of the view.
-            Vector3 wrist = palm - inward * 0.06f * k - fwd * 0.03f * k + Vector3.down * 0.015f * k;
-            Vector3 elbow = wrist - fwd * 0.22f * k + Vector3.down * 0.17f * k + right * sx * 0.06f * k;
-            Segment(arm.forearm, elbow, wrist, 0.032f * k);
-            Vector3 cuffAt = Vector3.Lerp(elbow, wrist, 0.72f);
-            Segment(arm.sleeve, elbow - (wrist - elbow) * 0.6f, cuffAt, 0.045f * k);
+            // Wrist at the back of the palm (so arm and hand join); the elbow comes in from the lower corner
+            // of the view, so the forearm reads as coming from the player's body.
+            Vector3 wrist = arm.hand.TransformPoint(new Vector3(-0.055f, -0.004f, 0f));
+            float near = interaction.eye.nearClipPlane;
+            Vector3 elbow = eye.position + eye.forward * Mathf.Max(near + 0.06f * k, 0.16f * k)
+                            - eye.up * 0.3f * k + eye.right * sx * 0.24f * k;
+            Segment(arm.forearm, elbow, wrist, 0.03f * k);
+            Vector3 cuffAt = Vector3.Lerp(elbow, wrist, 0.8f);
+            Segment(arm.sleeve, elbow - (wrist - elbow) * 0.5f, cuffAt, 0.043f * k);
             Vector3 dir = (wrist - elbow).normalized;
             arm.cuff.position = cuffAt;
             arm.cuff.rotation = Quaternion.FromToRotation(Vector3.up, dir);
@@ -156,7 +159,7 @@ public class HeldItemArms : MonoBehaviour
             // Palm: a flattened rounded block, fingers point along +x (in under the plate), +y is up.
             var palm = Part(PrimitiveType.Sphere, "Palm", a.hand, skin).transform;
             palm.localPosition = new Vector3(0.01f, 0f, 0f);
-            palm.localScale = new Vector3(0.095f, 0.03f, 0.085f);
+            palm.localScale = new Vector3(0.1f, 0.026f, 0.08f);
             // Four fingers under the item, slightly fanned and curled up at the tips.
             for (int f = 0; f < 4; f++)
             {
@@ -165,15 +168,15 @@ public class HeldItemArms : MonoBehaviour
                 Vector3 baseP = new Vector3(0.05f, 0.002f, z);
                 Vector3 mid = baseP + new Vector3(len * 0.6f, 0.004f, z * 0.08f);
                 Vector3 tip = mid + new Vector3(len * 0.35f, 0.012f, 0f);
-                Finger(a.hand, "Finger", baseP, mid, 0.0085f);
-                Finger(a.hand, "FingerTip", mid, tip, 0.0078f);
+                Finger(a.hand, "Finger", baseP, mid, 0.0072f);
+                Finger(a.hand, "FingerTip", mid, tip, 0.0064f);
             }
             // Thumb comes up round the edge and lies on top of the item.
             Vector3 t0 = new Vector3(0.005f, 0.012f, 0.045f), t1 = new Vector3(0.025f, 0.03f, 0.04f), t2 = new Vector3(0.06f, 0.034f, 0.028f);
             a.thumb = new GameObject("ThumbRoot").transform;
             a.thumb.SetParent(a.hand, false);
-            Finger(a.thumb, "Thumb", t0, t1, 0.01f);
-            Finger(a.thumb, "ThumbTip", t1, t2, 0.0092f);
+            Finger(a.thumb, "Thumb", t0, t1, 0.0088f);
+            Finger(a.thumb, "ThumbTip", t1, t2, 0.0078f);
             arms[i] = a;
         }
     }

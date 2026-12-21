@@ -50,6 +50,7 @@ public class SmokeLayer : MonoBehaviour
     Transform[] layers;
     Material[] layerMats;
     Vector2[] layerDrift;
+    Color[] layerBase;
     ParticleSystem puffs;
     Transform puffT;
     // original fog settings, restored on disable
@@ -94,6 +95,7 @@ public class SmokeLayer : MonoBehaviour
         layers = new Transform[n];
         layerMats = new Material[n];
         layerDrift = new Vector2[n];
+        layerBase = new Color[n];
         var rng = new System.Random(7);
         for (int i = 0; i < n; i++)
         {
@@ -120,6 +122,7 @@ public class SmokeLayer : MonoBehaviour
             r.sharedMaterial = m;
             layers[i] = go.transform;
             layerMats[i] = m;
+            layerBase[i] = c;
             float ang = (float)rng.NextDouble() * Mathf.PI * 2f;
             layerDrift[i] = new Vector2(Mathf.Cos(ang), Mathf.Sin(ang)) * Mathf.Lerp(0.004f, 0.012f, (float)rng.NextDouble());
         }
@@ -201,6 +204,16 @@ public class SmokeLayer : MonoBehaviour
             float y = Mathf.Lerp(bottom, top - 0.02f, f * f * 0.6f + f * 0.4f);
             var p = layers[i].position; p.y = y; layers[i].position = p;
             layerMats[i].mainTextureOffset += layerDrift[i] * Time.deltaTime;
+            // A see-through sheet seen edge-on (at eye height) piles up into one bright line across the view,
+            // which is what makes the smoke look striped: fade the sheets near the eye, keep the others.
+            if (viewer != null)
+            {
+                float band = Mathf.Max(0.35f, Thickness * 0.18f);
+                float fade = Mathf.SmoothStep(0f, 1f, Mathf.Abs(viewer.transform.position.y - y) / band);
+                Color c = layerBase[i]; c.a *= Mathf.Lerp(0.08f, 1f, fade);
+                if (layerMats[i].HasProperty("_TintColor")) layerMats[i].SetColor("_TintColor", new Color(c.r * 0.5f, c.g * 0.5f, c.b * 0.5f, c.a * 0.5f));
+                else layerMats[i].color = c;
+            }
         }
         if (puffT != null)
         {
