@@ -74,8 +74,8 @@ Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳
    - 到櫃檯按下**火災警報**（E）：警報響起，客人自己走向出口。警報旁的衣架有**防火裝**，按 E 拿進背包，B → 1 穿上（可選）。
    - 到廚房關閉**瓦斯總開關**（E）：簡單模式只是打勾項目；中等、困難模式沒關的話火勢會變大。
    - 火還小時可以用**滅火器**撲滅；燃燒點達 3 個時，畫面會提示放棄滅火、立即疏散。
-4. **找貓**：貓咪（簡單 1 隻、中等 2 隻、困難 2 隻）起火後各自躲到不同的藏身處，受驚後會不時發出凶猛的嘶吼（3D 音效，越近越大聲）並在附近亂跑，可以跟著叫聲找。按 E 抱起，畫面中會看到雙手抱著貓；一次只能抱一隻（抱貓時雙手會放下其他物品），走到大門就算救出一隻。畫面右上角會顯示「未找到的貓咪」數量，要在時限內把全部貓咪救出。抱著時貓咪會時而看著玩家、時而撇頭、時而委屈地叫，偶爾會掙扎：畫面中間出現平衡條，按住滑鼠左鍵或右鍵把指標拉回中間；指標碰到兩端貓咪會掙脫跑掉，要再抱起來。
-5. **過關**：貓咪全部救出、客人全部離開，然後玩家走到大門按 **E 開門**出去（門會往外推開）。
+4. **找貓**：貓咪（簡單 1 隻、中等 2 隻、困難 2 隻）起火後各自躲到不同的藏身處，受驚後會不時發出凶猛的嘶吼（3D 音效，越近越大聲）並在附近亂跑，可以跟著叫聲找。按 E 抱起，畫面中會看到雙手抱著貓（蹲下時會改成把貓橫抱在懷裡，站起來再變回直的）；一次只能抱一隻（抱貓時雙手會放下其他物品），走到大門就算救出一隻。畫面右上角會顯示「未找到的貓咪」數量，要在時限內把全部貓咪救出。抱著時貓咪會時而看著玩家、時而撇頭、時而委屈地叫，偶爾會掙扎：畫面中間出現平衡條，按住滑鼠左鍵或右鍵把指標拉回中間；指標碰到兩端貓咪會掙脫跑掉，要再抱起來。
+5. **過關**：貓咪全部救出、客人全部離開，然後玩家走到大門按 **E 開門**出去（門會往外推開，救出的貓咪會跟著跑出門外）。
 6. **生命（起火後才有）**：畫面右上角有 3 顆心，以下情況各少一顆，少一顆後 2 秒內不會再受傷（畫面閃紅、被推開）：
    - 碰到火（進入燃燒點的危險範圍）；穿著**防火裝**（櫃檯區拿）就不會扣。
    - 左下角「濃煙」條累積滿了：站著時頭部在濃煙裡會上升，扣心後歸零；蹲下就不會吸入濃煙。濃煙條過一半（橘線）會嗆到，移動速度變慢（0.6 倍），降回一半以下就恢復。
@@ -130,7 +130,7 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | `FireAlarm.cs` / `GasValve.cs` | 火災警報器（程式產生警報聲、紅燈閃爍）／瓦斯總開關 |
 | `TaskDropZone.cs` | 營業工作：拿著盤子時在桌面顯示綠框，準星對準綠框按 E（或 Q）會把盤子放進框內，沒對準時按 Q 就照常掉落；放進框內才算完成 |
 | `PorcelainSound.cs` | 盤子放上桌的「叮」聲與掉到地上的瓷器碰撞聲（程式產生，不需要音效檔） |
-| `SmokeLayer.cs` | 下降的濃煙層與霧效 |
+| `SmokeLayer.cs` | 下降的濃煙層與霧效（跟眼睛差不多高的那幾層會變淡，從側面看才不會變成一條條橫線） |
 | `EvacNavMesh.cs` | 遊戲開始時自動建立可行走地圖，讓客人繞過牆壁和桌椅（沒有碰撞體的桌面、椅子也算障礙）走到出口（不需手動烘焙） |
 | `PlayerCrouch.cs` | 按 C 切換蹲下／站起（頭上有東西時站不起來） |
 | `CompanionCat.cs` | 營業中待在玩家前方視野左右兩側、會隨機換位置的貓咪（複製準備室有骨架動畫的貓、縮成一般大小，會走路、跑步、坐下並播放對應動作、喵喵叫，火警響了嚇跑）；叫聲在 `Resources/CatMeows/`；毛色換成組員家的藍灰色英國短毛貓（`Resources/CompanionCat/CoatBaseColor.jpg`，GameManager 的 Companion Coat Tint 可再微調顏色） |
@@ -280,13 +280,16 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-21 18:16:05 +08:00。
+最近上傳者：xym0116；時間：2026-12-21 18:05:31 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
-| 2026-12-21 18:16:05 +08:00 | xym0116 | [失火後的步驟清單：加編號，現在這一步黃色 ▶，做完綠色 ✔ 變淡，還沒到灰色；防火裝標成可選](docs/team-activity/pushes/50778389126.md) |
+| 2026-12-21 18:05:31 +08:00 | xym0116 | [開門時貓先跑到門口正前方，再從門中間打開的地方穿出去（不會穿過旁邊的玻璃）](docs/team-activity/pushes/50776523625.md) |
+| 2026-12-21 17:51:41 +08:00 | xym0116 | [抱貓改用新的手（手掌、手指、袖子）；蹲下時把貓橫抱在懷裡；濃煙改成 16 層、每層更透明；Merge remote-tracking branch 'origin/fix/held-item-hands' into fix/held-item-hands](docs/team-activity/pushes/50774163972.md) |
+| 2026-12-21 17:39:18 +08:00 | xym0116 | [手臂接到手腕、手指變細；蹲下抱貓不會穿到地板下；濃煙眼睛高度的層變淡（去掉橫線）；開門時救出的貓跑出門外；Merge remote-tracking branch 'origin/fix/held-item-hands' into fix/held-item-hands](docs/team-activity/pushes/50772033161.md) |
+| 2026-12-21 17:27:30 +08:00 | xym0116 | [拿東西的手改成真人比例：手掌從下面托住、大拇指壓在盤緣上、深色袖子加白色袖口](docs/team-activity/pushes/50769969778.md) |
 | 2026-12-21 04:23:17 +08:00 | xym0116 | [README：待辦清單更新到 12/21、補上手動擺設與不要重跑裝潢的警告、準備室標題與 H 面板說明，修正畫的區域說明；docs: record team upload 50674742803；README 待辦清單：已完成只留 12/21；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221；docs: record team upload 50675008283；README 待辦清單：日期後加（最新更動）；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221；docs: record team upload 50675074526；README 待辦清單：地圖和 Esc 選單的英文已檢查；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221；docs: record team upload 50675204109；README 待辦清單：拿掉倉庫、廁所、VIP；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221；docs: record team upload 50675282854；README 待辦清單：拿掉準備室；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221；docs: record team upload 50675338945；README 待辦清單：濃煙特效改成第一順位；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221；Merge pull request #18 from MING10891113/docs/readme-update-1221](docs/team-activity/pushes/50675432636.md) |
 | 2026-12-21 04:22:23 +08:00 | xym0116 | [README 待辦清單：拿掉準備室；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221](docs/team-activity/pushes/50675338945.md) |
 | 2026-12-21 04:21:53 +08:00 | xym0116 | [README 待辦清單：拿掉倉庫、廁所、VIP；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221](docs/team-activity/pushes/50675282854.md) |
@@ -383,7 +386,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-13 14:46:08 +08:00 | ccalice07 | [貓咪：避免卡進桌子與門口、抱起時顯示雙手抱貓、起火後大叫亂跑](docs/team-activity/pushes/49078316201.md) |
 | 2026-12-13 14:23:49 +08:00 | ccalice07 | [灼傷、濃煙分成兩條進度條；出餐台移動工具加強](docs/team-activity/pushes/49076412440.md) |
 | 2026-12-13 14:12:35 +08:00 | ccalice07 | [修正餐點越拿越大、新增把出餐台移到爐子旁的工具](docs/team-activity/pushes/49075472866.md) |
-| 2026-12-13 13:55:39 +08:00 | ccalice07 | [修正垃圾桶穿模、綠框看不到、離桌太遠也能放進框](docs/team-activity/pushes/49074040818.md) |
-| 2026-12-13 13:28:48 +08:00 | ccalice07 | [廚房垃圾桶移到角落、餐點放桌提示綠框與瓷器碰撞聲](docs/team-activity/pushes/49071806732.md) |
-| 2026-12-11 18:06:49 +08:00 | ccalice07 | [ci: show the latest 100 upload records in README；docs: record team upload 48760341018；Merge pull request #7 from MING10891113/ci/readme-100-records](docs/team-activity/pushes/48760523221.md) |
 <!-- team-activity:end -->

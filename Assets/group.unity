@@ -198917,8 +198917,8 @@ MonoBehaviour:
   fogDensityInSmoke: 0.18
   fogDensityBelow: 0.03
   layerColor: {r: 0.86, g: 0.86, b: 0.84, a: 1}
-  layerCount: 9
-  layerOpacity: 0.55
+  layerCount: 16
+  layerOpacity: 0.36
   minThickness: 0.9
   noiseTileSize: 7
   billows: 1
