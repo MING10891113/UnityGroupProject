@@ -1,61 +1,106 @@
 using UnityEngine;
 
 /// <summary>
-/// Two forearms coming up from the bottom of the view and holding whatever item is in the
-/// player's hand (plate, extinguisher...). Same look as the arms that carry a cat (CatAI);
-/// sleeves turn fire-suit coloured when the suit is on. InteractionController adds this.
+/// The player's two forearms and hands holding whatever is in their hand (plate, extinguisher...),
+/// at real-life size (the scene's scale is read from the player's eye height):
+///   - palms under the left and right edges of the item, fingers tucked underneath, thumbs on top -
+///     the way a waiter carries a plate
+///   - the forearm goes back down out of the bottom of the view; a dark sleeve with a white cuff covers it
+///     up to the wrist (fire-suit coloured when the suit is on).
+/// Carrying a cat uses CatAI's own arms. InteractionController adds this.
 /// </summary>
 public class HeldItemArms : MonoBehaviour
 {
-    public Color skinColor = new Color(0.93f, 0.76f, 0.63f);
-    public Color sleeveColor = new Color(0.2f, 0.25f, 0.32f);
+    public Color skinColor = new Color(0.88f, 0.69f, 0.56f);
+    public Color sleeveColor = new Color(0.16f, 0.2f, 0.27f);
     public Color suitSleeveColor = new Color(0.78f, 0.74f, 0.62f);
+    public Color cuffColor = new Color(0.93f, 0.93f, 0.9f);
 
     InteractionController interaction;
-    GameObject arms;
-    Transform[] parts;
-    Material clothMat;
+    GameObject root;
+    Material skin, cloth;
+
+    class Arm
+    {
+        public Transform forearm, sleeve, cuff;   // capsules / cylinder from elbow towards the wrist
+        public Transform hand;                     // palm and fingers are its children
+        public Transform thumb;                    // child of hand, raised to lie on top of the item
+    }
+    readonly Arm[] arms = new Arm[2];
 
     void Awake() => interaction = GetComponent<InteractionController>();
 
-    void OnDestroy() { if (arms != null) Destroy(arms); }
+    void OnDestroy() { if (root != null) Destroy(root); }
+
+    /// <summary>Scene scale: the player's eye height over 1.6 m (the scene is built bigger than life).</summary>
+    float SceneScale(Transform eye)
+    {
+        var gm = GameManager.Instance;
+        if (gm != null && gm.player != null && gm.player.TryGetComponent<Collider>(out var c))
+            return Mathf.Clamp((eye.position.y - c.bounds.min.y) / 1.6f, 0.6f, 3f);
+        return 1f;
+    }
 
     void LateUpdate()
     {
         var item = interaction != null ? interaction.HeldItem : null;
         bool show = item != null && interaction.CarriedCat == null && item.IsHeld && interaction.eye != null && !GameMenu.IsPaused;
-        if (!show) { if (arms != null && arms.activeSelf) arms.SetActive(false); return; }
+        if (!show) { if (root != null && root.activeSelf) root.SetActive(false); return; }
 
-        var rs = item.GetComponentsInChildren<Renderer>();
-        if (rs.Length == 0) { if (arms != null) arms.SetActive(false); return; }
-        Bounds b = rs[0].bounds;
-        foreach (var r in rs) if (r.enabled) b.Encapsulate(r.bounds);
+        Bounds b = default; bool any = false;
+        foreach (var r in item.GetComponentsInChildren<Renderer>())
+        {
+            if (!r.enabled) continue;
+            if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
+        }
+        if (!any) { if (root != null) root.SetActive(false); return; }
 
-        if (arms == null) Build();
-        if (!arms.activeSelf) arms.SetActive(true);
-        clothMat.color = PlayerBackpack.SuitOn ? suitSleeveColor : sleeveColor;
+        if (root == null) Build();
+        if (!root.activeSelf) root.SetActive(true);
+        cloth.color = PlayerBackpack.SuitOn ? suitSleeveColor : sleeveColor;
 
         Transform eye = interaction.eye.transform;
-        float near = interaction.eye.nearClipPlane;
-        Vector3 c = b.center;
-        float L = Mathf.Max(0.2f, Vector3.Distance(eye.position, c));   // the scene's own scale: how far the item is held
-        // Half width of the item seen from the camera, and how far below its middle to hold it.
-        float halfW = Mathf.Abs(Vector3.Dot(b.extents, new Vector3(Mathf.Abs(eye.right.x), Mathf.Abs(eye.right.y), Mathf.Abs(eye.right.z))));
-        float halfH = Mathf.Abs(Vector3.Dot(b.extents, new Vector3(Mathf.Abs(eye.up.x), Mathf.Abs(eye.up.y), Mathf.Abs(eye.up.z))));
-        halfW = Mathf.Clamp(halfW, L * 0.08f, L * 0.45f);
+        float k = SceneScale(eye);
+        Vector3 right = eye.right, fwd = Vector3.ProjectOnPlane(eye.forward, Vector3.up).normalized;
+        if (fwd.sqrMagnitude < 0.01f) fwd = eye.up;
+        // Half width of the item across the view, and where its underside is.
+        float halfW = Mathf.Abs(right.x) * b.extents.x + Mathf.Abs(right.y) * b.extents.y + Mathf.Abs(right.z) * b.extents.z;
+        float bottom = b.min.y;
+        bool flat = b.size.y < Mathf.Max(b.size.x, b.size.z) * 0.5f;   // plate-like: hold from below; else grip the sides
+
         for (int side = 0; side < 2; side++)
         {
             float sx = side == 0 ? -1f : 1f;
-            // Hands under the left and right edges of the item, a little towards the middle.
-            Vector3 hand = c + eye.right * (sx * halfW * 0.8f) - eye.up * (halfH * 0.6f + L * 0.02f) - eye.forward * (L * 0.03f);
-            Vector3 elbow = eye.position + eye.forward * Mathf.Max(near + 0.05f, L * 0.35f) - eye.up * (L * 0.7f)
-                            + eye.right * (Vector3.Dot(hand - eye.position, eye.right) + sx * L * 0.12f);
-            Vector3 wrist = Vector3.Lerp(elbow, hand, 0.55f);
-            Segment(parts[side * 3 + 0], elbow, wrist, L * 0.075f);   // sleeve
-            Segment(parts[side * 3 + 1], wrist, hand, L * 0.055f);    // forearm
-            parts[side * 3 + 2].position = hand + (hand - wrist).normalized * (L * 0.03f);   // hand, palm up
-            parts[side * 3 + 2].rotation = Quaternion.LookRotation(hand - wrist, eye.up);
-            parts[side * 3 + 2].localScale = new Vector3(L * 0.13f, L * 0.06f, L * 0.17f);
+            var arm = arms[side];
+            Vector3 inward = -right * sx;
+            // Palm at the edge, a little in from it; for tall things (extinguisher) the hands hold the sides lower down.
+            Vector3 palm = b.center + right * sx * (halfW - 0.02f * k) - fwd * 0.01f * k;
+            palm.y = flat ? bottom - 0.014f * k : Mathf.Lerp(b.min.y, b.center.y, 0.45f);
+            if (!flat) palm += right * sx * 0.03f * k;
+
+            // Hand: local +x points inward (fingers), +y up (thumb side is on top for a plate), +z forward.
+            Vector3 handUp = flat ? Vector3.up : -inward;
+            Vector3 handFwd = Vector3.Cross(inward, handUp).normalized;
+            if (Vector3.Dot(handFwd, fwd) < 0f) handFwd = -handFwd;
+            var rot = Quaternion.LookRotation(handFwd, handUp);
+            arm.hand.SetPositionAndRotation(palm, rot);
+            // Fingers (local +x) must point in towards the item: mirror the hand that comes out the wrong way.
+            arm.hand.localScale = new Vector3(Vector3.Dot(rot * Vector3.right, inward) >= 0f ? k : -k, k, k);
+            // Thumb resting on the rim: as high as the item's edge (a plate's rim, not the food on it).
+            float rimTop = flat ? bottom + Mathf.Min(b.size.y, 0.05f * k) : palm.y;
+            float lift = flat ? Mathf.Clamp((rimTop - palm.y) / k - 0.03f, 0f, 0.08f) : 0f;
+            arm.thumb.localPosition = new Vector3(0f, lift, 0f);
+
+            // Wrist just outside the palm; elbow down and back towards the bottom of the view.
+            Vector3 wrist = palm - inward * 0.06f * k - fwd * 0.03f * k + Vector3.down * 0.015f * k;
+            Vector3 elbow = wrist - fwd * 0.22f * k + Vector3.down * 0.17f * k + right * sx * 0.06f * k;
+            Segment(arm.forearm, elbow, wrist, 0.032f * k);
+            Vector3 cuffAt = Vector3.Lerp(elbow, wrist, 0.72f);
+            Segment(arm.sleeve, elbow - (wrist - elbow) * 0.6f, cuffAt, 0.045f * k);
+            Vector3 dir = (wrist - elbow).normalized;
+            arm.cuff.position = cuffAt;
+            arm.cuff.rotation = Quaternion.FromToRotation(Vector3.up, dir);
+            arm.cuff.localScale = new Vector3(0.096f * k, 0.012f * k, 0.096f * k);
         }
     }
 
@@ -67,24 +112,69 @@ public class HeldItemArms : MonoBehaviour
         t.localScale = new Vector3(radius * 2f, d.magnitude * 0.5f, radius * 2f);
     }
 
+    GameObject Part(PrimitiveType type, string name, Transform parent, Material m)
+    {
+        var go = GameObject.CreatePrimitive(type);
+        Destroy(go.GetComponent<Collider>());
+        go.name = name;
+        go.transform.SetParent(parent, false);
+        var r = go.GetComponent<Renderer>();
+        r.sharedMaterial = m;
+        r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        r.receiveShadows = false;
+        return go;
+    }
+
+    /// <summary>A capsule finger from `from` to `to` (hand-local metres at scale 1).</summary>
+    void Finger(Transform hand, string name, Vector3 from, Vector3 to, float radius)
+    {
+        var f = Part(PrimitiveType.Capsule, name, hand, skin).transform;
+        Vector3 d = to - from;
+        f.localPosition = (from + to) * 0.5f;
+        f.localRotation = Quaternion.FromToRotation(Vector3.up, d);
+        f.localScale = new Vector3(radius * 2f, d.magnitude * 0.5f + radius, radius * 2f);
+    }
+
     void Build()
     {
-        arms = new GameObject("HeldItemArms");
+        root = new GameObject("HeldItemArms");
         var shader = Shader.Find("Standard");
-        var skin = new Material(shader) { color = skinColor };
-        clothMat = new Material(shader) { color = sleeveColor };
-        parts = new Transform[6];
-        for (int i = 0; i < 6; i++)
+        skin = new Material(shader) { color = skinColor };
+        skin.SetFloat("_Glossiness", 0.32f);
+        cloth = new Material(shader) { color = sleeveColor };
+        cloth.SetFloat("_Glossiness", 0.12f);
+        var cuffMat = new Material(shader) { color = cuffColor };
+        cuffMat.SetFloat("_Glossiness", 0.15f);
+        for (int i = 0; i < 2; i++)
         {
-            var part = GameObject.CreatePrimitive(i % 3 == 2 ? PrimitiveType.Sphere : PrimitiveType.Capsule);
-            Destroy(part.GetComponent<Collider>());
-            part.name = i % 3 == 0 ? "Sleeve" : i % 3 == 1 ? "Forearm" : "Hand";
-            part.transform.SetParent(arms.transform, false);
-            var r = part.GetComponent<Renderer>();
-            r.sharedMaterial = i % 3 == 0 ? clothMat : skin;
-            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            r.receiveShadows = false;
-            parts[i] = part.transform;
+            var a = new Arm();
+            a.forearm = Part(PrimitiveType.Capsule, "Forearm", root.transform, skin).transform;
+            a.sleeve = Part(PrimitiveType.Capsule, "Sleeve", root.transform, cloth).transform;
+            a.cuff = Part(PrimitiveType.Cylinder, "Cuff", root.transform, cuffMat).transform;
+            a.hand = new GameObject("Hand").transform;
+            a.hand.SetParent(root.transform, false);
+            // Palm: a flattened rounded block, fingers point along +x (in under the plate), +y is up.
+            var palm = Part(PrimitiveType.Sphere, "Palm", a.hand, skin).transform;
+            palm.localPosition = new Vector3(0.01f, 0f, 0f);
+            palm.localScale = new Vector3(0.095f, 0.03f, 0.085f);
+            // Four fingers under the item, slightly fanned and curled up at the tips.
+            for (int f = 0; f < 4; f++)
+            {
+                float z = -0.03f + f * 0.02f;
+                float len = f == 0 || f == 3 ? 0.06f : 0.07f;
+                Vector3 baseP = new Vector3(0.05f, 0.002f, z);
+                Vector3 mid = baseP + new Vector3(len * 0.6f, 0.004f, z * 0.08f);
+                Vector3 tip = mid + new Vector3(len * 0.35f, 0.012f, 0f);
+                Finger(a.hand, "Finger", baseP, mid, 0.0085f);
+                Finger(a.hand, "FingerTip", mid, tip, 0.0078f);
+            }
+            // Thumb comes up round the edge and lies on top of the item.
+            Vector3 t0 = new Vector3(0.005f, 0.012f, 0.045f), t1 = new Vector3(0.025f, 0.03f, 0.04f), t2 = new Vector3(0.06f, 0.034f, 0.028f);
+            a.thumb = new GameObject("ThumbRoot").transform;
+            a.thumb.SetParent(a.hand, false);
+            Finger(a.thumb, "Thumb", t0, t1, 0.01f);
+            Finger(a.thumb, "ThumbTip", t1, t2, 0.0092f);
+            arms[i] = a;
         }
     }
 }
