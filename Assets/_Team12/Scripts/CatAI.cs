@@ -110,6 +110,8 @@ public class CatAI : MonoBehaviour, IInteractable
     Renderer[] rends;
     InteractionController carrier;
     Collider carrierCol;
+    PlayerCrouch carrierCrouch;
+    float cradle;            // 0 = held upright, 1 = cradled lying across the arms (crouching)
     Vector3? leaveTarget;   // set when the front door opens: run out through it
     Vector3 panicCenter;
     float nextMeow;
@@ -203,9 +205,27 @@ public class CatAI : MonoBehaviour, IInteractable
         float fwd = Mathf.Max(bodyLen * carryOffset.x, near + bodyLen * 0.45f);
         Vector3 center = eye.position + eye.forward * fwd - eye.up * (bodyLen * carryOffset.y)
                          + eye.right * (Balance * bodyLen * 0.35f);
-        // Crouching puts the eye near the floor: never hold the cat down through the floor.
+
+        // Crouching: the cat is cradled lying across the arms (nose to one side) instead of held upright,
+        // so it can be carried low without going into the floor or covering the middle of the view.
         if (carrierCol == null) carrierCol = carrier.GetComponent<Collider>();
-        if (carrierCol != null) center.y = Mathf.Max(center.y, carrierCol.bounds.min.y + Mathf.Max(bodyH * 0.6f, bodyLen * 0.3f));
+        if (carrierCrouch == null) carrierCrouch = carrier.GetComponent<PlayerCrouch>();
+        bool crouching = carrierCrouch != null && carrierCrouch.IsCrouching;
+        cradle = Mathf.MoveTowards(cradle, crouching ? 1f : 0f, Time.deltaTime / 0.3f);
+        if (cradle > 0f)
+        {
+            Vector3 flatRight = Vector3.ProjectOnPlane(eye.right, Vector3.up).normalized;
+            Quaternion lying = Quaternion.LookRotation(flatRight, Vector3.up)
+                               * Quaternion.Euler(pitch * 0.15f + carryTilt * 0.15f, yaw - 180f, roll);
+            Vector3 low = eye.position + eye.forward * fwd - eye.up * (bodyLen * carryOffset.y * 0.7f)
+                          + eye.right * (Balance * bodyLen * 0.35f);
+            if (carrierCol != null) low.y = Mathf.Max(low.y, carrierCol.bounds.min.y + bodyH * 0.6f);
+            float c = Mathf.SmoothStep(0f, 1f, cradle);
+            rot = Quaternion.Slerp(rot, lying, c);
+            center = Vector3.Lerp(center, low, c);
+        }
+        // Never hold the cat down through the floor.
+        if (carrierCol != null) center.y = Mathf.Max(center.y, carrierCol.bounds.min.y + bodyH * 0.6f);
         transform.SetPositionAndRotation(center - rot * localCenter, rot);
         PlaceArms(eye, center, near);
     }
@@ -216,6 +236,12 @@ public class CatAI : MonoBehaviour, IInteractable
 
     void PlaceArms(Transform eye, Vector3 catCenter, float near)
     {
+        // The player's HeldItemArms draws proper hands for the cat too; these simple forearms are the fallback.
+        if (carrier != null && carrier.GetComponent<HeldItemArms>() != null)
+        {
+            if (arms != null && arms.activeSelf) arms.SetActive(false);
+            return;
+        }
         if (arms == null) BuildArms();
         if (!arms.activeSelf) arms.SetActive(true);
         if (clothMat != null) clothMat.color = PlayerBackpack.SuitOn ? suitSleeveColor : sleeveColor;

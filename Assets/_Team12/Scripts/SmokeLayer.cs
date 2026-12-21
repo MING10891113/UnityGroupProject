@@ -32,9 +32,9 @@ public class SmokeLayer : MonoBehaviour
     [Tooltip("Colour of the smoke layers and puffs (light grey = thick white smoke).")]
     public Color layerColor = new Color(0.86f, 0.86f, 0.84f, 1f);
     [Tooltip("Number of stacked layers between the smoke's lower edge and the ceiling.")]
-    [Range(2, 16)] public int layerCount = 9;
+    [Range(2, 24)] public int layerCount = 16;
     [Tooltip("Opacity of the top (thickest) layer; lower layers fade out towards the soft lower edge.")]
-    [Range(0f, 1f)] public float layerOpacity = 0.55f;
+    [Range(0f, 1f)] public float layerOpacity = 0.36f;   // more, thinner layers read as one body of smoke
     [Tooltip("The smoke is always at least this thick (metres), even right after it starts.")]
     public float minThickness = 0.9f;
     [Tooltip("Size of one noise tile on the layers (metres).")]

@@ -7,8 +7,9 @@ using UnityEngine;
 ///     the way a waiter carries a plate
 ///   - the forearm goes back down out of the bottom of the view; a dark sleeve with a white cuff covers it
 ///     up to the wrist (fire-suit coloured when the suit is on).
-/// Carrying a cat uses CatAI's own arms. InteractionController adds this.
+/// Also holds a carried cat (CatAI then hides its own simple arms). InteractionController adds this.
 /// </summary>
+[DefaultExecutionOrder(100)]   // after CatAI has placed a carried cat this frame
 public class HeldItemArms : MonoBehaviour
 {
     public Color skinColor = new Color(0.88f, 0.69f, 0.56f);
@@ -44,11 +45,14 @@ public class HeldItemArms : MonoBehaviour
     void LateUpdate()
     {
         var item = interaction != null ? interaction.HeldItem : null;
-        bool show = item != null && interaction.CarriedCat == null && item.IsHeld && interaction.eye != null && !GameMenu.IsPaused;
+        var cat = interaction != null ? interaction.CarriedCat : null;
+        bool show = interaction != null && interaction.eye != null && !GameMenu.IsPaused
+                    && (cat != null || (item != null && item.IsHeld));
         if (!show) { if (root != null && root.activeSelf) root.SetActive(false); return; }
+        Component held = cat != null ? (Component)cat : item;
 
         Bounds b = default; bool any = false;
-        foreach (var r in item.GetComponentsInChildren<Renderer>())
+        foreach (var r in held.GetComponentsInChildren<Renderer>())
         {
             if (!r.enabled) continue;
             if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
@@ -74,7 +78,9 @@ public class HeldItemArms : MonoBehaviour
             var arm = arms[side];
             Vector3 inward = -right * sx;
             // Palm at the edge, a little in from it; for tall things (extinguisher) the hands hold the sides lower down.
-            Vector3 palm = b.center + right * sx * (halfW - 0.02f * k) - fwd * 0.01f * k;
+            // A cat is held further in: one hand under its rear, the other under its chest.
+            float edge = cat != null ? halfW * 0.55f : halfW - 0.02f * k;
+            Vector3 palm = b.center + right * sx * edge - fwd * 0.01f * k;
             palm.y = flat ? bottom - 0.014f * k : Mathf.Lerp(b.min.y, b.center.y, 0.45f);
             if (!flat) palm += right * sx * 0.03f * k;
 
