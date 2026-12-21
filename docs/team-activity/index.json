@@ -1,5 +1,27 @@
 [
   {
+    "id": "50786742472",
+    "branch": "docs/readme-1221-evening",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "0000000000000000000000000000000000000000",
+    "after": "a1c5bfe5f2fedcfb78808ef3ef4fa630bfe4f751",
+    "created": true,
+    "forced": false,
+    "scope": "建立新分支：收錄 push payload 提供的提交（無 before 可比較）；不補登既有歷史。",
+    "workflow_created_at_taipei": "2026-12-21 19:05:55 +08:00",
+    "recorded_at_taipei": "2026-12-21 19:06:21 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50786742472",
+    "commits": [
+      {
+        "sha": "a1c5bfe5f2fedcfb78808ef3ef4fa630bfe4f751",
+        "message": "README: cats per mode, medium hints one cat, notices in the middle, guide order",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50786742472.md"
+  },
+  {
     "id": "50786278652",
     "branch": "main",
     "actor": "xym0116",
