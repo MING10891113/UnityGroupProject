@@ -280,12 +280,13 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-21 17:39:18 +08:00。
+最近上傳者：xym0116；時間：2026-12-21 17:51:41 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-21 17:51:41 +08:00 | xym0116 | [抱貓改用新的手（手掌、手指、袖子）；蹲下時把貓橫抱在懷裡；濃煙改成 16 層、每層更透明；Merge remote-tracking branch 'origin/fix/held-item-hands' into fix/held-item-hands](docs/team-activity/pushes/50774163972.md) |
 | 2026-12-21 17:39:18 +08:00 | xym0116 | [手臂接到手腕、手指變細；蹲下抱貓不會穿到地板下；濃煙眼睛高度的層變淡（去掉橫線）；開門時救出的貓跑出門外；Merge remote-tracking branch 'origin/fix/held-item-hands' into fix/held-item-hands](docs/team-activity/pushes/50772033161.md) |
 | 2026-12-21 17:27:30 +08:00 | xym0116 | [拿東西的手改成真人比例：手掌從下面托住、大拇指壓在盤緣上、深色袖子加白色袖口](docs/team-activity/pushes/50769969778.md) |
 | 2026-12-21 04:23:17 +08:00 | xym0116 | [README：待辦清單更新到 12/21、補上手動擺設與不要重跑裝潢的警告、準備室標題與 H 面板說明，修正畫的區域說明；docs: record team upload 50674742803；README 待辦清單：已完成只留 12/21；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221；docs: record team upload 50675008283；README 待辦清單：日期後加（最新更動）；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221；docs: record team upload 50675074526；README 待辦清單：地圖和 Esc 選單的英文已檢查；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221；docs: record team upload 50675204109；README 待辦清單：拿掉倉庫、廁所、VIP；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221；docs: record team upload 50675282854；README 待辦清單：拿掉準備室；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221；docs: record team upload 50675338945；README 待辦清單：濃煙特效改成第一順位；Merge remote-tracking branch 'origin/docs/readme-update-1221' into docs/readme-update-1221；Merge pull request #18 from MING10891113/docs/readme-update-1221](docs/team-activity/pushes/50675432636.md) |
@@ -385,5 +386,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-13 14:23:49 +08:00 | ccalice07 | [灼傷、濃煙分成兩條進度條；出餐台移動工具加強](docs/team-activity/pushes/49076412440.md) |
 | 2026-12-13 14:12:35 +08:00 | ccalice07 | [修正餐點越拿越大、新增把出餐台移到爐子旁的工具](docs/team-activity/pushes/49075472866.md) |
 | 2026-12-13 13:55:39 +08:00 | ccalice07 | [修正垃圾桶穿模、綠框看不到、離桌太遠也能放進框](docs/team-activity/pushes/49074040818.md) |
-| 2026-12-13 13:28:48 +08:00 | ccalice07 | [廚房垃圾桶移到角落、餐點放桌提示綠框與瓷器碰撞聲](docs/team-activity/pushes/49071806732.md) |
 <!-- team-activity:end -->
