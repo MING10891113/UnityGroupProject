@@ -1,5 +1,27 @@
 [
   {
+    "id": "50776523625",
+    "branch": "fix/held-item-hands",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "257a184e704a5e4340600efc65502b0bd276a7e5",
+    "after": "d27e3ab429d496393a34cfbd90683e2513b30449",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-21 18:05:31 +08:00",
+    "recorded_at_taipei": "2026-12-21 18:05:54 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50776523625",
+    "commits": [
+      {
+        "sha": "d27e3ab429d496393a34cfbd90683e2513b30449",
+        "message": "開門時貓先跑到門口正前方，再從門中間打開的地方穿出去（不會穿過旁邊的玻璃）",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50776523625.md"
+  },
+  {
     "id": "50774163972",
     "branch": "fix/held-item-hands",
     "actor": "xym0116",
