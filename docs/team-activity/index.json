@@ -1,5 +1,32 @@
 [
   {
+    "id": "51166563195",
+    "branch": "main",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "6cd7d2f875bb7d8b451da10fd1711561daa82c70",
+    "after": "961919d1228d0036cccd46895d5a2125d46b5883",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-23 04:50:35 +08:00",
+    "recorded_at_taipei": "2026-12-23 04:51:14 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/51166563195",
+    "commits": [
+      {
+        "sha": "e31c064dd3ecd27e8615db5f740e5fba645febb3",
+        "message": "README todo list: English and UI overlap check done",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "961919d1228d0036cccd46895d5a2125d46b5883",
+        "message": "Merge pull request #27 from MING10891113/docs/todo-ui-checked",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/51166563195.md"
+  },
+  {
     "id": "51166278989",
     "branch": "main",
     "actor": "xym0116",
