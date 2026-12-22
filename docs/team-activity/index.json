@@ -1,5 +1,27 @@
 [
   {
+    "id": "51001273729",
+    "branch": "feature/mode-buttons-simple",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "b9ff40d05612e6d1f1e69ebbb6f874d6fc9604a6",
+    "after": "71da079d5aa68383eb4448c51dad275c5cee63d5",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-22 15:33:12 +08:00",
+    "recorded_at_taipei": "2026-12-22 15:33:37 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/51001273729",
+    "commits": [
+      {
+        "sha": "71da079d5aa68383eb4448c51dad275c5cee63d5",
+        "message": "Mode signs: no frame, just the mode colour",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/51001273729.md"
+  },
+  {
     "id": "50999607158",
     "branch": "feature/mode-buttons-simple",
     "actor": "xym0116",
