@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-23 04:27:10 +08:00 | xym0116 | feature/more-diners | Footsteps: faster walking rhythm, louder walk and run | [查看](pushes/51161673628.md) |
 | 2026-12-23 04:23:26 +08:00 | xym0116 | feature/more-diners | 新增 6 位客人、換衣服顏色；Merge branch 'feature/more-diners' of https://github.com/MING10891113/UnityGroupProject into feature/more-diners | [查看](pushes/51160890104.md) |
 | 2026-12-23 04:20:36 +08:00 | xym0116 | feature/more-diners | Player footsteps: walk, run (Shift) and crouch, by floor type (Kenney CC0 sounds)；Merge branch 'feature/more-diners' of https://github.com/MING10891113/UnityGroupProject into feature/more-diners | [查看](pushes/51160296827.md) |
 | 2026-12-23 04:14:07 +08:00 | xym0116 | feature/more-diners | Repeated diners wear recoloured clothes; Recolor Repeated Diners tool；Merge branch 'feature/more-diners' of https://github.com/MING10891113/UnityGroupProject into feature/more-diners | [查看](pushes/51158915564.md) |
