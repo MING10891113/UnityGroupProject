@@ -119,7 +119,7 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | `DifficultyButton.cs` | 準備室北牆前的三個難度按鈕：對著按 E 直接開始 |
 | `GroundGuide.cs` | 地面發光路線：沿可走的路從玩家連到下一個目標（失火後：瓦斯 → 警報 → 防火裝 → 貓 → 大門） |
 | `PlayerStamina.cs` | 按住 Shift 疾走與體力值；體力用完移動速度減半 |
-| `PlayerFootsteps.cs` | 玩家腳步聲：走路一步一聲，按 Shift 疾走時步伐快、比較大聲，蹲著走很小聲；依地板材質換木頭／磁磚石頭／地毯的聲音（`Resources/Footsteps/`） |
+| `PlayerFootsteps.cs` | 玩家腳步聲：走路一步一聲，按 Shift 疾走時步伐快、比較大聲，蹲著走很小聲；聲音是皮鞋踩硬地（`Resources/Footsteps/`） |
 | `PlayerBackpack.cs` | B 背包，按 1 穿脫防火裝（穿著時火燒不扣心；要先拿到防火裝） |
 | `FireSuitPickup.cs` | 櫃檯區火災警報旁的防火裝衣架（場景裡沒有時遊戲開始會自動放一個），按 E 拿進背包 |
 | `FireManager.cs` / `FireNode.cs` | 起火點節點圖與火勢蔓延；可關閉蔓延、限制同時燃燒數量 |
@@ -278,7 +278,7 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 - `Assets/_Team12/PolyHaven/`：[Poly Haven](https://polyhaven.com) 的模型與貼圖，CC0（公共領域），可自由使用。
 - `Assets/_Team12/Textures/Paintings/`：[大都會博物館 Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access) 的名畫，CC0（公共領域），清單與來源在同資料夾的 `CREDITS.txt`。
 - `Assets/_Team12/Characters/`：[Mixamo](https://www.mixamo.com) 的人物與動作（Adobe），可用在自己的專案裡，但不能單獨散布模型檔。
-- 腳步聲（`Resources/Footsteps/`）：Kenney「Impact Sounds」，CC0（公有領域）。
+- 腳步聲（`Resources/Footsteps/`）：Kenney「RPG Audio」，CC0（公有領域），音量有放大。
 - 貓叫聲（`Resources/CatMeows/`）與陪伴貓毛色（`Resources/CompanionCat/`）：取自組員自家貓咪的影片和照片。
 - 貓咪海報與裝潢貼圖：由 `Tools/` 裡的腳本自己產生。
 
