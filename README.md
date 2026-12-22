@@ -279,12 +279,13 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-22 14:11:36 +08:00。
+最近上傳者：xym0116；時間：2026-12-22 14:38:29 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-22 14:38:29 +08:00 | xym0116 | [Briefing room: velvet ropes block the player, framed mode signs, 'Choose a mode' on a dark banner；Merge branch 'feature/mode-buttons-simple' of https://github.com/MING10891113/UnityGroupProject into feature/mode-buttons-simple](docs/team-activity/pushes/50992186025.md) |
 | 2026-12-22 14:11:36 +08:00 | xym0116 | [Briefing room: 'Choose a mode' line above the mode signs；Merge branch 'feature/mode-buttons-simple' of https://github.com/MING10891113/UnityGroupProject into feature/mode-buttons-simple](docs/team-activity/pushes/50987868669.md) |
 | 2026-12-22 14:07:30 +08:00 | xym0116 | [Briefing room: mode signs show only the name (EASY / MEDIUM / HARD), smaller sign](docs/team-activity/pushes/50987207674.md) |
 | 2026-12-21 19:06:34 +08:00 | xym0116 | [README: cats per mode, medium hints one cat, notices in the middle, guide order；docs: record team upload 50786742472；Merge pull request #21 from MING10891113/docs/readme-1221-evening](docs/team-activity/pushes/50786851024.md) |
@@ -384,5 +385,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-17 22:37:54 +08:00 | ccalice07 | [陪伴貓咪改到前方視野左右兩側並隨機換位置；修正貓咪掙脫後浮在空中](docs/team-activity/pushes/50077949320.md) |
 | 2026-12-17 22:23:58 +08:00 | ccalice07 | [更新準備室：中等難度按鈕與看板](docs/team-activity/pushes/50075024174.md) |
 | 2026-12-17 22:20:37 +08:00 | ccalice07 | [移除第 1 段貓叫聲（是人聲），只保留 CatMeow_2、_3](docs/team-activity/pushes/50074326817.md) |
-| 2026-12-17 22:18:44 +08:00 | ccalice07 | [營業中陪伴貓咪、困難模式蟑螂到處跑、起火點遠離出餐台、濃煙條半滿變慢滿了扣心、新增中等難度](docs/team-activity/pushes/50073931230.md) |
 <!-- team-activity:end -->
