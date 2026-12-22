@@ -285,12 +285,13 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-23 04:02:05 +08:00。
+最近上傳者：xym0116；時間：2026-12-23 04:14:07 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-23 04:14:07 +08:00 | xym0116 | [Repeated diners wear recoloured clothes; Recolor Repeated Diners tool；Merge branch 'feature/more-diners' of https://github.com/MING10891113/UnityGroupProject into feature/more-diners](docs/team-activity/pushes/51158915564.md) |
 | 2026-12-23 04:02:05 +08:00 | xym0116 | [Six more seated diners (14 in all); Fill Dining Booths seats them at the free tables farthest from everyone](docs/team-activity/pushes/51156325496.md) |
 | 2026-12-23 03:58:41 +08:00 | xym0116 | [fix vip paintings position](docs/team-activity/pushes/51155593466.md) |
 | 2026-12-22 23:41:32 +08:00 | sesfinalend | [feat: add seated guests and a courtyard, fix evacuation and plate handling；docs: record team upload 51098245855；Merge pull request #24 from MING10891113/feature/seated-customers-outdoor](docs/team-activity/pushes/51099005727.md) |
@@ -390,5 +391,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-17 23:32:58 +08:00 | ccalice07 | [修正找不到陪伴貓咪毛色貼圖：補完整的貼圖匯入設定，編輯器裡另外直接讀檔](docs/team-activity/pushes/50089698814.md) |
 | 2026-12-17 23:28:13 +08:00 | ccalice07 | [吧台茶具重新擺放：杯子放在小碟上、兩個大盤疊起來、茶壺和糖罐放在杯子後面](docs/team-activity/pushes/50088670211.md) |
 | 2026-12-17 23:25:53 +08:00 | ccalice07 | [修平穿過牆凸出幾公分的牆角（Fix Walls 工具），廚房牆角兩個設備不再重疊（裝潢工具）](docs/team-activity/pushes/50088165669.md) |
-| 2026-12-17 23:16:21 +08:00 | ccalice07 | [陪伴貓咪換毛色更穩：用同一張貼圖辨認身體材質、找不到就改用藍灰倍率，Console 列出每個材質](docs/team-activity/pushes/50086092201.md) |
 <!-- team-activity:end -->
