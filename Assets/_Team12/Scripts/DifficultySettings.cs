@@ -57,6 +57,10 @@ public class DifficultySettings
     [Tooltip("拿盤子 / 放進綠框的距離與綠框判定範圍倍率（-1 = 自動：簡單 1.6、中等 1.3、困難 1）")]
     public float handReach = -1f;
 
+    [Header("體力")]
+    [Tooltip("按 Shift 疾走不消耗體力、不會疲勞（-1 = 自動：只有簡單；0 = 會消耗；1 = 不消耗）")]
+    public int unlimitedStamina = -1;
+
     [Header("蟑螂")]
     [Tooltip("蟑螂大小倍率（-1 = 自動：簡單 1、中等 1.8、困難 3）")]
     public float roachScale = -1f;
@@ -76,6 +80,7 @@ public class DifficultySettings
         if (roachSpeedScale <= 0f) roachSpeedScale = mode == Difficulty.Hard ? 2f : mode == Difficulty.Medium ? 1.4f : 1f;
         if (roachRoamAnywhere < 0) roachRoamAnywhere = mode == Difficulty.Hard ? 1 : 0;
         if (catSpots == "auto") catSpots = mode == Difficulty.Easy ? "HideSpot_Bathroom,HideSpot_VIPCorner" : "";
+        if (unlimitedStamina < 0) unlimitedStamina = mode == Difficulty.Easy ? 1 : 0;
         if (hintedCats < 0) hintedCats = mode == Difficulty.Hard ? 0 : mode == Difficulty.Medium ? 1 : 99;
     }
 

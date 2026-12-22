@@ -17,7 +17,7 @@ using UnityEngine;
 ///   NPC_Customer_3   - Ch22, eating (sitting)
 ///   NPC_Customer_4   - Ch33, eating (sitting)
 ///   NPC_Customer_5   - Ch06, drinking (sitting)
-///   NPC_Customer_6–8 reuse the skins with a different meal or drink.
+///   NPC_Customer_6–14 reuse the skins with a different meal or drink.
 /// Eaters get a meal plate on the table, a bowl in the left hand and a spoon in the right; drinkers a cup
 /// in the right hand (Team12NpcProps.cs).
 /// The NPC object itself (its place, NPCEvacuate / PanicMotion / SitPose) stays; only the body under it
@@ -38,8 +38,9 @@ public static class Team12NpcSkinner
     struct Role
     {
         public string npc, model, controller; public bool sit; public Team12DecorBuilder.NpcPropKind props;
-        public Role(string npc, string model, string controller, bool sit, Team12DecorBuilder.NpcPropKind props)
-        { this.npc = npc; this.model = model; this.controller = controller; this.sit = sit; this.props = props; }
+        public int look;   // 0 = the model's own clothes, 1 / 2 = recoloured clothes (Characters/<model>/Variants)
+        public Role(string npc, string model, string controller, bool sit, Team12DecorBuilder.NpcPropKind props, int look = 0)
+        { this.npc = npc; this.model = model; this.controller = controller; this.sit = sit; this.props = props; this.look = look; }
     }
 
     static readonly Role[] Roles =
@@ -51,9 +52,16 @@ public static class Team12NpcSkinner
         new Role("NPC_Customer_3", "Ch22", "eating food.controller", true, Team12DecorBuilder.NpcPropKind.Eat),
         new Role("NPC_Customer_4", "Ch33", "eating food.controller", true, Team12DecorBuilder.NpcPropKind.Eat),
         new Role("NPC_Customer_5", "Ch06", "drinking.controller", true, Team12DecorBuilder.NpcPropKind.Drink),
-        new Role("NPC_Customer_6", "Ch06", "eating food.controller", true, Team12DecorBuilder.NpcPropKind.Eat),
-        new Role("NPC_Customer_7", "Remy", "eating food.controller", true, Team12DecorBuilder.NpcPropKind.Eat),
-        new Role("NPC_Customer_8", "Ch33", "drinking.controller", true, Team12DecorBuilder.NpcPropKind.Drink),
+        new Role("NPC_Customer_6", "Ch06", "eating food.controller", true, Team12DecorBuilder.NpcPropKind.Eat, 1),
+        new Role("NPC_Customer_7", "Remy", "eating food.controller", true, Team12DecorBuilder.NpcPropKind.Eat, 1),
+        new Role("NPC_Customer_8", "Ch33", "drinking.controller", true, Team12DecorBuilder.NpcPropKind.Drink, 1),
+        // 12/23: six more diners so the restaurant looks busier (Tools → Team12 → Fill Dining Booths adds them).
+        new Role("NPC_Customer_9",  "Ch22", "drinking.controller", true, Team12DecorBuilder.NpcPropKind.Drink, 1),
+        new Role("NPC_Customer_10", "Ch03", "eating food.controller", true, Team12DecorBuilder.NpcPropKind.Eat, 1),
+        new Role("NPC_Customer_11", "Remy", "drinking.controller", true, Team12DecorBuilder.NpcPropKind.Drink, 2),
+        new Role("NPC_Customer_12", "Ch06", "eating food.controller", true, Team12DecorBuilder.NpcPropKind.Eat, 2),
+        new Role("NPC_Customer_13", "Ch33", "eating food.controller", true, Team12DecorBuilder.NpcPropKind.Eat, 2),
+        new Role("NPC_Customer_14", "Ch22", "eating food.controller", true, Team12DecorBuilder.NpcPropKind.Eat, 2),
     };
 
     internal static int CustomerCount => Roles.Count(r => r.sit);
@@ -161,6 +169,7 @@ public static class Team12NpcSkinner
         anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;      // PanicMotion needs a fresh pose every frame
 
         FixMaterials(skin, role.model);
+        ApplyLook(skin, role);
 
         var sit = npc.GetComponent<SitPose>();
         if (role.sit && sit == null) sit = Undo.AddComponent<SitPose>(npc.gameObject);
@@ -189,6 +198,46 @@ public static class Team12NpcSkinner
 
     /// <summary>Hair: see-through cutout material made for that character. Eyelash cards: hidden.
     /// Everything else: the textured material of the same name in that character's folder.</summary>
+    /// <summary>Repeated diners get other clothes colours: swap a clothes material for its recoloured copy
+    /// in Characters/&lt;model&gt;/Variants (&lt;material&gt;_V1 / _V2; skin and hair are not changed).</summary>
+    static void ApplyLook(GameObject skin, Role role)
+    {
+        foreach (var r in skin.GetComponentsInChildren<Renderer>(true))
+        {
+            var mats = r.sharedMaterials;
+            bool changed = false;
+            for (int i = 0; i < mats.Length; i++)
+            {
+                if (mats[i] == null) continue;
+                string baseName = System.Text.RegularExpressions.Regex.Replace(mats[i].name, "_V\\d+$", "");
+                Material want = null;
+                if (role.look > 0) want = AssetDatabase.LoadAssetAtPath<Material>($"{CharDir}{role.model}/Variants/{baseName}_V{role.look}.mat");
+                else if (baseName != mats[i].name) want = AssetDatabase.LoadAssetAtPath<Material>($"{CharDir}{role.model}/{baseName}.mat");
+                if (want != null && want != mats[i]) { mats[i] = want; changed = true; }
+            }
+            if (changed) { Undo.RecordObject(r, "NPC clothes colour"); r.sharedMaterials = mats; }
+        }
+    }
+
+    /// <summary>Only changes clothes colours of the diners already in the scene (nothing is moved or rebuilt).</summary>
+    [MenuItem("Tools/Team12/Recolor Repeated Diners")]
+    public static void RecolorRepeatedDiners()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+        var log = new List<string>();
+        foreach (var role in Roles)
+        {
+            var npc = GameObject.Find(role.npc);
+            if (npc == null) { if (role.look > 0) log.Add($"{role.npc}：場景裡沒有，先跑 Fill Dining Booths"); continue; }
+            var skin = npc.transform.Find(SkinPrefix + role.model);
+            if (skin == null) { log.Add($"{role.npc}：不是 {role.model}，略過"); continue; }
+            ApplyLook(skin.gameObject, role);
+            if (role.look > 0) log.Add($"{role.npc}：{role.model} 換成第 {role.look} 套衣服顏色");
+        }
+        EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
+        Debug.Log("[Recolor Repeated Diners]\n" + string.Join("\n", log) + "\n記得 Ctrl+S 存場景。");
+    }
+
     static void FixMaterials(GameObject skin, string model)
     {
         var hair = AssetDatabase.LoadAssetAtPath<Material>($"{CharDir}{model}/{model}_HairCutout.mat");

@@ -555,7 +555,7 @@ public static class Team12BriefingRoomBuilder
               "• 濃煙會從天花板往下降，<b>頭在煙裡濃煙條會上升 → 按 C 蹲低（再按一次站起來）</b>\n" +
               "   濃煙條過一半會嗆到、走路變慢；滿了少一顆心\n" +
               "• <b>防火裝</b>在<b>櫃檯區</b>（火災警報旁的衣架），對準按 E 拿進背包，再按 <b>B</b> → <b>1</b> 穿上：被火燒到不扣心（濃煙還是會）\n" +
-              "• 按住 <b>Shift</b> 疾走，體力用完會比平常慢一半，要休息一下\n" +
+              "• 按住 <b>Shift</b> 疾走，體力用完會比平常慢一半，要休息一下（簡單模式體力不會用完）\n" +
               "• 抱貓需要兩隻手；貓咪掙扎時看中間的平衡條，碰到兩端貓咪會跑掉\n" +
               "• 迷路時按 M 看地圖（簡單、中等模式的地上和地圖上都有綠色路線帶路）\n" +
               "• <color=#FF7A5C>失敗：限時內沒救出全部貓咪，或 {lives} 顆心用完</color>",
@@ -565,7 +565,7 @@ public static class Team12BriefingRoomBuilder
               "• Smoke comes down from the ceiling. <b>In smoke the smoke bar goes up → press C to get low (C again to stand)</b>\n" +
               "   Over half: you cough and walk slowly. Full: -1 heart\n" +
               "• The <b>fire suit</b> is on the rack at the <b>counter</b> (by the fire alarm). Press E to take it, then <b>B</b> → <b>1</b> to put it on: fire won't take hearts (smoke still does)\n" +
-              "• Hold <b>Shift</b> to run. With no stamina you are slow, so rest\n" +
+              "• Hold <b>Shift</b> to run. With no stamina you are slow, so rest (Easy: stamina never runs out)\n" +
               "• Carrying a cat takes both hands. If it fights, keep the balance bar in the middle or it gets away\n" +
               "• Lost? Press M for the map (Easy and Medium show a green path on the floor and on the map)\n" +
               "• <color=#FF7A5C>You fail if time runs out before all cats are saved, or all {lives} hearts are gone</color>");
@@ -585,7 +585,7 @@ public static class Team12BriefingRoomBuilder
               "   3. 火還小時可以拿<b>滅火器</b>撲滅；燃燒點 {bigfire} 個以上就放棄，立即疏散\n" +
               "   4. 找到<b>躲起來的貓咪</b>（簡單 {cats_easy}／中等 {cats_medium}／困難 {cats_hard} 隻；受驚的貓會大叫，<b>跟著叫聲找</b>），右上角會顯示還沒找到幾隻，一次抱一隻，走到<b>大門</b>就算救出\n      抱著時貓咪會掙扎，按住滑鼠<b>左/右鍵</b>保持平衡，失衡貓咪會掙脫\n\n" +
               "<color=#6BE38C><b>過關條件</b></color>　貓咪全部救出 ＋ 客人全部離開 ＋ 你到<b>大門按 E 開門</b>出去\n" +
-              "簡單模式：地上的<color=#6BE38C>發光路線</color>帶你走到下一個目標，左上角有檢查清單，拿盤子、放盤子的範圍比較大。\n" +
+              "簡單模式：地上的<color=#6BE38C>發光路線</color>帶你走到下一個目標，左上角有檢查清單，拿盤子、放盤子的範圍比較大，按 Shift 疾走不耗體力。\n" +
               "中等模式：有路線和清單，路線和地圖只提示其中 1 隻貓，另一隻要跟著叫聲找；蟑螂比較大隻、跑得比較快。\n" +
               "困難模式：沒有路線和清單，失火後只顯示「失火了！」，要自己記得步驟；蟑螂變超大隻、在廚房裡亂竄還會衝向你；營業中牠們只待在廚房，失火後才會從廚房跑到餐廳各處。",
               "<color=#7FB8FF><b>Part 1　Cafe open ({shift} s)</b></color>\n" +
@@ -601,7 +601,7 @@ public static class Team12BriefingRoomBuilder
               "   3. If the fire is small, use the <b>fire extinguisher</b>. With {bigfire} or more fires, stop and get out\n" +
               "   4. Find the <b>hiding cats</b> (Easy {cats_easy} / Medium {cats_medium} / Hard {cats_hard}; scared cats meow loudly, <b>follow the sound</b>). The top right shows how many are left. Carry one at a time to the <b>front door</b>\n      If the cat fights, hold the <b>left/right mouse button</b> to keep balance\n\n" +
               "<color=#6BE38C><b>To win</b></color>　All cats saved + all guests out + you <b>press E at the front door</b> to get out\n" +
-              "Easy: a <color=#6BE38C>glowing path</color> on the floor leads you, there is a step list at the top left, and plates are easier to pick up and put down.\n" +
+              "Easy: a <color=#6BE38C>glowing path</color> on the floor leads you, there is a step list at the top left, plates are easier to pick up and put down, and running never uses up stamina.\n" +
               "Medium: path and step list. The path and map show only 1 cat; find the other one by its meows; cockroaches are bigger and faster.\n" +
               "Hard: no path and no list. After the fire starts you only see \"Fire!\", so remember the steps. Giant cockroaches run around the kitchen and come at you. They stay in the kitchen while the cafe is open, and run all over the restaurant after the fire starts.");
 
@@ -680,7 +680,7 @@ public static class Team12BriefingRoomBuilder
             { "Q", "放下手上的東西 / 把貓咪放下", "Q", "Drop what you hold / put the cat down" },
             { "滑鼠左鍵", "按住：使用物品（噴滅火器）", "Left click", "Hold: use the item (spray the extinguisher)" },
             { "左 / 右鍵", "抱貓時貓咪掙扎：按住左鍵或右鍵把平衡條拉回中間", "Left / Right", "Cat fights: hold left or right to bring the bar back to the middle" },
-            { "Shift", "按住：疾走（消耗體力，用完會變慢）", "Shift", "Hold: run (uses stamina; with none you are slow)" },
+            { "Shift", "按住：疾走（消耗體力，用完會變慢；簡單模式不耗體力）", "Shift", "Hold: run (uses stamina; with none you are slow. Easy: no limit)" },
             { "C", "按一下蹲下、再按一下站起（躲在濃煙下方，移動變慢）", "C", "Get low / stand up (stay under the smoke, you move slower)" },
             { "B → 1", "打開背包 → 穿上 / 脫下防火裝（要先到櫃檯區拿）", "B → 1", "Open the bag → put on / take off the fire suit (get it at the counter first)" },
             { "M", "開關地圖（進入餐廳後）", "M", "Map on / off (in the restaurant)" },
@@ -883,7 +883,7 @@ public static class Team12BriefingRoomBuilder
         var left = ScreenText(panel, "Controls", font,
             "<color=#6BE38C><b>按鍵</b></color>\n" +
             "<b>W A S D</b>　移動\n" +
-            "<b>Shift（按住）</b>　疾走（耗體力）\n" +
+            "<b>Shift（按住）</b>　疾走（耗體力，簡單模式不耗）\n" +
             "<b>滑鼠</b>　轉動視角\n" +
             "<b>Space</b>　跳躍\n" +
             "<b>E</b>　撿起 / 互動 / 盤子放進綠框\n" +
@@ -898,7 +898,7 @@ public static class Team12BriefingRoomBuilder
         RuleText.Bind(left.GetComponent<Text>(), left.GetComponent<Text>().text,
             "<color=#6BE38C><b>Keys</b></color>\n" +
             "<b>W A S D</b>　Move\n" +
-            "<b>Shift (hold)</b>　Run (uses stamina)\n" +
+            "<b>Shift (hold)</b>　Run (uses stamina, not in Easy)\n" +
             "<b>Mouse</b>　Look around\n" +
             "<b>Space</b>　Jump\n" +
             "<b>E</b>　Pick up / use / plate in green box\n" +

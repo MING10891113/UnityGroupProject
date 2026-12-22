@@ -32,7 +32,7 @@ Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳
 | Space | 跳躍 |
 | E | 撿起物品／互動（抱起貓咪、按火災警報、關瓦斯、拿防火裝）；拿著盤子時準星對準桌上的綠框按 E 放進去；一切完成後在大門按 E 開門逃生 |
 | Q | 直接放下手上的物品（會掉下去）／把貓咪放下 |
-| Left Shift（按住） | 疾走：移動速度 1.7 倍，消耗體力（左下角體力條）；體力用完會「疲勞」，移動速度比正常慢 50%，體力回到六成才恢復 |
+| Left Shift（按住） | 疾走：移動速度 1.7 倍，消耗體力（左下角體力條）；體力用完會「疲勞」，移動速度比正常慢 50%，體力回到六成才恢復。簡單模式疾走不耗體力 |
 | C（切換） | 按一下蹲下、再按一下站起來：在濃煙下方前進，移動速度減半；頭上有東西（例如在桌子底下）時站不起來；蹲著按 Shift 會站起來疾走 |
 | B | 打開／關上背包（準備室裡不能用） |
 | 1（背包打開時） | 穿上／脫下防火裝（約 1.5 秒，期間走得很慢）；穿著時被火燒到不會少一顆心。防火裝一開始不在背包裡，要先到櫃檯區火災警報旁的衣架按 E 拿 |
@@ -65,6 +65,7 @@ Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳
      | 貓咪 | 一直叫、躲好不動 | 每 3～6 秒叫一次，不會換藏身處 | 偶爾才叫，玩家靠太近（最多 2 次）或火燒過來時會跑到別的藏身處 |
      | 需要救的貓 | 1 隻 | 2 隻 | 2 隻 |
      | 關瓦斯 | 只是打勾項目 | 沒關的話火勢變大 | 沒關的話火勢變大（蔓延更快、火焰和危險範圍變大、可多燒 2 個點） |
+     | 疾走體力 | 不消耗，可以一直跑 | 會消耗 | 會消耗 |
      | 拿／放盤子 | 範圍較大（1.6 倍距離，綠框判定也比較寬） | 稍大（1.3 倍） | 一般範圍 |
      | 蟑螂 | 一般大小，平常會躲玩家 | 比較大（1.8 倍）、速度 1.4 倍，在廚房亂竄 | 超大隻（3 倍）、速度 2 倍，一開始就在廚房裡亂竄、玩家靠近時會衝過來；營業中只待在廚房，失火後才會從廚房跑到用餐區、走道等其他區域（沿著可走的路，不穿牆） |
 
@@ -95,7 +96,7 @@ Assets/
 │  ├─ Editor/                  場景自動設定工具（Tools → Team12 選單）
 │  ├─ Characters/              NPC 的 Mixamo 人物（模型、貼圖、材質）
 │  ├─ PolyHaven/               Poly Haven 模型與牆面地板貼圖（CC0）
-│  ├─ Resources/               貓叫聲（CatMeows）、陪伴貓毛色（CompanionCat）
+│  ├─ Resources/               貓叫聲（CatMeows）、陪伴貓毛色（CompanionCat）、腳步聲（Footsteps）
 │  ├─ Textures/                貓咪海報、裝潢用貼圖
 │  ├─ Materials/、Meshes/      工具產生的材質與模型
 │  └─ Shaders/                 牆面地板用的 WorldTriplanar、濃煙用的霧
@@ -118,7 +119,8 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | `GameMenu.cs` | Esc 暫停選單、結算畫面按鈕、L 切換語言（選單語言按鈕在英文模式顯示 Chinese、中文模式顯示 English） |
 | `DifficultyButton.cs` | 準備室北牆前的三個難度按鈕：對著按 E 直接開始 |
 | `GroundGuide.cs` | 地面發光路線：沿可走的路從玩家連到下一個目標（失火後：瓦斯 → 警報 → 防火裝 → 貓 → 大門） |
-| `PlayerStamina.cs` | 按住 Shift 疾走與體力值；體力用完移動速度減半 |
+| `PlayerStamina.cs` | 按住 Shift 疾走與體力值；體力用完移動速度減半；簡單模式不耗體力（GameManager → Easy → Unlimited Stamina） |
+| `PlayerFootsteps.cs` | 玩家腳步聲：走路一步一聲，按 Shift 疾走時步伐快、比較大聲，蹲著走很小聲；聲音是皮鞋踩硬地（`Resources/Footsteps/`） |
 | `PlayerBackpack.cs` | B 背包，按 1 穿脫防火裝（穿著時火燒不扣心；要先拿到防火裝） |
 | `FireSuitPickup.cs` | 櫃檯區火災警報旁的防火裝衣架（場景裡沒有時遊戲開始會自動放一個），按 E 拿進背包 |
 | `FireManager.cs` / `FireNode.cs` | 起火點節點圖與火勢蔓延；可關閉蔓延、限制同時燃燒數量 |
@@ -197,7 +199,7 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 
 **規則數字會自動同步**：準備室看板與 H 操作說明裡的秒數、工作數量、放棄滅火的燃燒點數，是遊戲開始時從 `GameManager` 讀出來的（`RuleText.cs`）。在 Inspector 改 `Shift Max Duration`、`Time Limit` 等數值，看板會跟著變，不用重建準備室。改了玩法本身（步驟、按鍵、過關條件）時，請同步更新 `Team12BriefingRoomBuilder.cs` 裡的看板文字、H 說明和本 README。
 
-選單 **Tools → Team12 → Fill Dining Booths** 可將原場景的客人從 5 位補到 8 位，保留現有客人和工作區。新增的客人也會在警報響起後跟著疏散。
+選單 **Tools → Team12 → Fill Dining Booths** 會把場景裡還沒有的客人補上（目前共 14 位：NPC_Customer_1～14，名單在 `Team12NpcSkinner.cs`），保留現有客人（手動移過的位置也不動）和工作區；新客人會坐到離大家最遠的空卡座，一桌一位，空卡座不夠時會在 Console 說少放幾位。重複用同一個人物模型的客人會換衣服顏色（`Characters/<模型>/Variants/`），**Tools → Team12 → Recolor Repeated Diners** 只換現有客人的衣服顏色，不動位置。新增的客人也會在警報響起後跟著疏散。
 
 選單 **Tools → Team12 → Build Entrance Courtyard** 可單獨重建大門外的鋪面、長椅、植栽與庭院燈。
 
@@ -238,10 +240,10 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 
 最近一次交接（做了什麼、要注意什麼、接下來要做什麼）：[docs/HANDOFF.md](docs/HANDOFF.md)
 
-## 待辦清單（2026/12/21 更新）
+## 待辦清單（2026/12/23 更新）
 
 ✅ 已完成
-- 12/21（最新更動）xym0116：H 說明文字超出畫面（會配合畫面大小、字自動縮小、蓋在體力條上）、準備室標題改成海報字、牆上的畫不重複並加上 17 幅美術館名畫；濃煙不再有橫線、拿盤子和抱貓的手更自然、蹲下時橫抱貓、過關時貓從門中間跑出去；失火步驟改成先關瓦斯再按警報，左上清單標出現在要做的那一步（客人自己離開，只顯示人數）；提示文字移到畫面中間；中等模式路線和地圖只提示 1 隻貓
+- 12/22～12/23（最新更動）xym0116：準備室難度牌子只寫 EASY／MEDIUM／HARD、加「選擇難度」橫幅、紅龍不能穿過；簡單模式的貓只躲廁所或 VIP 角落；客人增加到 14 位，重複的人換衣服顏色；玩家腳步聲（走路、快跑、蹲著走）；簡單模式快跑不耗體力
 
 還要做的（建議順序）：
 
@@ -277,18 +279,28 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 - `Assets/_Team12/PolyHaven/`：[Poly Haven](https://polyhaven.com) 的模型與貼圖，CC0（公共領域），可自由使用。
 - `Assets/_Team12/Textures/Paintings/`：[大都會博物館 Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access) 的名畫，CC0（公共領域），清單與來源在同資料夾的 `CREDITS.txt`。
 - `Assets/_Team12/Characters/`：[Mixamo](https://www.mixamo.com) 的人物與動作（Adobe），可用在自己的專案裡，但不能單獨散布模型檔。
+- 腳步聲（`Resources/Footsteps/`）：Kenney「RPG Audio」，CC0（公有領域），音量有放大。
 - 貓叫聲（`Resources/CatMeows/`）與陪伴貓毛色（`Resources/CompanionCat/`）：取自組員自家貓咪的影片和照片。
 - 貓咪海報與裝潢貼圖：由 `Tools/` 裡的腳本自己產生。
 
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-23 03:58:41 +08:00。
+最近上傳者：xym0116；時間：2026-12-23 04:43:45 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-23 04:43:45 +08:00 | xym0116 | [README todo list: 12/22-12/23 changes；Merge branch 'feature/more-diners' of https://github.com/MING10891113/UnityGroupProject into feature/more-diners](docs/team-activity/pushes/51165153291.md) |
+| 2026-12-23 04:42:51 +08:00 | xym0116 | [fix unlimited stamina in easy mode](docs/team-activity/pushes/51164967774.md) |
+| 2026-12-23 04:38:46 +08:00 | xym0116 | [Easy mode: running with Shift never uses up stamina](docs/team-activity/pushes/51164126957.md) |
+| 2026-12-23 04:34:45 +08:00 | xym0116 | [Footsteps: leather shoes on a hard floor (Kenney RPG Audio, CC0), louder](docs/team-activity/pushes/51163280180.md) |
+| 2026-12-23 04:27:10 +08:00 | xym0116 | [Footsteps: faster walking rhythm, louder walk and run](docs/team-activity/pushes/51161673628.md) |
+| 2026-12-23 04:23:26 +08:00 | xym0116 | [新增 6 位客人、換衣服顏色；Merge branch 'feature/more-diners' of https://github.com/MING10891113/UnityGroupProject into feature/more-diners](docs/team-activity/pushes/51160890104.md) |
+| 2026-12-23 04:20:36 +08:00 | xym0116 | [Player footsteps: walk, run (Shift) and crouch, by floor type (Kenney CC0 sounds)；Merge branch 'feature/more-diners' of https://github.com/MING10891113/UnityGroupProject into feature/more-diners](docs/team-activity/pushes/51160296827.md) |
+| 2026-12-23 04:14:07 +08:00 | xym0116 | [Repeated diners wear recoloured clothes; Recolor Repeated Diners tool；Merge branch 'feature/more-diners' of https://github.com/MING10891113/UnityGroupProject into feature/more-diners](docs/team-activity/pushes/51158915564.md) |
+| 2026-12-23 04:02:05 +08:00 | xym0116 | [Six more seated diners (14 in all); Fill Dining Booths seats them at the free tables farthest from everyone](docs/team-activity/pushes/51156325496.md) |
 | 2026-12-23 03:58:41 +08:00 | xym0116 | [fix vip paintings position](docs/team-activity/pushes/51155593466.md) |
 | 2026-12-22 23:41:32 +08:00 | sesfinalend | [feat: add seated guests and a courtyard, fix evacuation and plate handling；docs: record team upload 51098245855；Merge pull request #24 from MING10891113/feature/seated-customers-outdoor](docs/team-activity/pushes/51099005727.md) |
 | 2026-12-22 23:38:09 +08:00 | sesfinalend | [feat: add seated guests and a courtyard, fix evacuation and plate handling](docs/team-activity/pushes/51098245855.md) |
@@ -380,13 +392,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-18 22:45:00 +08:00 | xym0116 | [Merge pull request #10 from MING10891113/claude/dreamy-feynman-ubd950；docs: record team upload 50318480109](docs/team-activity/pushes/50318652248.md) |
 | 2026-12-18 22:44:02 +08:00 | xym0116 | [docs: record team upload 48754936279；同步 main（衝突只在自動上傳紀錄，採用 main 的版本）；docs: record team upload 49471357197；同步 main（分支只是落後，保留 main 的內容）；docs: record team upload 50313130345；Esc 暫停選單、結算畫面按鈕、準備室按 B 不開背包；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950；docs: record team upload 50314720528；測試快捷鍵：F9 立刻起火、F10 直接失敗（只在 Unity 編輯器）；docs: record team upload 50317351529；Merge pull request #10 from MING10891113/claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50318480109.md) |
 | 2026-12-18 22:37:50 +08:00 | xym0116 | [測試快捷鍵：F9 立刻起火、F10 直接失敗（只在 Unity 編輯器）](docs/team-activity/pushes/50317351529.md) |
-| 2026-12-18 22:23:35 +08:00 | xym0116 | [Esc 暫停選單、結算畫面按鈕、準備室按 B 不開背包；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50314720528.md) |
-| 2026-12-18 22:14:51 +08:00 | xym0116 | [玩家重力加重、膠囊碰撞體（不再穿桌面/花盆）、盆栽加擋塊、蹲下改切換、盤子改按 E 放進綠框；docs: record team upload 50061089321；白色厚重分層濃煙、防火裝改到櫃檯拿、開大門才過關、簡單模式盤子範圍加大、困難模式巨大亂竄蟑螂、補地板與牆的空隙；docs: record team upload 50067100702；補地板空隙、大門可推開、盆栽擋塊、更新看板；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place；docs: record team upload 50067810700；營業中陪伴貓咪、困難模式蟑螂到處跑、起火點遠離出餐台、濃煙條半滿變慢滿了扣心、新增中等難度；docs: record team upload 50073931230；移除第 1 段貓叫聲（是人聲），只保留 CatMeow_2、_3；docs: record team upload 50074326817；更新準備室：中等難度按鈕與看板；docs: record team upload 50075024174；陪伴貓咪改到前方視野左右兩側並隨機換位置；修正貓咪掙脫後浮在空中；docs: record team upload 50077949320；貓咪；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place；docs: record team upload 50078586381；陪伴貓咪不再穿過出餐台、爐子與桌子（整個身體檢查空間，卡住會換位置）；docs: record team upload 50079298038；陪伴貓咪改用有骨架動畫的貓模型：走路、跑步、坐下都有動作，腳步速度配合移動速度；docs: record team upload 50079818619；陪伴貓咪；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place；陪伴貓咪換成組員家藍灰色英短的毛色（只改陪伴貓的材質複本）；docs: record team upload 50081680394；Update group.unity；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place；docs: record team upload 50082794744；修正陪伴貓咪毛色沒換到：覆蓋全身的毛片材質（名為 Whiskers）也要換色；docs: record team upload 50083703855；陪伴貓咪毛色修正；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place；docs: record team upload 50084678385；陪伴貓咪換毛色更穩：用同一張貼圖辨認身體材質、找不到就改用藍灰倍率，Console 列出每個材質；docs: record team upload 50086092201；修平穿過牆凸出幾公分的牆角（Fix Walls 工具），廚房牆角兩個設備不再重疊（裝潢工具）；docs: record team upload 50088165669；吧台茶具重新擺放：杯子放在小碟上、兩個大盤疊起來、茶壺和糖罐放在杯子後面；docs: record team upload 50088670211；修正找不到陪伴貓咪毛色貼圖：補完整的貼圖匯入設定，編輯器裡另外直接讀檔；docs: record team upload 50089698814；Fix Walls修牆角、廚房模具重疊、茶具擺放；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place；docs: record team upload 50092483111；docs: record team upload 50093681034；同步 main（分支只是落後，保留 main 的內容）](docs/team-activity/pushes/50313130345.md) |
-| 2026-12-17 23:51:24 +08:00 | ccalice07 | [玩家重力加重、膠囊碰撞體（不再穿桌面/花盆）、盆栽加擋塊、蹲下改切換、盤子改按 E 放進綠框；docs: record team upload 50061089321；白色厚重分層濃煙、防火裝改到櫃檯拿、開大門才過關、簡單模式盤子範圍加大、困難模式巨大亂竄蟑螂、補地板與牆的空隙；docs: record team upload 50067100702；補地板空隙、大門可推開、盆栽擋塊、更新看板；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place；docs: record team upload 50067810700；營業中陪伴貓咪、困難模式蟑螂到處跑、起火點遠離出餐台、濃煙條半滿變慢滿了扣心、新增中等難度；docs: record team upload 50073931230；移除第 1 段貓叫聲（是人聲），只保留 CatMeow_2、_3；docs: record team upload 50074326817；更新準備室：中等難度按鈕與看板；docs: record team upload 50075024174；陪伴貓咪改到前方視野左右兩側並隨機換位置；修正貓咪掙脫後浮在空中；docs: record team upload 50077949320；貓咪；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place；docs: record team upload 50078586381；陪伴貓咪不再穿過出餐台、爐子與桌子（整個身體檢查空間，卡住會換位置）；docs: record team upload 50079298038；陪伴貓咪改用有骨架動畫的貓模型：走路、跑步、坐下都有動作，腳步速度配合移動速度；docs: record team upload 50079818619；陪伴貓咪；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place；陪伴貓咪換成組員家藍灰色英短的毛色（只改陪伴貓的材質複本）；docs: record team upload 50081680394；Update group.unity；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place；docs: record team upload 50082794744；修正陪伴貓咪毛色沒換到：覆蓋全身的毛片材質（名為 Whiskers）也要換色；docs: record team upload 50083703855；陪伴貓咪毛色修正；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place；docs: record team upload 50084678385；陪伴貓咪換毛色更穩：用同一張貼圖辨認身體材質、找不到就改用藍灰倍率，Console 列出每個材質；docs: record team upload 50086092201；修平穿過牆凸出幾公分的牆角（Fix Walls 工具），廚房牆角兩個設備不再重疊（裝潢工具）；docs: record team upload 50088165669；吧台茶具重新擺放：杯子放在小碟上、兩個大盤疊起來、茶壺和糖罐放在杯子後面；docs: record team upload 50088670211；修正找不到陪伴貓咪毛色貼圖：補完整的貼圖匯入設定，編輯器裡另外直接讀檔；docs: record team upload 50089698814；Fix Walls修牆角、廚房模具重疊、茶具擺放；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place；docs: record team upload 50092483111](docs/team-activity/pushes/50093681034.md) |
-| 2026-12-17 23:45:49 +08:00 | ccalice07 | [Fix Walls修牆角、廚房模具重疊、茶具擺放；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place](docs/team-activity/pushes/50092483111.md) |
-| 2026-12-17 23:32:58 +08:00 | ccalice07 | [修正找不到陪伴貓咪毛色貼圖：補完整的貼圖匯入設定，編輯器裡另外直接讀檔](docs/team-activity/pushes/50089698814.md) |
-| 2026-12-17 23:28:13 +08:00 | ccalice07 | [吧台茶具重新擺放：杯子放在小碟上、兩個大盤疊起來、茶壺和糖罐放在杯子後面](docs/team-activity/pushes/50088670211.md) |
-| 2026-12-17 23:25:53 +08:00 | ccalice07 | [修平穿過牆凸出幾公分的牆角（Fix Walls 工具），廚房牆角兩個設備不再重疊（裝潢工具）](docs/team-activity/pushes/50088165669.md) |
-| 2026-12-17 23:16:21 +08:00 | ccalice07 | [陪伴貓咪換毛色更穩：用同一張貼圖辨認身體材質、找不到就改用藍灰倍率，Console 列出每個材質](docs/team-activity/pushes/50086092201.md) |
-| 2026-12-17 23:09:49 +08:00 | ccalice07 | [陪伴貓咪毛色修正；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place](docs/team-activity/pushes/50084678385.md) |
 <!-- team-activity:end -->

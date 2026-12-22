@@ -1,5 +1,223 @@
 [
   {
+    "id": "51165153291",
+    "branch": "feature/more-diners",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "190dc5ee1bcb29a22af348c1fb961564b3e39ec3",
+    "after": "87b145ebdf09e04204b077192d73fbe37c156da7",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-23 04:43:45 +08:00",
+    "recorded_at_taipei": "2026-12-23 04:44:10 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/51165153291",
+    "commits": [
+      {
+        "sha": "b4461c352bf7593b879b04baaf95a8a669a57136",
+        "message": "README todo list: 12/22-12/23 changes",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "87b145ebdf09e04204b077192d73fbe37c156da7",
+        "message": "Merge branch 'feature/more-diners' of https://github.com/MING10891113/UnityGroupProject into feature/more-diners",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/51165153291.md"
+  },
+  {
+    "id": "51164967774",
+    "branch": "feature/more-diners",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "16f730c324511c2cd14157dbe1622c314fdfcee4",
+    "after": "b62d7b79909d0eb5a85d87e7ee53d783ac17207c",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-23 04:42:51 +08:00",
+    "recorded_at_taipei": "2026-12-23 04:43:18 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/51164967774",
+    "commits": [
+      {
+        "sha": "b62d7b79909d0eb5a85d87e7ee53d783ac17207c",
+        "message": "fix unlimited stamina in easy mode",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/51164967774.md"
+  },
+  {
+    "id": "51164126957",
+    "branch": "feature/more-diners",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "3033811c58c5c58f073efdebc71a8fc41b560522",
+    "after": "28768e2c2aa4ed57d1444990a0b03fa1d64b87ec",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-23 04:38:46 +08:00",
+    "recorded_at_taipei": "2026-12-23 04:39:24 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/51164126957",
+    "commits": [
+      {
+        "sha": "28768e2c2aa4ed57d1444990a0b03fa1d64b87ec",
+        "message": "Easy mode: running with Shift never uses up stamina",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/51164126957.md"
+  },
+  {
+    "id": "51163280180",
+    "branch": "feature/more-diners",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "199685ea208eb5f5e4c999bf832075683df54667",
+    "after": "20467892cc73b9ace046165795238c152c4940df",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-23 04:34:45 +08:00",
+    "recorded_at_taipei": "2026-12-23 04:35:13 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/51163280180",
+    "commits": [
+      {
+        "sha": "20467892cc73b9ace046165795238c152c4940df",
+        "message": "Footsteps: leather shoes on a hard floor (Kenney RPG Audio, CC0), louder",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/51163280180.md"
+  },
+  {
+    "id": "51161673628",
+    "branch": "feature/more-diners",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "02b794ba1e1dbb9c057fe067133205664eca756f",
+    "after": "9a92feae544a7b5cfbf9b13ba7566fa89660293e",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-23 04:27:10 +08:00",
+    "recorded_at_taipei": "2026-12-23 04:27:37 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/51161673628",
+    "commits": [
+      {
+        "sha": "9a92feae544a7b5cfbf9b13ba7566fa89660293e",
+        "message": "Footsteps: faster walking rhythm, louder walk and run",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/51161673628.md"
+  },
+  {
+    "id": "51160890104",
+    "branch": "feature/more-diners",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "bf03578d4dcd55690a1d272d234b6da11abdb21a",
+    "after": "102a7d0b324d79ee3d4bc4cf734f8ea5cee48454",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-23 04:23:26 +08:00",
+    "recorded_at_taipei": "2026-12-23 04:24:06 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/51160890104",
+    "commits": [
+      {
+        "sha": "3bf6ec2ca4a634ea18fd1696b41a871593de4ff6",
+        "message": "新增 6 位客人、換衣服顏色",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "102a7d0b324d79ee3d4bc4cf734f8ea5cee48454",
+        "message": "Merge branch 'feature/more-diners' of https://github.com/MING10891113/UnityGroupProject into feature/more-diners",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/51160890104.md"
+  },
+  {
+    "id": "51160296827",
+    "branch": "feature/more-diners",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "ff472c487a1699d9fc09dfc94c4f9e4913fe9d53",
+    "after": "88c7a5b2c311f188f9cb2b488ae895968c25a5a0",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-23 04:20:36 +08:00",
+    "recorded_at_taipei": "2026-12-23 04:21:00 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/51160296827",
+    "commits": [
+      {
+        "sha": "ce3e4afe3395875780f085197e910b09b524bbcd",
+        "message": "Player footsteps: walk, run (Shift) and crouch, by floor type (Kenney CC0 sounds)",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "88c7a5b2c311f188f9cb2b488ae895968c25a5a0",
+        "message": "Merge branch 'feature/more-diners' of https://github.com/MING10891113/UnityGroupProject into feature/more-diners",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/51160296827.md"
+  },
+  {
+    "id": "51158915564",
+    "branch": "feature/more-diners",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "3ce5f31dc27c7ab3d6e0d7829f07a4d40f95cbaa",
+    "after": "9fc88b029256925f9439a9c70ea42c95e4ec79ac",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-23 04:14:07 +08:00",
+    "recorded_at_taipei": "2026-12-23 04:14:33 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/51158915564",
+    "commits": [
+      {
+        "sha": "186759193c7f6b39414886a71cb326c60692a19b",
+        "message": "Repeated diners wear recoloured clothes; Recolor Repeated Diners tool",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "9fc88b029256925f9439a9c70ea42c95e4ec79ac",
+        "message": "Merge branch 'feature/more-diners' of https://github.com/MING10891113/UnityGroupProject into feature/more-diners",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/51158915564.md"
+  },
+  {
+    "id": "51156325496",
+    "branch": "feature/more-diners",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "0000000000000000000000000000000000000000",
+    "after": "1f2e0447776d57685984250679e5315334546d59",
+    "created": true,
+    "forced": false,
+    "scope": "建立新分支：收錄 push payload 提供的提交（無 before 可比較）；不補登既有歷史。",
+    "workflow_created_at_taipei": "2026-12-23 04:02:05 +08:00",
+    "recorded_at_taipei": "2026-12-23 04:02:40 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/51156325496",
+    "commits": [
+      {
+        "sha": "1f2e0447776d57685984250679e5315334546d59",
+        "message": "Six more seated diners (14 in all); Fill Dining Booths seats them at the free tables farthest from everyone",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/51156325496.md"
+  },
+  {
     "id": "51155593466",
     "branch": "main",
     "actor": "xym0116",

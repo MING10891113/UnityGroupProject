@@ -1,0 +1,4 @@
+Footstep sounds (footstep_shoe_000-004.ogg)
+from "RPG Audio" by Kenney (www.kenney.nl) (footstep00-04.ogg), CC0 1.0 (public domain),
+made louder for the game.
+https://creativecommons.org/publicdomain/zero/1.0/
