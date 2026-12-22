@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-23 04:43:45 +08:00 | xym0116 | feature/more-diners | README todo list: 12/22-12/23 changes；Merge branch 'feature/more-diners' of https://github.com/MING10891113/UnityGroupProject into feature/more-diners | [查看](pushes/51165153291.md) |
 | 2026-12-23 04:42:51 +08:00 | xym0116 | feature/more-diners | fix unlimited stamina in easy mode | [查看](pushes/51164967774.md) |
 | 2026-12-23 04:38:46 +08:00 | xym0116 | feature/more-diners | Easy mode: running with Shift never uses up stamina | [查看](pushes/51164126957.md) |
 | 2026-12-23 04:34:45 +08:00 | xym0116 | feature/more-diners | Footsteps: leather shoes on a hard floor (Kenney RPG Audio, CC0), louder | [查看](pushes/51163280180.md) |
