@@ -46,6 +46,8 @@ public class DifficultySettings
     [Header("貓咪行為")]
     [Tooltip("貓咪叫的間隔（秒，最短 / 最長）")]
     public Vector2 meowInterval = new Vector2(1.5f, 3f);
+    [Tooltip("貓只會躲在這些藏身處（CatHideSpots 底下的物件名稱，用逗號分開），每次隨機選；空白 = 全部。auto = 自動：簡單只躲廁所或 VIP 角落，中等、困難全部")]
+    public string catSpots = "auto";
     [Tooltip("躲好後就待著不動（不會在附近亂跑）")]
     public bool catsStayStill = true;
     [Tooltip("玩家靠太近或火燒過來時，貓咪會跑到別的藏身處")]
@@ -73,6 +75,7 @@ public class DifficultySettings
         if (roachScale <= 0f) roachScale = mode == Difficulty.Hard ? 3f : mode == Difficulty.Medium ? 1.8f : 1f;
         if (roachSpeedScale <= 0f) roachSpeedScale = mode == Difficulty.Hard ? 2f : mode == Difficulty.Medium ? 1.4f : 1f;
         if (roachRoamAnywhere < 0) roachRoamAnywhere = mode == Difficulty.Hard ? 1 : 0;
+        if (catSpots == "auto") catSpots = mode == Difficulty.Easy ? "HideSpot_Bathroom,HideSpot_VIPCorner" : "";
         if (hintedCats < 0) hintedCats = mode == Difficulty.Hard ? 0 : mode == Difficulty.Medium ? 1 : 99;
     }
 

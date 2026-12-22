@@ -470,14 +470,25 @@ public class CatAI : MonoBehaviour, IInteractable
         return false;
     }
 
+    /// <summary>Is this hiding place used in the chosen mode? (easy: only the toilets and the VIP corner)</summary>
+    static bool AllowedSpot(Transform s)
+    {
+        var gm = GameManager.Instance;
+        string list = gm != null ? gm.Settings.catSpots : null;
+        if (string.IsNullOrWhiteSpace(list)) return true;
+        foreach (var name in list.Split(','))
+            if (name.Trim() == s.name) return true;
+        return false;
+    }
+
     Transform PickFreeSpot(Transform except = null)
     {
         if (hideSpots == null || hideSpots.Length == 0) return null;
         var free = new List<Transform>();
         foreach (var s in hideSpots)
-            if (s != null && s != except && !takenSpots.Contains(s) && !NearFire(s.position, 1.3f)) free.Add(s);
+            if (s != null && s != except && AllowedSpot(s) && !takenSpots.Contains(s) && !NearFire(s.position, 1.3f)) free.Add(s);
         if (free.Count == 0) // more cats than spots: share
-            foreach (var s in hideSpots) if (s != null && s != except) free.Add(s);
+            foreach (var s in hideSpots) if (s != null && s != except && AllowedSpot(s)) free.Add(s);
         return free.Count > 0 ? free[Random.Range(0, free.Count)] : null;
     }
 
