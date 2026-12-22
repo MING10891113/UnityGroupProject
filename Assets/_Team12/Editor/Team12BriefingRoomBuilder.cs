@@ -495,6 +495,12 @@ public static class Team12BriefingRoomBuilder
         subTitle.GetComponent<Text>().lineSpacing = 1.0f;
         PosterText(subTitle.GetComponent<Text>(), 1, new Color(0.55f, 0.2f, 0.08f), new Color(0.55f, 0.2f, 0.08f), new Color(0.15f, 0.07f, 0.04f));
 
+        // "Choose a mode" on the wall, between the subtitle and the three mode signs.
+        var choose = Canvas3D(root, "ChooseMode", new Vector3(0f, 1.9f * k, D * 0.5f - 0.05f * k), 0f, 3.2f * k, 0.36f * k, k);
+        var chooseT = Label(choose, "▼　選擇難度，對著按鈕按 E 開始　▼", 64, FontStyle.Bold, new Color(1f, 0.95f, 0.82f), TextAnchor.MiddleCenter, Vector2.zero, Vector2.one);
+        RuleText.Bind(chooseT.GetComponent<Text>(), "▼　選擇難度，對著按鈕按 E 開始　▼", "▼　Choose a Mode: look at a button, press E　▼");
+        PosterText(chooseT.GetComponent<Text>(), 1, new Color(0.55f, 0.2f, 0.08f), new Color(0.55f, 0.2f, 0.08f), new Color(0.15f, 0.07f, 0.04f));
+
         // ---- boards ----
         float boardY = 2.05f * k, boardOff = 0.07f * k;
         float frontW = 3.0f * k;
