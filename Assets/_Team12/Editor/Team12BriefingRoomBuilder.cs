@@ -463,14 +463,9 @@ public static class Team12BriefingRoomBuilder
 
             // Small sign: just the mode name, a little above the button.
             var sign = Canvas3D(b, "Sign", new Vector3(0f, pedH + 0.42f * k, 0f), 0f, 0.9f * k, 0.3f * k, k);
-            // A dark frame (same ink as the boards), the mode colour inside, white letters with a dark edge.
+            // No frame: just the mode colour, white letters with a dark edge.
             var signBg = sign.gameObject.AddComponent<Image>();
-            signBg.color = Ink; signBg.raycastTarget = false;
-            var fill = Rect("Fill", sign);
-            fill.anchorMin = new Vector2(0.035f, 0.1f); fill.anchorMax = new Vector2(0.965f, 0.9f);
-            fill.offsetMin = fill.offsetMax = Vector2.zero;
-            var fillImg = fill.gameObject.AddComponent<Image>();
-            fillImg.color = Color.Lerp(btnCol, Color.black, 0.3f); fillImg.raycastTarget = false;
+            signBg.color = Color.Lerp(btnCol, Color.black, 0.3f); signBg.raycastTarget = false;
             var nameT = Label(sign, zhName, 80, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter, Vector2.zero, Vector2.one);
             RuleText.Bind(nameT.GetComponent<Text>(), zhName, enName);
             var nameOl = nameT.gameObject.AddComponent<Outline>();
