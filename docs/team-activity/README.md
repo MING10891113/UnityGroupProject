@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-23 04:57:46 +08:00 | xym0116 | main | Revise to-do list with updates from 12/23 | [查看](pushes/51168036538.md) |
 | 2026-12-23 04:51:33 +08:00 | xym0116 | main | README todo list: full fire flow tested；Merge pull request #28 from MING10891113/docs/todo-fire-tested | [查看](pushes/51166761811.md) |
 | 2026-12-23 04:50:35 +08:00 | xym0116 | main | README todo list: English and UI overlap check done；Merge pull request #27 from MING10891113/docs/todo-ui-checked | [查看](pushes/51166563195.md) |
 | 2026-12-23 04:49:14 +08:00 | xym0116 | main | README: 14 diners, recoloured repeats, new tools in the tool table；Merge pull request #26 from MING10891113/docs/readme-1223 | [查看](pushes/51166278989.md) |
