@@ -1,0 +1,3 @@
+Footstep sounds (footstep_wood / concrete / carpet _000-_004.ogg)
+from "Impact Sounds" by Kenney (www.kenney.nl), CC0 1.0 (public domain).
+https://creativecommons.org/publicdomain/zero/1.0/

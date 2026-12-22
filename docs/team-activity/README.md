@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-23 04:20:36 +08:00 | xym0116 | feature/more-diners | Player footsteps: walk, run (Shift) and crouch, by floor type (Kenney CC0 sounds)；Merge branch 'feature/more-diners' of https://github.com/MING10891113/UnityGroupProject into feature/more-diners | [查看](pushes/51160296827.md) |
 | 2026-12-23 04:14:07 +08:00 | xym0116 | feature/more-diners | Repeated diners wear recoloured clothes; Recolor Repeated Diners tool；Merge branch 'feature/more-diners' of https://github.com/MING10891113/UnityGroupProject into feature/more-diners | [查看](pushes/51158915564.md) |
 | 2026-12-23 04:02:05 +08:00 | xym0116 | feature/more-diners | Six more seated diners (14 in all); Fill Dining Booths seats them at the free tables farthest from everyone | [查看](pushes/51156325496.md) |
 | 2026-12-23 03:58:41 +08:00 | xym0116 | main | fix vip paintings position | [查看](pushes/51155593466.md) |
