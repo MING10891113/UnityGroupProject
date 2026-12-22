@@ -346,7 +346,7 @@ public class CatAI : MonoBehaviour, IInteractable
         State = CatState.Hidden;
         walking = false;
 
-        MoveToSpot(PickFreeSpot());
+        MoveToSpot(FixedSpot() ?? PickFreeSpot());
         nextRelocate = Time.time + 6f; // give the player a moment before it can run off
         StartPanic();
     }
@@ -468,6 +468,17 @@ public class CatAI : MonoBehaviour, IInteractable
             if (d.magnitude < n.DangerRadius * radiusScale) return true;
         }
         return false;
+    }
+
+    /// <summary>The mode's fixed hiding place (easy: the toilets, for a demo that goes the same way every time).</summary>
+    Transform FixedSpot()
+    {
+        var gm = GameManager.Instance;
+        string want = gm != null ? gm.Settings.catSpot : null;
+        if (string.IsNullOrEmpty(want) || hideSpots == null) return null;
+        foreach (var s in hideSpots)
+            if (s != null && s.name == want && !takenSpots.Contains(s)) return s;
+        return null;
     }
 
     Transform PickFreeSpot(Transform except = null)
