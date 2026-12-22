@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-22 15:50:52 +08:00 | xym0116 | feature/easy-cat-spot | Cats: keep all four hiding spots; easy picks the toilet or the VIP corner at random；Merge branch 'feature/easy-cat-spot' of https://github.com/MING10891113/UnityGroupProject into feature/easy-cat-spot | [查看](pushes/51004240778.md) |
 | 2026-12-22 15:45:20 +08:00 | xym0116 | feature/easy-cat-spot | Cats: only the toilet and VIP hiding spots; easy mode always hides in the toilet | [查看](pushes/51003316144.md) |
 | 2026-12-22 15:40:49 +08:00 | xym0116 | feature/mode-buttons-simple | 準備室牌子拿掉框 | [查看](pushes/51002558648.md) |
 | 2026-12-22 15:33:12 +08:00 | xym0116 | feature/mode-buttons-simple | Mode signs: no frame, just the mode colour | [查看](pushes/51001273729.md) |

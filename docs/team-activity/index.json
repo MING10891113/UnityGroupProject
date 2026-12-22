@@ -1,5 +1,32 @@
 [
   {
+    "id": "51004240778",
+    "branch": "feature/easy-cat-spot",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "d2b6a4142c2a171b2f7a3f784c5eb2b844706f68",
+    "after": "6cab46e28450ac68b2d83816f77b766671ca4454",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-22 15:50:52 +08:00",
+    "recorded_at_taipei": "2026-12-22 15:51:18 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/51004240778",
+    "commits": [
+      {
+        "sha": "ed965e218685d5423717cb0c7b6b6210c93a2b37",
+        "message": "Cats: keep all four hiding spots; easy picks the toilet or the VIP corner at random",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "6cab46e28450ac68b2d83816f77b766671ca4454",
+        "message": "Merge branch 'feature/easy-cat-spot' of https://github.com/MING10891113/UnityGroupProject into feature/easy-cat-spot",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/51004240778.md"
+  },
+  {
     "id": "51003316144",
     "branch": "feature/easy-cat-spot",
     "actor": "xym0116",
