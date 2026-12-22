@@ -279,12 +279,13 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-21 19:06:34 +08:00。
+最近上傳者：xym0116；時間：2026-12-22 14:07:30 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-22 14:07:30 +08:00 | xym0116 | [Briefing room: mode signs show only the name (EASY / MEDIUM / HARD), smaller sign](docs/team-activity/pushes/50987207674.md) |
 | 2026-12-21 19:06:34 +08:00 | xym0116 | [README: cats per mode, medium hints one cat, notices in the middle, guide order；docs: record team upload 50786742472；Merge pull request #21 from MING10891113/docs/readme-1221-evening](docs/team-activity/pushes/50786851024.md) |
 | 2026-12-21 19:05:55 +08:00 | xym0116 | [README: cats per mode, medium hints one cat, notices in the middle, guide order](docs/team-activity/pushes/50786742472.md) |
 | 2026-12-21 19:03:13 +08:00 | xym0116 | [失火後的步驟清單：加編號，現在這一步黃色 ▶，做完綠色 ✔ 變淡，還沒到灰色；防火裝標成可選；docs: record team upload 50778389126；Merge remote-tracking branch 'origin/main' into feature/clearer-fire-steps；docs: record team upload 50778538754；Fire steps: gas first, then alarm; people leaving is a status line, not a step；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps；docs: record team upload 50780306763；Boards, H help, README: gas first, then the alarm; people leave by themselves；docs: record team upload 50780939208；^^；docs: record team upload 50782592058；Notices in the middle of the screen, above the crosshair；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps；docs: record team upload 50782766406；F9 test fire shows the normal fire notice；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps；docs: record team upload 50783606681；Medium: guide line and map point at one of the two cats；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps；docs: record team upload 50784716816；hungry*；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps；docs: record team upload 50786013815；Merge remote-tracking branch 'origin/main' into feature/clearer-fire-steps；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps；docs: record team upload 50786156772；Merge pull request #20 from MING10891113/feature/clearer-fire-steps](docs/team-activity/pushes/50786278652.md) |
@@ -384,5 +385,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-17 22:20:37 +08:00 | ccalice07 | [移除第 1 段貓叫聲（是人聲），只保留 CatMeow_2、_3](docs/team-activity/pushes/50074326817.md) |
 | 2026-12-17 22:18:44 +08:00 | ccalice07 | [營業中陪伴貓咪、困難模式蟑螂到處跑、起火點遠離出餐台、濃煙條半滿變慢滿了扣心、新增中等難度](docs/team-activity/pushes/50073931230.md) |
 | 2026-12-17 21:48:12 +08:00 | ccalice07 | [補地板空隙、大門可推開、盆栽擋塊、更新看板；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place](docs/team-activity/pushes/50067810700.md) |
-| 2026-12-17 21:44:33 +08:00 | ccalice07 | [白色厚重分層濃煙、防火裝改到櫃檯拿、開大門才過關、簡單模式盤子範圍加大、困難模式巨大亂竄蟑螂、補地板與牆的空隙](docs/team-activity/pushes/50067100702.md) |
 <!-- team-activity:end -->

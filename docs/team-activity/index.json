@@ -1,5 +1,27 @@
 [
   {
+    "id": "50987207674",
+    "branch": "feature/mode-buttons-simple",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "0000000000000000000000000000000000000000",
+    "after": "67de05cc9886334bc6f8a665f57ec759a0bcbd7a",
+    "created": true,
+    "forced": false,
+    "scope": "建立新分支：收錄 push payload 提供的提交（無 before 可比較）；不補登既有歷史。",
+    "workflow_created_at_taipei": "2026-12-22 14:07:30 +08:00",
+    "recorded_at_taipei": "2026-12-22 14:07:53 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50987207674",
+    "commits": [
+      {
+        "sha": "67de05cc9886334bc6f8a665f57ec759a0bcbd7a",
+        "message": "Briefing room: mode signs show only the name (EASY / MEDIUM / HARD), smaller sign",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50987207674.md"
+  },
+  {
     "id": "50786851024",
     "branch": "main",
     "actor": "xym0116",
