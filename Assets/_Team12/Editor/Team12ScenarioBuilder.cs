@@ -536,16 +536,31 @@ public static class Team12ScenarioBuilder
 
         var log = new List<string>();
         float k = template.walkSpeed / 1.6f; // same scale as Build
-        var seats = FindCustomerSeats(Team12NpcSkinner.CustomerCount, Top(floor.bounds), floor.bounds.max.y, k);
-        for (int i = 0; i < seats.Count; i++)
+        // Every free booth seat, spread out; each missing customer takes the next seat whose table
+        // nobody sits at yet (existing customers may have been moved by hand, so check their real places).
+        var seats = FindCustomerSeats(200, Top(floor.bounds), floor.bounds.max.y, k);
+        var missing = new List<string>();
+        for (int i = 1; i <= Team12NpcSkinner.CustomerCount; i++)
+            if (!actors.Find($"NPC_Customer_{i}")) missing.Add($"NPC_Customer_{i}");
+        int next = 0;
+        while (next < missing.Count && seats.Count > 0)
         {
-            string name = $"NPC_Customer_{i + 1}";
-            if (actors.Find(name)) continue;
-            var p = seats[i];
-            bool occupied = false;
-            foreach (Transform other in actors)
-                if ((other.position - p.position).sqrMagnitude < k * k) occupied = true;
-            if (occupied) { log.Add(name + ": seat occupied"); continue; }
+            // The seat farthest from everyone already sitting, so new guests spread over the room.
+            int best = -1; float bestD = -1f;
+            for (int si = 0; si < seats.Count; si++)
+            {
+                float d = float.MaxValue;
+                foreach (Transform other in actors)
+                {
+                    Vector3 o = other.position - seats[si].position; o.y = 0f;
+                    d = Mathf.Min(d, o.magnitude);
+                }
+                if (d > bestD) { bestD = d; best = si; }
+            }
+            if (best < 0 || bestD < 2.2f * k) { log.Add($"沒有空的卡座了，少放 {missing.Count - next} 位客人"); break; }
+            var p = seats[best];
+            seats.RemoveAt(best);
+            string name = missing[next++];
             var npc = MakeNPC(actors, name, p.position, "eating food.controller", p.rotation.eulerAngles.y, k, log);
             if (!npc) continue;
             Undo.RegisterCreatedObjectUndo(npc.gameObject, "Seat customer");

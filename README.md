@@ -197,7 +197,7 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 
 **規則數字會自動同步**：準備室看板與 H 操作說明裡的秒數、工作數量、放棄滅火的燃燒點數，是遊戲開始時從 `GameManager` 讀出來的（`RuleText.cs`）。在 Inspector 改 `Shift Max Duration`、`Time Limit` 等數值，看板會跟著變，不用重建準備室。改了玩法本身（步驟、按鍵、過關條件）時，請同步更新 `Team12BriefingRoomBuilder.cs` 裡的看板文字、H 說明和本 README。
 
-選單 **Tools → Team12 → Fill Dining Booths** 可將原場景的客人從 5 位補到 8 位，保留現有客人和工作區。新增的客人也會在警報響起後跟著疏散。
+選單 **Tools → Team12 → Fill Dining Booths** 會把場景裡還沒有的客人補上（目前共 14 位：NPC_Customer_1～14，名單在 `Team12NpcSkinner.cs`），保留現有客人（手動移過的位置也不動）和工作區；新客人會坐到離大家最遠的空卡座，一桌一位，空卡座不夠時會在 Console 說少放幾位。新增的客人也會在警報響起後跟著疏散。
 
 選單 **Tools → Team12 → Build Entrance Courtyard** 可單獨重建大門外的鋪面、長椅、植栽與庭院燈。
 

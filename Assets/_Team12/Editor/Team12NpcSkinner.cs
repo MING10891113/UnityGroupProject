@@ -17,7 +17,7 @@ using UnityEngine;
 ///   NPC_Customer_3   - Ch22, eating (sitting)
 ///   NPC_Customer_4   - Ch33, eating (sitting)
 ///   NPC_Customer_5   - Ch06, drinking (sitting)
-///   NPC_Customer_6–8 reuse the skins with a different meal or drink.
+///   NPC_Customer_6–14 reuse the skins with a different meal or drink.
 /// Eaters get a meal plate on the table, a bowl in the left hand and a spoon in the right; drinkers a cup
 /// in the right hand (Team12NpcProps.cs).
 /// The NPC object itself (its place, NPCEvacuate / PanicMotion / SitPose) stays; only the body under it
@@ -54,6 +54,13 @@ public static class Team12NpcSkinner
         new Role("NPC_Customer_6", "Ch06", "eating food.controller", true, Team12DecorBuilder.NpcPropKind.Eat),
         new Role("NPC_Customer_7", "Remy", "eating food.controller", true, Team12DecorBuilder.NpcPropKind.Eat),
         new Role("NPC_Customer_8", "Ch33", "drinking.controller", true, Team12DecorBuilder.NpcPropKind.Drink),
+        // 12/23: six more diners so the restaurant looks busier (Tools → Team12 → Fill Dining Booths adds them).
+        new Role("NPC_Customer_9",  "Ch22", "drinking.controller", true, Team12DecorBuilder.NpcPropKind.Drink),
+        new Role("NPC_Customer_10", "Ch03", "eating food.controller", true, Team12DecorBuilder.NpcPropKind.Eat),
+        new Role("NPC_Customer_11", "Remy", "drinking.controller", true, Team12DecorBuilder.NpcPropKind.Drink),
+        new Role("NPC_Customer_12", "Ch06", "eating food.controller", true, Team12DecorBuilder.NpcPropKind.Eat),
+        new Role("NPC_Customer_13", "Ch33", "eating food.controller", true, Team12DecorBuilder.NpcPropKind.Eat),
+        new Role("NPC_Customer_14", "Ch22", "eating food.controller", true, Team12DecorBuilder.NpcPropKind.Eat),
     };
 
     internal static int CustomerCount => Roles.Count(r => r.sit);
