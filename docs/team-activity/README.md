@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-22 15:41:51 +08:00 | xym0116 | main | Briefing room: mode signs show only the name (EASY / MEDIUM / HARD), smaller sign；docs: record team upload 50987207674；Briefing room: 'Choose a mode' line above the mode signs；Merge branch 'feature/mode-buttons-simple' of https://github.com/MING10891113/UnityGroupProject into feature/mode-buttons-simple；docs: record team upload 50987868669；Briefing room: velvet ropes block the player, framed mode signs, 'Choose a mode' on a dark banner；Merge branch 'feature/mode-buttons-simple' of https://github.com/MING10891113/UnityGroupProject into feature/mode-buttons-simple；docs: record team upload 50992186025；fix cat position；docs: record team upload 50995908394；Mode signs: dark frame instead of gold；docs: record team upload 50999607158；Mode signs: no frame, just the mode colour；docs: record team upload 51001273729；準備室牌子拿掉框；docs: record team upload 51002558648；Merge pull request #22 from MING10891113/feature/mode-buttons-simple | [查看](pushes/51002730883.md) |
 | 2026-12-22 15:40:49 +08:00 | xym0116 | feature/mode-buttons-simple | 準備室牌子拿掉框 | [查看](pushes/51002558648.md) |
 | 2026-12-22 15:33:12 +08:00 | xym0116 | feature/mode-buttons-simple | Mode signs: no frame, just the mode colour | [查看](pushes/51001273729.md) |
 | 2026-12-22 15:23:17 +08:00 | xym0116 | feature/mode-buttons-simple | Mode signs: dark frame instead of gold | [查看](pushes/50999607158.md) |

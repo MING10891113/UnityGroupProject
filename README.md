@@ -279,12 +279,13 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-22 15:40:49 +08:00。
+最近上傳者：xym0116；時間：2026-12-22 15:41:51 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-22 15:41:51 +08:00 | xym0116 | [Briefing room: mode signs show only the name (EASY / MEDIUM / HARD), smaller sign；docs: record team upload 50987207674；Briefing room: 'Choose a mode' line above the mode signs；Merge branch 'feature/mode-buttons-simple' of https://github.com/MING10891113/UnityGroupProject into feature/mode-buttons-simple；docs: record team upload 50987868669；Briefing room: velvet ropes block the player, framed mode signs, 'Choose a mode' on a dark banner；Merge branch 'feature/mode-buttons-simple' of https://github.com/MING10891113/UnityGroupProject into feature/mode-buttons-simple；docs: record team upload 50992186025；fix cat position；docs: record team upload 50995908394；Mode signs: dark frame instead of gold；docs: record team upload 50999607158；Mode signs: no frame, just the mode colour；docs: record team upload 51001273729；準備室牌子拿掉框；docs: record team upload 51002558648；Merge pull request #22 from MING10891113/feature/mode-buttons-simple](docs/team-activity/pushes/51002730883.md) |
 | 2026-12-22 15:40:49 +08:00 | xym0116 | [準備室牌子拿掉框](docs/team-activity/pushes/51002558648.md) |
 | 2026-12-22 15:33:12 +08:00 | xym0116 | [Mode signs: no frame, just the mode colour](docs/team-activity/pushes/51001273729.md) |
 | 2026-12-22 15:23:17 +08:00 | xym0116 | [Mode signs: dark frame instead of gold](docs/team-activity/pushes/50999607158.md) |
@@ -384,5 +385,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-17 23:01:11 +08:00 | ccalice07 | [陪伴貓咪；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place；Update group.unity；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place](docs/team-activity/pushes/50082794744.md) |
 | 2026-12-17 22:55:53 +08:00 | ccalice07 | [陪伴貓咪換成組員家藍灰色英短的毛色（只改陪伴貓的材質複本）](docs/team-activity/pushes/50081680394.md) |
 | 2026-12-17 22:46:53 +08:00 | ccalice07 | [陪伴貓咪改用有骨架動畫的貓模型：走路、跑步、坐下都有動作，腳步速度配合移動速度](docs/team-activity/pushes/50079818619.md) |
-| 2026-12-17 22:44:24 +08:00 | ccalice07 | [陪伴貓咪不再穿過出餐台、爐子與桌子（整個身體檢查空間，卡住會換位置）](docs/team-activity/pushes/50079298038.md) |
 <!-- team-activity:end -->
