@@ -164,7 +164,9 @@ public static class Team12ScenarioBuilder
         var hideSpots = new[]
         {
             HideSpot(hideRoot, "HideSpot_Bathroom",   FindFreeFloor(bath,    new Vector3(-16.5f, 0f, -33.5f), floorY, catR, catH, root.transform)),
+            HideSpot(hideRoot, "HideSpot_Storage",    FindFreeFloor(storage, new Vector3(-24.5f, 0f, 23f),    floorY, catR, catH, root.transform)),
             HideSpot(hideRoot, "HideSpot_VIPCorner",  FindFreeFloor(vip,     new Vector3(35f, 0f, -9f),       floorY, catR, catH, root.transform)),
+            HideSpot(hideRoot, "HideSpot_SeatCorner", FindFreeFloor(seat,    new Vector3(-17f, 0f, -10.5f),   floorY, catR, catH, root.transform)),
         };
         var cats = FindCats();
         if (cats.Count == 0) log.Add("找不到貓咪（cat_5 / cat_5 (1)）");
