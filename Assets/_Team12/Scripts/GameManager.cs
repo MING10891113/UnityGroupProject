@@ -228,6 +228,7 @@ public class GameManager : MonoBehaviour
             playerMove = player.GetComponent<PlayerMovement>();
             if (player.GetComponent<PlayerBackpack>() == null) player.gameObject.AddComponent<PlayerBackpack>();
             if (player.GetComponent<PlayerStamina>() == null) player.gameObject.AddComponent<PlayerStamina>();
+            if (player.GetComponent<PlayerFootsteps>() == null) player.gameObject.AddComponent<PlayerFootsteps>();
             if (player.TryGetComponent<Collider>(out var pc)) playerRadius = Mathf.Clamp(pc.bounds.extents.x, 0.2f, 0.6f);
         }
         if (interaction != null && interaction.eye != null) eye = interaction.eye.transform;
