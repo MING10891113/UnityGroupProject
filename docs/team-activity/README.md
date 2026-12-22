@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-22 14:11:36 +08:00 | xym0116 | feature/mode-buttons-simple | Briefing room: 'Choose a mode' line above the mode signs；Merge branch 'feature/mode-buttons-simple' of https://github.com/MING10891113/UnityGroupProject into feature/mode-buttons-simple | [查看](pushes/50987868669.md) |
 | 2026-12-22 14:07:30 +08:00 | xym0116 | feature/mode-buttons-simple | Briefing room: mode signs show only the name (EASY / MEDIUM / HARD), smaller sign | [查看](pushes/50987207674.md) |
 | 2026-12-21 19:06:34 +08:00 | xym0116 | main | README: cats per mode, medium hints one cat, notices in the middle, guide order；docs: record team upload 50786742472；Merge pull request #21 from MING10891113/docs/readme-1221-evening | [查看](pushes/50786851024.md) |
 | 2026-12-21 19:05:55 +08:00 | xym0116 | docs/readme-1221-evening | README: cats per mode, medium hints one cat, notices in the middle, guide order | [查看](pushes/50786742472.md) |
