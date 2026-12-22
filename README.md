@@ -283,12 +283,13 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：sesfinalend；時間：2026-12-22 23:38:09 +08:00。
+最近上傳者：sesfinalend；時間：2026-12-22 23:41:32 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-22 23:41:32 +08:00 | sesfinalend | [feat: add seated guests and a courtyard, fix evacuation and plate handling；docs: record team upload 51098245855；Merge pull request #24 from MING10891113/feature/seated-customers-outdoor](docs/team-activity/pushes/51099005727.md) |
 | 2026-12-22 23:38:09 +08:00 | sesfinalend | [feat: add seated guests and a courtyard, fix evacuation and plate handling](docs/team-activity/pushes/51098245855.md) |
 | 2026-12-22 15:56:51 +08:00 | xym0116 | [Cats: only the toilet and VIP hiding spots; easy mode always hides in the toilet；docs: record team upload 51003316144；Cats: keep all four hiding spots; easy picks the toilet or the VIP corner at random；Merge branch 'feature/easy-cat-spot' of https://github.com/MING10891113/UnityGroupProject into feature/easy-cat-spot；docs: record team upload 51004240778；Merge remote-tracking branch 'origin/main' into feature/easy-cat-spot；Merge pull request #23 from MING10891113/feature/easy-cat-spot](docs/team-activity/pushes/51005234931.md) |
 | 2026-12-22 15:41:51 +08:00 | xym0116 | [Briefing room: mode signs show only the name (EASY / MEDIUM / HARD), smaller sign；docs: record team upload 50987207674；Briefing room: 'Choose a mode' line above the mode signs；Merge branch 'feature/mode-buttons-simple' of https://github.com/MING10891113/UnityGroupProject into feature/mode-buttons-simple；docs: record team upload 50987868669；Briefing room: velvet ropes block the player, framed mode signs, 'Choose a mode' on a dark banner；Merge branch 'feature/mode-buttons-simple' of https://github.com/MING10891113/UnityGroupProject into feature/mode-buttons-simple；docs: record team upload 50992186025；fix cat position；docs: record team upload 50995908394；Mode signs: dark frame instead of gold；docs: record team upload 50999607158；Mode signs: no frame, just the mode colour；docs: record team upload 51001273729；準備室牌子拿掉框；docs: record team upload 51002558648；Merge pull request #22 from MING10891113/feature/mode-buttons-simple](docs/team-activity/pushes/51002730883.md) |
@@ -388,5 +389,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-17 23:16:21 +08:00 | ccalice07 | [陪伴貓咪換毛色更穩：用同一張貼圖辨認身體材質、找不到就改用藍灰倍率，Console 列出每個材質](docs/team-activity/pushes/50086092201.md) |
 | 2026-12-17 23:09:49 +08:00 | ccalice07 | [陪伴貓咪毛色修正；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place](docs/team-activity/pushes/50084678385.md) |
 | 2026-12-17 23:05:18 +08:00 | ccalice07 | [修正陪伴貓咪毛色沒換到：覆蓋全身的毛片材質（名為 Whiskers）也要換色](docs/team-activity/pushes/50083703855.md) |
-| 2026-12-17 23:01:11 +08:00 | ccalice07 | [陪伴貓咪；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place；Update group.unity；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place](docs/team-activity/pushes/50082794744.md) |
 <!-- team-activity:end -->
