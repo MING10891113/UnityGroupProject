@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-23 04:02:05 +08:00 | xym0116 | feature/more-diners | Six more seated diners (14 in all); Fill Dining Booths seats them at the free tables farthest from everyone | [查看](pushes/51156325496.md) |
 | 2026-12-23 03:58:41 +08:00 | xym0116 | main | fix vip paintings position | [查看](pushes/51155593466.md) |
 | 2026-12-22 23:41:32 +08:00 | sesfinalend | main | feat: add seated guests and a courtyard, fix evacuation and plate handling；docs: record team upload 51098245855；Merge pull request #24 from MING10891113/feature/seated-customers-outdoor | [查看](pushes/51099005727.md) |
 | 2026-12-22 23:38:09 +08:00 | sesfinalend | feature/seated-customers-outdoor | feat: add seated guests and a courtyard, fix evacuation and plate handling | [查看](pushes/51098245855.md) |
