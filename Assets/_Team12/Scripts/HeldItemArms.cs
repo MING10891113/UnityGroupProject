@@ -25,6 +25,7 @@ public class HeldItemArms : MonoBehaviour
     {
         public Transform forearm, sleeve, cuff;   // capsules / cylinder from elbow towards the wrist
         public Transform hand;                     // palm and fingers are its children
+        public Transform thumbBase;
         public Transform thumb;                    // child of hand, raised to lie on top of the item
     }
     readonly Arm[] arms = new Arm[2];
@@ -51,13 +52,19 @@ public class HeldItemArms : MonoBehaviour
         if (!show) { if (root != null && root.activeSelf) root.SetActive(false); return; }
         Component held = cat != null ? (Component)cat : item;
 
-        Bounds b = default; bool any = false;
-        foreach (var r in held.GetComponentsInChildren<Renderer>())
+        bool plate = item != null && item.IsPlate;
+        if (plate) item.PositionPlate(interaction.eye);
+        Bounds b = default;
+        if (!plate)
         {
-            if (!r.enabled) continue;
-            if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
+            bool any = false;
+            foreach (var r in held.GetComponentsInChildren<Renderer>())
+            {
+                if (!r.enabled) continue;
+                if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
+            }
+            if (!any) { if (root != null) root.SetActive(false); return; }
         }
-        if (!any) { if (root != null) root.SetActive(false); return; }
 
         if (root == null) Build();
         if (!root.activeSelf) root.SetActive(true);
@@ -72,6 +79,18 @@ public class HeldItemArms : MonoBehaviour
         float bottom = b.min.y;
         bool flat = b.size.y < Mathf.Max(b.size.x, b.size.z) * 0.5f;   // plate-like: hold from below; else grip the sides
 
+        // A world-axis bounding box changes width with yaw, and becomes "tall"
+        // whenever the player looks down. Grip the actual rim in the plate's frame.
+        Vector3 up = Vector3.up;
+        if (plate)
+        {
+            flat = true;
+            fwd = item.transform.forward;
+            up = item.transform.up;
+            halfW = item.RimRadius;
+            k = halfW / 0.19f;
+        }
+
         for (int side = 0; side < 2; side++)
         {
             float sx = side == 0 ? -1f : 1f;
@@ -82,11 +101,13 @@ public class HeldItemArms : MonoBehaviour
             float edge = cat != null ? halfW * 0.55f : halfW - 0.02f * k;
             Vector3 palm = b.center + right * sx * edge - fwd * 0.01f * k;
             palm.y = flat ? bottom - 0.014f * k : Mathf.Lerp(b.min.y, b.center.y, 0.45f);
-            if (!flat) palm += right * sx * 0.03f * k;
+            if (plate)
+                palm = item.RimCenter + right * sx * (halfW + 0.015f * k) - up * (0.038f * k);
+            else if (!flat) palm += right * sx * 0.03f * k;
 
             // Hand: local +x points inward (fingers), +y up (thumb side is on top for a plate), +z forward.
-            Vector3 handUp = flat ? Vector3.up : -inward;
-            Vector3 handFwd = Vector3.Cross(inward, handUp).normalized;
+            Vector3 handUp = flat ? up : -inward;
+            Vector3 handFwd = flat ? Vector3.Cross(inward, handUp).normalized : fwd;
             if (Vector3.Dot(handFwd, fwd) < 0f) handFwd = -handFwd;
             var rot = Quaternion.LookRotation(handFwd, handUp);
             arm.hand.SetPositionAndRotation(palm, rot);
@@ -95,7 +116,8 @@ public class HeldItemArms : MonoBehaviour
             // Thumb resting on the rim: as high as the item's edge (a plate's rim, not the food on it).
             float rimTop = flat ? bottom + Mathf.Min(b.size.y, 0.05f * k) : palm.y;
             float lift = flat ? Mathf.Clamp((rimTop - palm.y) / k - 0.03f, 0f, 0.08f) : 0f;
-            arm.thumb.localPosition = new Vector3(0f, lift, 0f);
+            arm.thumb.localPosition = plate ? new Vector3(-0.014f, 0.029f, 0f) : new Vector3(0f, lift, 0f);
+            arm.thumbBase.gameObject.SetActive(plate);
 
             // Wrist at the back of the palm (so arm and hand join); the elbow comes in from the lower corner
             // of the view, so the forearm reads as coming from the player's body.
@@ -103,7 +125,8 @@ public class HeldItemArms : MonoBehaviour
             float near = interaction.eye.nearClipPlane;
             Vector3 elbow = eye.position + eye.forward * Mathf.Max(near + 0.06f * k, 0.16f * k)
                             - eye.up * 0.3f * k + eye.right * sx * 0.24f * k;
-            Segment(arm.forearm, elbow, wrist, 0.03f * k);
+            // The capsule mesh is two units tall; its end caps must overlap the palm.
+            Segment(arm.forearm, elbow, wrist + (wrist - elbow).normalized * 0.018f * k, 0.03f * k);
             Vector3 cuffAt = Vector3.Lerp(elbow, wrist, 0.8f);
             Segment(arm.sleeve, elbow - (wrist - elbow) * 0.5f, cuffAt, 0.043f * k);
             Vector3 dir = (wrist - elbow).normalized;
@@ -179,6 +202,10 @@ public class HeldItemArms : MonoBehaviour
             }
             // Thumb comes up round the edge and lies on top of the item.
             Vector3 t0 = new Vector3(0.005f, 0.012f, 0.045f), t1 = new Vector3(0.025f, 0.03f, 0.04f), t2 = new Vector3(0.06f, 0.034f, 0.028f);
+            a.thumbBase = Part(PrimitiveType.Capsule, "ThumbBase", a.hand, skin).transform;
+            a.thumbBase.localPosition = new Vector3(-0.012f, 0.02f, 0.037f);
+            a.thumbBase.localRotation = Quaternion.Euler(22f, 0f, 0f);
+            a.thumbBase.localScale = new Vector3(0.024f, 0.029f, 0.024f);
             a.thumb = new GameObject("ThumbRoot").transform;
             a.thumb.SetParent(a.hand, false);
             Finger(a.thumb, "Thumb", t0, t1, 0.0088f);

@@ -190,10 +190,11 @@ public static class Team12ScenarioBuilder
         if (chef != null) { chef.isStaff = true; npcs.Add(chef); }
         MakeCookingCounter(root.transform, chefPos, Quaternion.Euler(0f, -90f, 0f), floorY, k);
 
-        // Five customers sitting in booths at different tables, eating / drinking.
+        // Customers sitting in booths at different tables, eating / drinking.
         string[] customerAnims = { "eating food.controller", "drinking.controller", "stir.controller", "eating food.controller", "drinking.controller" };
-        var seats = FindCustomerSeats(5, Top(seat), floorY, k);
-        if (seats.Count < 5) log.Add($"只找到 {seats.Count} 個適合的座位，客人人數 {seats.Count} 位");
+        int count = Team12NpcSkinner.CustomerCount;
+        var seats = FindCustomerSeats(count, Top(seat), floorY, k);
+        if (seats.Count < count) log.Add($"只找到 {seats.Count} 個適合的座位，客人人數 {seats.Count} 位");
         for (int i = 0; i < seats.Count; i++)
         {
             var c = MakeNPC(npcRoot, $"NPC_Customer_{i + 1}", seats[i].position, customerAnims[i % customerAnims.Length],
@@ -521,6 +522,46 @@ public static class Team12ScenarioBuilder
 
     // ---------- customers & cook ----------
 
+    // Upgrade an existing room without rebuilding its fire scenario, HUD or hand-placed actors.
+    [MenuItem("Tools/Team12/Fill Dining Booths")]
+    public static void FillDiningBooths()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+        var root = GameObject.Find(RootName)?.transform;
+        var actors = root?.Find("NPCs");
+        var tables = root?.Find(Team12DecorBuilder.NpcTablePropsName);
+        var template = actors?.Find("NPC_Customer_1")?.GetComponent<NPCEvacuate>();
+        var floor = GameObject.Find("SeatArea")?.GetComponent<Renderer>();
+        if (!template || !tables || !floor) { Debug.LogWarning("Run Setup Fire Scenario first."); return; }
+
+        var log = new List<string>();
+        float k = template.walkSpeed / 1.6f; // same scale as Build
+        var seats = FindCustomerSeats(Team12NpcSkinner.CustomerCount, Top(floor.bounds), floor.bounds.max.y, k);
+        for (int i = 0; i < seats.Count; i++)
+        {
+            string name = $"NPC_Customer_{i + 1}";
+            if (actors.Find(name)) continue;
+            var p = seats[i];
+            bool occupied = false;
+            foreach (Transform other in actors)
+                if ((other.position - p.position).sqrMagnitude < k * k) occupied = true;
+            if (occupied) { log.Add(name + ": seat occupied"); continue; }
+            var npc = MakeNPC(actors, name, p.position, "eating food.controller", p.rotation.eulerAngles.y, k, log);
+            if (!npc) continue;
+            Undo.RegisterCreatedObjectUndo(npc.gameObject, "Seat customer");
+            npc.route = template.route;
+            npc.walkSpeed = template.walkSpeed;
+            if (!Team12NpcSkinner.DressCustomer(npc.transform, tables, log))
+            {
+                Undo.DestroyObjectImmediate(npc.gameObject);
+                continue;
+            }
+            Team12DecorBuilder.ClearUnusedSettings(npc.transform, tables);
+            EditorSceneManager.MarkSceneDirty(actors.gameObject.scene);
+        }
+        Debug.Log("[Dining] " + string.Join("\n", log));
+    }
+
     /// <summary>Booth seats at different tables, spread over the dining areas. Returns where the
     /// customer's feet go (just in front of the seat) and the rotation facing the table.</summary>
     static List<Pose> FindCustomerSeats(int count, Vector3 diningCenter, float floorY, float k)
@@ -551,6 +592,8 @@ public static class Team12ScenarioBuilder
             Vector3 dir = near.bounds.center - bc; dir.y = 0f;
             if (dir.sqrMagnitude < 0.01f) continue;
             dir.Normalize();
+            // Skip diagonal end seats: they put one knee through the adjacent bench.
+            if (Mathf.Max(Mathf.Abs(dir.x), Mathf.Abs(dir.z)) < 0.97f) continue;
             Vector3 ext = b.bounds.extents;
             float halfDepth = Mathf.Abs(dir.x) * ext.x + Mathf.Abs(dir.z) * ext.z;
             Vector3 feet = bc + dir * (halfDepth + 0.15f * k);

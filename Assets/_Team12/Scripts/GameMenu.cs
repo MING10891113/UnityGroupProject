@@ -10,7 +10,8 @@ using UnityEngine.UI;
 ///   - After winning or losing: 重來（同難度） / 重新選難度 / 退出遊戲 under the result text.
 /// "重來（同難度）" restarts straight in the restaurant with the same difficulty; "重新選難度" goes back
 /// to the briefing room. Other scripts check <see cref="IsPaused"/> to ignore input while paused.
-/// Also the language switch: L at any time, or the "English / 中文" button in the pause menu.
+/// Also the language switch: L at any time, or the "English / Chinese" button in the pause menu
+/// (the button shows the other language: "English" in Chinese mode, "Chinese" in English mode).
 /// </summary>
 public class GameMenu : MonoBehaviour
 {
@@ -57,7 +58,7 @@ public class GameMenu : MonoBehaviour
         Button(card, "繼續", "Continue", new Vector2(0f, 105f), Resume);
         Button(card, "重來（同難度）", "Restart (same mode)", new Vector2(0f, 15f), RestartSame);
         Button(card, "重新選難度", "Choose mode again", new Vector2(0f, -75f), ChooseDifficulty);
-        Button(card, "English", "中文", new Vector2(0f, -165f), Loc.Toggle);   // shows the other language
+        Button(card, "English", "Chinese", new Vector2(0f, -165f), Loc.Toggle);   // shows the other language
         Button(card, "退出遊戲", "Quit game", new Vector2(0f, -255f), Quit);
         pausePanel.SetActive(false);
 
@@ -199,6 +200,9 @@ public class GameMenu : MonoBehaviour
         b.targetGraphic = img;
         b.onClick.AddListener(onClick);
         var label = Label(rt, zh, en, 30, Vector2.zero);
-        label.rectTransform.sizeDelta = new Vector2(320f, 70f);
+        label.rectTransform.sizeDelta = new Vector2(292f, 58f);
+        label.resizeTextForBestFit = true;
+        label.resizeTextMinSize = 21;
+        label.resizeTextMaxSize = 30;
     }
 }

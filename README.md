@@ -4,7 +4,7 @@
 
 Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳員工，先完成營業工作，餐廳起火後依序做出正確的應變動作：關瓦斯、按警報、初期滅火、疏散客人，最後找到躲起來的貓咪（簡單 1 隻，中等、困難 2 隻），帶牠們離開現場。
 
-目前為**桌面鍵盤／滑鼠測試版**，之後再移植到 VR 裝置。畫面文字有中文和英文（按 L 切換），有簡單／中等／困難三種難度。
+目前為**桌面鍵盤／滑鼠測試版**，之後再移植到 VR 裝置。畫面文字**預設英文**，按 L 或 Esc 選單可切換中文／英文（切換後會記住，下次開啟沿用）；有簡單／中等／困難三種難度。
 
 ## 環境需求
 
@@ -39,8 +39,8 @@ Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳
 | M | 開關隨身地圖：顯示目前位置與面向、各區域名稱；簡單、中等模式會畫出和地上一樣的綠色路線（進入餐廳後才能用） |
 | H | 開關操作說明（遊戲中隨時可看） |
 | R | 過關或失敗後重新開始（也可以點結算畫面的按鈕：重來（同難度）、重新選難度、退出遊戲） |
-| Esc | 暫停遊戲並打開選單：繼續、重來（同難度，直接回餐廳）、重新選難度（回準備室）、English／中文、退出遊戲 |
-| L | 切換語言：中文 / English（會記住，下次開也一樣） |
+| Esc | 暫停遊戲並打開選單：繼續、重來（同難度，直接回餐廳）、重新選難度（回準備室）、切換語言（按鈕顯示另一種語言：English／Chinese）、退出遊戲 |
+| L | 切換語言：English / 中文（預設英文；切換後會記住，下次開也一樣） |
 | 滑鼠左鍵 | 使用手上的物品（滅火器：按住噴射） |
 | 滑鼠右鍵 | 使用物品（次要動作） |
 | 滑鼠左／右鍵（抱貓時） | 貓咪掙扎時按住左鍵或右鍵，把平衡條拉回中間；指標碰到兩端貓咪會掙脫 |
@@ -69,7 +69,7 @@ Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳
      | 蟑螂 | 一般大小，平常會躲玩家 | 比較大（1.8 倍）、速度 1.4 倍，在廚房亂竄 | 超大隻（3 倍）、速度 2 倍，一開始就在廚房裡亂竄、玩家靠近時會衝過來；營業中只待在廚房，失火後才會從廚房跑到用餐區、走道等其他區域（沿著可走的路，不穿牆） |
 
    - **地面路線引導**（簡單、中等模式；中等只指向其中 1 隻貓）：地上有一條發光、箭頭往前流動的線，沿著可走的路從腳下連到下一個目標，目標處有光柱。營業時指向要拿的餐點／空盤，拿著時指向要放的桌子；失火後依序指向瓦斯開關 → 警報器 → 防火裝（還沒拿時） → 還沒救的貓咪（簡單：全部；中等：隨機 1 隻，另一隻要自己聽叫聲找） → 大門。隨身地圖（M）上也會畫出同一條綠色路線。
-2. **起火**：火勢沿起火點（FireNode）蔓延（廚房起火點在遊戲開始時會自動移到離出餐台至少 4 公尺的地方，放完盤子不會一起火就被燒到），天花板下的白色濃煙會逐漸往下降（好幾層有厚度的煙，下緣有翻滾的煙團，跳起來或從旁邊看都不是一片平面）。5 位客人坐在座位上驚慌，廚師在廚房檯面前停下手邊工作。
+2. **起火**：火勢沿起火點（FireNode）蔓延（廚房起火點在遊戲開始時會自動移到離出餐台至少 4 公尺的地方，放完盤子不會一起火就被燒到），天花板下的白色濃煙會逐漸往下降（好幾層有厚度的煙，下緣有翻滾的煙團，跳起來或從旁邊看都不是一片平面）。用餐中的客人在座位上驚慌，廚師在廚房檯面前停下手邊工作。
 3. **應變步驟**（畫面左上角有檢查清單：1 關瓦斯 → 2 按警報 → 3 救貓 → 4 大家都出去後開大門；現在要做的那一步是黃色 ▶，做完變綠色 ✔）：
    - 先到廚房關閉**瓦斯總開關**（E）：簡單模式只是打勾項目；中等、困難模式沒關的話火勢會變大。
    - 再到櫃檯按下**火災警報**（E）：警報響起，客人和員工會自己走向大門（玩家不用帶，清單上只顯示還剩幾人）。警報旁的衣架有**防火裝**，按 E 拿進背包，B → 1 穿上（可選）。
@@ -114,8 +114,8 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | --- | --- |
 | `GameManager.cs` | 營業／起火兩個階段、倒數計時、3 顆心（火、濃煙、被人撞、蟑螂）、過關條件；遊戲開始時幫玩家加上體力與背包；設定目標幀率 |
 | `DifficultySettings.cs` | 簡單／中等／困難的所有差別（路線、地圖、清單、限時、火勢、濃煙、貓咪、瓦斯；Hinted Cats＝路線和地圖提示幾隻貓） |
-| `Loc.cs` | 語言切換（中文／English），`Loc.T("中文", "English")` |
-| `GameMenu.cs` | Esc 暫停選單、結算畫面按鈕、L 切換語言 |
+| `Loc.cs` | 語言切換（預設英文，未選過時用英文；選過會記住中文／English），`Loc.T("中文", "English")`；舊場景中文標籤的英文對照（`LegacyText`）與英文模板的「中文」修正（`EnglishText`） |
+| `GameMenu.cs` | Esc 暫停選單、結算畫面按鈕、L 切換語言（選單語言按鈕在英文模式顯示 Chinese、中文模式顯示 English） |
 | `DifficultyButton.cs` | 準備室北牆前的三個難度按鈕：對著按 E 直接開始 |
 | `GroundGuide.cs` | 地面發光路線：沿可走的路從玩家連到下一個目標（失火後：瓦斯 → 警報 → 防火裝 → 貓 → 大門） |
 | `PlayerStamina.cs` | 按住 Shift 疾走與體力值；體力用完移動速度減半 |
@@ -141,7 +141,7 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | `InteractionController.cs` | 處理 E / Q / 左鍵 / 右鍵互動，以及抱貓 |
 | `HoldableItem.cs`、`IInteractable.cs` | 可手持物品與可互動物件的介面 |
 | `GameUI.cs` | 畫面上的提示（顯示在畫面中間、準星上方）與狀態顯示、左上角失火步驟清單（現在這一步黃色 ▶、做完綠色 ✔）、H 操作說明（會配合畫面大小、字放不下時自動縮小、打開時蓋在體力條上面；準備室看板的字也一樣會縮小）、進入餐廳的淡出 |
-| `RuleText.cs` | 看板和說明裡的 `{fire}`、`{cats_easy}` 等代號，在遊戲開始時換成 GameManager 的數值；切換語言時換成英文版 |
+| `RuleText.cs` | 看板和說明裡的 `{fire}`、`{cats_easy}` 等代號，在遊戲開始時換成 GameManager 的數值；切換語言時換成英文版；舊場景沒有英文模板的中文標籤會自動補上 `RuleText` 並套用已知英文對照 |
 | `NpcHandProps.cs` / `HeldLevel.cs` | 客人手上的碗、湯匙、杯子（逃生時放下）／廚師的平底鍋保持水平 |
 | `BriefingCat.cs` | 準備室裡坐在墊子上的展示貓 |
 | `Wiggle.cs` | 讓物件來回擺動（例如招財貓的手） |
@@ -197,6 +197,10 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 
 **規則數字會自動同步**：準備室看板與 H 操作說明裡的秒數、工作數量、放棄滅火的燃燒點數，是遊戲開始時從 `GameManager` 讀出來的（`RuleText.cs`）。在 Inspector 改 `Shift Max Duration`、`Time Limit` 等數值，看板會跟著變，不用重建準備室。改了玩法本身（步驟、按鍵、過關條件）時，請同步更新 `Team12BriefingRoomBuilder.cs` 裡的看板文字、H 說明和本 README。
 
+選單 **Tools → Team12 → Fill Dining Booths** 可將原場景的客人從 5 位補到 8 位，保留現有客人和工作區。新增的客人也會在警報響起後跟著疏散。
+
+選單 **Tools → Team12 → Build Entrance Courtyard** 可單獨重建大門外的鋪面、長椅、植栽與庭院燈。
+
 選單 **Tools → Team12 → Apply NPC Skins** 會把餐廳裡的 NPC 從紅色假人換成真人模型（Mixamo 人物，放在 `Assets/_Team12/Characters/`）：廚房員工 Ch13 在爐台前煮飯（左手拿平底鍋）；客人 Remy、Ch22、Ch33 坐著吃飯（桌上一盤餐點，左手捧碗、右手拿湯匙），Ch03 坐著喝水（桌上有餐點和筆電），Ch06 坐著喝水；喝水的客人右手拿著杯子；每位客人的桌上都有一杯水。沒有客人坐的空桌，每張擺兩份還沒用過的餐具（白瓷盤、餐巾和叉子、刀子、空水杯），放在有卡座的兩側。客人開始逃生時會放下手上的東西。只換身體，位置、驚慌動作與逃生路線都不變；頭髮改成透空材質，睫毛片隱藏，身體和衣服換成有貼圖的材質。Setup Fire Scenario 重建 NPC 後也會自動套用。
 
 選單 **Tools → Team12 → Fix Walls And Furniture Clipping** 會整理牆壁與家具：補上牆角的小縫隙（看得到外面天空的地方）、剪掉通往 VIP 區門口多出來的一段牆、把穿進牆裡的桌椅整組推出來（座位上的客人、桌上的盤子與工作標記一起移），補上地板和牆之間的空隙（地板沒有接到牆的地方加一條同材質的地板 FloorFill），最後自動重跑裝潢。可以重複執行，Console 會列出改了哪些。
@@ -206,7 +210,7 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 - **可以重複執行。** 在場景裡手動移動過的物件（起火點、藏身處、NPC、警報器、瓦斯開關、工作物品與區域、疏散路線、出口、滅火器）重跑時會保留位置。
 - **Setup Fire Scenario (reset positions)** 會讓所有物件回到預設位置。
 - 警報器和瓦斯開關會自動貼到最近的牆面，位置不理想時直接在 Scene 視窗拖動即可。
-- 客人會自動找路繞過牆壁走到出口（`EvacNavMesh`）。若自動找路失敗，才改走 `EvacRoute` 底下的點；可在那裡加點（命名 `Route_2_...` 等）。
+- 客人會自動找路繞過牆壁走到出口（`EvacNavMesh`）。客人先沿座位側邊離座，再排隊走向大門中央內側。導航未就緒或找不到完整路線時會重試，不會直線穿牆。只有未配置導航元件的舊場景才使用 `EvacRoute`。
 - 場景比實際尺寸大約 1.4 倍，設定工具會量玩家眼睛高度，自動調整設備高度、區域大小、濃煙高度與蹲下高度。
 - 廚房原本沒有檯面，設定工具會加一個出餐台（`Kitchen_ServingCounter`）放餐點。
 
@@ -244,7 +248,7 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 1. **救貓玩法**：討論怎麼讓找貓、抱貓更好玩（貓的躲法、叫聲提示、掙扎的難度）
 2. **完整測試火災流程**：三個難度各玩一次到過關或失敗，記下卡住或不好玩的地方（編輯器裡按 F9 可以直接起火），可照 [docs/TEST_CHECKLIST.md](docs/TEST_CHECKLIST.md) 測
 3. **難度數值**：限時、火勢、濃煙、貓的數量要不要調（在 GameManager 的 Easy / Medium / Hard）
-4. **檢查英文和 UI 重疊**：H 說明、準備室看板、地圖、Esc 選單已經檢查過；其他畫面還要按 L 切成英文看一次（目標、提示、背包、結算、難度按鈕），截圖超出畫面或字疊在一起的地方
+4. **檢查英文和 UI 重疊**：H 說明、準備室看板、地圖、Esc 選單已經檢查過；其他畫面（目標、提示、背包、結算、難度按鈕）在預設英文下截圖檢查超出畫面或字疊在一起的地方，再按 L 切到中文確認
 5. **各空間繼續加東西**
    - 用餐區到廁所的走道：一整面空牆
    - 櫃檯／入口：迎賓擺設（招牌、植物、候位椅、菜單立牌）
@@ -279,12 +283,13 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-22 15:56:51 +08:00。
+最近上傳者：sesfinalend；時間：2026-12-22 23:38:09 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-22 23:38:09 +08:00 | sesfinalend | [feat: add seated guests and a courtyard, fix evacuation and plate handling](docs/team-activity/pushes/51098245855.md) |
 | 2026-12-22 15:56:51 +08:00 | xym0116 | [Cats: only the toilet and VIP hiding spots; easy mode always hides in the toilet；docs: record team upload 51003316144；Cats: keep all four hiding spots; easy picks the toilet or the VIP corner at random；Merge branch 'feature/easy-cat-spot' of https://github.com/MING10891113/UnityGroupProject into feature/easy-cat-spot；docs: record team upload 51004240778；Merge remote-tracking branch 'origin/main' into feature/easy-cat-spot；Merge pull request #23 from MING10891113/feature/easy-cat-spot](docs/team-activity/pushes/51005234931.md) |
 | 2026-12-22 15:41:51 +08:00 | xym0116 | [Briefing room: mode signs show only the name (EASY / MEDIUM / HARD), smaller sign；docs: record team upload 50987207674；Briefing room: 'Choose a mode' line above the mode signs；Merge branch 'feature/mode-buttons-simple' of https://github.com/MING10891113/UnityGroupProject into feature/mode-buttons-simple；docs: record team upload 50987868669；Briefing room: velvet ropes block the player, framed mode signs, 'Choose a mode' on a dark banner；Merge branch 'feature/mode-buttons-simple' of https://github.com/MING10891113/UnityGroupProject into feature/mode-buttons-simple；docs: record team upload 50992186025；fix cat position；docs: record team upload 50995908394；Mode signs: dark frame instead of gold；docs: record team upload 50999607158；Mode signs: no frame, just the mode colour；docs: record team upload 51001273729；準備室牌子拿掉框；docs: record team upload 51002558648；Merge pull request #22 from MING10891113/feature/mode-buttons-simple](docs/team-activity/pushes/51002730883.md) |
 | 2026-12-22 15:40:49 +08:00 | xym0116 | [準備室牌子拿掉框](docs/team-activity/pushes/51002558648.md) |
@@ -384,5 +389,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-17 23:09:49 +08:00 | ccalice07 | [陪伴貓咪毛色修正；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place](docs/team-activity/pushes/50084678385.md) |
 | 2026-12-17 23:05:18 +08:00 | ccalice07 | [修正陪伴貓咪毛色沒換到：覆蓋全身的毛片材質（名為 Whiskers）也要換色](docs/team-activity/pushes/50083703855.md) |
 | 2026-12-17 23:01:11 +08:00 | ccalice07 | [陪伴貓咪；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place；Update group.unity；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place](docs/team-activity/pushes/50082794744.md) |
-| 2026-12-17 22:55:53 +08:00 | ccalice07 | [陪伴貓咪換成組員家藍灰色英短的毛色（只改陪伴貓的材質複本）](docs/team-activity/pushes/50081680394.md) |
 <!-- team-activity:end -->
