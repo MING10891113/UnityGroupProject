@@ -245,6 +245,7 @@ public static partial class Team12DecorBuilder
             foreach (var r in drs)
                 if (r.enabled) { Undo.RecordObject(r, "Decor"); r.enabled = false; backup.hidden.Add(r); }
             Shopfront(root.transform, entC, inward, entW, wallTop - floorY, k, black, brass, glassMat);
+            Courtyard(root.transform.Find("Shopfront"));
             ExitSign(root.transform, entC + Vector3.up * 2.95f * k + inward * 0.1f * k, inward, k);
             log.Add($"大門：整面黑鐵玻璃門面，寬 {entW / k:0.0} m、到天花板");
         }

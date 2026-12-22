@@ -117,6 +117,20 @@ public class EvacNavMesh : MonoBehaviour
 
     void OnDestroy() => instance.Remove();
 
+    // Unlike a guide line to a table, an evacuation must reach the actual door.
+    // Do not project a seated NPC across a booth or append an off-mesh shortcut.
+    public bool TryEvacuationPath(Vector3 from, Vector3 exit, List<Vector3> corners)
+    {
+        corners.Clear();
+        if (!Ready || !NavMesh.SamplePosition(from, out var a, 0.45f, NavMesh.AllAreas) ||
+            !NavMesh.SamplePosition(exit, out var b, 0.65f, NavMesh.AllAreas)) return false;
+        var path = new NavMeshPath();
+        if (!NavMesh.CalculatePath(a.position, b.position, NavMesh.AllAreas, path) ||
+            path.status != NavMeshPathStatus.PathComplete) return false;
+        corners.AddRange(path.corners);
+        return corners.Count > 0;
+    }
+
     /// <summary>Walkable path corners from `from` to `to`, or false if there is no NavMesh path.</summary>
     public bool TryGetPath(Vector3 from, Vector3 to, List<Vector3> corners)
     {

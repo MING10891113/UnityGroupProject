@@ -12,6 +12,19 @@ using UnityEngine;
 /// </summary>
 public static partial class Team12DecorBuilder
 {
+    // Tables in different rooms can share a name. Match the actual place setting, not just the label.
+    internal static void ClearUnusedSettings(Transform npc, Transform tableRoot)
+    {
+        if (!TableInFront(npc, SceneScale(), out var table)) return;
+        for (int i = tableRoot.childCount - 1; i >= 0; i--)
+        {
+            var group = tableRoot.GetChild(i);
+            if (!group.name.StartsWith("EmptyTable_") || group.childCount == 0) continue;
+            var p = group.GetChild(0).position;
+            if (table.Contains(new Vector3(p.x, table.center.y, p.z))) Undo.DestroyObjectImmediate(group.gameObject);
+        }
+    }
+
     /// <summary>Lays two place settings on every café table that has no NPC in front of it.</summary>
     public static string AddEmptyTableSettings(Transform npcRoot, Transform tableRoot)
     {

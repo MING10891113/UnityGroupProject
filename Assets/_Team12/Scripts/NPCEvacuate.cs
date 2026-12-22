@@ -31,7 +31,7 @@ public class NPCEvacuate : MonoBehaviour
 
     Animator anim;
     int routeIndex;
-    float leaveAt, alarmAt;
+    float leaveAt;
     bool pathPending;
     Vector3[] points = new Vector3[0];
     readonly List<Renderer> nearObstacles = new List<Renderer>();
@@ -54,71 +54,95 @@ public class NPCEvacuate : MonoBehaviour
     {
         if (State == NPCState.Evacuating || State == NPCState.Escaped) return;
         if (State == NPCState.Normal) OnFireStarted();
+        LeavingSeat = !isStaff;
         pathPending = true; // built when it starts moving (the NavMesh may still be building)
-        alarmAt = Time.time;
         leaveAt = Time.time + Random.Range(reactionDelay.x, reactionDelay.y);
         State = NPCState.Evacuating;
     }
 
-    void BuildPath()
+    // Stop at the inside of the opening. The old ExitPoint is a gameplay trigger
+    // beside the glass, not the centre of the walkable doorway.
+    Vector3 destination;
+    float[] remaining;
+    float distanceLeft = float.MaxValue;
+    public bool LeavingSeat { get; private set; }
+    static readonly HashSet<NPCEvacuate> walkers = new HashSet<NPCEvacuate>();
+    void OnDisable() => walkers.Remove(this);
+
+    bool BuildPath()
     {
-        routeIndex = 0;
-        var exit = GameManager.Instance != null ? GameManager.Instance.exitPoint : null;
-        Vector3? goal = exit != null ? exit.position
-                      : (route != null && route.Length > 0 && route[route.Length - 1] != null ? route[route.Length - 1].position : (Vector3?)null);
-
-        // 1) NavMesh path around the walls, starting from a free spot next to the seat.
         var nav = EvacNavMesh.Instance;
-        var corners = new List<Vector3>();
-        if (goal.HasValue && nav != null && nav.Ready)
-        {
-            var list = new List<Vector3>();
-            Vector3 start = transform.position;
-            if (FindStandingSpot(out Vector3 spot)) { list.Add(spot); start = spot; }
-            if (nav.TryGetPath(start, goal.Value, corners))
-            {
-                list.AddRange(corners);
-                points = list.ToArray();
-                return;
-            }
-            Debug.LogWarning($"[NPCEvacuate] {name}：找不到到出口的 NavMesh 路線，改走手動路線");
-        }
+        var exit = GameManager.Instance != null ? GameManager.Instance.exitPoint : null;
+        if (nav != null && !nav.Ready) return false;
+        var front = GameObject.Find("Team12_Decor/Shopfront");
+        if (front != null) destination = front.transform.position + front.transform.forward * 0.94f;
+        else if (exit != null) destination = exit.position;
+        else if (route != null && route.Length > 0 && route[route.Length - 1]) destination = route[route.Length - 1].position;
+        else return false;
 
-        // 2) Hand-placed route.
-        if (route != null && route.Length > 0)
+        var list = new List<Vector3>();
+        if (nav != null)
         {
-            var list = new List<Vector3>();
-            foreach (var t in route) if (t != null) list.Add(t.position);
-            points = list.ToArray();
+            if (!FindStandingSpot(out Vector3 start)) return false;
+            if (!nav.TryEvacuationPath(start, destination, list)) return false;
+            LeavingSeat = !isStaff && (start - transform.position).sqrMagnitude > 0.25f;
         }
-        else points = goal.HasValue ? new[] { goal.Value } : new Vector3[0];
+        else
+        {
+            LeavingSeat = false;
+            // Legacy scenes without a navigation component have explicit waypoints.
+            if (route != null)
+                for (int i = 0; i + 1 < route.Length; i++) if (route[i]) list.Add(route[i].position);
+            list.Add(destination);
+        }
+        routeIndex = 0;
+        points = list.ToArray();
+        remaining = new float[points.Length];
+        for (int i = points.Length - 2; i >= 0; i--)
+            remaining[i] = remaining[i + 1] + Vector3.Distance(points[i], points[i + 1]);
+        walkers.Add(this);
+        return true;
+    }
+
+    // At a merge the person closer to the end goes first. Ordering by remaining
+    // path length (and id for ties) prevents two walkers waiting on each other.
+    bool MustYield(Vector3 step)
+    {
+        foreach (var other in walkers)
+        {
+            if (other == this || other.distanceLeft > distanceLeft ||
+                (other.distanceLeft == distanceLeft && other.GetInstanceID() > GetInstanceID())) continue;
+            Vector3 d = (other.transform.position - transform.position).WithY(0f);
+            if (Vector3.Dot(d, step) > 0f && (d - step).sqrMagnitude < 0.72f * 0.72f) return true;
+        }
+        return false;
     }
 
     void Update()
     {
-        if (State != NPCState.Evacuating) { MoveAmount = 0f; return; }
-        if (Time.time < leaveAt) { MoveAmount = 0f; return; }
+        MoveAmount = 0f;
+        if (State != NPCState.Evacuating || Time.time < leaveAt) return;
         if (pathPending)
         {
-            // Wait (a few seconds at most) for the NavMesh, rather than walking the straight hand route.
-            var nav = EvacNavMesh.Instance;
-            if (nav != null && !nav.Ready && Time.time - alarmAt < 6f) { MoveAmount = 0f; return; }
-            BuildPath();
+            if (!BuildPath()) { leaveAt = Time.time + 0.5f; return; }
             pathPending = false;
         }
-
-        if (routeIndex >= points.Length) { Escape(); return; }
-
-        Vector3 target = points[routeIndex];
-        target.y = transform.position.y; // stay on the NPC's own floor height
-        Vector3 to = target - transform.position;
-        float dist = to.magnitude;
-        if (dist < 0.25f) { routeIndex++; return; }
-
-        Vector3 dir = to / dist;
-        transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(dir), Time.deltaTime * 8f);
-        transform.position += dir * Mathf.Min(walkSpeed * Time.deltaTime, dist);
-        MoveAmount = 1f;
+        while (routeIndex < points.Length)
+        {
+            Vector3 to = (points[routeIndex] - transform.position).WithY(0f);
+            float dist = to.magnitude;
+            if (dist < 0.035f) { LeavingSeat = false; routeIndex++; continue; }
+            distanceLeft = dist + remaining[routeIndex];
+            Vector3 step = to * Mathf.Min(1f, walkSpeed * Time.deltaTime / dist);
+            if (MustYield(step)) return;
+            if (!LeavingSeat)
+                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(to), Time.deltaTime * 8f);
+            transform.position += step;
+            MoveAmount = LeavingSeat ? 0f : 1f;
+            return;
+        }
+        if ((transform.position - destination).WithY(0f).magnitude <= 0.72f) Escape();
+        else pathPending = true;
     }
 
     // ---------------- getting out of the seat ----------------
@@ -126,7 +150,7 @@ public class NPCEvacuate : MonoBehaviour
     /// <summary>
     /// If the NPC is not standing on free floor (seated in a booth, or right up against the stove),
     /// the nearest spot it can step to without going through anything: sideways along the bench first,
-    /// then any other direction. False if it is already free (or nothing was found).
+    /// then any other direction. False only if no safe route to the aisle was found.
     /// </summary>
     bool FindStandingSpot(out Vector3 spot)
     {
@@ -139,16 +163,17 @@ public class NPCEvacuate : MonoBehaviour
             if (rr != null && rr.enabled && rr.gameObject.activeInHierarchy && !(rr is SkinnedMeshRenderer) &&
                 rr.bounds.Intersects(area) && !IsMover(rr.transform))
                 nearObstacles.Add(rr);
-        if (OnNav(p0, p0.y, out _) && BodyClear(p0)) return false;
+        if (OnNav(p0, p0.y, out _) && BodyClear(p0)) return true;
 
         Vector3 r = transform.right; r.y = 0f; r = r.sqrMagnitude > 1e-4f ? r.normalized : Vector3.right;
-        Vector3 f = Vector3.Cross(r, Vector3.up); // forward (towards the table)
-        var lateral = new[] { r, -r, (r - f * 0.4f).normalized, (-r - f * 0.4f).normalized };
+        // The restaurant's booths are axis-aligned even when the guest faces a
+        // slightly off-centre table. Slide parallel to the bench, not into its back.
+        Vector3 along = Mathf.Abs(r.x) > Mathf.Abs(r.z) ? Vector3.right : Vector3.forward;
+        var lateral = new[] { along, -along, r, -r };
         var others = new List<Vector3>();
         for (int i = 0; i < 16; i++) others.Add(Quaternion.Euler(0f, i * 22.5f, 0f) * r);
 
         if (Search(p0, lateral, out spot) || Search(p0, others.ToArray(), out spot)) return true;
-        Debug.LogWarning($"[NPCEvacuate] {name}：座位附近找不到可以站的空位，直接走");
         return false;
     }
 
@@ -191,7 +216,7 @@ public class NPCEvacuate : MonoBehaviour
         foreach (float h in new[] { 0.36f, 0.62f })
         {
             foreach (var hit in Physics.SphereCastAll(p0 + Vector3.up * (bodyH * h), rad, dir, dist, ~0, QueryTriggerInteraction.Ignore))
-                if (!Ignore(hit.collider) && hit.distance > 0f) return false;
+                if (!Ignore(hit.collider) && hit.distance > 0f && !BesideSeat(hit.collider, dir)) return false;
         }
         // Table tops and chairs without colliders: don't pass through one. One that the NPC is already
         // in (knees under the table) only blocks moving further into it (towards its middle).
@@ -202,6 +227,7 @@ public class NPCEvacuate : MonoBehaviour
         {
             Bounds b = rr.bounds;
             if (b.max.y < start.min.y || b.min.y > start.max.y) continue;
+            if (BesideSeat(rr, dir)) continue;
             if (b.Intersects(start))
             {
                 Vector3 c = b.center;
@@ -216,6 +242,17 @@ public class NPCEvacuate : MonoBehaviour
             start.center = p0 + Vector3.up * (bodyH * 0.42f);
         }
         return true;
+    }
+
+    // In a narrow booth the shoulders already overlap the edge of the table and
+    // bench. They may slide along those two edges, never forward through them.
+    bool BesideSeat(Component part, Vector3 dir)
+    {
+        if (isStaff || Mathf.Abs(Vector3.Dot(dir, transform.forward)) > 0.25f) return false;
+        if (!part.name.StartsWith("SM_Booth") && !part.name.StartsWith("SM_Table")) return false;
+        Bounds b = part is Collider c ? c.bounds : ((Renderer)part).bounds;
+        Vector3 p = transform.position.WithY(b.center.y);
+        return b.SqrDistance(p) < 0.36f * 0.36f;
     }
 
     /// <summary>Room for a standing person at p: no colliders and no collider-less furniture (table tops).</summary>

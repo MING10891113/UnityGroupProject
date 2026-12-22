@@ -55,12 +55,12 @@ public class MiniMap : MonoBehaviour
     static readonly Color RouteColor = new Color(0.25f, 1f, 0.55f);
 
     readonly List<(Text text, string zh)> nameLabels = new List<(Text, string)>();
-    Text catLetter;
+    readonly List<Text> catLetters = new List<Text>();
 
     void OnLanguageChanged()
     {
-        foreach (var (t, zh) in nameLabels) if (t != null) t.text = Loc.MapName(zh);
-        if (catLetter != null) catLetter.text = Loc.T("貓", "Cat");
+        foreach (var (t, zh) in nameLabels) if (t != null) SetLabel(t, zh);
+        foreach (var t in catLetters) if (t != null) t.text = Loc.T("貓", "Cat");
         Layout();
     }
 
@@ -148,7 +148,7 @@ public class MiniMap : MonoBehaviour
         foreach (var cat in FindObjectsByType<CatAI>(FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
             var t = NewText("Cat", mapRect, Loc.T("貓", "Cat"), 22, TextAnchor.MiddleCenter);
-            catLetter = t;
+            catLetters.Add(t);
             t.fontStyle = FontStyle.Bold;
             t.color = new Color(1f, 0.6f, 0.15f);
             t.rectTransform.sizeDelta = new Vector2(40f, 40f);
@@ -178,10 +178,20 @@ public class MiniMap : MonoBehaviour
         tipText.color = new Color(1f, 0.15f, 0.12f); tipText.text = "●";
         tip.gameObject.AddComponent<Outline>().effectColor = Color.black;
 
-        hint = NewText("Hint", panel, Loc.T("M 放大地圖", "M: bigger map"), 20, TextAnchor.LowerCenter);
+        hint = NewText("Hint", panel, Loc.T("M 放大地圖", "M: bigger map"), 20, TextAnchor.MiddleCenter);
         var hr = hint.rectTransform;
         hr.anchorMin = new Vector2(0f, 0f); hr.anchorMax = new Vector2(1f, 0f);
-        hr.pivot = new Vector2(0.5f, 1f); hr.anchoredPosition = new Vector2(0f, -4f); hr.sizeDelta = new Vector2(0f, 26f);
+        hr.pivot = new Vector2(0.5f, 1f); hr.anchoredPosition = new Vector2(0f, -4f); hr.sizeDelta = new Vector2(0f, 34f);
+        hint.resizeTextForBestFit = true;
+        hint.resizeTextMinSize = 14;
+        hint.resizeTextMaxSize = 20;
+        hint.horizontalOverflow = HorizontalWrapMode.Wrap;
+    }
+
+    static void SetLabel(Text t, string text)
+    {
+        t.text = Loc.MapName(text);
+        t.rectTransform.sizeDelta = new Vector2(Mathf.Ceil(t.preferredWidth) + 8f, 40f);
     }
 
     void AddLabel(Transform target, string text, Color color, int fontSize, bool bold)
@@ -190,7 +200,7 @@ public class MiniMap : MonoBehaviour
         nameLabels.Add((t, text));   // re-translated when the language changes
         t.color = color;
         if (bold) t.fontStyle = FontStyle.Bold;
-        t.rectTransform.sizeDelta = new Vector2(220f, 40f);
+        SetLabel(t, text);
         movers.Add((t.rectTransform, target));
     }
 
@@ -209,8 +219,14 @@ public class MiniMap : MonoBehaviour
             else { large = !large; Layout(); }
         }
 
+        // Clamp the entire label to the map, not just its centre.
         foreach (var m in movers)
-            if (m.target != null) m.rt.anchoredPosition = ToMap(m.target.position);
+        {
+            if (m.target == null) continue;
+            Vector2 pos = ToMap(m.target.position);
+            Vector2 limit = Vector2.Max(Vector2.zero, (mapRect.rect.size - m.rt.rect.size * m.rt.localScale.x) * 0.5f);
+            m.rt.anchoredPosition = new Vector2(Mathf.Clamp(pos.x, -limit.x, limit.x), Mathf.Clamp(pos.y, -limit.y, limit.y));
+        }
         bool showCats = gm != null && gm.FireStarted;
         foreach (var c in catDots)
         {

@@ -686,7 +686,7 @@ public static class Team12BriefingRoomBuilder
             { "M", "開關地圖（進入餐廳後）", "M", "Map on / off (in the restaurant)" },
             { "H", "遊戲中隨時再看一次操作說明", "H", "Show these controls any time" },
             { "Esc", "暫停選單（繼續、重來、重新選難度、語言、退出）", "Esc", "Pause menu (continue, restart, mode, language, quit)" },
-            { "L", "切換語言：中文 / English", "L", "Language: 中文 / English" },
+            { "L", "切換語言：中文 / English", "L", "Language: Chinese / English" },
         };
         int n = rows.GetLength(0);
         for (int i = 0; i < n; i++)
@@ -862,7 +862,7 @@ public static class Team12BriefingRoomBuilder
 
         // Small hint in the bottom-left corner.
         var hint = ScreenText(hud, "HelpHint", font, "H：操作說明", 26, TextAnchor.LowerLeft, new Color(1f, 1f, 1f, 0.75f));
-        RuleText.Bind(hint.GetComponent<Text>(), "H：操作說明", "H: controls　L: 中文");
+        RuleText.Bind(hint.GetComponent<Text>(), "H：操作說明", "H: Controls    L: Chinese");
         hint.anchorMin = hint.anchorMax = hint.pivot = Vector2.zero;
         hint.anchoredPosition = new Vector2(40f, 30f);
         hint.sizeDelta = new Vector2(400f, 40f);
@@ -909,7 +909,7 @@ public static class Team12BriefingRoomBuilder
             "<b>B → 1</b>　Bag: fire suit on / off\n" +
             "<b>M</b>　Map\n" +
             "<b>Esc</b>　Pause menu\n" +
-            "<b>L</b>　中文 / English");
+            "<b>L</b>　Chinese / English");
         left.anchorMin = new Vector2(0f, 0f); left.anchorMax = new Vector2(0.4f, 1f);
         left.offsetMin = new Vector2(50f, 40f); left.offsetMax = new Vector2(0f, -120f);
 

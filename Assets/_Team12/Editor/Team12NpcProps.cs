@@ -358,6 +358,9 @@ public static partial class Team12DecorBuilder
         var tables = new Dictionary<Transform, Bounds>();
         foreach (var r in Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
         {
+            // Only the table mesh defines its top. The prefab also contains table
+            // numbers and trim; empty place-setting groups include SM_Table in their names.
+            if (!r.name.StartsWith("SM_Table_LOD")) continue;
             Transform root = null;
             for (var p = r.transform; p != null; p = p.parent)
                 if (p.name.Contains("SM_Table") && !p.name.Contains("TableNumber")) root = p;

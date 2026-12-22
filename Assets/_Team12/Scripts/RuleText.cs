@@ -13,6 +13,9 @@ using UnityEngine.UI;
 /// {fire} and the like follow the chosen difficulty, so the text refreshes when a difficulty button is pressed.
 /// So changing a number on the GameManager updates every board and the help screen.
 /// <see cref="templateEn"/> is the simple-English version, shown when the language is English (Loc).
+/// Old scenes may still have Chinese-only labels or English templates with "中文"; those are
+/// translated by Loc (LegacyText / EnglishText) and <see cref="BindLegacy"/> adds a RuleText to
+/// labels saved in the scene without one.
 /// </summary>
 [RequireComponent(typeof(Text))]
 public class RuleText : MonoBehaviour
@@ -50,6 +53,23 @@ public class RuleText : MonoBehaviour
         r.templateEn = en;
         text.text = Fill(Loc.T(zh, en), Object.FindFirstObjectByType<GameManager>());
         return r;
+    }
+
+    /// <summary>
+    /// Adds a RuleText to static Text labels saved in the scene without one (old scenes), so
+    /// they show English in English mode and follow the language switch. Only labels with a
+    /// known English translation (Loc.LegacyText) are touched; already-English labels and labels
+    /// that already have a RuleText are left alone.
+    /// </summary>
+    public static void BindLegacy(Transform root)
+    {
+        if (!root) return;
+        foreach (var text in root.GetComponentsInChildren<Text>(true))
+        {
+            if (text.GetComponent<RuleText>()) continue;
+            string en = Loc.LegacyText(text.text);
+            if (en != null) Bind(text, text.text, en);
+        }
     }
 
     public static string Fill(string s, GameManager gm)

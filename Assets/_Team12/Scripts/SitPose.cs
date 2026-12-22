@@ -65,6 +65,9 @@ public class SitPose : MonoBehaviour
             }
             if (top > float.MinValue && !blocked)
             {
+                // The sloping join and the flat top of the backrest can both pass
+                // the hip-height test on tall avatars. Stop at the edge of the cushion.
+                if (front >= 0f && top > best + thigh * 0.08f) break;
                 if (front < 0f) front = d;
                 back = d;
                 best = Mathf.Max(best, top);
@@ -81,7 +84,7 @@ public class SitPose : MonoBehaviour
     void LateUpdate()
     {
         if (!ready || !sitting) return;
-        if (npc != null && (npc.State == NPCEvacuate.NPCState.Evacuating || npc.State == NPCEvacuate.NPCState.Escaped))
+        if (npc != null && ((npc.State == NPCEvacuate.NPCState.Evacuating && !npc.LeavingSeat) || npc.State == NPCEvacuate.NPCState.Escaped))
         {
             sitting = false; // stand up and go
             return;

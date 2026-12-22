@@ -64,10 +64,22 @@ public class GameUI : MonoBehaviour
 
     void Start()
     {
+        // Only the static signs in the restaurant need legacy translations.
+        var decor = GameObject.Find("Team12_Decor");
+        if (decor)
+        {
+            RuleText.BindLegacy(decor.transform);
+            CollectFitTexts(decor.transform);
+        }
         BuildBars();
         // The H help panel and the briefing room boards: text that doesn't fit (English is longer,
         // small or wide game windows) gets smaller instead of running off the panel or the screen.
-        if (helpPanel != null) { CollectFitTexts(helpPanel.transform); FitHelpPanel(); }
+        if (helpPanel != null)
+        {
+            RefreshHelpText();
+            CollectFitTexts(helpPanel.transform);
+            FitHelpPanel();
+        }
         var briefing = GameObject.Find("Team12_BriefingRoom");
         if (briefing != null) CollectFitTexts(briefing.transform);
         refitPending = true;                  // after RuleText has filled in the numbers
@@ -102,8 +114,10 @@ public class GameUI : MonoBehaviour
         }
         if (checklistText != null)
         {
+            checklistText.horizontalOverflow = HorizontalWrapMode.Wrap;
             checklistRect = checklistText.rectTransform;
             checklistBaseY = checklistRect.anchoredPosition.y;
+            checklistRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 260f);
         }
     }
 
@@ -118,50 +132,95 @@ public class GameUI : MonoBehaviour
     {
         foreach (var t in root.GetComponentsInChildren<Text>(true))
         {
-            if (t.horizontalOverflow != HorizontalWrapMode.Wrap) continue;
+            // Centre painting captions so italic letters do not overhang the left edge.
+            if (t.alignment == TextAnchor.MiddleLeft && t.name == "Label" && t.transform.parent.name == "Text")
+                t.alignment = TextAnchor.MiddleCenter;
             t.resizeTextForBestFit = false;
             t.verticalOverflow = VerticalWrapMode.Overflow;
             fitTexts.Add((t, t.fontSize));
         }
     }
 
-    void OnLanguageChangedRefit() => refitPending = true;
+    void RefreshHelpText()
+    {
+        // RuleText.Start has not run on the initially hidden help panel.
+        if (helpPanel && !helpPanel.activeInHierarchy)
+            foreach (var rule in helpPanel.GetComponentsInChildren<RuleText>(true)) rule.Refresh();
+    }
+
+    void OnLanguageChangedRefit()
+    {
+        RefreshHelpText();
+        refitPending = true;
+    }
 
     void OnDestroy() => Loc.Changed -= OnLanguageChangedRefit;
 
-    void LateUpdate()
+    Vector2 lastScreen;
+    bool helpVisible;
+    readonly Dictionary<Text, (string value, int max)> dynamicSizes = new Dictionary<Text, (string, int)>();
+
+    // These labels change during play. Measure only when the text or layout changes,
+    // and always start from the design size so a shorter message grows back.
+    void FitMessage(Text t, bool layoutChanged)
     {
-        if (!refitPending) return;
-        refitPending = false;
-        Canvas.ForceUpdateCanvases();
-        foreach (var (t, max) in fitTexts) FitText(t, max);
+        if (!t || !t.isActiveAndEnabled || string.IsNullOrEmpty(t.text)) return;
+        if (!dynamicSizes.TryGetValue(t, out var old)) old = (null, t.fontSize);
+        if (!layoutChanged && old.value == t.text) return;
+        dynamicSizes[t] = (t.text, old.max);
+        FitText(t, old.max);
     }
 
-    /// <summary>
-    /// Shrinks a text that is taller than its box. Every font size used puts all of the text's characters
-    /// into the font's texture again (thousands of Chinese characters), so only a few sizes are tried:
-    /// a texture that fills up turns text into garbage. Texts that fit are left alone.
-    /// </summary>
+    void LateUpdate()
+    {
+        var screen = new Vector2(Screen.width, Screen.height);
+        bool help = helpPanel && helpPanel.activeInHierarchy;
+        bool layoutChanged = refitPending || screen != lastScreen || (help && !helpVisible);
+        lastScreen = screen;
+        helpVisible = help;
+        if (layoutChanged)
+        {
+            refitPending = false;
+            if (help) FitHelpPanel();
+            Canvas.ForceUpdateCanvases();
+            foreach (var (t, max) in fitTexts) FitText(t, max);
+        }
+        if (objectiveText && (layoutChanged || lastObjective != objectiveText.text))
+        {
+            lastObjective = objectiveText.text;
+            PlaceChecklist();
+        }
+        FitMessage(checklistText, layoutChanged);
+        FitMessage(promptText, layoutChanged);
+        FitMessage(noticeText, layoutChanged);
+        FitMessage(warningText, layoutChanged);
+        FitMessage(endText, layoutChanged);
+        FitMessage(backpackText, layoutChanged);
+        FitMessage(suitText, layoutChanged);
+    }
+    string lastObjective;
+
+    // Wrapped copy is constrained by its line height. Single-line signs must fit
+    // their width as well. Reserve padding for outlines and font rounding.
     static void FitText(Text t, int max)
     {
-        if (t == null || !t.isActiveAndEnabled) return;
-        float h = t.rectTransform.rect.height;
-        if (h <= 1f) return;
-        if (t.fontSize != max) t.fontSize = max;
-        float pref = t.preferredHeight;
-        if (pref <= h) return;
-        int min = Mathf.Max(12, Mathf.RoundToInt(max * 0.55f));
-        // Area of text grows with size squared: estimate, then step down at most twice.
-        int size = Mathf.Max(min, Mathf.FloorToInt(max * Mathf.Sqrt(h / pref) / 2f) * 2);
-        for (int i = 0; i < 3; i++)
+        if (!t || !t.isActiveAndEnabled || string.IsNullOrEmpty(t.text)) return;
+        var box = t.rectTransform.rect;
+        if (box.width <= 8f || box.height <= 8f) return;
+        t.fontSize = max;
+        int min = Mathf.Max(12, max / 2);
+        while (t.fontSize > min)
         {
-            t.fontSize = size;
-            if (size <= min || t.preferredHeight <= h) break;
-            size = Mathf.Max(min, Mathf.FloorToInt(size * 0.9f / 2f) * 2);
+            float ratio = (box.height - 5f) / Mathf.Max(1f, t.preferredHeight);
+            if (t.horizontalOverflow == HorizontalWrapMode.Overflow)
+                ratio = Mathf.Min(ratio, (box.width - 10f) / Mathf.Max(1f, t.preferredWidth));
+            if (ratio >= 1f) break;
+            if (t.horizontalOverflow == HorizontalWrapMode.Wrap) ratio = Mathf.Sqrt(ratio);
+            t.fontSize = Mathf.Clamp(Mathf.FloorToInt(t.fontSize * ratio), min, t.fontSize - 1);
         }
     }
 
-    /// <summary>The H panel is at most 1240 x 820, and never bigger than the screen (minus a margin).</summary>
+    /// <summary>The H panel is at most 1480 x 920, and never bigger than the screen (minus a margin).</summary>
     void FitHelpPanel()
     {
         if (helpPanel == null) return;
@@ -171,14 +230,16 @@ public class GameUI : MonoBehaviour
         Vector2 screen = ((RectTransform)canvas.rootCanvas.transform).rect.size;
         rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
         rt.anchoredPosition = Vector2.zero;
-        rt.sizeDelta = new Vector2(Mathf.Min(1240f, screen.x - 60f), Mathf.Min(820f, screen.y - 60f));
+        rt.sizeDelta = new Vector2(Mathf.Min(1480f, screen.x - 72f), Mathf.Min(920f, screen.y - 72f));
     }
 
     void PlaceChecklist()
     {
         if (checklistRect == null || objectiveText == null) return;
         var o = objectiveText.rectTransform;
-        float objBottom = o.anchoredPosition.y - Mathf.Max(o.sizeDelta.y, objectiveText.preferredHeight) - 10f;
+        float height = Mathf.Max(60f, Mathf.Ceil(objectiveText.preferredHeight) + 6f);
+        o.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+        float objBottom = o.anchoredPosition.y - height - 10f;
         checklistRect.anchoredPosition = new Vector2(checklistRect.anchoredPosition.x, Mathf.Min(checklistBaseY, objBottom));
     }
 
@@ -194,14 +255,14 @@ public class GameUI : MonoBehaviour
         rt.SetParent(canvas.transform, false);
         rt.anchorMin = rt.anchorMax = rt.pivot = Vector2.zero;
         rt.anchoredPosition = new Vector2(40f, 100f);
-        rt.sizeDelta = new Vector2(520f, 90f);
+        rt.sizeDelta = new Vector2(560f, 90f);
         MakeBar(rt, any.font, "體力", StaminaColor, 48f, out staminaFill, out staminaFillImg, out staminaPct);
 
         smokeRoot = new GameObject("SmokeBar", typeof(RectTransform));
         var sr = (RectTransform)smokeRoot.transform;
         sr.SetParent(rt, false);
         sr.anchorMin = sr.anchorMax = sr.pivot = Vector2.zero;
-        sr.anchoredPosition = Vector2.zero; sr.sizeDelta = new Vector2(520f, 40f);
+        sr.anchoredPosition = Vector2.zero; sr.sizeDelta = new Vector2(560f, 40f);
         MakeBar(sr, any.font, "濃煙", SmokeColor, 0f, out smokeFill, out smokeFillImg, out smokePct);
         // The line where you start walking slower (a full bar costs a life).
         var gm = gameManager != null ? gameManager : GameManager.Instance;
@@ -302,17 +363,17 @@ public class GameUI : MonoBehaviour
         rt.SetParent(canvas, false);
         rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
         rt.anchoredPosition = new Vector2(0f, 40f);
-        rt.sizeDelta = new Vector2(620f, 300f);
+        rt.sizeDelta = new Vector2(660f, 336f);
         var bg = Box(rt, "Back", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0.08f, 0.07f, 0.06f, 0.85f));
         bg.rectTransform.offsetMin = bg.rectTransform.offsetMax = Vector2.zero;
         Label(rt, "Title", font, 36, TextAnchor.MiddleCenter, new Vector2(0.5f, 1f), new Vector2(0f, -40f), new Vector2(600f, 50f), new Color(1f, 0.85f, 0.4f))
             .text = "";
         RuleText.Bind(rt.Find("Title").GetComponent<Text>(), "背包　<size=26>（B 關閉）</size>", "Backpack　<size=26>(B to close)</size>");
         // The fire suit slot.
-        Box(rt, "Slot", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -10f), new Vector2(560f, 130f), new Color(1f, 1f, 1f, 0.08f));
+        Box(rt, "Slot", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -10f), new Vector2(600f, 160f), new Color(1f, 1f, 1f, 0.08f));
         Box(rt, "SuitIcon", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-220f, -10f), new Vector2(80f, 100f), new Color(0.85f, 0.8f, 0.65f));
         Box(rt, "SuitStripe", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-220f, -25f), new Vector2(80f, 10f), new Color(1f, 0.9f, 0.2f));
-        backpackText = Label(rt, "SuitText", font, 30, TextAnchor.MiddleLeft, new Vector2(0.5f, 0.5f), new Vector2(50f, -10f), new Vector2(420f, 120f), Color.white);
+        backpackText = Label(rt, "SuitText", font, 30, TextAnchor.MiddleLeft, new Vector2(0.5f, 0.5f), new Vector2(50f, -10f), new Vector2(440f, 148f), Color.white);
         var back = Box(rt, "DressBack", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 36f), new Vector2(560f, 16f), new Color(0f, 0f, 0f, 0.6f));
         var fill = Box(back.transform, "DressFill", Vector2.zero, new Vector2(0f, 1f), Vector2.zero, Vector2.zero, new Color(1f, 0.7f, 0.3f));
         dressFill = fill.rectTransform;
@@ -367,7 +428,7 @@ public class GameUI : MonoBehaviour
                 string key = backpack.suitKey == KeyCode.Alpha1 ? "1" : backpack.suitKey.ToString();
                 backpackText.text = !backpack.HasSuit
                     ? Loc.T("<b>防火裝</b>　<color=#FF7A5C>還沒拿</color>\n到<b>櫃檯區</b>（火災警報旁）的衣架\n對準按 E 拿進背包",
-                            "<b>Fire suit</b>　<color=#FF7A5C>not taken</color>\nGo to the rack at the <b>counter</b> (next to the fire alarm)\nAim at it and press E")
+                            "<b>Fire suit</b> · <color=#FF7A5C>Not collected</color>\nFind the rack by the alarm.\nPress E to take the suit.")
                     : backpack.IsDressing
                     ? (backpack.WearingSuit ? Loc.T("<b>防火裝</b>\n脫下中…", "<b>Fire suit</b>\nTaking it off…") : Loc.T("<b>防火裝</b>\n穿上中…（走路會變很慢）", "<b>Fire suit</b>\nPutting it on… (you walk slowly)"))
                     : backpack.WearingSuit
@@ -408,7 +469,7 @@ public class GameUI : MonoBehaviour
         var tt = title.AddComponent<Text>();
         tt.font = font; tt.fontSize = 30; tt.alignment = TextAnchor.MiddleCenter; tt.color = new Color(1f, 0.85f, 0.4f);
         tt.raycastTarget = false;
-        RuleText.Bind(tt, "貓咪在掙扎！按住 滑鼠左鍵 ← / → 右鍵，把貓咪保持在中間", "The cat is fighting! Hold left ← / → right mouse button to keep it in the middle");
+        RuleText.Bind(tt, "貓咪在掙扎！按住 滑鼠左鍵 ← / → 右鍵，把貓咪保持在中間", "Hold left or right click to keep the cat centered");
         title.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.8f);
 
         var c = new Vector2(0.5f, 0.5f);
@@ -469,8 +530,7 @@ public class GameUI : MonoBehaviour
         fillImg.color = color;
         fillImg.raycastTarget = false;
 
-        pct = MakeText(label + "Percent", "0%", 420f, 100f, TextAnchor.MiddleLeft);
-        pct.horizontalOverflow = HorizontalWrapMode.Overflow;   // "Shift: run" is wider than the box
+        pct = MakeText(label + "Percent", "0%", 420f, 140f, TextAnchor.MiddleLeft);
     }
 
     void UpdateBar(RectTransform fill, Image img, Text pct, float v, Color baseColor, float flashFrom = 0.66f)
@@ -499,7 +559,7 @@ public class GameUI : MonoBehaviour
             helpPanel.SetActive(!helpPanel.activeSelf);
             if (helpPanel.activeSelf)
             {
-                FitHelpPanel(); refitPending = true;   // the window may have been resized
+                refitPending = true;
                 // In front of the stamina / smoke bars and other HUD added at runtime;
                 // only the full-screen fade stays on top.
                 helpPanel.transform.SetAsLastSibling();
@@ -507,7 +567,7 @@ public class GameUI : MonoBehaviour
             }
         }
 
-        if (objectiveText && objectiveText.text != gm.Objective) { objectiveText.text = gm.Objective; PlaceChecklist(); }
+        if (objectiveText && objectiveText.text != gm.Objective) objectiveText.text = gm.Objective;
         if (checklistText) checklistText.text = BuildChecklist(gm);
         if (noticeText) noticeText.text = gm.Notice;
 
@@ -533,7 +593,7 @@ public class GameUI : MonoBehaviour
                         ? Loc.T($"按 E 把{interaction.HeldItem.itemName}放進綠框", $"Press E to put the {Loc.Name(interaction.HeldItem.itemName)} in the green box")
                         : TaskDropZone.NearZoneFor(interaction.HeldItem, interaction) != null
                             ? Loc.T("準星對準桌上的綠框再按 E 放進去", "Aim at the green box on the table, then press E")
-                            : Loc.T($"手持：{interaction.HeldItem.itemName}（左鍵使用 / Q 放下）", $"Holding: {Loc.Name(interaction.HeldItem.itemName)} (left click to use / Q to drop)");
+                            : Loc.T($"手持：{interaction.HeldItem.itemName}（左鍵使用 / Q 放下）", $"Holding: {Loc.Name(interaction.HeldItem.itemName)} · Left click: use · Q: drop");
             }
             promptText.text = p ?? "";
         }
@@ -582,8 +642,8 @@ public class GameUI : MonoBehaviour
             {
                 if (gm.SuitProtecting) w = Loc.T("防火裝保護中，盡快離開火源", "The fire suit protects you. Get away from the fire");
                 else if (gm.InFireRadius) w = Loc.T("被火燒到了！快離開火源", "You are burning! Get away from the fire");
-                else if (gm.SmokeSlowed) w = gm.InSmoke ? Loc.T("被濃煙嗆到，走不快了！按 C 蹲低，濃煙條滿了會少一顆心", "Too much smoke, you are slow! Press C to get low. A full smoke bar takes a heart")
-                                                       : Loc.T("被濃煙嗆到，走不快了！先待在濃煙下方喘口氣", "Too much smoke, you are slow! Stay under the smoke to breathe");
+                else if (gm.SmokeSlowed) w = gm.InSmoke ? Loc.T("被濃煙嗆到，走不快了！按 C 蹲低，濃煙條滿了會少一顆心", "Smoke slows you. C: crouch. Full bar: lose a heart.")
+                                                       : Loc.T("被濃煙嗆到，走不快了！先待在濃煙下方喘口氣", "Stay below the smoke to catch your breath.");
                 else if (gm.InSmoke) w = Loc.T("吸入濃煙！按 C 蹲低前進", "You are in the smoke! Press C to get low");
                 else if (gm.FireTooBig && interaction != null && interaction.HeldItem is FireExtinguisher)
                     w = Loc.T("火勢太大，請放棄滅火、立即疏散", "The fire is too big. Stop and get everyone out now");
@@ -638,9 +698,9 @@ public class GameUI : MonoBehaviour
                 if (gm.PeopleRemaining == 0)
                     sb.Append("<color=#6BE38C99>   ✔ ").Append(Loc.T("客人和員工都出去了", "Guests and workers are all out")).Append("</color>\n");
                 else if (gm.AlarmRaised)
-                    sb.Append("<color=#C8CCD2AA>   … ").Append(Loc.T($"客人和員工正自己走向大門（還剩 {gm.PeopleRemaining} 人）", $"Guests and workers are walking out ({gm.PeopleRemaining} left)")).Append("</color>\n");
+                    sb.Append("<color=#C8CCD2AA>   … ").Append(Loc.T($"客人和員工正自己走向大門（還剩 {gm.PeopleRemaining} 人）", $"Evacuating: {gm.PeopleRemaining} still inside")).Append("</color>\n");
                 else
-                    sb.Append("<color=#C8CCD2AA>   … ").Append(Loc.T("按下警報後，客人和員工會自己走向大門", "After the alarm, guests and workers walk out by themselves")).Append("</color>\n");
+                    sb.Append("<color=#C8CCD2AA>   … ").Append(Loc.T("按下警報後，客人和員工會自己走向大門", "Guests and staff leave when the alarm sounds")).Append("</color>\n");
             }
         }
         return sb.ToString();
