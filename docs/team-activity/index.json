@@ -1,52 +1,105 @@
 [
   {
-    "id": "51004240778",
-    "branch": "feature/easy-cat-spot",
+    "id": "51002730883",
+    "branch": "main",
     "actor": "xym0116",
     "sender": "xym0116",
-    "before": "d2b6a4142c2a171b2f7a3f784c5eb2b844706f68",
-    "after": "6cab46e28450ac68b2d83816f77b766671ca4454",
+    "before": "cfdbfb6d11e2d64e330e067afa3913a5b1c4d99d",
+    "after": "bd34d952edac0f7d9ac6fd6e40f0fa9e56a250ab",
     "created": false,
     "forced": false,
     "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
-    "workflow_created_at_taipei": "2026-12-22 15:50:52 +08:00",
-    "recorded_at_taipei": "2026-12-22 15:51:18 +08:00",
-    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/51004240778",
+    "workflow_created_at_taipei": "2026-12-22 15:41:51 +08:00",
+    "recorded_at_taipei": "2026-12-22 15:42:25 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/51002730883",
     "commits": [
       {
-        "sha": "ed965e218685d5423717cb0c7b6b6210c93a2b37",
-        "message": "Cats: keep all four hiding spots; easy picks the toilet or the VIP corner at random",
+        "sha": "67de05cc9886334bc6f8a665f57ec759a0bcbd7a",
+        "message": "Briefing room: mode signs show only the name (EASY / MEDIUM / HARD), smaller sign",
         "author_login": "xym0116"
       },
       {
-        "sha": "6cab46e28450ac68b2d83816f77b766671ca4454",
-        "message": "Merge branch 'feature/easy-cat-spot' of https://github.com/MING10891113/UnityGroupProject into feature/easy-cat-spot",
-        "author_login": "xym0116"
-      }
-    ],
-    "detail": "pushes/51004240778.md"
-  },
-  {
-    "id": "51003316144",
-    "branch": "feature/easy-cat-spot",
-    "actor": "xym0116",
-    "sender": "xym0116",
-    "before": "0000000000000000000000000000000000000000",
-    "after": "e7843288911601ad7df20413d4bf6b6b613ee853",
-    "created": true,
-    "forced": false,
-    "scope": "建立新分支：收錄 push payload 提供的提交（無 before 可比較）；不補登既有歷史。",
-    "workflow_created_at_taipei": "2026-12-22 15:45:20 +08:00",
-    "recorded_at_taipei": "2026-12-22 15:45:46 +08:00",
-    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/51003316144",
-    "commits": [
+        "sha": "7d34e4aaba70bbcf2e87e02f1a9aaec98db880cd",
+        "message": "docs: record team upload 50987207674",
+        "author_login": "github-actions[bot]"
+      },
       {
-        "sha": "e7843288911601ad7df20413d4bf6b6b613ee853",
-        "message": "Cats: only the toilet and VIP hiding spots; easy mode always hides in the toilet",
+        "sha": "93086501efd5412cd4c3f78fa9f8f8f33c2b2e52",
+        "message": "Briefing room: 'Choose a mode' line above the mode signs",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "b33cf25d314832c744d74b62e037d298a298a26c",
+        "message": "Merge branch 'feature/mode-buttons-simple' of https://github.com/MING10891113/UnityGroupProject into feature/mode-buttons-simple",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "21c6429a0f8b94d9a3eebfaf275d89dafe7dc01d",
+        "message": "docs: record team upload 50987868669",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "abcc92965f106994e62888063adb951c6243691c",
+        "message": "Briefing room: velvet ropes block the player, framed mode signs, 'Choose a mode' on a dark banner",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "3e4b7e83b87ef27a2d82c03af8ce47c50c58d9be",
+        "message": "Merge branch 'feature/mode-buttons-simple' of https://github.com/MING10891113/UnityGroupProject into feature/mode-buttons-simple",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "043e2d33f48d62a665d3832a18c48d948eb8f565",
+        "message": "docs: record team upload 50992186025",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "cb7ca8ff46d8ea68c9916d726b7912cc474a195b",
+        "message": "fix cat position",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "bdf3cb820a57cb18df2275ab9bc2d9d8ca0af6b1",
+        "message": "docs: record team upload 50995908394",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "d6eb040c3b13602b042308ce5a39e1631614d9de",
+        "message": "Mode signs: dark frame instead of gold",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "b9ff40d05612e6d1f1e69ebbb6f874d6fc9604a6",
+        "message": "docs: record team upload 50999607158",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "71da079d5aa68383eb4448c51dad275c5cee63d5",
+        "message": "Mode signs: no frame, just the mode colour",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "f6a14ee17556078314e2a058f5df2e8d29759b27",
+        "message": "docs: record team upload 51001273729",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "376f676f1cd58935bd955eae0e78cddf186ecfbe",
+        "message": "準備室牌子拿掉框",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "aa6767420db47d6d8d9220277740067f491f6cde",
+        "message": "docs: record team upload 51002558648",
+        "author_login": "github-actions[bot]"
+      },
+      {
+        "sha": "bd34d952edac0f7d9ac6fd6e40f0fa9e56a250ab",
+        "message": "Merge pull request #22 from MING10891113/feature/mode-buttons-simple",
         "author_login": "xym0116"
       }
     ],
-    "detail": "pushes/51003316144.md"
+    "detail": "pushes/51002730883.md"
   },
   {
     "id": "51002558648",
