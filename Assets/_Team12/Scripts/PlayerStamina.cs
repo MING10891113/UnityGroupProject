@@ -49,7 +49,9 @@ public class PlayerStamina : MonoBehaviour
         bool dressing = backpack != null && backpack.IsDressing;
 
         IsSprinting = playing && moving && !crouching && !dressing && !Exhausted && Input.GetKey(sprintKey);
-        if (IsSprinting)
+        bool unlimited = gm != null && !gm.InBriefing && gm.Settings.unlimitedStamina > 0;   // easy mode: run as much as you like
+        if (unlimited) { Stamina01 = 1f; Exhausted = false; }
+        if (IsSprinting && !unlimited)
         {
             Stamina01 -= Time.deltaTime / Mathf.Max(0.1f, sprintSeconds);
             lastSprint = Time.time;
