@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-22 15:45:20 +08:00 | xym0116 | feature/easy-cat-spot | Cats: only the toilet and VIP hiding spots; easy mode always hides in the toilet | [查看](pushes/51003316144.md) |
 | 2026-12-22 15:40:49 +08:00 | xym0116 | feature/mode-buttons-simple | 準備室牌子拿掉框 | [查看](pushes/51002558648.md) |
 | 2026-12-22 15:33:12 +08:00 | xym0116 | feature/mode-buttons-simple | Mode signs: no frame, just the mode colour | [查看](pushes/51001273729.md) |
 | 2026-12-22 15:23:17 +08:00 | xym0116 | feature/mode-buttons-simple | Mode signs: dark frame instead of gold | [查看](pushes/50999607158.md) |

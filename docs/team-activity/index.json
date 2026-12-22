@@ -1,5 +1,27 @@
 [
   {
+    "id": "51003316144",
+    "branch": "feature/easy-cat-spot",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "0000000000000000000000000000000000000000",
+    "after": "e7843288911601ad7df20413d4bf6b6b613ee853",
+    "created": true,
+    "forced": false,
+    "scope": "建立新分支：收錄 push payload 提供的提交（無 before 可比較）；不補登既有歷史。",
+    "workflow_created_at_taipei": "2026-12-22 15:45:20 +08:00",
+    "recorded_at_taipei": "2026-12-22 15:45:46 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/51003316144",
+    "commits": [
+      {
+        "sha": "e7843288911601ad7df20413d4bf6b6b613ee853",
+        "message": "Cats: only the toilet and VIP hiding spots; easy mode always hides in the toilet",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/51003316144.md"
+  },
+  {
     "id": "51002558648",
     "branch": "feature/mode-buttons-simple",
     "actor": "xym0116",
