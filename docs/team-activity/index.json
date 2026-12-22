@@ -1,5 +1,27 @@
 [
   {
+    "id": "51002558648",
+    "branch": "feature/mode-buttons-simple",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "f6a14ee17556078314e2a058f5df2e8d29759b27",
+    "after": "376f676f1cd58935bd955eae0e78cddf186ecfbe",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-22 15:40:49 +08:00",
+    "recorded_at_taipei": "2026-12-22 15:41:14 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/51002558648",
+    "commits": [
+      {
+        "sha": "376f676f1cd58935bd955eae0e78cddf186ecfbe",
+        "message": "準備室牌子拿掉框",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/51002558648.md"
+  },
+  {
     "id": "51001273729",
     "branch": "feature/mode-buttons-simple",
     "actor": "xym0116",
