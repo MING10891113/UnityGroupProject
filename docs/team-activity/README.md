@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-23 04:38:46 +08:00 | xym0116 | feature/more-diners | Easy mode: running with Shift never uses up stamina | [查看](pushes/51164126957.md) |
 | 2026-12-23 04:34:45 +08:00 | xym0116 | feature/more-diners | Footsteps: leather shoes on a hard floor (Kenney RPG Audio, CC0), louder | [查看](pushes/51163280180.md) |
 | 2026-12-23 04:27:10 +08:00 | xym0116 | feature/more-diners | Footsteps: faster walking rhythm, louder walk and run | [查看](pushes/51161673628.md) |
 | 2026-12-23 04:23:26 +08:00 | xym0116 | feature/more-diners | 新增 6 位客人、換衣服顏色；Merge branch 'feature/more-diners' of https://github.com/MING10891113/UnityGroupProject into feature/more-diners | [查看](pushes/51160890104.md) |

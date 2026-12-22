@@ -1,5 +1,27 @@
 [
   {
+    "id": "51164126957",
+    "branch": "feature/more-diners",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "3033811c58c5c58f073efdebc71a8fc41b560522",
+    "after": "28768e2c2aa4ed57d1444990a0b03fa1d64b87ec",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-23 04:38:46 +08:00",
+    "recorded_at_taipei": "2026-12-23 04:39:24 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/51164126957",
+    "commits": [
+      {
+        "sha": "28768e2c2aa4ed57d1444990a0b03fa1d64b87ec",
+        "message": "Easy mode: running with Shift never uses up stamina",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/51164126957.md"
+  },
+  {
     "id": "51163280180",
     "branch": "feature/more-diners",
     "actor": "xym0116",
