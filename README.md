@@ -287,12 +287,13 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-23 04:50:35 +08:00。
+最近上傳者：xym0116；時間：2026-12-23 04:51:33 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-23 04:51:33 +08:00 | xym0116 | [README todo list: full fire flow tested；Merge pull request #28 from MING10891113/docs/todo-fire-tested](docs/team-activity/pushes/51166761811.md) |
 | 2026-12-23 04:50:35 +08:00 | xym0116 | [README todo list: English and UI overlap check done；Merge pull request #27 from MING10891113/docs/todo-ui-checked](docs/team-activity/pushes/51166563195.md) |
 | 2026-12-23 04:49:14 +08:00 | xym0116 | [README: 14 diners, recoloured repeats, new tools in the tool table；Merge pull request #26 from MING10891113/docs/readme-1223](docs/team-activity/pushes/51166278989.md) |
 | 2026-12-23 04:44:41 +08:00 | xym0116 | [Six more seated diners (14 in all); Fill Dining Booths seats them at the free tables farthest from everyone；docs: record team upload 51156325496；Repeated diners wear recoloured clothes; Recolor Repeated Diners tool；Merge branch 'feature/more-diners' of https://github.com/MING10891113/UnityGroupProject into feature/more-diners；docs: record team upload 51158915564；Player footsteps: walk, run (Shift) and crouch, by floor type (Kenney CC0 sounds)；Merge branch 'feature/more-diners' of https://github.com/MING10891113/UnityGroupProject into feature/more-diners；新增 6 位客人、換衣服顏色；docs: record team upload 51160296827；Merge branch 'feature/more-diners' of https://github.com/MING10891113/UnityGroupProject into feature/more-diners；docs: record team upload 51160890104；Footsteps: faster walking rhythm, louder walk and run；docs: record team upload 51161673628；Footsteps: leather shoes on a hard floor (Kenney RPG Audio, CC0), louder；docs: record team upload 51163280180；Easy mode: running with Shift never uses up stamina；docs: record team upload 51164126957；fix unlimited stamina in easy mode；docs: record team upload 51164967774；README todo list: 12/22-12/23 changes；Merge branch 'feature/more-diners' of https://github.com/MING10891113/UnityGroupProject into feature/more-diners；docs: record team upload 51165153291；Merge pull request #25 from MING10891113/feature/more-diners](docs/team-activity/pushes/51165339487.md) |
@@ -392,5 +393,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-18 23:15:03 +08:00 | xym0116 | [Fit English text on screen: shorter objectives, wrap + move checklist, short map names；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50324266659.md) |
 | 2026-12-18 23:08:46 +08:00 | xym0116 | [Add Chinese / English language switch (L key or Esc menu)；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50323067244.md) |
 | 2026-12-18 22:59:53 +08:00 | xym0116 | [準備室改回原本的難度按鈕（不要發光平台），按下去直接開始，排在北牆前](docs/team-activity/pushes/50321350761.md) |
-| 2026-12-18 22:54:20 +08:00 | xym0116 | [準備室改成三個高科技發光平台（取代開始門與難度按鈕）、中英文切換的底層；Merge branch 'claude/dreamy-feynman-ubd950' of https://github.com/MING10891113/UnityGroupProject into claude/dreamy-feynman-ubd950](docs/team-activity/pushes/50320374124.md) |
 <!-- team-activity:end -->
