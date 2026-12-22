@@ -49,7 +49,7 @@ Unity 訓練情境專案（VR 課程 team12 小組作品）。玩家扮演餐廳
 
 ## 遊戲流程
 
-0. **開場準備室**：按 Play 後先出現在「訓練準備室」。牆上有任務簡報、遊戲流程、操作按鍵、注意事項四塊看板，看完後對著北牆前三個難度按鈕其中一個（綠＝簡單、黃＝中等、紅＝困難）按 E，就用那個難度直接開始，畫面淡出後進入餐廳。進入餐廳時站在櫃檯，面向吧台（執行裝潢工具後；沒有吧台時面向用餐區）。每個按鈕上方的看板寫著那個難度要救幾隻貓、限時幾秒。北牆上方是海報風格的標題（金色立體字「餐廳火災應變訓練／Restaurant Fire Drill」，下面兩行「Find the Grumpy Cat / in the Restaurant Fire」）。
+0. **開場準備室**：按 Play 後先出現在「訓練準備室」。牆上有任務簡報、遊戲流程、操作按鍵、注意事項四塊看板，看完後對著北牆前三個難度按鈕其中一個（綠＝簡單、黃＝中等、紅＝困難）按 E，就用那個難度直接開始，畫面淡出後進入餐廳。進入餐廳時站在櫃檯，面向吧台（執行裝潢工具後；沒有吧台時面向用餐區）。每個按鈕上方只有一塊小牌子寫難度名稱（簡單／中等／困難，英文 EASY／MEDIUM／HARD），牌子上方的牆上寫著「▼ 選擇難度，對著按鈕按 E 開始 ▼」；各難度要救幾隻貓、限時幾秒寫在任務簡報看板，差別寫在遊戲流程看板。北牆上方是海報風格的標題（金色立體字「餐廳火災應變訓練／Restaurant Fire Drill」，下面兩行「Find the Grumpy Cat / in the Restaurant Fire」）。
 1. **營業階段**：店長的貓咪會陪著玩家，待在前方視野的左邊或右邊（不用低頭就看得到），每隔幾秒在這個範圍內換個位置，停下來時會坐著看你，不時發出可愛的喵叫聲，叫聲取自組員錄的家貓影片、已去除人聲）；火警一響牠會被嚇跑。把廚房出餐台的餐點送到用餐區、把 VIP 區的空盤收回廚房（地上有綠色標記，按 E 拿起；拿著盤子時目標桌上會出現綠框，準星對準綠框（或把盤子拿到綠框正上方）按 **E** 就會把盤子穩穩放進框內；按 Q 是直接放手，會掉下去（可能掉到地上）。放進框內才算完成，放下與掉落時有瓷器碰撞聲）。完成兩項工作，或營業 180 秒後**起火**。
    - **難度差別**（數值可在 GameManager 的 Easy / Medium / Hard 欄位調整）：
 
@@ -279,12 +279,19 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 <!-- team-activity:start -->
 ## 自動組員更新紀錄
 
-最近上傳者：xym0116；時間：2026-12-21 19:06:34 +08:00。
+最近上傳者：xym0116；時間：2026-12-22 15:40:49 +08:00。
 
 [每次上傳的帳號、時間、提交與檔案差異](docs/team-activity/README.md)
 
 | 時間（Asia/Taipei） | 上傳帳號 | 變更摘要 |
 |---|---|---|
+| 2026-12-22 15:40:49 +08:00 | xym0116 | [準備室牌子拿掉框](docs/team-activity/pushes/51002558648.md) |
+| 2026-12-22 15:33:12 +08:00 | xym0116 | [Mode signs: no frame, just the mode colour](docs/team-activity/pushes/51001273729.md) |
+| 2026-12-22 15:23:17 +08:00 | xym0116 | [Mode signs: dark frame instead of gold](docs/team-activity/pushes/50999607158.md) |
+| 2026-12-22 15:01:30 +08:00 | xym0116 | [fix cat position](docs/team-activity/pushes/50995908394.md) |
+| 2026-12-22 14:38:29 +08:00 | xym0116 | [Briefing room: velvet ropes block the player, framed mode signs, 'Choose a mode' on a dark banner；Merge branch 'feature/mode-buttons-simple' of https://github.com/MING10891113/UnityGroupProject into feature/mode-buttons-simple](docs/team-activity/pushes/50992186025.md) |
+| 2026-12-22 14:11:36 +08:00 | xym0116 | [Briefing room: 'Choose a mode' line above the mode signs；Merge branch 'feature/mode-buttons-simple' of https://github.com/MING10891113/UnityGroupProject into feature/mode-buttons-simple](docs/team-activity/pushes/50987868669.md) |
+| 2026-12-22 14:07:30 +08:00 | xym0116 | [Briefing room: mode signs show only the name (EASY / MEDIUM / HARD), smaller sign](docs/team-activity/pushes/50987207674.md) |
 | 2026-12-21 19:06:34 +08:00 | xym0116 | [README: cats per mode, medium hints one cat, notices in the middle, guide order；docs: record team upload 50786742472；Merge pull request #21 from MING10891113/docs/readme-1221-evening](docs/team-activity/pushes/50786851024.md) |
 | 2026-12-21 19:05:55 +08:00 | xym0116 | [README: cats per mode, medium hints one cat, notices in the middle, guide order](docs/team-activity/pushes/50786742472.md) |
 | 2026-12-21 19:03:13 +08:00 | xym0116 | [失火後的步驟清單：加編號，現在這一步黃色 ▶，做完綠色 ✔ 變淡，還沒到灰色；防火裝標成可選；docs: record team upload 50778389126；Merge remote-tracking branch 'origin/main' into feature/clearer-fire-steps；docs: record team upload 50778538754；Fire steps: gas first, then alarm; people leaving is a status line, not a step；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps；docs: record team upload 50780306763；Boards, H help, README: gas first, then the alarm; people leave by themselves；docs: record team upload 50780939208；^^；docs: record team upload 50782592058；Notices in the middle of the screen, above the crosshair；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps；docs: record team upload 50782766406；F9 test fire shows the normal fire notice；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps；docs: record team upload 50783606681；Medium: guide line and map point at one of the two cats；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps；docs: record team upload 50784716816；hungry*；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps；docs: record team upload 50786013815；Merge remote-tracking branch 'origin/main' into feature/clearer-fire-steps；Merge branch 'feature/clearer-fire-steps' of https://github.com/MING10891113/UnityGroupProject into feature/clearer-fire-steps；docs: record team upload 50786156772；Merge pull request #20 from MING10891113/feature/clearer-fire-steps](docs/team-activity/pushes/50786278652.md) |
@@ -378,11 +385,4 @@ Tools/                         產生素材用的 Python 腳本（Poly Haven 下
 | 2026-12-17 22:55:53 +08:00 | ccalice07 | [陪伴貓咪換成組員家藍灰色英短的毛色（只改陪伴貓的材質複本）](docs/team-activity/pushes/50081680394.md) |
 | 2026-12-17 22:46:53 +08:00 | ccalice07 | [陪伴貓咪改用有骨架動畫的貓模型：走路、跑步、坐下都有動作，腳步速度配合移動速度](docs/team-activity/pushes/50079818619.md) |
 | 2026-12-17 22:44:24 +08:00 | ccalice07 | [陪伴貓咪不再穿過出餐台、爐子與桌子（整個身體檢查空間，卡住會換位置）](docs/team-activity/pushes/50079298038.md) |
-| 2026-12-17 22:40:58 +08:00 | ccalice07 | [貓咪；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place](docs/team-activity/pushes/50078586381.md) |
-| 2026-12-17 22:37:54 +08:00 | ccalice07 | [陪伴貓咪改到前方視野左右兩側並隨機換位置；修正貓咪掙脫後浮在空中](docs/team-activity/pushes/50077949320.md) |
-| 2026-12-17 22:23:58 +08:00 | ccalice07 | [更新準備室：中等難度按鈕與看板](docs/team-activity/pushes/50075024174.md) |
-| 2026-12-17 22:20:37 +08:00 | ccalice07 | [移除第 1 段貓叫聲（是人聲），只保留 CatMeow_2、_3](docs/team-activity/pushes/50074326817.md) |
-| 2026-12-17 22:18:44 +08:00 | ccalice07 | [營業中陪伴貓咪、困難模式蟑螂到處跑、起火點遠離出餐台、濃煙條半滿變慢滿了扣心、新增中等難度](docs/team-activity/pushes/50073931230.md) |
-| 2026-12-17 21:48:12 +08:00 | ccalice07 | [補地板空隙、大門可推開、盆栽擋塊、更新看板；Merge branch 'feature/gravity-hitbox-crouch-place' of https://github.com/MING10891113/UnityGroupProject into feature/gravity-hitbox-crouch-place](docs/team-activity/pushes/50067810700.md) |
-| 2026-12-17 21:44:33 +08:00 | ccalice07 | [白色厚重分層濃煙、防火裝改到櫃檯拿、開大門才過關、簡單模式盤子範圍加大、困難模式巨大亂竄蟑螂、補地板與牆的空隙](docs/team-activity/pushes/50067100702.md) |
 <!-- team-activity:end -->

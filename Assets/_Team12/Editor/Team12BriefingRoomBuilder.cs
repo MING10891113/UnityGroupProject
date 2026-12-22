@@ -391,6 +391,17 @@ public static class Team12BriefingRoomBuilder
             }
         }
 
+        // The ropes are only looks: an invisible wall along each side so the player can't walk through.
+        foreach (float sx in new[] { -0.95f * k, 0.95f * k })
+        {
+            var blk = new GameObject(sx < 0 ? "Blocker_L" : "Blocker_R");
+            blk.transform.SetParent(ropes, false);
+            float z0 = postZ[0], z1 = postZ[postZ.Length - 1];
+            blk.transform.localPosition = new Vector3(sx, 0.55f * k, (z0 + z1) * 0.5f);
+            var bc = blk.AddComponent<BoxCollider>();
+            bc.size = new Vector3(0.12f * k, 1.1f * k, Mathf.Abs(z1 - z0) + 0.15f * k);
+        }
+
         // Plants in the back corners.
         var plantAsset = AssetDatabase.LoadAssetAtPath<GameObject>(PlantPrefab);
         if (plantAsset != null)
@@ -426,19 +437,14 @@ public static class Team12BriefingRoomBuilder
 
         // ---- difficulty buttons in a row against the north wall: 簡單 / 中等 / 困難 ----
         // Look at a button and press E: the training starts right away in that difficulty (no door).
+        // Each sign shows only the mode name; the details are on the Your Mission and How to Play boards.
         var buttons = new[]
         {
-            (Difficulty.Easy, -1.15f, new Color(0.25f, 0.85f, 0.4f), "簡單模式", "EASY",
-             "地上和地圖上有路線帶路\n地圖標出貓咪位置\n救 {cats_easy} 隻・限時 {fire_easy} 秒\n火勢、濃煙比較慢",
-             "Glowing path on the floor\nCats shown on the map\nSave {cats_easy} cat(s) in {fire_easy} s\nSlow fire and smoke"),
-            (Difficulty.Medium, 0f, new Color(1f, 0.72f, 0.15f), "中等模式", "MEDIUM",
-             "有路線，地圖一開始就開著\n只提示 1 隻貓，另一隻聽叫聲找\n救 {cats_medium} 隻・限時 {fire_medium} 秒\n沒關瓦斯火會變大",
-             "A path, and the map is on\nShows 1 cat, find the other by ear\nSave {cats_medium} cats in {fire_medium} s\nFire grows if gas is on"),
-            (Difficulty.Hard, 1.15f, new Color(0.95f, 0.28f, 0.2f), "困難模式", "HARD",
-             "沒有路線、地圖預設關閉\n失火後不顯示步驟清單\n救 {cats_hard} 隻・限時 {fire_hard} 秒\n火與濃煙快、沒關瓦斯火變大",
-             "No path, map is off\nNo step list in the fire\nSave {cats_hard} cats in {fire_hard} s\nFast fire and smoke"),
+            (Difficulty.Easy, -1.15f, new Color(0.25f, 0.85f, 0.4f), "簡單", "EASY"),
+            (Difficulty.Medium, 0f, new Color(1f, 0.72f, 0.15f), "中等", "MEDIUM"),
+            (Difficulty.Hard, 1.15f, new Color(0.95f, 0.28f, 0.2f), "困難", "HARD"),
         };
-        foreach (var (mode, sx, btnCol, zhName, enName, zhLines, enLines) in buttons)
+        foreach (var (mode, sx, btnCol, zhName, enName) in buttons)
         {
             string id = mode == Difficulty.Easy ? "Easy" : mode == Difficulty.Medium ? "Medium" : "Hard";
             var b = Child(root, "DifficultyButton_" + id);
@@ -455,13 +461,15 @@ public static class Team12BriefingRoomBuilder
             btn.cap = cap.GetComponent<Renderer>();
             btn.glow = AddLight(b, "Glow", new Vector3(0f, pedH + 0.5f * k, -0.4f * k), 2.5f * k, 1.2f, btnCol);
 
-            var sign = Canvas3D(b, "Sign", new Vector3(0f, pedH + 0.75f * k, 0f), 0f, 1.05f * k, 0.85f * k, k);
+            // Small sign: just the mode name, a little above the button.
+            var sign = Canvas3D(b, "Sign", new Vector3(0f, pedH + 0.42f * k, 0f), 0f, 0.9f * k, 0.3f * k, k);
+            // No frame: just the mode colour, white letters with a dark edge.
             var signBg = sign.gameObject.AddComponent<Image>();
-            signBg.color = Ink; signBg.raycastTarget = false;
-            var nameT = Label(sign, zhName, 80, FontStyle.Bold, btnCol, TextAnchor.MiddleCenter, new Vector2(0f, 0.7f), new Vector2(1f, 1f));
+            signBg.color = Color.Lerp(btnCol, Color.black, 0.3f); signBg.raycastTarget = false;
+            var nameT = Label(sign, zhName, 80, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter, Vector2.zero, Vector2.one);
             RuleText.Bind(nameT.GetComponent<Text>(), zhName, enName);
-            var body = Label(sign, zhLines, 36, FontStyle.Normal, new Color(0.92f, 0.93f, 0.95f), TextAnchor.UpperCenter, new Vector2(0f, 0f), new Vector2(1f, 0.7f));
-            RuleText.Bind(body.GetComponent<Text>(), zhLines, enLines);
+            var nameOl = nameT.gameObject.AddComponent<Outline>();
+            nameOl.effectColor = new Color(0f, 0f, 0f, 0.7f); nameOl.effectDistance = new Vector2(3f, -3f);
         }
         log.Add("難度按鈕：北牆前一排【簡單】【中等】【困難】，對著按鈕按 E 直接開始");
 
@@ -500,6 +508,14 @@ public static class Team12BriefingRoomBuilder
         var subTitle = Label(title, "Find the Grumpy Cat\nin the Restaurant Fire", 84, FontStyle.BoldAndItalic, new Color(0.98f, 0.94f, 0.85f), TextAnchor.MiddleCenter, new Vector2(0.15f, 0f), new Vector2(0.85f, 0.5f));
         subTitle.GetComponent<Text>().lineSpacing = 1.0f;
         PosterText(subTitle.GetComponent<Text>(), 1, new Color(0.55f, 0.2f, 0.08f), new Color(0.55f, 0.2f, 0.08f), new Color(0.15f, 0.07f, 0.04f));
+
+        // "Choose a mode" on the wall, between the subtitle and the three mode signs.
+        var choose = Canvas3D(root, "ChooseMode", new Vector3(0f, 1.9f * k, D * 0.5f - 0.05f * k), 0f, 3.2f * k, 0.36f * k, k);
+        // On a dark banner so it reads well against the wood wall.
+        var chooseBg = choose.gameObject.AddComponent<Image>();
+        chooseBg.color = new Color(0.08f, 0.1f, 0.14f, 0.88f); chooseBg.raycastTarget = false;
+        var chooseT = Label(choose, "▼　選擇難度，對著按鈕按 E 開始　▼", 60, FontStyle.Bold, new Color(1f, 0.84f, 0.42f), TextAnchor.MiddleCenter, Vector2.zero, Vector2.one);
+        RuleText.Bind(chooseT.GetComponent<Text>(), "▼　選擇難度，對著按鈕按 E 開始　▼", "▼　Choose a Mode: look at a button, press E　▼");
 
         // ---- boards ----
         float boardY = 2.05f * k, boardOff = 0.07f * k;
