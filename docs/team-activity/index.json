@@ -1,5 +1,32 @@
 [
   {
+    "id": "51158915564",
+    "branch": "feature/more-diners",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "3ce5f31dc27c7ab3d6e0d7829f07a4d40f95cbaa",
+    "after": "9fc88b029256925f9439a9c70ea42c95e4ec79ac",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-23 04:14:07 +08:00",
+    "recorded_at_taipei": "2026-12-23 04:14:33 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/51158915564",
+    "commits": [
+      {
+        "sha": "186759193c7f6b39414886a71cb326c60692a19b",
+        "message": "Repeated diners wear recoloured clothes; Recolor Repeated Diners tool",
+        "author_login": "xym0116"
+      },
+      {
+        "sha": "9fc88b029256925f9439a9c70ea42c95e4ec79ac",
+        "message": "Merge branch 'feature/more-diners' of https://github.com/MING10891113/UnityGroupProject into feature/more-diners",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/51158915564.md"
+  },
+  {
     "id": "51156325496",
     "branch": "feature/more-diners",
     "actor": "xym0116",
