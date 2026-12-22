@@ -426,19 +426,14 @@ public static class Team12BriefingRoomBuilder
 
         // ---- difficulty buttons in a row against the north wall: 簡單 / 中等 / 困難 ----
         // Look at a button and press E: the training starts right away in that difficulty (no door).
+        // Each sign shows only the mode name; the details are on the Your Mission and How to Play boards.
         var buttons = new[]
         {
-            (Difficulty.Easy, -1.15f, new Color(0.25f, 0.85f, 0.4f), "簡單模式", "EASY",
-             "地上和地圖上有路線帶路\n地圖標出貓咪位置\n救 {cats_easy} 隻・限時 {fire_easy} 秒\n火勢、濃煙比較慢",
-             "Glowing path on the floor\nCats shown on the map\nSave {cats_easy} cat(s) in {fire_easy} s\nSlow fire and smoke"),
-            (Difficulty.Medium, 0f, new Color(1f, 0.72f, 0.15f), "中等模式", "MEDIUM",
-             "有路線，地圖一開始就開著\n只提示 1 隻貓，另一隻聽叫聲找\n救 {cats_medium} 隻・限時 {fire_medium} 秒\n沒關瓦斯火會變大",
-             "A path, and the map is on\nShows 1 cat, find the other by ear\nSave {cats_medium} cats in {fire_medium} s\nFire grows if gas is on"),
-            (Difficulty.Hard, 1.15f, new Color(0.95f, 0.28f, 0.2f), "困難模式", "HARD",
-             "沒有路線、地圖預設關閉\n失火後不顯示步驟清單\n救 {cats_hard} 隻・限時 {fire_hard} 秒\n火與濃煙快、沒關瓦斯火變大",
-             "No path, map is off\nNo step list in the fire\nSave {cats_hard} cats in {fire_hard} s\nFast fire and smoke"),
+            (Difficulty.Easy, -1.15f, new Color(0.25f, 0.85f, 0.4f), "簡單", "EASY"),
+            (Difficulty.Medium, 0f, new Color(1f, 0.72f, 0.15f), "中等", "MEDIUM"),
+            (Difficulty.Hard, 1.15f, new Color(0.95f, 0.28f, 0.2f), "困難", "HARD"),
         };
-        foreach (var (mode, sx, btnCol, zhName, enName, zhLines, enLines) in buttons)
+        foreach (var (mode, sx, btnCol, zhName, enName) in buttons)
         {
             string id = mode == Difficulty.Easy ? "Easy" : mode == Difficulty.Medium ? "Medium" : "Hard";
             var b = Child(root, "DifficultyButton_" + id);
@@ -455,13 +450,12 @@ public static class Team12BriefingRoomBuilder
             btn.cap = cap.GetComponent<Renderer>();
             btn.glow = AddLight(b, "Glow", new Vector3(0f, pedH + 0.5f * k, -0.4f * k), 2.5f * k, 1.2f, btnCol);
 
-            var sign = Canvas3D(b, "Sign", new Vector3(0f, pedH + 0.75f * k, 0f), 0f, 1.05f * k, 0.85f * k, k);
+            // Small sign: just the mode name, a little above the button.
+            var sign = Canvas3D(b, "Sign", new Vector3(0f, pedH + 0.42f * k, 0f), 0f, 0.9f * k, 0.3f * k, k);
             var signBg = sign.gameObject.AddComponent<Image>();
             signBg.color = Ink; signBg.raycastTarget = false;
-            var nameT = Label(sign, zhName, 80, FontStyle.Bold, btnCol, TextAnchor.MiddleCenter, new Vector2(0f, 0.7f), new Vector2(1f, 1f));
+            var nameT = Label(sign, zhName, 80, FontStyle.Bold, btnCol, TextAnchor.MiddleCenter, Vector2.zero, Vector2.one);
             RuleText.Bind(nameT.GetComponent<Text>(), zhName, enName);
-            var body = Label(sign, zhLines, 36, FontStyle.Normal, new Color(0.92f, 0.93f, 0.95f), TextAnchor.UpperCenter, new Vector2(0f, 0f), new Vector2(1f, 0.7f));
-            RuleText.Bind(body.GetComponent<Text>(), zhLines, enLines);
         }
         log.Add("難度按鈕：北牆前一排【簡單】【中等】【困難】，對著按鈕按 E 直接開始");
 
