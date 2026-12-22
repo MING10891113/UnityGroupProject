@@ -6,6 +6,7 @@
 
 | GitHub 工作流程建立時間（Asia/Taipei） | 上傳帳號 | 分支 | 提交摘要 | 詳細紀錄 |
 |---|---|---|---|---|
+| 2026-12-23 03:58:41 +08:00 | xym0116 | main | fix vip paintings position | [查看](pushes/51155593466.md) |
 | 2026-12-22 23:41:32 +08:00 | sesfinalend | main | feat: add seated guests and a courtyard, fix evacuation and plate handling；docs: record team upload 51098245855；Merge pull request #24 from MING10891113/feature/seated-customers-outdoor | [查看](pushes/51099005727.md) |
 | 2026-12-22 23:38:09 +08:00 | sesfinalend | feature/seated-customers-outdoor | feat: add seated guests and a courtyard, fix evacuation and plate handling | [查看](pushes/51098245855.md) |
 | 2026-12-22 15:56:51 +08:00 | xym0116 | main | Cats: only the toilet and VIP hiding spots; easy mode always hides in the toilet；docs: record team upload 51003316144；Cats: keep all four hiding spots; easy picks the toilet or the VIP corner at random；Merge branch 'feature/easy-cat-spot' of https://github.com/MING10891113/UnityGroupProject into feature/easy-cat-spot；docs: record team upload 51004240778；Merge remote-tracking branch 'origin/main' into feature/easy-cat-spot；Merge pull request #23 from MING10891113/feature/easy-cat-spot | [查看](pushes/51005234931.md) |
