@@ -8,12 +8,12 @@ using UnityEngine;
 /// </summary>
 public class PlayerFootsteps : MonoBehaviour
 {
-    [Tooltip("走路時每步間隔（秒）")] public float walkInterval = 0.5f;
+    [Tooltip("走路時每步間隔（秒）")] public float walkInterval = 0.4f;
     [Tooltip("疾走時每步間隔（秒）")] public float runInterval = 0.3f;
     [Tooltip("蹲著走時每步間隔（秒）")] public float crouchInterval = 0.7f;
-    [Range(0f, 1f)] public float walkVolume = 0.35f;
-    [Range(0f, 1f)] public float runVolume = 0.65f;
-    [Range(0f, 1f)] public float crouchVolume = 0.12f;
+    [Range(0f, 1f)] public float walkVolume = 0.85f;
+    [Range(0f, 1f)] public float runVolume = 1f;
+    [Range(0f, 1f)] public float crouchVolume = 0.3f;
 
     readonly Dictionary<string, AudioClip[]> sets = new Dictionary<string, AudioClip[]>();
     AudioSource source;
