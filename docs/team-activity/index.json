@@ -1,5 +1,27 @@
 [
   {
+    "id": "50999607158",
+    "branch": "feature/mode-buttons-simple",
+    "actor": "xym0116",
+    "sender": "xym0116",
+    "before": "bdf3cb820a57cb18df2275ab9bc2d9d8ca0af6b1",
+    "after": "d6eb040c3b13602b042308ce5a39e1631614d9de",
+    "created": false,
+    "forced": false,
+    "scope": "完整 before..after 提交範圍；逐提交取得修改檔案",
+    "workflow_created_at_taipei": "2026-12-22 15:23:17 +08:00",
+    "recorded_at_taipei": "2026-12-22 15:23:41 +08:00",
+    "run_url": "https://github.com/MING10891113/UnityGroupProject/actions/runs/50999607158",
+    "commits": [
+      {
+        "sha": "d6eb040c3b13602b042308ce5a39e1631614d9de",
+        "message": "Mode signs: dark frame instead of gold",
+        "author_login": "xym0116"
+      }
+    ],
+    "detail": "pushes/50999607158.md"
+  },
+  {
     "id": "50995908394",
     "branch": "feature/mode-buttons-simple",
     "actor": "xym0116",
